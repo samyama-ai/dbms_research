@@ -4,11 +4,11 @@ title: "Cross-System Federated Provenance"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-System Federated Provenance
@@ -74,7 +74,7 @@ No system delivers sound cross-engine annotation-level lineage; the practical SO
 - **[SOTA]** OpenLineage / Marquez Project (LF AI & Data). *OpenLineage Specification.* 2021–. — [GitHub](https://github.com/OpenLineage/OpenLineage)
 - **[Foundational]** R. Fagin, P. Kolaitis, L. Popa, W.-C. Tan. *Composing Schema Mappings.* PODS / TODS, 2004–2009. — [DOI](https://doi.org/10.1145/1114244.1114249)
 - **[Foundational]** N. Bansal, A. Blum, S. Chawla. *Correlation Clustering.* Machine Learning / FOCS, 2004. — [DOI](https://doi.org/10.1023/B:MACH.0000033116.57574.95)
-- **[Foundational]** T. J. Green, G. Karvounarakis, V. Tannen. *Provenance Semirings.* PODS, 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html)
+- **[Foundational]** T. J. Green, G. Karvounarakis, V. Tannen. *Provenance Semirings.* PODS, 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html) — [DOI](https://doi.org/10.1145/1265530.1265535)
 
 ## 10. Worked Example
 

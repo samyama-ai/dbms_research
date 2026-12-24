@@ -4,11 +4,11 @@ title: "Order optimization and interesting orders"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Order optimization and interesting orders
@@ -62,7 +62,7 @@ For the **inference and propagation** subproblem the gap is essentially **closed
 ## 9. Key References
 - **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Simmen, Shekita, Malkemus. *Fundamental Techniques for Order Optimization.* SIGMOD, 1996. — [DOI](https://doi.org/10.1145/233269.233320)
-- **[SOTA]** Neumann, Moerkotte. *A Combined Framework for Grouping and Order Optimization.* VLDB, 2004. — [DBLP](https://dblp.org/rec/conf/vldb/NeumannM04.html)
+- **[SOTA]** Neumann, Moerkotte. *A Combined Framework for Grouping and Order Optimization.* VLDB, 2004. — [DBLP](https://dblp.org/rec/conf/vldb/NeumannM04.html) — [DOI](https://doi.org/10.1016/b978-012088469-8.50084-x)
 - **[Foundational]** Graefe. *The Cascades Framework for Query Optimization.* IEEE Data Eng. Bulletin, 1995. — [DBLP](https://dblp.org/rec/journals/debu/Graefe95a.html)
 - **[Survey]** Moerkotte. *Building Query Compilers* (manuscript), chapters on order and grouping optimization. *(unverified)*
 

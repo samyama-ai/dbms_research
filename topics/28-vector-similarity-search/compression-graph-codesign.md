@@ -4,11 +4,11 @@ title: "Joint compression and graph co-design"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Joint compression and graph co-design
@@ -46,8 +46,10 @@ No bound is known for the *joint* objective. Component bounds: OPQ/PQ achieve di
 ## 6. The Gap
 Genuinely open. Practice shows large gains from *co-tuning* precision and topology (two-precision DiskANN, anisotropic ScaNN), but there is no theory of the joint optimum, no task-rate–distortion characterization (bits ↔ recall), and no algorithm with a guarantee for selecting codebook and edges together. Closing it needs (i) a recall-oriented rate–distortion bound, and (ii) a joint construction whose navigability under quantized distances is provable.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: unbiased/quantization-with-error-bars estimators (RaBitQ and successors) feeding *error-aware* graph pruning *(frontier — verify)*; learned end-to-end indexes that backprop a retrieval objective into both codebook and edge scores *(frontier — verify)*; multi-precision navigation (cheap codes to traverse, finer codes to rerank) being formalized as a budget-allocation problem; and GPU-native designs (CAGRA + compression) that change the compute/bit tradeoff. Contributors: FAISS/Meta, ScaNN/Google, the RaBitQ authors (NTU/academic DB), and vector-DB vendors.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Patel et al. (2024) on *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data* ([DOI](https://doi.org/10.1145/3654923)); and Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)).
 
 ## 8. Future Work
 - A task-rate–distortion theory: minimum bits/vector to reach recall $\rho$ on a given graph.
@@ -59,9 +61,11 @@ Active directions: unbiased/quantization-with-error-bars estimators (RaBitQ and 
 - **[Foundational]** H. Jégou, M. Douze, C. Schmid. *Product Quantization for Nearest Neighbor Search.* IEEE TPAMI, 2011. — [DOI](https://doi.org/10.1109/TPAMI.2010.57)
 - **[Foundational]** T. Ge, K. He, Q. Ke, J. Sun. *Optimized Product Quantization (OPQ).* IEEE TPAMI / CVPR, 2013. — [DOI](https://doi.org/10.1109/TPAMI.2013.240)
 - **[SOTA]** J. Gao, C. Long. *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search.* SIGMOD, 2024. — [arXiv](https://arxiv.org/abs/2405.12497) · [DOI](https://doi.org/10.1145/3654970)
-- **[SOTA]** R. Guo, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396)
+- **[SOTA]** R. Guo, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DOI](https://doi.org/10.4230/lipics.esa.2022.54)
 - **[SOTA]** S. J. Subramanya, et al. *DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node.* NeurIPS, 2019. — [PDF](https://suhasjs.github.io/files/diskann_neurips19.pdf)
 - **[Survey]** L. Prokhorenkova, A. Shekhovtsov. *Graph-based Nearest Neighbor Search: From Practice to Theory.* ICML, 2020. — [arXiv](https://arxiv.org/abs/1907.00845)
+- **[SOTA]** Liana Patel, Peter Kraft, et al.. *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data.* 2024. — [DOI](https://doi.org/10.1145/3654923)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
 
 ## 10. Worked Example
 

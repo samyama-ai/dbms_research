@@ -4,11 +4,11 @@ title: "Provenance and explanations for streaming results"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance and explanations for streaming results
@@ -49,11 +49,13 @@ There is no clean complexity-class hardness; the barriers are *information-theor
 ## 6. The Gap
 The positive, exact, windowed case is largely solved ($O(1)$ overhead). The **open** frontier: (a) provenance for *approximate/shed* results that is itself principled and bounded (what does "why" mean for a dropped or sketched tuple?); (b) bounded why-not explanations distinguishing *data* absence from *timing/watermark* absence; (c) retraction/negative-tuple provenance with a composable algebra and bounded state; (d) tight overhead lower bounds matching the systems' empirical constants. No framework yet handles approximation, shedding, retraction, and why-not together under a single bounded-overhead guarantee.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Low-overhead, duplicate-free live provenance and explanation streams (Gulisano, Papatriantafilou, Chalmers; Palyvos-Giannas) — extending Ananke/GeneaLog to richer operators *(frontier — verify)*.
 - Provenance for ML-augmented / approximate streaming pipelines and feature stores.
 - Explanation of streaming anomalies/drift via causal and counterfactual methods (Scorpion-style, made continuous) *(frontier — verify)*.
 - Provenance under exactly-once semantics, retraction, and watermarks in differential dataflow / Materialize.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)); and Fan et al. (2025) on *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations* ([DOI](https://doi.org/10.1109/icde65448.2025.00010)).
 
 ## 8. Future Work
 - A unified bounded-overhead algebra covering windows + approximation + retraction + why-not.
@@ -69,6 +71,8 @@ The positive, exact, windowed case is largely solved ($O(1)$ overhead). The **op
 - **[SOTA]** Psallidas, F., Wu, E. *Smoke: Fine-Grained Lineage at Interactive Speed.* PVLDB, 2018. — [arXiv](https://arxiv.org/abs/1801.07237) — [DOI](https://doi.org/10.14778/3199517.3199522)
 - **[Foundational]** Wu, E., Madden, S. *Scorpion: Explaining Away Outliers in Aggregate Queries.* PVLDB, 2013. — [DOI](https://doi.org/10.14778/2536354.2536356)
 - **[Survey]** Cheney, J., Chiticariu, L., Tan, W.-C. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
+- **[SOTA]** Yuankai Fan, Tonghui Ren, et al.. *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00010)
 
 ## 10. Worked Example
 

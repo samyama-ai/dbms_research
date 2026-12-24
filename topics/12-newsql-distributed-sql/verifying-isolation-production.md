@@ -4,11 +4,11 @@ title: "Verifying distributed isolation in production"
 topic: 12-newsql-distributed-sql
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifying distributed isolation in production
@@ -46,8 +46,10 @@ Checking general (view-)serializability is **NP-complete** (Papadimitriou, JACM 
 ## 6. The Gap
 Theory pins the worst case (NP-complete) and the tractable islands (bounded parameters). The *empirically open* part is: (i) always-on, streaming, bounded-memory checking over unbounded production traffic without the engineered-workload crutches Elle relies on; (ii) sound checking for the *full* zoo of vendor-claimed levels (causal, parallel SI, read-atomic) with scalable algorithms; and (iii) statistically rigorous anomaly-rate estimation under sampling. No tool yet offers continuous, general-workload, provably-sound auditing at production scale.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: scaling SMT-based checkers (PolySI, Viper, IsoVista) to more isolation levels and larger histories *(frontier — verify)*; streaming/incremental verification with sliding windows; integrating checkers into CI and live observability (continuous Jepsen). Groups: Kingsbury (Jepsen) & Alvaro (UC Santa Cruz), Enea (IRIF/Paris), the Cobra authors (UT Austin/MIT lineage), and database-vendor reliability teams. *(frontier — verify)* 2025 work claims real-time SI auditing on live clusters but soundness-vs-throughput tradeoffs are unresolved.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Møldrup et al. (2025) on *AWDIT: An Optimal Weak Database Isolation Tester* ([DOI](https://doi.org/10.1145/3742465)); and Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)).
 
 ## 8. Future Work
 - Sound, streaming, bounded-memory checkers for arbitrary production workloads.
@@ -61,6 +63,8 @@ Active: scaling SMT-based checkers (PolySI, Viper, IsoVista) to more isolation l
 - **[SOTA]** Tan, Zhao, Jung, et al. *Cobra: Making Transactional Key-Value Stores Verifiably Serializable.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/tan)
 - **[SOTA]** Huang, Liu, Zhang, et al. *PolySI: Efficient Black-Box Checking of Snapshot Isolation.* VLDB, 2023. — [DOI](https://doi.org/10.14778/3583140.3583145)
 - **[Survey]** Biswas, Enea. *On the Complexity of Checking Transactional Consistency.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360591)
+- **[SOTA]** Lasse Møldrup, Andreas Pavlogiannis. *AWDIT: An Optimal Weak Database Isolation Tester.* 2025. — [DOI](https://doi.org/10.1145/3742465)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
 
 ## 10. Worked Example
 

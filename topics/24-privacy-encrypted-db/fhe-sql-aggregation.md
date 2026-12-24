@@ -4,11 +4,11 @@ title: "Homomorphic SQL Aggregation at Practical Cost"
 topic: 24-privacy-encrypted-db
 status: solved-but-impractical
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Homomorphic SQL Aggregation at Practical Cost
@@ -44,8 +44,10 @@ For linear aggregates (`SUM`/`COUNT`/`AVG`) with batched BGV/CKKS, amortized cos
 ## 6. The Gap
 The gap is **purely the constant/overhead factor**, not feasibility — hence *solved-but-impractical*. We can compute any aggregate with full security; we cannot (yet) do comparison/sort-heavy analytics at interactive latency without hardware. Closing it requires: better packing/scheduling so SQL maps to few high-throughput SIMD operations; cheaper programmable bootstrapping for comparisons; and FHE accelerators (ASIC/GPU) bringing the $10^4$–$10^6\times$ slowdown down to $10$–$100\times$. For *linear* aggregation the gap is already small; for `MIN`/`MAX`/`GROUP BY`/joins it remains large.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **FHE hardware accelerators** (DARPA DPRIVE program; designs like **CraterLake, BTS, ARK, SHARP**) targeting $\ge 10^4\times$ speedups *(frontier — verify)*; **transciphering** (symmetric-cipher-to-FHE conversion, e.g., **Pasta/HERA/Rasta**) to cut ciphertext upload cost; HE-aware query compilers that auto-batch and minimize multiplicative depth; **hybrid FHE+TEE** offload for the comparison-heavy operators. Groups: Cheon (Seoul Nat'l / CryptoLab), Vaikuntanathan (MIT), Chillotti/Zama, Halevi/Shoup (HElib), Microsoft Research Cryptography (SEAL/EVA), Polyakov (OpenFHE, Duality).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Xie et al. (2024) on *Efficiency Optimization Techniques in Privacy-Preserving Federated Learning With Homomorphic Encryption: A Brief Survey* ([DOI](https://doi.org/10.1109/jiot.2024.3382875)); and Fouda et al. (2024) on *Privacy-Preserving Data-Driven Learning Models for Emerging Communication Networks: A Comprehensive Survey* ([DOI](https://doi.org/10.1109/comst.2024.3486690)).
 
 ## 8. Future Work
 - Practical encrypted `GROUP BY`/`JOIN`/`TOP-K`, not just scalar aggregates.
@@ -61,6 +63,8 @@ Directions: **FHE hardware accelerators** (DARPA DPRIVE program; designs like **
 - **[SOTA]** Chillotti, Gama, Georgieva, Izabachène. *TFHE: Fast Fully Homomorphic Encryption over the Torus.* Journal of Cryptology, 2020. — [DOI](https://doi.org/10.1007/s00145-019-09319-x)
 - **[SOTA]** Dathathri, Kostova, Saarikivi, et al. *EVA: An Encrypted Vector Arithmetic Language and Compiler for Efficient Homomorphic Computation.* PLDI, 2020. — [DOI](https://doi.org/10.1145/3385412.3386023)
 - **[Survey]** Acar, Aksu, Uluagac, Conti. *A Survey on Homomorphic Encryption Schemes: Theory and Implementation.* ACM Computing Surveys, 2018. — [DOI](https://doi.org/10.1145/3214303)
+- **[SOTA]** Qipeng Xie, Siyang Jiang, et al.. *Efficiency Optimization Techniques in Privacy-Preserving Federated Learning With Homomorphic Encryption: A Brief Survey.* 2024. — [DOI](https://doi.org/10.1109/jiot.2024.3382875)
+- **[SOTA]** Mostafa M. Fouda, Zubair Md. Fadlullah, et al.. *Privacy-Preserving Data-Driven Learning Models for Emerging Communication Networks: A Comprehensive Survey.* 2024. — [DOI](https://doi.org/10.1109/comst.2024.3486690)
 
 ## 10. Worked Example
 

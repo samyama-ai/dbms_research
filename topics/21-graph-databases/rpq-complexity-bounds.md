@@ -4,11 +4,11 @@ title: "Tight bounds for regular path query evaluation"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tight bounds for regular path query evaluation
@@ -50,11 +50,13 @@ Full evaluation (arbitrary-path semantics): $O(|V| \cdot |E| \cdot |A_r|)$ via p
 
 **Partially solved.** The arbitrary-path case has tight conditional bounds for the *full-evaluation* and *Boolean* variants (BMM/OMv-tight), and the simple-path *dichotomy* (which $r$ are tractable) is essentially settled by Bagan–Bonifati–Groz. The open gaps: (1) precise *(preprocessing, delay)* trade-offs for **2RPQ enumeration** with inverses and under *trail* semantics are not fully classified; (2) for sparse graphs the polylog gaps between $\tilde O(ma)$ algorithms and OMv lower bounds remain; (3) tight bounds for *counting* RPQ answers. Closing these requires either matching enumeration algorithms or new fine-grained reductions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Enumeration complexity with bounded delay for (C)2RPQs (Martens, Niewerth, Popp, Bourhis; Bagan, Bonifati) — an active PODS/ICDT thread.
 - *(frontier — verify)* worst-case-optimal *path* enumeration and *shortest/all-paths* semantics in MillenniumDB, aligning with the new **GQL/SQL-PGQ** standard's path-mode semantics (TRAIL, ACYCLIC, SHORTEST).
 - *(frontier — verify)* fine-grained lower bounds tying RPQ enumeration delay to OMv/Hyperclique for specific automaton structures.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Farías et al. (2024) on *PathFinder: Returning Paths in Graph Queries* ([DOI](https://doi.org/10.1007/978-3-031-77850-6_8)).
 
 ## 8. Future Work
 
@@ -66,11 +68,12 @@ Full evaluation (arbitrary-path semantics): $O(|V| \cdot |E| \cdot |A_r|)$ via p
 ## 9. Key References
 
 - **[Foundational]** Mendelzon, Wood. *Finding Regular Simple Paths in Graph Databases.* SIAM J. Computing 1995. — [DOI](https://doi.org/10.1137/S009753979122370X)
-- **[Foundational]** Bagan, Bonifati, Groz. *A Trichotomy for Regular Simple Path Queries on Graphs.* PODS 2013 / JCSS. — [arXiv](https://arxiv.org/abs/1212.6857) — [DBLP](https://dblp.org/rec/conf/pods/BaganBG13.html)
+- **[Foundational]** Bagan, Bonifati, Groz. *A Trichotomy for Regular Simple Path Queries on Graphs.* PODS 2013 / JCSS. — [arXiv](https://arxiv.org/abs/1212.6857) — [DBLP](https://dblp.org/rec/conf/pods/BaganBG13.html) — [DOI](https://doi.org/10.1145/2463664.2467795)
 - **[SOTA]** Casel, Schmid. *Fine-Grained Complexity of Regular Path Queries.* ICDT/PODS 2021 (LMCS 2023). — [arXiv](https://arxiv.org/abs/2101.01945) — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2021.19)
 - **[SOTA]** Martens, Niewerth, Popp, et al. *Enumeration of Regular Path Query Answers / Constant-Delay Enumeration for RPQs.* PODS 2023. — [DBLP search](https://dblp.org/search?q=Martens%20Niewerth%20Popp%20enumeration%20regular%20path%20queries)
-- **[SOTA]** Vrgoč, Rojas, Angles, Arenas, et al. *MillenniumDB: A Persistent, Open-Source Graph Database / Path Querying.* 2023. — [arXiv](https://arxiv.org/abs/2111.01540)
+- **[SOTA]** Vrgoč, Rojas, Angles, Arenas, et al. *MillenniumDB: A Persistent, Open-Source Graph Database / Path Querying.* 2023. — [arXiv](https://arxiv.org/abs/2111.01540) — [DOI](https://doi.org/10.1162/dint_a_00209)
 - **[Survey]** Angles, Arenas, Barceló, Hogan, Reutter, Vrgoč. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [DOI](https://doi.org/10.1145/3104031) — [arXiv](https://arxiv.org/abs/1610.06264)
+- **[SOTA]** Benjamín Farías, Wim Martens, et al.. *PathFinder: Returning Paths in Graph Queries.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-77850-6_8)
 
 ## 10. Worked Example
 

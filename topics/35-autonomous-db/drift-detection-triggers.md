@@ -4,11 +4,11 @@ title: "Concept Drift Detection for Triggers"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Concept Drift Detection for Triggers
@@ -45,11 +45,13 @@ The QCD trade-off is information-theoretically tight: **no detector** can achiev
 ## 6. The Gap
 The detection sub-problem (is there a change in a known error stream?) has matching upper/lower bounds. The **open gap** is the *trigger-decision* problem on top: classical QCD bounds the delay to detect a distributional change, but the controller cares about a *task-relevant* threshold — drift that actually degrades decisions, not every statistical change. There is no tight theory mapping QCD delay/false-alarm to *end-to-end control regret and re-plan cost*, especially when re-planning itself perturbs the system (the action changes the distribution). Coupling QCD with the value-of-re-planning under non-stationarity is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Performance/loss-drift detection (monitoring model error, not just covariates) tied to retraining triggers *(frontier — verify)*.
 - Cost-aware trigger policies trading re-plan disruption against staleness via bandit/RL meta-controllers *(frontier — verify)*.
 - Conformal-prediction-based drift signals giving distribution-free trigger thresholds.
 - Groups: CMU NoisePage line, the data-streams / concept-drift community (Bifet, Gama), and QCD theory (Veeravalli, Tartakovsky).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wei et al. (2026) on *Online kernel CUSUM for change-point detection* ([DOI](https://doi.org/10.1093/jrsssb/qkag020)).
 
 ## 8. Future Work
 - Trigger theory that bounds end-to-end control regret, not just detection delay.
@@ -63,7 +65,8 @@ The detection sub-problem (is there a change in a known error stream?) has match
 - **[Foundational]** A. Shiryaev. *On Optimum Methods in Quickest Detection Problems.* Theory of Probability & Its Applications, 1963. — [DOI](https://doi.org/10.1137/1108002)
 - **[SOTA]** A. Bifet, R. Gavaldà. *Learning from Time-Changing Data with Adaptive Windowing (ADWIN).* SDM, 2007. — [DOI](https://doi.org/10.1137/1.9781611972771.42)
 - **[SOTA]** L. Ma et al. *Query-based Workload Forecasting for Self-Driving Database Management Systems.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196908)
-- **[Survey]** V. Veeravalli, T. Banerjee. *Quickest Change Detection.* Academic Press Library in Signal Processing, 2014. — [arXiv](https://arxiv.org/abs/1210.5552)
+- **[Survey]** V. Veeravalli, T. Banerjee. *Quickest Change Detection.* Academic Press Library in Signal Processing, 2014. — [arXiv](https://arxiv.org/abs/1210.5552) — [DOI](https://doi.org/10.1016/b978-0-12-411597-2.00006-0)
+- **[SOTA]** Song Wei, Yao Xie. *Online kernel CUSUM for change-point detection.* 2026. — [DOI](https://doi.org/10.1093/jrsssb/qkag020)
 
 ## 10. Worked Example
 

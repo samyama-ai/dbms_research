@@ -4,11 +4,11 @@ title: "Set operations and multiset semantics complexity"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Set operations and multiset semantics complexity
@@ -56,10 +56,10 @@ For the core single-pair operators (sorted and hashed), bounds are **closed**: $
 ## 9. Key References
 
 - **[Foundational]** Dayal, Goodman, Katz. *An Extended Relational Algebra with Control over Duplicate Elimination.* PODS 1982. — [DOI](https://doi.org/10.1145/588111.588132)
-- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm.* AofA 2007. — [DMTCS](https://dmtcs.episciences.org/3545)
+- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm.* AofA 2007. — [DMTCS](https://dmtcs.episciences.org/3545) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[SOTA]** Kane, Nelson, Woodruff. *An Optimal Algorithm for the Distinct Elements Problem.* PODS 2010. — [DOI](https://doi.org/10.1145/1807085.1807094)
-- **[SOTA]** Barbay, Kenyon. *Adaptive Intersection and t-Threshold Problems.* SODA 2002. — [DBLP](https://dblp.org/rec/conf/soda/BarbayK02.html)
-- **[SOTA]** Demaine, López-Ortiz, Munro. *Adaptive Set Intersections, Unions, and Differences.* SODA 2000. — [DBLP](https://dblp.org/rec/conf/soda/DemaineLM00.html)
+- **[SOTA]** Barbay, Kenyon. *Adaptive Intersection and t-Threshold Problems.* SODA 2002. — [DBLP](https://dblp.org/rec/conf/soda/BarbayK02.html) — [DOI](https://doi.org/10.5555/545381.545432)
+- **[SOTA]** Demaine, López-Ortiz, Munro. *Adaptive Set Intersections, Unions, and Differences.* SODA 2000. — [DBLP](https://dblp.org/rec/conf/soda/DemaineLM00.html) — [DOI](https://doi.org/10.5555/338219.338634)
 - **[SOTA]** Lemire, Boytsov, Kurz. *SIMD Compression and the Intersection of Sorted Integers.* Software: Practice & Experience, 2016. — [DOI](https://doi.org/10.1002/spe.2326)
 - **[Survey]** Abiteboul, Hull, Vianu. *Foundations of Databases* (bag semantics chapters). Addison-Wesley, 1995. — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
 

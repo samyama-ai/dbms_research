@@ -4,11 +4,11 @@ title: "Distributed Window-Function Evaluation"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed Window-Function Evaluation
@@ -63,9 +63,9 @@ Morsel-driven and vectorized window operators (Neumann's Umbra group, TU Munich)
 
 ## 9. Key References
 
-- **[Foundational]** M. T. Goodrich. *Communication-Efficient Parallel Sorting.* SIAM J. Computing, 1999 (BSP/MPC sorting bounds). — [ACM](https://dl.acm.org/doi/10.5555/333115.333120)
+- **[Foundational]** M. T. Goodrich. *Communication-Efficient Parallel Sorting.* SIAM J. Computing, 1999 (BSP/MPC sorting bounds). — [ACM](https://dl.acm.org/doi/10.5555/333115.333120) — [DOI](https://doi.org/10.1137/s0097539795294141)
 - **[Foundational]** P. G. Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD 1979 (interesting orders). — [DOI](https://doi.org/10.1145/582095.582099)
-- **[SOTA]** V. Leis et al. *Morsel-Driven Parallelism.* SIGMOD 2014 (parallel window/operator execution). — [DBLP](https://dblp.org/rec/conf/sigmod/LeisBK014.html)
+- **[SOTA]** V. Leis et al. *Morsel-Driven Parallelism.* SIGMOD 2014 (parallel window/operator execution). — [DBLP](https://dblp.org/rec/conf/sigmod/LeisBK014.html) — [DOI](https://doi.org/10.1145/2588555.2610507)
 - **[SOTA]** P. Beame, P. Koutris, D. Suciu. *Communication Steps for Parallel Query Processing.* JACM 2017 (grouping/sorting in MPC). — [DOI](https://doi.org/10.1145/3125644)
 - **[Survey]** G. Moerkotte. *Building Query Compilers* (draft monograph), chapters on window functions and interesting orders. — [PDF](https://pi3.informatik.uni-mannheim.de/~moer/querycompiler.pdf)
 

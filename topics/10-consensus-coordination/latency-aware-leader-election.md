@@ -4,11 +4,11 @@ title: "Heterogeneous-Latency Leader Election"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Heterogeneous-Latency Leader Election
@@ -52,9 +52,11 @@ Statically, the optimal leader is found in $O(|V|^2)$ (evaluate each candidate's
 
 The **static, single-dominant-region** case is essentially solved (exact 1-median). The remaining gap is the **online, multi-hot-region, drifting-workload** regime: the optimal *migration policy* (when to move leadership vs. pay suboptimality, including log-transfer cost and lease safety) lacks a tight, consensus-specific competitive bound — generic MTS bounds ignore reconfiguration-safety constraints and Paxos lease mechanics. Also open: jointly optimizing leader placement *and* quorum membership (which $f$ followers) under cost, not just latency. Closing it needs online algorithms with competitive guarantees that respect safe-reconfiguration costs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: workload-driven leaseholder/leader placement with predictive (ML-forecast) migration in distributed SQL (CockroachDB Labs, TiDB/PingCAP) *(frontier — verify)*; leaderless and multi-leader designs (EPaxos/Tempo lineage) reducing dependence on placement; learned latency models feeding online placement controllers *(frontier — verify)*; integration with flexible quorums to co-optimize leader site and replication-quorum shape. The Spanner/CockroachDB "follow-the-workload" line remains the practical anchor.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *Bandle: Asynchronous State Machine Replication Made Efficient* ([DOI](https://doi.org/10.1145/3627703.3650091)).
 
 ## 8. Future Work
 
@@ -65,11 +67,12 @@ Active directions: workload-driven leaseholder/leader placement with predictive 
 
 ## 9. Key References
 
-- **[Foundational]** James C. Corbett, Jeffrey Dean, et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** James C. Corbett, Jeffrey Dean, et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Ailidani Ailijiang, Aleksey Charapko, Murat Demirbas, Tevfik Kosar. *WPaxos: Wide Area Network Flexible Consensus.* IEEE TPDS, 2019. — [DOI](https://doi.org/10.1109/TPDS.2019.2929793)
 - **[SOTA]** Yanhua Mao, Flavio P. Junqueira, Keith Marzullo. *Mencius: Building Efficient Replicated State Machines for WANs.* OSDI, 2008. — [USENIX](https://www.usenix.org/legacy/event/osdi08/tech/full_papers/mao/mao_html/index.html)
 - **[SOTA]** Iulian Moraru, David G. Andersen, Michael Kaminsky. *There Is More Consensus in Egalitarian Parliaments (EPaxos).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2517350)
 - **[Foundational]** Heidi Howard, Dahlia Malkhi, Alexander Spiegelman. *Flexible Paxos: Quorum Intersection Revisited.* OPODIS, 2016. — [arXiv](https://arxiv.org/abs/1608.06696)
+- **[SOTA]** Bo Wang, Shengyun Liu, et al.. *Bandle: Asynchronous State Machine Replication Made Efficient.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650091)
 
 ## 10. Worked Example
 

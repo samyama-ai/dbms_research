@@ -4,11 +4,11 @@ title: "Retraction and incremental view maintenance over streams"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Retraction and incremental view maintenance over streams
@@ -48,11 +48,13 @@ The dynamic-evaluation lower bounds are **conditional / fine-grained**: a conjun
 ## 6. The Gap
 For **positive / q-hierarchical** queries the picture is essentially **closed**: q-hierarchical iff $O(1)$-update + constant-delay, with matching OMv lower bounds. Genuinely **partial/open**: (a) tight bounds for **non-hierarchical** and **cyclic/recursive** views under deletion (current bounds are OMv-conditional, not unconditional, and upper/lower bounds don't always match for $\ge 3$-way joins); (b) optimal recursive retraction beyond DRed's pessimistic over-deletion (avoiding re-derivation work); (c) retraction with **bounded latency** under out-of-order arrival, where late-event retractions interleave with live processing; (d) factorized/worst-case-optimal IVM for full aggregation+retraction. Closing these needs either unconditional lower bounds or algorithms breaking the OMv barrier for structured workloads.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Worst-case-optimal **dynamic** query evaluation and constant-delay enumeration beyond q-hierarchical (Olteanu, Schweikardt, Vansummeren, Keppeler) *(frontier — verify)*.
 - Differential-dataflow/Materialize advances on incremental recursion, **consistency**, and retraction under late data; sharing of arrangements *(frontier — verify)*.
 - Factorized and **ring/semiring** IVM (F-IVM) extended to ML/linear-algebra workloads.
 - Partial-state and eviction-aware IVM (Noria-style) with correctness under cache misses + retraction.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Olteanu (2024) on *Recent Increments in Incremental View Maintenance* ([DOI](https://doi.org/10.1145/3635138.3654763)); and Kara et al. (2025) on *Conjunctive Queries with Free Access Patterns under Updates* ([DOI](https://doi.org/10.46298/lmcs-21(2:23)2025)).
 
 ## 8. Future Work
 - Unconditional (non-OMv) lower bounds for non-hierarchical IVM under deletion.
@@ -68,6 +70,8 @@ For **positive / q-hierarchical** queries the picture is essentially **closed**:
 - **[SOTA]** Nikolic, M., Olteanu, D. *Incremental View Maintenance with Triple Lock Factorization Benefits (F-IVM).* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3183758) — [arXiv](https://arxiv.org/abs/1703.07484)
 - **[SOTA]** Gjengset, J., Schwarzkopf, M., Behrens, J., et al. *Noria: Dynamic, Partially-Stateful Data-Flow for High-Performance Web Applications.* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/gjengset)
 - **[Survey]** Idris, M., Ugarte, M., Vansummeren, S. *The Dynamic Yannakakis Algorithm: Compact and Efficient Query Processing Under Updates.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064027)
+- **[SOTA]** Dan Olteanu. *Recent Increments in Incremental View Maintenance.* 2024. — [DOI](https://doi.org/10.1145/3635138.3654763)
+- **[SOTA]** Ahmet Kara, Miloš Nikolić, et al.. *Conjunctive Queries with Free Access Patterns under Updates.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:23)2025)
 
 ## 10. Worked Example
 

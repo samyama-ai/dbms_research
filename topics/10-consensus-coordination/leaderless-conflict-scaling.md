@@ -4,11 +4,11 @@ title: "Leaderless Consensus Conflict Scaling"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -37,8 +37,10 @@ Any leaderless protocol must, in the worst case, take $\ge 2$ RTT for some confl
 ## 6. The Gap
 Partially solved: the *no-conflict* regime is optimal and the *high-conflict* regime is understood to degrade toward leader-based or worse. The open gap is a **tight closed-form** linking $\gamma$, concurrency $k$, and $f$ to expected commit latency and execution throughput, including the giant-component transition. Atlas/Tempo narrow but do not close the slow-path cost; whether one can keep $p_{\text{slow}}$ and dependency-graph diameter simultaneously small at high $\gamma$ without reverting to a single sequencer is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: timestamp/logical-clock ordering to bound dependency sets (Tempo, Accord); workload-aware sharding to keep $\gamma$ low per shard; hybrid leaderless/leadered protocols that switch by measured contention. Groups: CMU (Andersen/Moraru lineage), IMDEA / U. Lisbon (Atlas, Tempo), Apache Cassandra/Accord community. *(frontier — verify)* Recent designs claim bounded dependency growth under skewed/hot-key workloads via adaptive conflict detection, but a proven scaling theorem remains absent.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *Bandle: Asynchronous State Machine Replication Made Efficient* ([DOI](https://doi.org/10.1145/3627703.3650091)); and Cui et al. (2025) on *Bonspiel: Low Tail Latency Transactions in Geo-Distributed Databases* ([DOI](https://doi.org/10.14778/3749646.3749658)).
 
 ## 8. Future Work
 - A random-graph theorem giving tight expected commit/execution cost vs. $(\gamma,k,f)$.
@@ -48,10 +50,12 @@ Directions: timestamp/logical-clock ordering to bound dependency sets (Tempo, Ac
 
 ## 9. Key References
 - **[Foundational]** Iulian Moraru, David G. Andersen, Michael Kaminsky. *There Is More Consensus in Egalitarian Parliaments (EPaxos).* SOSP, 2013. — [ACM](https://dl.acm.org/doi/10.1145/2517349.2517350)
-- **[SOTA]** Vitor Enes et al. *State-Machine Replication for Planet-Scale Systems (Atlas).* EuroSys, 2020. — [arXiv](https://arxiv.org/abs/2003.11789)
-- **[SOTA]** Vitor Enes et al. *Efficient Replication via Timestamp Stability (Tempo).* EuroSys, 2021. — [arXiv](https://arxiv.org/abs/2104.01142)
+- **[SOTA]** Vitor Enes et al. *State-Machine Replication for Planet-Scale Systems (Atlas).* EuroSys, 2020. — [arXiv](https://arxiv.org/abs/2003.11789) — [DOI](https://doi.org/10.1145/3342195.3387543)
+- **[SOTA]** Vitor Enes et al. *Efficient Replication via Timestamp Stability (Tempo).* EuroSys, 2021. — [arXiv](https://arxiv.org/abs/2104.01142) — [DOI](https://doi.org/10.1145/3447786.3456236)
 - **[SOTA]** Balaji Arun et al. *Speeding up Consensus by Chasing Fast Decisions (Caesar).* DSN, 2017. — [arXiv](https://arxiv.org/abs/1704.03319)
 - **[Foundational]** Leslie Lamport. *Generalized Consensus and Paxos.* MSR-TR, 2005. — [MSR](https://www.microsoft.com/en-us/research/publication/generalized-consensus-and-paxos/)
+- **[SOTA]** Bo Wang, Shengyun Liu, et al.. *Bandle: Asynchronous State Machine Replication Made Efficient.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650091)
+- **[SOTA]** Fan Cui, Eric Lo, et al.. *Bonspiel: Low Tail Latency Transactions in Geo-Distributed Databases.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749658)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Coverage Metrics for DBMS Testing"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Coverage Metrics for DBMS Testing
@@ -69,12 +69,14 @@ The deep difficulty: defining an obligation set whose *coverage provably correla
 
 The gap is **definitional and empirical, not closed**. We can compute code coverage and grammar coverage cheaply, and we can *optimize* coverage with submodular guarantees — but no criterion has been *validated* to predict DBMS bug discovery better than crude code-edge coverage, and code coverage demonstrably saturates while bugs remain (SQLancer keeps finding bugs at "full" code coverage). Closing the gap requires: (1) a semantic obligation space (plan-shape × predicate-logic × type-coercion) that is automatable, and (2) an empirical study showing coverage of it dominates code coverage as a bug predictor.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Combining metamorphic oracles (SQLancer family) with **semantic feedback** — using plan diversity or query-feature coverage instead of pure edge coverage to steer generation *(frontier — verify)*.
 - Learning-based coverage: embedding queries/plans and using novelty/diversity in embedding space as a coverage surrogate.
 - Mutation testing *of DBMS engines themselves* (engine-mutants) to validate suite adequacy at scale.
 - Manuel Rigger's group (NUS) and the Squirrel/DynSQL fuzzing lines remain the most active; standardization efforts around DBMS bug benchmarks (bugbench-style).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *Constant Optimization Driven Database System Testing* ([DOI](https://doi.org/10.1145/3709674)); and Ba et al. (2024) on *CERT: Finding Performance Issues in Database Systems Through the Lens of Cardinality Estimation* ([DOI](https://doi.org/10.1145/3597503.3639076)).
 
 ## 8. Future Work
 
@@ -91,6 +93,8 @@ The gap is **definitional and empirical, not closed**. We can compute code cover
 - **[SOTA]** M. Rigger, Z. Su. *Finding Bugs in Database Systems via Query Partitioning (TLP).* OOPSLA, 2020. — [DOI](https://doi.org/10.1145/3428279)
 - **[SOTA]** R. Zhong et al. *SQUIRREL: Testing Database Management Systems with Language Validity and Coverage Feedback.* CCS, 2020. — [DOI](https://doi.org/10.1145/3372297.3417260) · [arXiv](https://arxiv.org/abs/2006.02398)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (query-language expressiveness/behavior space). — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
+- **[SOTA]** Chi Zhang, Manuel Rigger. *Constant Optimization Driven Database System Testing.* 2025. — [DOI](https://doi.org/10.1145/3709674)
+- **[SOTA]** Jinsheng Ba, Manuel Rigger. *CERT: Finding Performance Issues in Database Systems Through the Lens of Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.1145/3597503.3639076)
 
 ## 10. Worked Example
 

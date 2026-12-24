@@ -4,11 +4,11 @@ title: "Index maintenance under schema/data drift"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Index maintenance under schema/data drift
@@ -48,12 +48,12 @@ Active: **drift-aware, self-tuning learned indexes** that monitor error and trig
 - Unified evaluation tying into a general access-method cost model (see `access-method-cost-model`).
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-index: A Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
-- **[SOTA]** J. Ding, U. F. Minhas, J. Yu, C. Wang, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898)
+- **[SOTA]** J. Ding, U. F. Minhas, J. Yu, C. Wang, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898) — [DOI](https://doi.org/10.1145/3318464.3389711)
 - **[SOTA]** C. Wongkham, B. Lu, C. Liu, Z. Zhong, E. Lo, T. Wang. *Are Updatable Learned Indexes Ready? (GRE benchmark).* VLDB, 2022. — [DOI](https://doi.org/10.14778/3551793.3551848)
 - **[Foundational]** S. Idreos, M. L. Kersten, S. Manegold. *Database Cracking.* CIDR, 2007. — [CIDR PDF](https://www.cidrdb.org/cidr2007/papers/cidr07p07.pdf)
-- **[Foundational]** M. Pătrașcu, M. Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Foundational]** M. Pătrașcu, M. Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Survey]** J. Gama, I. Žliobaitė, A. Bifet, M. Pechenizkiy, A. Bouchachia. *A Survey on Concept Drift Adaptation.* ACM Computing Surveys, 2014. — [DOI](https://doi.org/10.1145/2523813)
 
 ## 10. Worked Example

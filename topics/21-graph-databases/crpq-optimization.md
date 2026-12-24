@@ -4,11 +4,11 @@ title: "Conjunctive regular path query optimization"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 2
 ---
 
@@ -69,9 +69,9 @@ CRPQ **evaluation/containment** combined complexity is high: Boolean CRPQ evalua
 - **[Foundational]** Consens, Mendelzon. *GraphLog / Expressing structural queries.* and Florescu, Levy, Suciu. *Query Containment for Conjunctive Queries with Regular Expressions.* PODS 1998. — [DOI](https://doi.org/10.1145/74224.74247) (Florescu–Levy–Suciu)
 - **[Foundational]** Barceló, Libkin, Reutter (and Romero, Vardi). *Querying Graphs with Data / CRPQ tractability.* — Barceló. *Querying Graph Databases.* PODS 2013 (tutorial/survey). — [DOI](https://doi.org/10.1145/2463664.2465216)
 - **[Foundational]** Abo Khamis, Ngo, Rudra. *PANDA: submodular-width joins.* PODS 2016 (applied to CRPQ atoms). — [arXiv](https://arxiv.org/abs/1612.02503) *(the PANDA algorithm is Abo Khamis, Ngo, Suciu, "What do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog have to do with one another?", PODS 2017; the 2016 PODS paper by Abo Khamis–Ngo–Rudra is FAQ, arXiv 1504.04044)*
-- **[SOTA]** Vrgoč, Rojas, Angles, Arenas, et al. *MillenniumDB.* 2023. — [arXiv](https://arxiv.org/abs/2111.01540)
+- **[SOTA]** Vrgoč, Rojas, Angles, Arenas, et al. *MillenniumDB.* 2023. — [arXiv](https://arxiv.org/abs/2111.01540) — [DOI](https://doi.org/10.1162/dint_a_00209)
 - **[SOTA]** Wang, Yakovets, et al. / AvantGraph team. *Worst-Case Optimal Joins for Regular Path Query Evaluation.* (TU Eindhoven), 2022–2023. — [AvantGraph engine, VLDB 2022 DOI](https://doi.org/10.14778/3554821.3554878), [DBLP search](https://dblp.org/search?q=AvantGraph%20worst-case%20optimal%20regular%20path%20query)
-- **[Survey]** Angles, Arenas, Barceló, Hogan, Reutter, Vrgoč. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [arXiv](https://arxiv.org/abs/1610.06264)
+- **[Survey]** Angles, Arenas, Barceló, Hogan, Reutter, Vrgoč. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [arXiv](https://arxiv.org/abs/1610.06264) — [DOI](https://doi.org/10.1145/3104031)
 
 ## 10. Worked Example
 

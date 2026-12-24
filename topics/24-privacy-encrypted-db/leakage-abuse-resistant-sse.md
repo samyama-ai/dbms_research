@@ -4,11 +4,11 @@ title: "Leakage-Abuse-Resistant Searchable Encryption"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Leakage-Abuse-Resistant Searchable Encryption
@@ -37,8 +37,10 @@ Hiding **all** of access+volume optimally costs ORAM-level overhead: $O(\log n)$
 ## 6. The Gap
 **Open.** There is no SSE scheme that is simultaneously (a) practical (sublinear, low storage), (b) supports rich queries (conjunctions/ranges), and (c) carries a *proof* that its specific leakage profile is **insufficient for any LAA**, including future ones. Today's guarantees are *attack-specific* (PANCAKE kills frequency attacks but not co-occurrence; volume-hiding kills volume attacks but may leak access pattern). The gap is the absence of a **unifying leakage metric** and a **lower-leakage-vs-cost Pareto frontier** with matching attacks. Closing it requires either a principled "**leakage cryptanalysis**" framework that certifies non-recoverability, or accepting ORAM-class cost with proven-minimal residual leakage.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **leakage cryptanalysis as a discipline** — formal models bounding *what any adversary can infer* from a given $\mathcal{L}$ (Kornaropoulos, Patel, Persiano) *(frontier — verify)*; **DP-based access/volume hiding** that trades a quantifiable privacy parameter for cost (the "differentially private access pattern" line); **structured encryption with provably minimal leakage** for graphs/SQL (Kamara, Moataz, Ohrimenko); and **decoy/injection-resistant** schemes hardening against *injection* attacks (Zhang–Katz–Papamanthou file-injection, USENIX 2016). Groups: Kamara & Moataz (Brown/MongoDB), Cash & Grubbs (Chicago/Wisconsin), Kornaropoulos (GMU), Patel/Persiano (Google/Salerno), Bost/Minaud (ENS). A 2025–2026 frontier item: SSE with *certified* leakage-abuse resistance for conjunctive queries at sub-ORAM cost *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Kamara et al. (2024) on *MAPLE: MArkov Process Leakage attacks on Encrypted Search* ([DOI](https://doi.org/10.56553/popets-2024-0025)).
 
 ## 8. Future Work
 - A general, quantitative leakage metric and a proof system certifying "this $\mathcal{L}$ cannot recover queries/data."
@@ -54,6 +56,8 @@ Directions: **leakage cryptanalysis as a discipline** — formal models bounding
 - **[SOTA]** Kamara, Moataz. *Computationally Volume-Hiding Structured Encryption.* EUROCRYPT, 2019. — [DOI](https://doi.org/10.1007/978-3-030-17656-3_7)
 - **[SOTA]** Grubbs, Khandelwal, Lacharité, Brown, Li, Agarwal, Ristenpart. *PANCAKE: Frequency Smoothing for Encrypted Data Stores.* USENIX Security, 2020. — [USENIX](https://www.usenix.org/conference/usenixsecurity20/presentation/grubbs) · [ePrint](https://eprint.iacr.org/2020/1501)
 - **[Lower bound]** Larsen, Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18) · [ePrint](https://eprint.iacr.org/2018/423)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Seny Kamara, Abdelkarim Kati, et al.. *MAPLE: MArkov Process Leakage attacks on Encrypted Search.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0025)
 
 ## 10. Worked Example
 

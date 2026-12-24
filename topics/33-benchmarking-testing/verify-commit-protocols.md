@@ -4,11 +4,11 @@ title: "Verifying Distributed Commit Protocols"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifying Distributed Commit Protocols
@@ -48,11 +48,13 @@ For the **decidable** fragment (EPR / quantifier-restricted, Ivy), checking a *c
 ## 6. The Gap
 "Partially solved": **spec-level safety/liveness is verified** for the main protocols, and IronFleet/Verdi show implementation-level verification is *possible*. The gap is **cost and fidelity**: end-to-end machine-checked proofs of *production* commit code (with real persistence, recovery edge cases, performance optimizations, and message encodings) remain rare and labor-intensive. Undecidability blocks full automation; the practical open problem is closing the spec↔implementation gap cheaply and keeping proofs in sync as code evolves.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Automated inductive-invariant inference** maturing (DistAI, SWISS, P-based industrial use at AWS) toward push-button verification of commit/consensus *(frontier — verify)*.
 - Verified storage + commit stacks (linking transaction commit to verified durable logs); proof-producing compilers narrowing the code-gap.
 - LLM-assisted invariant/proof synthesis for TLA+/Ivy *(frontier — verify)*.
 - Groups: Lamport (TLA+), Shoham/Padon/Sagiv (Ivy), Hawblitzel/Lorch/Parno (IronFleet/Dafny), Sergey (deductive distributed verification, Disel), Wilcox/Tatlock/Ernst (Verdi).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lattuada et al. (2024) on *Verus: A Practical Foundation for Systems Verification* ([DOI](https://doi.org/10.1145/3694715.3695952)).
 
 ## 8. Future Work
 - Cheap, maintainable refinement proofs that track evolving implementations.
@@ -67,6 +69,7 @@ For the **decidable** fragment (EPR / quantifier-restricted, Ivy), checking a *c
 - **[SOTA]** Wilcox, Woos, Panchekha, Tatlock, Ernst, et al. *Verdi: A Framework for Implementing and Formally Verifying Distributed Systems.* PLDI 2015. — [DOI](https://doi.org/10.1145/2737924.2737958)
 - **[SOTA]** Padon, McMillan, Panda, Sagiv, Shoham. *Ivy: Safety Verification by Interactive Generalization.* PLDI 2016. — [DOI](https://doi.org/10.1145/2908080.2908118)
 - **[Foundational]** Dwork, Lynch, Stockmeyer. *Consensus in the Presence of Partial Synchrony.* JACM, 1988. — [DOI](https://doi.org/10.1145/42282.42283)
+- **[SOTA]** Andrea Lattuada, Travis Hance, et al.. *Verus: A Practical Foundation for Systems Verification.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695952)
 
 ## 10. Worked Example
 

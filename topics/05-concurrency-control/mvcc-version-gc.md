@@ -4,11 +4,11 @@ title: "MVCC Garbage Collection Theory"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # MVCC Garbage Collection Theory
@@ -49,9 +49,11 @@ Information-theoretically, *no* GC policy can reclaim a version while any active
 
 The decision rule (deadness given watermark) is **closed**. What is **empirically-open**: a theory that (i) tightly bounds expected/worst-case chain length as a function of the *reader-longevity distribution*, (ii) gives a provably optimal online GC competitive ratio against adversarial long readers, and (iii) characterizes the minimum auxiliary index needed for scan-free reclamation. Systems demonstrate heuristics work well in practice, but matching upper/lower bounds and an optimal policy under long-running readers are unresolved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work continues on HTAP engines (Umbra, CedarDB) refining interval/epoch GC and *non-blocking* version pruning *(frontier — verify)*, and on disaggregated/cloud-native MVCC (e.g., Aurora-style, Neon) where version GC interacts with log-structured storage and separate compute/storage scaling. Concurrent-data-structure theorists study optimal memory reclamation (hazard eras, IBR) whose analyses transfer to MVCC GC.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Blelloch et al. (2024) on *VERLIB: Concurrent Versioned Pointers* ([DOI](https://doi.org/10.1145/3627535.3638501)); and Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)).
 
 ## 8. Future Work
 
@@ -67,6 +69,8 @@ Active work continues on HTAP engines (Umbra, CedarDB) refining interval/epoch G
 - **[SOTA]** Diaconu, C.; Freedman, C.; Ismert, E.; Larson, P.-Å.; et al. *Hekaton: SQL Server's Memory-Optimized OLTP Engine.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2463710)
 - **[Survey]** Wu, Y.; Arulraj, J.; Lin, J.; Xian, R.; Pavlo, A. *An Empirical Evaluation of In-Memory Multi-Version Concurrency Control.* PVLDB, 2017. — [DOI](https://doi.org/10.14778/3067421.3067427)
 - **[Foundational]** Bernstein, P. A.; Goodman, N. *Multiversion Concurrency Control — Theory and Algorithms.* ACM TODS, 1983. — [DOI](https://doi.org/10.1145/319996.319998)
+- **[SOTA]** Guy E. Blelloch, Yuanhao Wei. *VERLIB: Concurrent Versioned Pointers.* 2024. — [DOI](https://doi.org/10.1145/3627535.3638501)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
 
 ## 10. Worked Example
 

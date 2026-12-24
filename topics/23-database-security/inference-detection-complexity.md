@@ -4,11 +4,11 @@ title: "Inference Detection Complexity"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Inference Detection Complexity
@@ -82,7 +82,7 @@ The complexity is *known* at the extremes (coNP data complexity for monotone fra
 ## 9. Key References
 
 - **[Foundational]** Tomasz Imieliński, Witold Lipski. *Incomplete Information in Relational Databases.* Journal of the ACM, 1984. — [DOI](https://doi.org/10.1145/1634.1886)
-- **[Foundational]** Serge Abiteboul, Oliver M. Duschka. *Complexity of Answering Queries Using Materialized Views.* PODS, 1998. — [DBLP search](https://dblp.org/search?q=Complexity+of+Answering+Queries+Using+Materialized+Views+Abiteboul)
+- **[Foundational]** Serge Abiteboul, Oliver M. Duschka. *Complexity of Answering Queries Using Materialized Views.* PODS, 1998. — [DBLP search](https://dblp.org/search?q=Complexity+of+Answering+Queries+Using+Materialized+Views+Abiteboul) — [DOI](https://doi.org/10.1145/275487.275516)
 - **[SOTA]** Alan Nash, Luc Segoufin, Victor Vianu. *Views and Queries: Determinacy and Rewriting.* ACM Transactions on Database Systems (TODS), 2010. — [DOI](https://doi.org/10.1145/1806907.1806913)
 - **[Foundational]** Joachim Biskup, Piero A. Bonatti. *Controlled Query Evaluation for Enforcing Confidentiality in Complete Information Systems.* International Journal of Information Security, 2004. — [DOI](https://doi.org/10.1007/s10207-004-0032-1)
 - **[Survey]** Csilla Farkas, Sushil Jajodia. *The Inference Problem: A Survey.* ACM SIGKDD Explorations, 2002. — [DOI](https://doi.org/10.1145/772862.772864)

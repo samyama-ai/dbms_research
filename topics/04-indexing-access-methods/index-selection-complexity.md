@@ -4,11 +4,11 @@ title: "Self-tuning index selection complexity"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Self-tuning index selection complexity
@@ -39,8 +39,10 @@ ISP is **NP-hard** (and the decision version NP-complete) by reduction from **We
 ## 6. The Gap
 The gap is between (a) NP-hardness + $(1-1/e)$/$\ln n$ inapproximability under *simplified submodular/coverage* models, and (b) the *true* problem with index interactions, a non-monotone non-submodular black-box oracle, and an unbounded candidate space, for which **no approximation guarantee exists at all**. It is open whether any structural restriction matching real optimizers (e.g., bounded interaction degree) admits a provable constant-factor approximation, and what the right oracle-complexity lower bounds are. The problem is genuinely **open** at the level of guarantees, even though heuristics work well empirically.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: **learned/RL and bandit** index tuners with formal regret bounds for the *online* problem; bounding the *interaction degree* of indexes to recover approximation guarantees; **budget-aware** and **HTAP/columnar** index selection; and joint selection of indexes + materialized views + partitioning. Groups/people: Surajit Chaudhuri & Vivek Narasayya (Microsoft Research, AutoAdmin/DTA), Carsten Binnig / Tim Kraska (learned DBA), Andy Pavlo (CMU, self-driving DBs / OtterTune lineage), and cloud auto-tuning teams. *(frontier — verify)* recent claims of provable-regret RL index selection and of approximation algorithms under bounded-interaction assumptions.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Buchbinder et al. (2024) on *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions* ([DOI](https://doi.org/10.1145/3618260.3649630)).
 
 ## 8. Future Work
 - Approximation algorithms under realistic, interaction-aware cost models (bounded interaction degree).
@@ -53,7 +55,8 @@ Active directions: **learned/RL and bandit** index tuners with formal regret bou
 - **[Foundational]** Uriel Feige. *A Threshold of ln n for Approximating Set Cover.* JACM, 1998. — [DOI](https://doi.org/10.1145/285055.285059)
 - **[SOTA]** Maxim Sviridenko. *A Note on Maximizing a Submodular Set Function Subject to a Knapsack Constraint.* Operations Research Letters, 2004. — [DOI](https://doi.org/10.1016/S0167-6377(03)00062-2)
 - **[Survey]** Surajit Chaudhuri, Vivek Narasayya. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
-- **[Survey]** Hai Lan, Zhifeng Bao, Yuwei Peng. *A Survey on Advancing the DBMS Query Optimizer: Cardinality Estimation, Cost Model, and Plan Enumeration.* Data Science and Engineering, 2021. — [arXiv](https://arxiv.org/abs/2101.01507)
+- **[Survey]** Hai Lan, Zhifeng Bao, Yuwei Peng. *A Survey on Advancing the DBMS Query Optimizer: Cardinality Estimation, Cost Model, and Plan Enumeration.* Data Science and Engineering, 2021. — [arXiv](https://arxiv.org/abs/2101.01507) — [DOI](https://doi.org/10.1007/s41019-020-00149-7)
+- **[SOTA]** Niv Buchbinder, Moran Feldman. *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649630)
 
 ## 10. Worked Example
 

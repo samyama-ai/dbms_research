@@ -4,11 +4,11 @@ title: "Dynamic Separation of Duty Enforcement"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Dynamic Separation of Duty Enforcement
@@ -48,9 +48,11 @@ WSP is **NP-complete** even for simple SoD constraints (reduction from Graph $k$
 
 For *user-independent* DSoD the **static** decision problem is essentially settled ($\Theta^*(2^{k\log k})$ matching W[1]-hardness for the general case). The genuinely **open** gap is the *concurrent* version: there is no known algorithm that achieves serializable DSoD enforcement with provably *minimal* added serialization (only conflicting steps), nor a lower bound proving extra blocking is unavoidable. Closing it requires either a concurrency-control protocol whose abort/lock set is provably optimal for a given constraint set, or an impossibility result tying DSoD enforcement to a stronger isolation level than the data conflicts alone demand.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: (1) **resiliency-aware WSP** — enforcing DSoD when users may become unavailable (Crampton, Gutin, Watrigant); (2) integrating DSoD into **serializable transactions** via commutativity/escrow so admission decisions commute with data operations; (3) **policy-as-data** approaches that push history checks into the query optimizer using triggers and materialized conflict views. *(frontier — verify)* Recent work explores ABAC-style DSoD with continuous/risk-adaptive constraints and FPT solvers parameterized jointly by steps and constraint treewidth. Groups: ETH Zürich (Basin), Royal Holloway / Leicester (Crampton, Gutin), and several workflow-security teams in the policy/ABAC community.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Boughrous et al. (2024) on *A resilient inter-organizational workflow assignment plan selection approach: Application to a digital health use case* ([DOI](https://doi.org/10.1177/18479790231224909)); and Yang et al. (2024) on *Resiliency Analysis of Role-Based Access Control via Constraint Enforcement and Mathematical Programming* ([DOI](https://doi.org/10.1109/tsmc.2024.3373567)).
 
 ## 8. Future Work
 
@@ -64,9 +66,11 @@ Active threads: (1) **resiliency-aware WSP** — enforcing DSoD when users may b
 - **[Foundational]** Sandhu, R. *Transaction Control Expressions for Separation of Duties.* ACSAC, 1988. — [IEEE](https://ieeexplore.ieee.org/document/113349)
 - **[Foundational]** Wang, Q., Li, N. *Satisfiability and Resiliency in Workflow Authorization Systems.* ACM TISSEC, 2010. — [DOI](https://doi.org/10.1145/1880022.1880034)
 - **[SOTA]** Crampton, J., Gutin, G., Yeo, A. *On the Parameterized Complexity and Kernelization of the Workflow Satisfiability Problem.* ACM TISSEC, 2013. — [DOI](https://doi.org/10.1145/2487222.2487226)
-- **[SOTA]** Karapetyan, D., Gagarin, A., Gutin, G. *Pattern Backtracking Algorithm for the Workflow Satisfiability Problem with User-Independent Constraints.* J. Heuristics / FAW, 2015. — [arXiv](https://arxiv.org/abs/1412.7834)
+- **[SOTA]** Karapetyan, D., Gagarin, A., Gutin, G. *Pattern Backtracking Algorithm for the Workflow Satisfiability Problem with User-Independent Constraints.* J. Heuristics / FAW, 2015. — [arXiv](https://arxiv.org/abs/1412.7834) — [DOI](https://doi.org/10.1007/978-3-319-19647-3_13)
 - **[SOTA]** Basin, D., Burri, S.J., Karjoth, G. *Obstruction-Free Authorization Enforcement: Aligning Security and Business Objectives.* Journal of Computer Security, 2014. — [DOI](https://doi.org/10.3233/JCS-140500)
-- **[Survey]** Crampton, J., Gutin, G., Karapetyan, D., Watrigant, R. *The Bi-Objective Workflow Satisfiability Problem and Workflow Resiliency.* Journal of Computer Security, 2017. — [arXiv](https://arxiv.org/abs/1512.07019)
+- **[Survey]** Crampton, J., Gutin, G., Karapetyan, D., Watrigant, R. *The Bi-Objective Workflow Satisfiability Problem and Workflow Resiliency.* Journal of Computer Security, 2017. — [arXiv](https://arxiv.org/abs/1512.07019) — [DOI](https://doi.org/10.3233/jcs-16849)
+- **[SOTA]** Monsef Boughrous, El Bakkali Hanan. *A resilient inter-organizational workflow assignment plan selection approach: Application to a digital health use case.* 2024. — [DOI](https://doi.org/10.1177/18479790231224909)
+- **[SOTA]** Benyuan Yang, Hesuan Hu. *Resiliency Analysis of Role-Based Access Control via Constraint Enforcement and Mathematical Programming.* 2024. — [DOI](https://doi.org/10.1109/tsmc.2024.3373567)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Schema-and-Data Co-Generation for Stress Tests"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema-and-Data Co-Generation for Stress Tests
@@ -44,8 +44,10 @@ The general decision problem is **undecidable**: query equivalence/containment u
 ## 6. The Gap
 The gap is wide and genuinely open. Practical tools either (a) prove cardinality targets but take schema+query as *fixed input* (QAGen/Hydra), or (b) explore schemas+queries broadly but offer *no proof* of triggering (SQLancer/fuzzers). No framework unifies symbolic data synthesis with schema/constraint synthesis under a provable-trigger objective, and there is no tight complexity characterization for the *joint* problem restricted to optimizer-relevant fragments (e.g., weakly-acyclic tgds + acyclic CQs). Closing it requires both a decidable, expressive target logic and a constructive solver with completeness over that fragment.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (1) coverage-guided + symbolic hybrid generators that lift SQLancer-style oracles with SMT back-ends to *target* specific rules/operators *(frontier — verify)*; (2) using the optimizer's own rule set (e.g., Calcite/Orca/learned optimizers) as the specification against which witnesses are synthesized; (3) LLM-assisted schema/query proposal with a solver as the verifier of triggering, keeping proofs sound. Groups: Rigger (ETH Zürich, SQLancer/automated DB testing), Haritsa's lab (IISc, Hydra/Picasso cardinality work), Binnig (TU Darmstadt). Differential testing across engines (CockroachDB, DuckDB, SQLite, Postgres) remains an active empirical frontier.
+
+- **O(1)-memory declarative graph synthesis (2026):** Mandarapu and Kunkunuru ([arXiv:2611.11295](https://arxiv.org/abs/2611.11295)) compile schema-annotated `@count` and ontology constraints into streaming $O(1)$-memory referentially intact datasets via invertible Feistel/bijective ID arithmetic.
 
 ## 8. Future Work
 - A decidable target logic for "optimizer/executor corner case" + a complete constructive synthesizer over it.
@@ -60,6 +62,7 @@ Directions: (1) coverage-guided + symbolic hybrid generators that lift SQLancer-
 - **[SOTA]** Rigger, Su. *Finding Bugs in Database Systems via Query Partitioning (SQLancer/TLP).* OOPSLA, 2020. — [DOI](https://doi.org/10.1145/3428279)
 - **[Foundational]** Abiteboul, Hull, Vianu. *Foundations of Databases.* Addison-Wesley, 1995. (chase, dependencies, decidability) — [book site](http://webdam.inria.fr/Alice/)
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Computing, 2013. — [DOI](https://doi.org/10.1137/110859440) · [arXiv](https://arxiv.org/abs/1711.03860)
+- **[Recent]** Mandarapu, M., Kunkunuru, S. *Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth.* arXiv, 2026. — [arXiv](https://arxiv.org/abs/2611.11295)
 
 ## 10. Worked Example
 

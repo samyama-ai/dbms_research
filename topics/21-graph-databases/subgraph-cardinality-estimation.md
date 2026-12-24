@@ -4,11 +4,11 @@ title: "Cardinality estimation for subgraph patterns"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality estimation for subgraph patterns
@@ -48,11 +48,13 @@ Exact counting of subgraph isomorphisms is **#P-hard** in general and **#W[1]-ha
 
 Genuinely **open**. Practical estimators (sampling, learned) have low *average* error but unbounded *worst-case* error on correlated/skewed graphs (documented by the G-CARE benchmark). Estimators with proven bounds (color coding, polymatroid LP) are either too slow or give only loose one-sided bounds, not tight point estimates. No method delivers *practical* accuracy *with* rigorous two-sided error bounds under degree correlation and label skew. Closing it needs estimators whose variance is provably controlled by realistic structural parameters (degeneracy, degree-correlation moments) rather than worst-case AGM.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - *(frontier — verify)* GNN/transformer estimators conditioned on degree and label histograms, with conformal-prediction-style error intervals, are an active 2024–2026 thread (groups at SNU, HKUST, TU Munich, Waterloo).
 - *(frontier — verify)* hybrid "sampling-calibrated bounds" that combine polymatroid upper bounds with sampling lower bounds to *bracket* the true count.
 - Degree-aware and "beyond worst-case" bound theory (Abo Khamis, Ngo, Suciu) continues to tighten deterministic guarantees.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Shin et al. (2024) on *Cardinality Estimation of Subgraph Matching: A Filtering-Sampling Approach* ([DOI](https://doi.org/10.14778/3654621.3654635)); and Hou et al. (2024) on *LearnSC: An Efficient and Unified Learning-Based Framework for Subgraph Counting Problem* ([DOI](https://doi.org/10.1109/icde60146.2024.00206)).
 
 ## 8. Future Work
 
@@ -64,11 +66,13 @@ Genuinely **open**. Practical estimators (sampling, learned) have low *average* 
 ## 9. Key References
 
 - **[Foundational]** Alon, Yuster, Zwick. *Color-Coding.* JACM 1995. — [DOI](https://doi.org/10.1145/210332.210337)
-- **[Foundational]** Curticapean, Marx (and Dell). *Homomorphisms Are a Good Basis for Counting Small Subgraphs.* STOC 2017. — [arXiv](https://arxiv.org/abs/1705.01595)
+- **[Foundational]** Curticapean, Marx (and Dell). *Homomorphisms Are a Good Basis for Counting Small Subgraphs.* STOC 2017. — [arXiv](https://arxiv.org/abs/1705.01595) — [DOI](https://doi.org/10.1145/3055399.3055502)
 - **[SOTA]** Li, Wu, Yi. *Wander Join: Online Aggregation via Random Walks.* SIGMOD 2016. — [DOI](https://doi.org/10.1145/2882903.2915235)
 - **[SOTA]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (degree/entropic bounds).* PODS 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 - **[Survey/Benchmark]** Park, Ko, Kankanamge, Salihoglu, et al. *G-CARE: A Framework for Performance Benchmarking of Cardinality Estimation Techniques for Subgraph Matching.* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3389702)
 - **[SOTA]** Kim, Fletcher, Kim, Han. *Alley: Combining Sampling and Synopses with Worst-Case Optimal Runtime and Quality Guarantees for Graph Pattern Cardinality Estimation.* SIGMOD 2021. — [DOI](https://doi.org/10.1145/3448016.3457246)
+- **[SOTA]** Wonseok Shin, Siwoo Song, et al.. *Cardinality Estimation of Subgraph Matching: A Filtering-Sampling Approach.* 2024. — [DOI](https://doi.org/10.14778/3654621.3654635)
+- **[SOTA]** Wenzhe Hou, Xiang Hui Zhao, Bo Tang. *LearnSC: An Efficient and Unified Learning-Based Framework for Subgraph Counting Problem.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00206)
 
 ## 10. Worked Example
 

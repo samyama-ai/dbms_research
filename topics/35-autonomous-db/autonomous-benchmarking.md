@@ -4,11 +4,11 @@ title: "Benchmarking & Reproducible Evaluation"
 topic: 35-autonomous-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Benchmarking & Reproducible Evaluation
@@ -51,11 +51,13 @@ There is no algorithmic "upper bound" here in the complexity sense; the achievab
 ## 6. The Gap
 **Empirically open.** We lack (a) a *standard, drift-aware, agent-vs-baseline* benchmark with agreed metrics and reproducibility protocol, and (b) accepted *counterfactual* evaluation methodology so two agents can be compared without re-running each in every environment. The "gap" is sociotechnical: closing it needs a community-adopted suite (workloads + drift scenarios + strong baselines + statistics) plus faithful what-if simulators so regret-against-clairvoyant becomes the common currency.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Extensions of BenchBase toward closed-loop, drift-scripted autonomous-tuning evaluation. *(frontier — verify)*
 - Off-policy / counterfactual evaluation imported from RL into DB tuning, with simulators trained on telemetry. *(frontier — verify)*
 - Reproducibility pushes: artifact evaluation, shared traces (e.g., cloud snowset-style workload traces, Snowflake/Redshift telemetry releases). Groups: CMU (Pavlo), Microsoft GSL, TU Darmstadt, HPI, MIT/Berkeley learned-systems. *(frontier — verify)*
 - Calls to report *safety* and *worst-case regression* alongside mean throughput.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lao et al. (2024) on *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization* ([DOI](https://doi.org/10.14778/3659437.3659449)); and Lao et al. (2025) on *GPTuner: An LLM-Based Database Tuning System* ([DOI](https://doi.org/10.1145/3733620.3733641)).
 
 ## 8. Future Work
 - A canonical "autonomous-DB gym" with versioned workloads, injected drift/anomalies, and adversarial scenarios (couples with adversarial-robustness).
@@ -70,6 +72,8 @@ There is no algorithmic "upper bound" here in the complexity sense; the achievab
 - **[Foundational]** D. E. Difallah, A. Pavlo, C. Curino, P. Cudré-Mauroux. *OLTP-Bench: An Extensible Testbed for Benchmarking Relational Databases.* PVLDB, 2013. — [DOI](https://doi.org/10.14778/2732240.2732246)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 - **[SOTA]** M. Dudík, J. Langford, L. Li. *Doubly Robust Policy Evaluation and Learning.* ICML, 2011. — [arXiv](https://arxiv.org/abs/1103.4601)
+- **[SOTA]** Jiale Lao, Yibo Wang, et al.. *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659449)
+- **[SOTA]** Jiale Lao, Yibo Wang, et al.. *GPTuner: An LLM-Based Database Tuning System.* 2025. — [DOI](https://doi.org/10.1145/3733620.3733641)
 
 ## 10. Worked Example
 

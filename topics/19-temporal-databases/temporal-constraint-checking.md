@@ -4,11 +4,11 @@ title: "Temporal Integrity Constraint Checking"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Integrity Constraint Checking
@@ -84,7 +84,7 @@ periods, where no clean complexity characterization exists; (iii) the standard u
 dense vs discrete adjacency, so "correct" enforcement is engine-dependent. Closing it needs a
 unified incremental-maintenance theory for period constraints with matching dynamic lower bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 PostgreSQL's incremental rollout of SQL:2011 `WITHOUT OVERLAPS` / `PERIOD` and period FKs is an
 active engineering frontier with ongoing community work *(frontier — verify)*. Academic work
 (Bolzano; Waterloo) continues on temporal constraint specification via temporal logic / DLs and
@@ -92,6 +92,8 @@ on alignment-based enforcement. There is interest in **incremental temporal cons
 maintenance** atop IVM engines (DBToaster-style) and in **consistency under bitemporal updates**
 where valid-time FKs must hold as transaction time advances *(frontier — verify)*. Data-lake
 table formats are beginning to add period-key validation in catalog layers *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khnaisser et al. (2024) on *Efficiently Labeling and Retrieving Temporal Anomalies in Relational Databases* ([DOI](https://doi.org/10.1007/s10796-024-10495-w)).
 
 ## 8. Future Work
 - Sub-linear incremental enforcement of sequenced FKs under fully dynamic updates, with
@@ -109,6 +111,7 @@ table formats are beginning to add period-key validation in catalog layers *(fro
 - **[Foundational]** P. Kanellakis, G. Kuper, P. Revesz. *Constraint Query Languages.* JCSS, 1995. — [DOI](https://doi.org/10.1006/jcss.1995.1051)
 - **[SOTA]** A. Dignös, M. Böhlen, J. Gamper, C. Jensen. *Extending the Kernel of a Relational
   DBMS with Comprehensive Support for Sequenced Temporal Queries.* ACM TODS, 2016. — [DOI](https://doi.org/10.1145/2967608)
+- **[SOTA]** Christina Khnaisser, Hind Hamrouni, et al.. *Efficiently Labeling and Retrieving Temporal Anomalies in Relational Databases.* 2024. — [DOI](https://doi.org/10.1007/s10796-024-10495-w)
 
 ## 10. Worked Example
 

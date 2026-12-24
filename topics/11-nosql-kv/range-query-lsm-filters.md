@@ -4,11 +4,11 @@ title: "Range Query Filters for LSM"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Range Query Filters for LSM
@@ -50,11 +50,11 @@ Active: worst-case-robust range filters (Grafite and successors) decoupling guar
 - Range filters for multi-dimensional / composite secondary-index keys.
 
 ## 9. Key References
-- **[SOTA]** H. Zhang, H. Lim, V. Leis, D. G. Andersen, M. Kaminsky, K. Keeton, A. Pavlo. *SuRF: Practical Range Query Filtering with Fast Succinct Tries.* SIGMOD, 2018. — [DBLP](https://dblp.org/rec/conf/sigmod/ZhangLLAKKP18.html)
+- **[SOTA]** H. Zhang, H. Lim, V. Leis, D. G. Andersen, M. Kaminsky, K. Keeton, A. Pavlo. *SuRF: Practical Range Query Filtering with Fast Succinct Tries.* SIGMOD, 2018. — [DBLP](https://dblp.org/rec/conf/sigmod/ZhangLLAKKP18.html) — [DOI](https://doi.org/10.1145/3183713.3196931)
 - **[SOTA]** S. Luo, S. Chatterjee, R. Ketsetsidis, N. Dayan, W. Qin, S. Idreos. *Rosetta: A Robust Space-Time Optimized Range Filter for Key-Value Stores.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389731)
 - **[SOTA]** E. Knorr, B. Spector, M. Kester, et al. *Proteus: A Self-Designing Range Filter.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3526167)
 - **[SOTA]** M. Costa, P. Ferragina, G. Vinciguerra. *Grafite: Taming Adversarial Queries with Optimal Range Filters.* SIGMOD, 2024. — [DOI](https://doi.org/10.1145/3639258)
-- **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Foundational]** B. H. Bloom. *Space/Time Trade-offs in Hash Coding with Allowable Errors.* CACM, 1970. — [DOI](https://doi.org/10.1145/362686.362692)
 
 ## 10. Worked Example

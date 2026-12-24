@@ -4,11 +4,11 @@ title: "Consistent distributed snapshots for stateful operators"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consistent distributed snapshots for stateful operators
@@ -60,13 +60,15 @@ Incremental snapshots exploit an LSM/RocksDB state backend: a snapshot persists 
 
 **Partially solved.** Non-blocking consistent snapshots (ABS + unaligned + incremental) are well-engineered and close to optimal for *acyclic* graphs: marker overhead, $O(\Delta)$ IO, and Young–Daly interval tuning are essentially tight. Open gaps: (a) **cyclic/iterative** dataflows still pay back-edge logging with no tight characterization of minimal logging; (b) snapshotting **very large state under heavy skew/backpressure** without latency spikes — unaligned checkpoints help but storage and recovery-time tradeoffs lack tight theory; (c) **snapshot + rescaling + exactly-once external commit** as one atomic, minimal-coordination operation; (d) formal bounds linking checkpoint interval, state size, and tail-latency SLOs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Log-based / changelog state backends** making checkpoint latency near-constant regardless of state size, and enabling fast rescaling *(frontier — verify)*.
 - **Disaggregated state** (state on remote/cloud storage, e.g., tiered or "ForSt"-style backends) so snapshots become metadata operations over shared storage *(frontier — verify)*.
 - **Fine-grained / partial & local recovery** to avoid global rollback (causal-logging, Clonos lineage).
 - **Snapshot-consistent online rescaling** of multi-TB state without downtime.
 - Active groups: TU Berlin / Flink community (Carbone, Markl, Katsifodimos), ETH timely-dataflow lineage, Alibaba/Ververica streaming engineering, Spark/Databricks streaming.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Psarakis et al. (2025) on *Styx: Transactional Stateful Functions on Streaming Dataflows* ([DOI](https://doi.org/10.1145/3725363)).
 
 ## 8. Future Work
 
@@ -84,6 +86,7 @@ Incremental snapshots exploit an LSM/RocksDB state backend: a snapshot persists 
 - **[SOTA]** Carbone, Ewen, Fóra, Haridi, Richter, Tzoumas. *State Management in Apache Flink.* PVLDB, 2017. — [DOI](https://doi.org/10.14778/3137765.3137777)
 - **[SOTA]** Murray, McSherry, Isaacs, Isard, Barham, Abadi. *Naiad: A Timely Dataflow System.* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522738)
 - **[Foundational]** Young / Daly. *A Higher Order Estimate of the Optimum Checkpoint Interval for Restart Dumps.* Future Generation Computer Systems, 2006. — [DOI](https://doi.org/10.1016/j.future.2004.11.016)
+- **[SOTA]** Kyriakos Psarakis, George Christodoulou, et al.. *Styx: Transactional Stateful Functions on Streaming Dataflows.* 2025. — [DOI](https://doi.org/10.1145/3725363)
 
 ## 10. Worked Example
 

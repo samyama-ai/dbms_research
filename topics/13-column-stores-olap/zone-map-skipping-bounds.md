@@ -4,11 +4,11 @@ title: "Zone Maps and Min/Max Skipping Bounds"
 topic: 13-column-stores-olap
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Zone Maps and Min/Max Skipping Bounds
@@ -50,11 +50,13 @@ With a **single** physical ordering and $d \ge 2$ independent uniform range dime
 
 For 1-D the gap is **closed** (additive-2 optimal). For multi-D the gap is **genuinely open**: the $\Omega(m^{1-1/d})$ single-order lower bound is matched only up to constants by Z/Hilbert curves for uniform data, but for *skewed/correlated real workloads* the achievable–vs–optimal gap (and how many replicated orderings buy how much skipping) is not tightly characterized. Closing it requires either (a) tight bounds on replicated-ordering skipping, or (b) workload-aware lower bounds beyond uniform assumptions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Learned and workload-adaptive layouts: Qd-tree (Yang et al., SIGMOD 2020) uses RL to cut data into skip-friendly blocks; follow-ons extend to streaming/ingest. *(frontier — verify)*
 - Databricks **Liquid Clustering** as an incremental, ingest-time alternative to static Z-order, with internal claims of better pruning under drift *(frontier — verify)*.
 - Richer per-zone summaries (histograms, Bloom/range filters, "column sketches" by Hentschel et al., SIGMOD 2018) to attack equality and non-contiguous predicates.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schmidt et al. (2024) on *Predicate Caching: Query-Driven Secondary Indexing for Cloud Data Warehouses* ([DOI](https://doi.org/10.1145/3626246.3653395)); and Zimmerer et al. (2025) on *Pruning in Snowflake: Working Smarter, Not Harder* ([DOI](https://doi.org/10.1145/3722212.3724447)).
 
 ## 8. Future Work
 
@@ -66,9 +68,11 @@ For 1-D the gap is **closed** (additive-2 optimal). For multi-D the gap is **gen
 
 - **[Foundational]** G. Moerkotte. *Small Materialized Aggregates: A Light Weight Index Structure for Data Warehousing.* VLDB, 1998. — [PDF](https://www.vldb.org/conf/1998/p476.pdf)
 - **[SOTA]** L. Sun, M. J. Franklin, S. Krishnan, R. S. Xin. *Fine-grained Partitioning for Aggressive Data Skipping.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610515)
-- **[SOTA]** Z. Yang et al. *Qd-tree: Learning Data Layouts for Big Data Analytics.* SIGMOD, 2020. — [DBLP](https://dblp.org/rec/conf/sigmod/YangCWGLMLKA20.html)
+- **[SOTA]** Z. Yang et al. *Qd-tree: Learning Data Layouts for Big Data Analytics.* SIGMOD, 2020. — [DBLP](https://dblp.org/rec/conf/sigmod/YangCWGLMLKA20.html) — [DOI](https://doi.org/10.1145/3318464.3389770)
 - **[SOTA]** B. Hentschel, M. S. Kester, S. Idreos. *Column Sketches: A Scan Accelerator for Rapid and Robust Predicate Evaluation.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196911)
 - **[Survey]** D. Abadi, P. Boncz, S. Harizopoulos, S. Idreos, S. Madden. *The Design and Implementation of Modern Column-Oriented Database Systems.* Foundations and Trends in Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
+- **[SOTA]** Tobias Schmidt, Andreas Kipf, et al.. *Predicate Caching: Query-Driven Secondary Indexing for Cloud Data Warehouses.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653395)
+- **[SOTA]** Andreas Zimmerer, Damien Dam, et al.. *Pruning in Snowflake: Working Smarter, Not Harder.* 2025. — [DOI](https://doi.org/10.1145/3722212.3724447)
 
 ## 10. Worked Example
 

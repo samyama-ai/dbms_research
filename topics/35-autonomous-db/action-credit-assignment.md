@@ -4,11 +4,11 @@ title: "Credit Assignment Across Actions"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Credit Assignment Across Actions
@@ -55,11 +55,11 @@ Active directions: causal-impact / Bayesian structural time-series adapted to DB
 - Integrating credit assignment with control-loop stability so reversals are evidence-gated.
 
 ## 9. Key References
-- **[Foundational]** Pearl, J. *Causality: Models, Reasoning, and Inference.* Cambridge University Press, 2nd ed., 2009. — [DBLP search](https://dblp.org/search?q=Pearl+Causality+Models+Reasoning+and+Inference)
+- **[Foundational]** Pearl, J. *Causality: Models, Reasoning, and Inference.* Cambridge University Press, 2nd ed., 2009. — [DBLP search](https://dblp.org/search?q=Pearl+Causality+Models+Reasoning+and+Inference) — [DOI](https://doi.org/10.5860/choice.47-3771)
 - **[Foundational]** Dudík, M., Langford, J., Li, L. *Doubly Robust Policy Evaluation and Learning.* ICML, 2011. — [arXiv](https://arxiv.org/abs/1103.4601)
 - **[SOTA]** Brodersen, K., Gallusser, F., Koehler, J., Remy, N., Scott, S. *Inferring Causal Impact Using Bayesian Structural Time-Series Models.* Annals of Applied Statistics, 2015. — [DOI](https://doi.org/10.1214/14-AOAS788)
 - **[Foundational]** Pavlo, A., et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
-- **[Survey]** Imbens, G., Rubin, D. *Causal Inference for Statistics, Social, and Biomedical Sciences.* Cambridge University Press, 2015. — [DBLP search](https://dblp.org/search?q=Imbens+Rubin+Causal+Inference+for+Statistics+Social+and+Biomedical+Sciences)
+- **[Survey]** Imbens, G., Rubin, D. *Causal Inference for Statistics, Social, and Biomedical Sciences.* Cambridge University Press, 2015. — [DBLP search](https://dblp.org/search?q=Imbens+Rubin+Causal+Inference+for+Statistics+Social+and+Biomedical+Sciences) — [DOI](https://doi.org/10.1017/cbo9781139025751)
 
 ## 10. Worked Example
 

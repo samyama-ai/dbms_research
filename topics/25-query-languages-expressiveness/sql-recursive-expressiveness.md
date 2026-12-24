@@ -4,11 +4,11 @@ title: "Expressive Power and Limits of SQL Recursion"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Expressive Power and Limits of SQL Recursion
@@ -58,13 +58,15 @@ Foundations sit in **descriptive complexity**:
 
 The gap is between **clean theory** and **real SQL**. The linear-Datalog correspondence is established, and linear-vs-full separations are known. What remains open/partially-solved: a *precise* expressiveness characterization of **recursive SQL as actually specified and implemented** — including `UNION ALL` accumulation, aggregation/window functions in the recursive term, ordering-dependent semantics, and non-termination. There is no fully agreed formal semantics-and-expressiveness theorem covering vendor recursive SQL with aggregation. Closing it requires a formal model of these features and matching upper/lower expressiveness bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Formal semantics of recursive SQL with aggregation/window functions** and its expressive characterization, building on monotonic-aggregation theory (Datalog$^\circ$ / semi-naïve over semirings; Khamis, Ngo, Pichler, Suciu) *(frontier — verify)*.
 - **Compilation of SQL recursion to Datalog engines** (Soufflé, RecStep, Umbra) and worst-case-optimal recursive joins; mutual-recursion rewrites *(frontier — verify)*.
 - **Recursive SQL for graph workloads** and its interplay with SQL:2023 **property-graph queries (SQL/PGQ)** and GQL — relating path-pattern recursion to CTE recursion.
 - Monotone-aggregation (`Datalog°`, pre-mappable semirings) to make aggregation-in-recursion well-defined and PTIME.
 - Groups: Washington (Suciu), RelationalAI (Khamis, Ngo), TU Munich (Neumann/Umbra), Edinburgh (Libkin — semantics of SQL nulls/recursion).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2024) on *Convergence of datalog over (Pre-) Semirings* ([DOI](https://doi.org/10.1145/3643027)).
 
 ## 8. Future Work
 
@@ -81,6 +83,7 @@ The gap is between **clean theory** and **real SQL**. The linear-Datalog corresp
 - **[Foundational]** F. Afrati, S. Cosmadakis. *Expressiveness of restricted recursive queries.* STOC 1989 (linear vs. non-linear Datalog). — [DOI](https://doi.org/10.1145/73007.73018)
 - **[SOTA]** M. A. Khamis, H. Ngo, R. Pichler, D. Suciu, et al. *Convergence of Datalog over (pre-)semirings / Datalog°.* PODS 2022 (monotone aggregation in recursion). — [arXiv](https://arxiv.org/abs/2105.14435) · [DOI](https://doi.org/10.1145/3517804.3524140)
 - **[Survey]** N. Immerman. *Descriptive Complexity.* Springer, 1999 (TC, DTC, IFP capture results). — [DOI](https://doi.org/10.1007/978-1-4612-0539-5)
+- **[SOTA]** Mahmoud Abo Khamis, Hung Quoc Ngo, et al.. *Convergence of datalog over (Pre-) Semirings.* 2024. — [DOI](https://doi.org/10.1145/3643027)
 
 ## 10. Worked Example
 

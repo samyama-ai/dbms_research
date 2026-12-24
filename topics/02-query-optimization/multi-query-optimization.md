@@ -4,11 +4,11 @@ title: "Multi-query optimization shared-subexpression search"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-query optimization shared-subexpression search
@@ -70,7 +70,7 @@ Active directions: (i) **workload-aware computation reuse** in cloud platforms �
 ## 9. Key References
 
 - **[Foundational]** T. K. Sellis. *Multiple-Query Optimization.* ACM TODS, 1988. — [DOI](https://doi.org/10.1145/42201.42203)
-- **[Foundational]** P. Roy, S. Seshadri, S. Sudarshan, S. Bhobe. *Efficient and Extensible Algorithms for Multi-Query Optimization.* SIGMOD, 2000. — [arXiv](https://arxiv.org/abs/cs/9910021)
+- **[Foundational]** P. Roy, S. Seshadri, S. Sudarshan, S. Bhobe. *Efficient and Extensible Algorithms for Multi-Query Optimization.* SIGMOD, 2000. — [arXiv](https://arxiv.org/abs/cs/9910021) — [DOI](https://doi.org/10.1145/335191.335419)
 - **[Foundational]** A. K. Chandra, P. M. Merlin. *Optimal Implementation of Conjunctive Queries in Relational Databases.* STOC, 1977. — [DOI](https://doi.org/10.1145/800105.803397)
 - **[SOTA]** A. Jindal, K. Karanasos, S. Rao, H. Patel. *Selecting Subexpressions to Materialize at Datacenter Scale (CloudViews).* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3192965.3192971)
 - **[SOTA]** M. Charikar, C. Chekuri, et al. *Approximation Algorithms for Directed Steiner Problems.* Journal of Algorithms, 1999. — [DOI](https://doi.org/10.1006/jagm.1999.1042)

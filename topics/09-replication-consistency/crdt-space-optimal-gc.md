@@ -4,11 +4,11 @@ title: "Space-optimal CRDTs with garbage collection"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Space-optimal CRDTs with garbage collection
@@ -48,9 +48,11 @@ Information-theoretic: any add-wins set must, in the worst case, retain metadata
 
 Practical CRDTs are bounded *in the stable region* but unbounded during sustained concurrency on the same keys. There is no tight characterization of minimum metadata as a function of contention/concurrency degree, nor a clean dividing line between types admitting coordination-free bounded GC (counters, LWW) and those that do not (general OR-Set under adversarial concurrency). Closing the gap requires matching information-theoretic lower bounds to GC-enabled constructions parameterized by concurrency, not live size.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work on *pure op-based* and *δ-state* CRDTs with explicit causal-stability GC (Baquero, Almeida, Shapiro), and on formally verified compaction in Automerge/Yjs *(frontier — verify)*. Mechanized GC correctness (no resurrection) via Isabelle/Coq proofs of the semilattice + stability argument is maturing *(frontier — verify)*. Interest in succinct sequence CRDTs with provable identifier-length bounds (Fugue; Collabs from CMU) is growing.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)); and Prymushko et al. (2025) on *Efficient State Synchronization in Distributed Electrical Grid Systems Using Conflict-Free Replicated Data Types* ([DOI](https://doi.org/10.3390/iot6010006)).
 
 ## 8. Future Work
 
@@ -65,6 +67,8 @@ Active work on *pure op-based* and *δ-state* CRDTs with explicit causal-stabili
 - **[SOTA]** P. Almeida, A. Shoker, C. Baquero. *Delta state replicated data types.* J. Parallel Distrib. Comput., 2018. — [DOI](https://doi.org/10.1016/j.jpdc.2017.08.003)
 - **[SOTA]** C. Baquero, P. Almeida, A. Shoker. *Pure operation-based replicated data types.* arXiv:1710.04469, 2017. — [arXiv](https://arxiv.org/abs/1710.04469)
 - **[Survey]** N. Preguiça. *Conflict-free Replicated Data Types: An Overview.* arXiv:1806.10254, 2018. — [arXiv](https://arxiv.org/abs/1806.10254)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
+- **[SOTA]** Arsentii Prymushko, Ivan Puchko, et al.. *Efficient State Synchronization in Distributed Electrical Grid Systems Using Conflict-Free Replicated Data Types.* 2025. — [DOI](https://doi.org/10.3390/iot6010006)
 
 ## 10. Worked Example
 

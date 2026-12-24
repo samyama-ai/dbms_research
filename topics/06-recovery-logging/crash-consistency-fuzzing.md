@@ -4,11 +4,11 @@ title: "Crash-consistency testing/fuzzing"
 topic: 06-recovery-logging
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Crash-consistency testing/fuzzing
@@ -41,8 +41,10 @@ The underlying decision problem — "does a crash state violating $\Phi$ exist?"
 ## 6. The Gap
 The gap is between **completeness** (a sound-and-complete decision procedure, infeasible at scale) and **coverage** (fuzzers find many but provably not all bugs). It is genuinely open whether realistic engine recovery code admits a tractable *abstraction* whose crash-consistency is decidable while preserving the bugs. Closing it would require either a verified recovery DSL with a decidable crash-state theory, or a coverage metric with a provable bug-detection guarantee. Today the field measures success empirically (bugs found), not by closing this gap.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: coverage-guided crash fuzzing combined with sanitizers for storage engines; PM crash-consistency now extended to CXL persistent memory and to RDMA-attached storage *(frontier — verify)*. Jepsen continues auditing commercial databases. LLM-assisted generation of crash-schedule test cases and of invariant oracles is emerging *(frontier — verify)*. Groups: UT Austin (Vijay Chidambaram's lab — ALICE/CrashMonkey lineage), UC Irvine (Brian Demsky — Jaaru/persistency model checking), Jepsen/independent (Kyle Kingsbury), and systems groups extending DPOR to durability.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Stoica et al. (2024) on *If At First You Don’t Succeed, Try, Try, Again...? Insights and LLM-informed Tooling for Detecting Retry Bugs in Software Systems* ([DOI](https://doi.org/10.1145/3694715.3695971)).
 
 ## 8. Future Work
 (i) Verified, minimized counterexample reduction (delta-debugging crash schedules). (ii) Realistic device models that capture write-cache and FUA semantics faithfully. (iii) Provable coverage guarantees tying schedule selection to recovery code paths. (iv) Continuous-integration crash fuzzing as a default gate for OLTP engines. (v) Unifying distributed crash+partition fault models with single-node persistence models.
@@ -51,8 +53,9 @@ Active: coverage-guided crash fuzzing combined with sanitizers for storage engin
 - **[Foundational]** Pillai, T. et al. *All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications (ALICE).* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/pillai)
 - **[SOTA]** Mohan, J., Martinez, A., Ponnapalli, S., Raju, P., Chidambaram, V. *Finding Crash-Consistency Bugs with Bounded Black-Box Crash Testing (CrashMonkey/B³).* OSDI, 2018. — [arXiv](https://arxiv.org/abs/1810.02904)
 - **[SOTA]** Gorjiara, H., Xu, G. H., Demsky, B. *Jaaru: Efficient Model Checking of Persistent Memory Programs.* ASPLOS, 2021. — [DOI](https://doi.org/10.1145/3445814.3446735)
-- **[SOTA]** Kingsbury, K., Alvaro, P. *Elle: Inferring Isolation Anomalies from Experimental Observations.* PVLDB, 2020. — [arXiv](https://arxiv.org/abs/2003.10554)
+- **[SOTA]** Kingsbury, K., Alvaro, P. *Elle: Inferring Isolation Anomalies from Experimental Observations.* PVLDB, 2020. — [arXiv](https://arxiv.org/abs/2003.10554) — [DOI](https://doi.org/10.14778/3430915.3430918)
 - **[Survey]** Liu, S. et al. *Cross-Failure Bug Detection in Persistent Memory Programs (XFDetector) and the PM testing landscape.* ASPLOS, 2020. — [DOI](https://doi.org/10.1145/3373376.3378452)
+- **[SOTA]** Bogdan Alexandru Stoica, Utsav Sethi, et al.. *If At First You Don’t Succeed, Try, Try, Again...? Insights and LLM-informed Tooling for Detecting Retry Bugs in Software Systems.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695971)
 
 ## 10. Worked Example
 

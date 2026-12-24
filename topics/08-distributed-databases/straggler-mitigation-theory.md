@@ -4,11 +4,11 @@ title: "Straggler Mitigation Without Over-Replication"
 topic: 08-distributed-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Straggler Mitigation Without Over-Replication
@@ -69,7 +69,7 @@ For **exponential / shifted-exponential** service the gap is essentially **close
 
 - **[Foundational]** Jeffrey Dean, Sanjay Ghemawat. *MapReduce: Simplified Data Processing on Large Clusters.* OSDI, 2004. — [USENIX](https://www.usenix.org/conference/osdi-04/mapreduce-simplified-data-processing-large-clusters)
 - **[Foundational]** Matei Zaharia, Andy Konwinski, Anthony D. Joseph, Randy Katz, Ion Stoica. *Improving MapReduce Performance in Heterogeneous Environments (LATE).* OSDI, 2008. — [USENIX](https://www.usenix.org/conference/osdi-08/improving-mapreduce-performance-heterogeneous-environments)
-- **[SOTA]** Kangwook Lee, Maximilian Lam, Ramtin Pedarsani, Dimitris Papailiopoulos, Kannan Ramchandran. *Speeding Up Distributed Machine Learning Using Codes.* IEEE Trans. Information Theory, 2018 (ISIT 2016). — [arXiv](https://arxiv.org/abs/1512.02673)
+- **[SOTA]** Kangwook Lee, Maximilian Lam, Ramtin Pedarsani, Dimitris Papailiopoulos, Kannan Ramchandran. *Speeding Up Distributed Machine Learning Using Codes.* IEEE Trans. Information Theory, 2018 (ISIT 2016). — [arXiv](https://arxiv.org/abs/1512.02673) — [DOI](https://doi.org/10.1109/tit.2017.2736066)
 - **[SOTA]** Gauri Joshi, Emina Soljanin, Gregory Wornell. *Efficient Redundancy Techniques for Latency Reduction in Cloud Systems.* ACM TOMPECS, 2017. — [DOI](https://doi.org/10.1145/3055281)
 - **[Survey]** Kristen Gardner, Mor Harchol-Balter, Alan Scheller-Wolf, et al. *Reducing Latency via Redundant Requests: Exact Analysis.* SIGMETRICS, 2015. — [DOI](https://doi.org/10.1145/2745844.2745873)
 - **[SOTA]** Ganesh Ananthanarayanan et al. *Effective Straggler Mitigation: Attack of the Clones (Dolly).* NSDI, 2013. — [USENIX](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/ananthanarayanan)

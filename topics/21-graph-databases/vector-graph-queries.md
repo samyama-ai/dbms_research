@@ -4,11 +4,11 @@ title: "Vector-augmented graph query processing"
 topic: 21-graph-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Vector-augmented graph query processing
@@ -47,8 +47,10 @@ Formally one wants a cost function $C(\text{plan}) = C_{\text{struct}} + C_{\tex
 ## 6. The Gap
 The gap is not a clean upper-vs-lower number but a **structural one**: (a) no validated **joint cost/selectivity model** correlating structural and vector selectivity; (b) no **recall-composition theory** (how per-operator ANN recall propagates through joins/paths); (c) no agreed **index** that serves both navigational and similarity access efficiently; (d) plan-space and optimality are uncharted. Closing it requires both a theory of approximate-answer quality for compound queries and engineering of hybrid indexes/optimizers.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Hot area driven by **RAG / GraphRAG**: retrieval that walks knowledge-graph structure and ranks by embedding similarity. Active directions: filtered-ANN with arbitrary predicates pushed into HNSW (ACORN line, Stanford; Microsoft DiskANN team) *(frontier — verify)*; cost-based optimizers that treat ANN as a first-class operator with a recall knob inside graph engines (Kùzu, LanceDB, Weaviate) *(frontier — verify)*; learned joint cardinality estimators for "structure ∩ similarity" selectivity *(frontier — verify)*; CLQA/neural query answering scaling to larger KGs (Ren, Leskovec at Stanford; Galkin). GQL/SQL-PGQ vendors adding vector predicates is pushing standardization of the operator semantics *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)); and Pan et al. (2024) on *Vector Database Management Techniques and Systems* ([DOI](https://doi.org/10.1145/3626246.3654691)).
 
 ## 8. Future Work
 - A composable recall/error model for ANN operators embedded in joins and paths.
@@ -64,6 +66,8 @@ Hot area driven by **RAG / GraphRAG**: retrieval that walks knowledge-graph stru
 - **[SOTA]** Patel, Kraft, Guestrin, Zaharia. *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data.* SIGMOD, 2024. — [DOI](https://doi.org/10.1145/3654923)
 - **[SOTA]** Ren, Hu, Leskovec. *Query2box: Reasoning over Knowledge Graphs in Vector Space Using Box Embeddings.* ICLR, 2020. — [arXiv](https://arxiv.org/abs/2002.05969)
 - **[Lower bound]** Rubinstein. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [DOI](https://doi.org/10.1145/3188745.3188916)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Vector Database Management Techniques and Systems.* 2024. — [DOI](https://doi.org/10.1145/3626246.3654691)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Optimal error-bounded streaming compression"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal error-bounded streaming compression
@@ -55,12 +55,14 @@ When the objective shifts from "count" to "bits" with **cross-segment coding** o
 
 For a **single segment class, segment-count objective**: the gap is **closed** (greedy is optimal). The genuinely **open** problem is the **online bit-optimal** version with shared-parameter coding and/or adaptive choice among polynomial degrees: here we have strong heuristics (Sim-Piece family) with no proven competitive ratio, and no tight online lower bound. Closing it requires either an online algorithm with provable constant-competitiveness against bit-OPT, or an adversarial lower bound separating online from offline.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending Sim-Piece/Mix-Piece with online segment-merging and provable bounds *(frontier — verify)*.
 - Learned / model-based predictors choosing segment class adaptively (ties to the adaptive-encoding problem in this catalog).
 - GPU/SIMD-parallel error-bounded PLA for high-rate sensor streams.
 - Groups: TU Berlin / DIMA (Markl), the Sim-Piece authors, and edge-analytics groups publishing in VLDB/SIGMOD/EDBT.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *LeCo: Lightweight Compression via Learning Serial Correlations* ([DOI](https://doi.org/10.1145/3639320)).
 
 ## 8. Future Work
 
@@ -72,10 +74,11 @@ For a **single segment class, segment-count objective**: the gap is **closed** (
 ## 9. Key References
 
 - **[Foundational]** J. O'Rourke. *An on-line algorithm for fitting straight lines between data ranges.* Communications of the ACM, 1981. — [DOI](https://doi.org/10.1145/358746.358758)
-- **[Foundational]** H. Elmeleegy, A. Elmagarmid, E. Cecchet, W. Aref, W. Zwaenepoel. *Online Piece-wise Linear Approximation of Numerical Streams with Precision Guarantees.* VLDB, 2009. — [VLDB PDF](https://www.cs.purdue.edu/homes/ake/pub/online_vldb09.pdf)
+- **[Foundational]** H. Elmeleegy, A. Elmagarmid, E. Cecchet, W. Aref, W. Zwaenepoel. *Online Piece-wise Linear Approximation of Numerical Streams with Precision Guarantees.* VLDB, 2009. — [VLDB PDF](https://www.cs.purdue.edu/homes/ake/pub/online_vldb09.pdf) — [DOI](https://doi.org/10.14778/1687627.1687645)
 - **[SOTA]** X. Kitsios, P. Liakos, K. Papakonstantinou, M. Terrovitis. *Sim-Piece: Highly Accurate Piecewise Linear Approximation through Similar Segment Merging.* VLDB, 2023. — [DOI](https://doi.org/10.14778/3594512.3594521)
-- **[Foundational]** I. Lazaridis, S. Mehrotra. *Capturing Sensor-Generated Time Series with Quality Guarantees.* ICDE, 2003. — [IEEE](https://ieeexplore.ieee.org/document/1260811/)
+- **[Foundational]** I. Lazaridis, S. Mehrotra. *Capturing Sensor-Generated Time Series with Quality Guarantees.* ICDE, 2003. — [IEEE](https://ieeexplore.ieee.org/document/1260811/) — [DOI](https://doi.org/10.1109/icde.2003.1260811)
 - **[Survey]** P. Esling, C. Agon. *Time-Series Data Mining.* ACM Computing Surveys, 2012. — [DOI](https://doi.org/10.1145/2379776.2379788)
+- **[SOTA]** Yihao Liu, Xinyu Zeng, Huanchen Zhang. *LeCo: Lightweight Compression via Learning Serial Correlations.* 2024. — [DOI](https://doi.org/10.1145/3639320)
 
 ## 10. Worked Example
 

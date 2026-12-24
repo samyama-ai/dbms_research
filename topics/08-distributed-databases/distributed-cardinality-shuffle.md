@@ -4,11 +4,11 @@ title: "Distributed Cardinality for Repartitioning"
 topic: 08-distributed-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed Cardinality for Repartitioning
@@ -49,12 +49,14 @@ Mergeable sketches give provable bounds achievable distributively in **one aggre
 ## 6. The Gap
 Worst-case-tight sketches exist for *single* operators, but **end-to-end multi-join intermediate estimation on real, correlated data has no tight accuracy guarantee** — the status is *empirically-open*: learned estimators win on benchmarks but lack worst-case bounds and can fail catastrophically out of distribution, while provable sketches are accurate only per-operator and degrade through deep plans. No estimator simultaneously offers (a) sublinear distributed cost, (b) provable end-to-end error, and (c) robustness to correlation/skew. Closing the gap likely requires hybrid estimators with conditional guarantees, or theory characterizing achievable error vs. communication for multi-join plans.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Learned + sketch hybrids with error bounds and out-of-distribution safeguards *(frontier — verify)*.
 - Runtime/adaptive re-optimization (Spark AQE successors, Velox, Photon) treating estimation as a control problem.
 - Robust/pessimistic cardinality estimation using degree sequences and *bound sketches* (e.g., refinements of the AGM/"pessimistic" estimators of Cai–Balazinska–Suciu).
 - Distributed estimators co-designed with skew detection and broadcast/shuffle decisions.
 - Groups: Suciu/Balazinska (UW, pessimistic estimators), Kemper/Neumann/Leis (TUM), Kraska/MIT (learned components), Databricks/Snowflake query teams, Cormode (sketching).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)); and Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 - Provable end-to-end error bounds for multi-join plans under realistic correlation models.
@@ -63,12 +65,14 @@ Worst-case-tight sketches exist for *single* operators, but **end-to-end multi-j
 - Unifying pessimistic (AGM-style) and learned estimators with calibrated confidence.
 
 ## 9. Key References
-- **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. (AGM bound.) — [arXiv](https://arxiv.org/abs/1711.03860)
+- **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. (AGM bound.) — [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
 - **[Foundational]** N. Alon, P. Gibbons, Y. Matias, M. Szegedy. *Tracking Join and Self-Join Sizes in Limited Storage.* PODS, 1999. — [DOI](https://doi.org/10.1145/303976.303978)
-- **[Foundational]** P. Flajolet, É. Fusy, O. Gandouet, F. Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [DMTCS](https://dmtcs.episciences.org/3545)
+- **[Foundational]** P. Flajolet, É. Fusy, O. Gandouet, F. Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [DMTCS](https://dmtcs.episciences.org/3545) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[SOTA]** A. Kipf, T. Kipf, B. Radke, V. Leis, P. Boncz, A. Kemper. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning.* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[SOTA]** W. Cai, M. Balazinska, D. Suciu. *Pessimistic Cardinality Estimation: Tighter Upper Bounds for Intermediate Join Cardinalities.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
 - **[Survey]** V. Leis et al. *How Good Are Query Optimizers, Really?* VLDB, 2015. (Estimation error empirics.) — [DOI](https://doi.org/10.14778/2850583.2850594)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

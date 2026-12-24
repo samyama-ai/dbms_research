@@ -4,11 +4,11 @@ title: "Holistic Many-to-Many Schema Matching"
 topic: 15-data-integration
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Holistic Many-to-Many Schema Matching
@@ -55,9 +55,9 @@ An information-theoretic accuracy model that makes "guaranteed recall" meaningfu
 
 ## 9. Key References
 
-- **[Foundational]** He, Chang. *Statistical Schema Matching across Web Query Interfaces.* SIGMOD 2003. — [Semantic Scholar](https://www.semanticscholar.org/paper/Statistical-schema-matching-across-web-query-He-Chang/3b76b68c44e4d9f875e2aaa95eae689bbc67396c)
+- **[Foundational]** He, Chang. *Statistical Schema Matching across Web Query Interfaces.* SIGMOD 2003. — [Semantic Scholar](https://www.semanticscholar.org/paper/Statistical-schema-matching-across-web-query-He-Chang/3b76b68c44e4d9f875e2aaa95eae689bbc67396c) — [DOI](https://doi.org/10.1145/872757.872784)
 - **[Foundational]** Madhavan, Bernstein, Doan, Halevy. *Corpus-based Schema Matching.* ICDE 2005. — [DOI](https://dl.acm.org/doi/10.1109/ICDE.2005.39)
-- **[SOTA]** Koutras, Siachamis, Ionescu, et al. *Valentine: Evaluating Matching Techniques for Dataset Discovery.* ICDE 2021. — [arXiv](https://arxiv.org/abs/2010.07386)
+- **[SOTA]** Koutras, Siachamis, Ionescu, et al. *Valentine: Evaluating Matching Techniques for Dataset Discovery.* ICDE 2021. — [arXiv](https://arxiv.org/abs/2010.07386) — [DOI](https://doi.org/10.1109/icde51399.2021.00047)
 - **[SOTA]** Cappuzzo, Papotti, Thirumuruganathan. *Creating Embeddings of Heterogeneous Relational Datasets (EmbDI).* SIGMOD 2020. — [DBLP](https://dblp.org/rec/conf/sigmod/CappuzzoPT20.html)
 - **[Foundational]** Ailon, Charikar, Newman. *Aggregating Inconsistent Information: Correlation Clustering.* JACM 2008. — [DOI](https://dl.acm.org/doi/10.1145/1411509.1411513)
 - **[Survey]** Rahm, Bernstein. *A Survey of Approaches to Automatic Schema Matching.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100057)

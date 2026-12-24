@@ -4,11 +4,11 @@ title: "Explainability and debuggability of plan choices"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Explainability and debuggability of plan choices
@@ -101,7 +101,7 @@ near-optimal near $\theta$ (often true in practice), giving guaranteed-faithful 
 polynomial in $k$ rather than $|\mathcal{P}(Q)|$. Closing it needs either such an algorithm or a
 fine-grained hardness result tying explanation to enumeration.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned-optimizer explainability:** as Bao/Balsa/LEON/Neo-style value models enter systems, the
   community is adapting ML attribution (SHAP, integrated gradients, counterfactuals) to plan choice —
@@ -114,6 +114,8 @@ fine-grained hardness result tying explanation to enumeration.
   Azure SQL) — automated detection of "plan flipped, cardinality model to blame" *(frontier — verify)*.
 - Links to **query provenance/lineage** (topic 22) and **cardinality estimation** (topic 26): an
   explanation is only as faithful as the attributable estimate that drove it.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tan et al. (2025) on *Can Large Language Models Be Query Optimizer for Relational Databases?* ([DOI](https://doi.org/10.1145/3769771)); and Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)).
 
 ## 8. Future Work
 
@@ -134,6 +136,8 @@ fine-grained hardness result tying explanation to enumeration.
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[Survey]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594)
 - **[Foundational]** Cluet, Moerkotte. *On the Complexity of Generating Optimal Left-Deep Processing Trees with Cross Products.* ICDT, 1995. — [DOI](https://doi.org/10.1007/3-540-58907-4_6)
+- **[SOTA]** Jie Tan, Kangfei Zhao, et al.. *Can Large Language Models Be Query Optimizer for Relational Databases?.* 2025. — [DOI](https://doi.org/10.1145/3769771)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
 
 ## 10. Worked Example
 

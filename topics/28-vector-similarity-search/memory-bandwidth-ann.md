@@ -4,11 +4,11 @@ title: "Memory-bandwidth-bound ANN on CPUs"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Memory-bandwidth-bound ANN on CPUs
@@ -40,13 +40,15 @@ There is **no nontrivial unconditional lower bound** isolating the bandwidth gap
 
 The gap is between achieved single-query latency (latency-bound, low MLP) and the roofline bandwidth bound. It is **closed for batched/throughput** workloads (SIMD + many concurrent queries saturate bandwidth) but **open for low-latency single-query** search, where dependent hops serialize. Closing it requires either (i) layouts that co-locate likely-visited neighbors so a hop is one sequential read, (ii) speculative multi-hop prefetch with provably bounded waste, or (iii) algorithm redesign (e.g. partition-then-scan hybrids) that are bandwidth-bound by construction.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Speculative/beam-parallel traversal raising MLP per query *(frontier — verify)*.
 - Quantization-aware layouts (LVQ, RaBitQ, 2024) that shrink per-hop traffic while keeping asymmetric distance accuracy.
 - Graph reordering and degree-bounded layouts for cache locality (ParlayANN, CMU — Blelloch, Dhulipala, Gu).
 - Hybrid IVF-then-graph designs that turn the first phase into a bandwidth-bound scan.
 - CXL / tiered-memory ANN where bandwidth modeling becomes first-order.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2024) on *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3654970)); and Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)).
 
 ## 8. Future Work
 
@@ -62,6 +64,8 @@ The gap is between achieved single-query latency (latency-bound, low MLP) and th
 - **[Foundational]** Aggarwal, A., Vitter, J. S. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[SOTA]** Aguerrebere, C., Bhati, I., Hildebrand, M., Tepper, M., Willke, T. *Similarity Search in the Blink of an Eye with Compressed Indices (SVS/LVQ).* VLDB, 2023. — [arXiv](https://arxiv.org/abs/2304.04759) · [DOI](https://doi.org/10.14778/3611479.3611537)
 - **[SOTA]** Manohar, M. D., Shen, Z., Blelloch, G., Dhulipala, L., Gu, Y., Simhadri, H. V., Sun, Y. *ParlayANN: Scalable and Deterministic Parallel Graph-Based ANN.* PPoPP, 2024. — [arXiv](https://arxiv.org/abs/2305.04359) · [DOI](https://doi.org/10.1145/3627535.3638475)
+- **[SOTA]** Jianyang Gao, Cheng Long. *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search.* 2024. — [DOI](https://doi.org/10.1145/3654970)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Query Determinacy and Rewriting Using Views"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Query Determinacy and Rewriting Using Views
@@ -54,12 +54,14 @@ For restricted classes determinacy is decidable: e.g., **path queries / chain CQ
 
 The **decidability of CQ-to-CQ determinacy is the headline open problem.** UCQ determinacy is known undecidable; pure CQ determinacy is *neither proven decidable nor proven undecidable* — it sits in a narrow open band, with strong evidence (Gogacz–Marcinkowski) that it is hard and that natural rewriting languages are incomplete. Separately, the gap between **determinacy and rewritability** is genuinely open in expressive power: we lack a characterization of exactly which determined queries are FO- (or Datalog-) rewritable. Closing it needs either a decision procedure for CQ determinacy or an undecidability reduction reaching the CQ case.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Pinning the **exact decidability boundary** of determinacy between CQs and UCQs (Gogacz, Marcinkowski, and collaborators). *(frontier — verify)* Partial decidability results for "**packed**" / bounded-treewidth CQ classes are an active target.
 - **Determinacy under integrity constraints / the chase** (Benedikt, ten Cate, Pieris) — using constraints to make rewriting decidable and to certify losslessness.
 - **Datalog and recursive rewritings** as a more complete target language than FO (ten Cate, Dalmau).
 - *(frontier — verify)* Renewed systems interest from **semantic caching and learned/ materialized-view recommendation** for cloud warehouses, where determinacy underpins correctness of view-based query acceleration.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lemaitre et al. (2024) on *Disclosure-Compliant Query Answering* ([DOI](https://doi.org/10.1145/3698808)).
 
 ## 8. Future Work
 
@@ -71,11 +73,12 @@ The **decidability of CQ-to-CQ determinacy is the headline open problem.** UCQ d
 ## 9. Key References
 
 - **[Foundational]** A. Y. Levy, A. O. Mendelzon, Y. Sagiv, D. Srivastava. *Answering queries using views.* PODS, 1995. — [DOI](https://doi.org/10.1145/212433.220198)
-- **[Foundational]** L. Segoufin, V. Vianu. *Views and queries: determinacy and rewriting.* PODS, 2005. — [PDF](https://www.di.ens.fr/~segoufin/Papers/Mypapers/views.pdf)
+- **[Foundational]** L. Segoufin, V. Vianu. *Views and queries: determinacy and rewriting.* PODS, 2005. — [PDF](https://www.di.ens.fr/~segoufin/Papers/Mypapers/views.pdf) — [DOI](https://doi.org/10.1145/1065167.1065174)
 - **[SOTA]** A. Nash, L. Segoufin, V. Vianu. *Views and queries: determinacy and rewriting.* ACM TODS, 2010. — [DOI](https://doi.org/10.1145/1806907.1806913)
-- **[SOTA]** T. Gogacz, J. Marcinkowski. *The hunt for a red spider: conjunctive query determinacy is undecidable.* LICS, 2015. — [arXiv](https://arxiv.org/abs/1501.01817)
+- **[SOTA]** T. Gogacz, J. Marcinkowski. *The hunt for a red spider: conjunctive query determinacy is undecidable.* LICS, 2015. — [arXiv](https://arxiv.org/abs/1501.01817) — [DOI](https://doi.org/10.1109/lics.2015.35)
 - **[SOTA]** R. Pottinger, A. Y. Halevy. *MiniCon: a scalable algorithm for answering queries using views.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100048)
 - **[Survey]** A. Y. Halevy. *Answering queries using views: a survey.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100054)
+- **[SOTA]** Rudi Poepsel Lemaitre, Kaustubh Beedkar, Volker Markl. *Disclosure-Compliant Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3698808)
 
 ## 10. Worked Example
 

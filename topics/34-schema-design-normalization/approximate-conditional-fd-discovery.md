@@ -4,11 +4,11 @@ title: "Robust Approximate and Conditional FD Discovery"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Robust Approximate and Conditional FD Discovery
@@ -57,12 +57,14 @@ Statistical robustness draws on **hypothesis testing / mutual information** and 
 
 Algorithms exist and are practical, but the **statistical-significance / multiple-testing** foundations are unsettled: thresholds ($\varepsilon$, support, confidence) are usually chosen heuristically, with no agreed framework guaranteeing controlled false-discovery rates across the exponential candidate set. The gap between *fast enumeration* and *statistically principled, noise-robust selection at scale* is open. Closing it needs unified estimation + multiple-testing theory matched to efficient enumeration.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Significance-aware** dependency mining with FDR control over huge candidate sets *(frontier — verify)*.
 - Robust dependencies under **missing values and uncertain data**, and on **data lakes / heterogeneous sources**.
 - LLM- and embedding-assisted CFD pattern discovery for semantic context *(frontier — verify)*.
 - Active: Vreeken/Boley (information-theoretic dependencies), Naumann/HPI (scalable profiling), Fan (CFDs and cleaning).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Han et al. (2026) on *Fast Diversified Top-k Rule Discovery via User-Guided Embeddings* ([DOI](https://doi.org/10.1109/tkde.2026.3650879)); and Fan et al. (2024) on *Discovering Top-k Relevant and Diversified Rules* ([DOI](https://doi.org/10.1145/3677131)).
 
 ## 8. Future Work
 
@@ -77,6 +79,8 @@ Algorithms exist and are practical, but the **statistical-significance / multipl
 - **[SOTA]** P. Mandros, M. Boley, J. Vreeken. *Discovering Reliable Approximate Functional Dependencies.* ACM SIGKDD, 2017. — [DOI](https://doi.org/10.1145/3097983.3098062), [arXiv](https://arxiv.org/abs/1705.09391)
 - **[Foundational]** Y. Huhtala, J. Kärkkäinen, P. Porkka, H. Toivonen. *TANE: Discovering Functional and Approximate Dependencies.* The Computer Journal, 1999. — [DOI](https://doi.org/10.1093/comjnl/42.2.100), [DBLP](https://dblp.org/rec/journals/cj/HuhtalaKPT99.html)
 - **[Survey]** Z. Abedjan, L. Golab, F. Naumann. *Profiling Relational Data: A Survey.* The VLDB Journal, 2015. — [DOI](https://doi.org/10.1007/s00778-015-0389-y)
+- **[SOTA]** Ziyan Han, Wanjia Chen, et al.. *Fast Diversified Top-k Rule Discovery via User-Guided Embeddings.* 2026. — [DOI](https://doi.org/10.1109/tkde.2026.3650879)
+- **[SOTA]** Wenfei Fan, Ziyan Han, et al.. *Discovering Top-k Relevant and Diversified Rules.* 2024. — [DOI](https://doi.org/10.1145/3677131)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Information-Theoretic Normal Forms"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Information-Theoretic Normal Forms
@@ -59,7 +59,7 @@ Groups: **Libkin (Edinburgh/RelationalAI)**, **Kolaitis (UCSC)**, **Sallinger / 
 ## 9. Key References
 
 - **[Foundational]** Codd. *Further Normalization of the Data Base Relational Model.* IBM Research, 1971. — [DBLP](https://dblp.org/rec/persons/Codd71a.html)
-- **[Foundational]** Arenas, Libkin. *An Information-Theoretic Approach to Normal Forms for Relational and XML Data.* PODS 2003 / JACM 2005. — [PDF](https://marceloarenas.cl/publications/jacm05.pdf)
+- **[Foundational]** Arenas, Libkin. *An Information-Theoretic Approach to Normal Forms for Relational and XML Data.* PODS 2003 / JACM 2005. — [PDF](https://marceloarenas.cl/publications/jacm05.pdf) — [DOI](https://doi.org/10.1145/1059513.1059519)
 - **[SOTA]** Kolaitis, Pichler, Sallinger, Savenkov. *Nested Dependencies / Well-Designed Schemas* (redundancy under general constraints), PODS/ICDT, 2010s. — [DOI](https://doi.org/10.1145/2594538.2594544)
 - **[SOTA]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another?* PODS 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 - **[Survey]** Abiteboul, Hull, Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (Ch. on dependency theory). — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)

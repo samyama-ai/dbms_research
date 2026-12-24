@@ -4,11 +4,11 @@ title: "LSH beyond worst-case data distributions"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # LSH beyond worst-case data distributions
@@ -43,8 +43,10 @@ The **data-dependent lower bound** of Andoni–Razenshteyn shows $\rho \ge 1/(2c
 ## 6. The Gap
 The "partially-solved" gap: we have (a) a tight worst-case data-dependent theory and (b) scattered benign-case improvements (low doubling dimension, separated clusters, low rank). What is missing is a **unified beyond-worst-case theory** that, given a single clean structural parameter $\theta$ (or a small set), outputs the achievable exponent $\rho(\theta)$ with matching lower bounds — i.e. a "smoothed/structural" complexity of ANN. Questions left open: the right parameter (doubling dim vs. LID vs. spectral), behavior under *semi-random* (planted-plus-adversarial) models, and whether learned/data-dependent hashing can be analyzed with generalization guarantees rather than ad hoc.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) intrinsic-dimension-parameterized ANN, formalizing why real embeddings (low LID) are easy *(frontier — verify)*; (ii) semi-random / planted-cluster analyses bridging average-case and worst-case; (iii) adversarially robust / certified ANN, where data-oblivious LSH's distribution-independence is an asset (robustness to poisoning); (iv) learned LSH with PAC-style guarantees. Groups/people: Alexandr Andoni and Ilya Razenshteyn (data-dependent hashing), Piotr Indyk (LSH foundations, learning-augmented ANN at MIT), Robert Krauthgamer (doubling metrics), and beyond-worst-case-analysis researchers (Roughgarden community). *(frontier — verify)* Recent work connects diffusion-model and embedding geometry to provable LID-dependent search cost.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Patel et al. (2024) on *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data* ([DOI](https://doi.org/10.1145/3654923)); and Gou et al. (2025) on *SymphonyQG: Towards Symphonious Integration of Quantization and Graph for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3709730)).
 
 ## 8. Future Work
 - A single structural parameter capturing instance hardness with matching $\rho(\theta)$ upper/lower bounds.
@@ -59,6 +61,8 @@ Directions: (i) intrinsic-dimension-parameterized ANN, formalizing why real embe
 - **[Foundational]** R. O'Donnell, Y. Wu, Y. Zhou. *Optimal Lower Bounds for Locality-Sensitive Hashing (except when q is tiny).* ICS 2011 / ACM TOCT, 2014. — [arXiv](https://arxiv.org/abs/0912.0250) · [DOI (TOCT)](https://doi.org/10.1145/2578221)
 - **[Foundational]** A. Beygelzimer, S. Kakade, J. Langford. *Cover Trees for Nearest Neighbor.* ICML, 2006. — [DOI](https://doi.org/10.1145/1143844.1143857) · [DBLP](https://dblp.org/rec/conf/icml/BeygelzimerKL06.html)
 - **[Survey]** T. Roughgarden (ed.). *Beyond the Worst-Case Analysis of Algorithms.* Cambridge University Press, 2021. — [DOI](https://doi.org/10.1017/9781108637435)
+- **[SOTA]** Liana Patel, Peter Kraft, et al.. *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data.* 2024. — [DOI](https://doi.org/10.1145/3654923)
+- **[SOTA]** Yutong Gou, Jianyang Gao, et al.. *SymphonyQG: Towards Symphonious Integration of Quantization and Graph for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3709730)
 
 ## 10. Worked Example
 

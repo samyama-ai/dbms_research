@@ -4,11 +4,11 @@ title: "Cross-System Transfer of Policies"
 topic: 35-autonomous-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-System Transfer of Policies
@@ -56,8 +56,8 @@ Theory gives value-loss bounds *as a function of an assumed cross-system discrep
 ## 9. Key References
 - **[Foundational]** S. Ben-David, J. Blitzer, K. Crammer, A. Kulesza, F. Pereira, J. Wortman Vaughan. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
 - **[Foundational]** N. Ferns, P. Panangaden, D. Precup. *Metrics for Finite Markov Decision Processes.* UAI, 2004. — [arXiv](https://arxiv.org/abs/1207.4114)
-- **[SOTA]** B. Hilprecht, C. Binnig. *Zero-Shot Cost Models for Out-of-the-box Learned Cost Prediction.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.00561)
-- **[SOTA]** R. Marcus et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711)
+- **[SOTA]** B. Hilprecht, C. Binnig. *Zero-Shot Cost Models for Out-of-the-box Learned Cost Prediction.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.00561) — [DOI](https://doi.org/10.14778/3551793.3551799)
+- **[SOTA]** R. Marcus et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711) — [DOI](https://doi.org/10.14778/3342263.3342644)
 - **[SOTA]** R. Marcus et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** A. Kipf et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 

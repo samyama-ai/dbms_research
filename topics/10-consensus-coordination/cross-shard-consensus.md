@@ -4,11 +4,11 @@ title: "Cross-Shard Consensus Composition"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-Shard Consensus Composition
@@ -62,7 +62,7 @@ The fast path is essentially optimal (one round), but no protocol is simultaneou
 - **[Foundational]** Michael Fischer, Nancy Lynch, Michael Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[SOTA]** Irene Zhang et al. *Building Consistent Transactions with Inconsistent Replication (TAPIR).* SOSP, 2015. — [DOI](https://doi.org/10.1145/2815400.2815404)
 - **[SOTA]** Shuai Mu et al. *Consolidating Concurrency Control and Consensus for Commits under Conflicts (Janus).* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/mu)
-- **[SOTA]** James Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** James Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Cuong Nguyen, Daniel Abadi et al. *Detock: High Performance Multi-region Transactions.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589293)
 
 ## 10. Worked Example

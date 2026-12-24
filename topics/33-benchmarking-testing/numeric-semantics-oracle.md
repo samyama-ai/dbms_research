@@ -4,11 +4,11 @@ title: "Oracle for Floating-Point and Decimal Semantics"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -50,11 +50,13 @@ Deciding bit-exact equivalence of floating-point expressions is **NP-hard** (QF_
 ## 6. The Gap
 Open. The exact-decimal fragment is solved (recompute in rationals); the float fragment is fundamentally limited by NP-hardness of bit-exact reasoning and by ill-conditioning making *any* fixed tolerance unsound. The gap: between a cheap-but-unsound epsilon and a sound-but-expensive rigorous-error-bound oracle, with no satisfying middle for ill-conditioned aggregates. Closing it requires (a) a standardized semantics map of legitimate cross-engine differences and (b) a condition-number-aware tolerance that is sound *and* practical, plus flagging ill-conditioned queries as "indeterminate" rather than "bug."
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Integrating **rigorous FP error analysis** (FPTaylor/Daisy/PRECiSA-style) into differential SQL testing to replace hand-tuned epsilons *(frontier — verify)*.
 - Condition-number-aware oracles that classify aggregates as *exact / bounded / indeterminate*; cross-engine **semantics catalogs** for DECIMAL scale and overflow.
 - SMT QF_FP-backed checking of summation-order equivalence for vectorized/parallel engines *(frontier — verify)*.
 - Groups: Rigger (NUS, SQLancer), the rigorous-numerics community (Higham — Manchester; Darulova — Daisy; Solovyev/FPTaylor; NASA PRECiSA), and SQL-semantics formalization efforts (Chu/Cheung/Suciu — HoTTSQL/Cosette).
+
+- **Condition-number-aware differential oracle (2026):** Mandarapu and Kunkunuru ([arXiv:2609.00381](https://arxiv.org/abs/2609.00381)) separate genuine engine bugs from ill-conditioned floating-point summation drift in differential aggregate testing via per-input condition bounds.
 
 ## 8. Future Work
 - A formal, machine-readable specification of per-engine numeric semantics (promotion, scale, rounding, overflow).
@@ -70,6 +72,7 @@ Open. The exact-decimal fragment is solved (recompute in rationals); the float f
 - **[SOTA]** Rigger, Su. *Testing Database Engines via Pivoted Query Synthesis (PQS).* OSDI 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/rigger)
 - **[SOTA]** Darulova, Izycheva, et al. *Daisy: Framework for Analysis and Optimization of Numerical Programs.* TACAS 2018. — [DOI](https://doi.org/10.1007/978-3-319-89960-2_15)
 - **[Foundational]** Daumas, Melquiond. *Gappa: Certifying Floating-Point Computations.* ACM TOMS, 2010. — [DOI](https://doi.org/10.1145/1644001.1644003)
+- **[Recent]** Mandarapu, M., Kunkunuru, S. *Bounded, Indeterminate, or a Bug: A Condition-Aware Oracle for Differential Testing of SQL Aggregates.* arXiv, 2026. — [arXiv](https://arxiv.org/abs/2609.00381)
 
 ## 10. Worked Example
 

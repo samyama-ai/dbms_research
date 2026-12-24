@@ -4,11 +4,11 @@ title: "Adaptive Failure Detector Accuracy"
 topic: 10-consensus-coordination
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive Failure Detector Accuracy
@@ -36,8 +36,10 @@ A fundamental impossibility floor: in pure asynchrony no detector can be *both* 
 ## 6. The Gap
 **Empirically-open.** For stationary delays the trade-off is essentially solved (QoS theory). The gap is the absence of *provable* guarantees under realistic **non-stationary / adversarial** delay drift: practitioners rely on φ-accrual and SWIM-Lifeguard heuristics that demonstrably work but carry no theorem bounding both mistake rate and detection latency as conditions change. Closing it requires (i) a formal drift model (bounded-variation or comparator-class delay processes) and (ii) an online detector with regret-style guarantees against the best fixed-in-hindsight timeout, matching the stochastic-delay lower bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: learning-augmented / predictor-based timeouts; bandit and online-learning formulations of adaptive timeout selection with regret bounds; tail-aware detectors for cloud and geo networks with heavy-tailed RTTs; integration with leader-election stability (avoiding leader thrashing in Raft/HotStuff). Groups continue from the Toueg/Aguilera and SWIM (Cornell) lineages, plus systems teams at HashiCorp, Datadog, and cloud providers. *(frontier — verify)* Recent learning-augmented failure-detection proposals claim regret bounds under bounded-drift delays, but rigorous matching lower bounds and adversarial guarantees are not yet settled.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Chaurasia et al. (2024) on *An in-depth and insightful exploration of failure detection in distributed systems* ([DOI](https://doi.org/10.1016/j.comnet.2024.110432)).
 
 ## 8. Future Work
 - A formal non-stationary delay model with an online detector achieving regret-bounded (mistake-rate, latency) guarantees.
@@ -51,6 +53,7 @@ Directions: learning-augmented / predictor-based timeouts; bandit and online-lea
 - **[SOTA]** Wei Chen, Sam Toueg, Marcos K. Aguilera. *On the Quality of Service of Failure Detectors.* IEEE TC, 2002. — [DOI](https://doi.org/10.1109/TC.2002.1004595)
 - **[SOTA]** Naohiro Hayashibara, Xavier Défago, Rami Yared, Takuya Katayama. *The φ Accrual Failure Detector.* SRDS, 2004. — [DOI](https://doi.org/10.1109/RELDIS.2004.1353004)
 - **[SOTA]** Abhinandan Das, Indranil Gupta, Ashish Motivala. *SWIM: Scalable Weakly-consistent Infection-style Process Group Membership Protocol.* DSN, 2002. — [DOI](https://doi.org/10.1109/DSN.2002.1028914)
+- **[SOTA]** Bhavana Chaurasia, Anshul Verma, Pradeepika Verma. *An in-depth and insightful exploration of failure detection in distributed systems.* 2024. — [DOI](https://doi.org/10.1016/j.comnet.2024.110432)
 
 ## 10. Worked Example
 

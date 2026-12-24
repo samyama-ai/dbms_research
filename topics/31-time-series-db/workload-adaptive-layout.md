@@ -4,11 +4,11 @@ title: "Workload-adaptive physical layout"
 topic: 31-time-series-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Workload-adaptive physical layout
@@ -58,7 +58,7 @@ Active directions: learned/RL chunk compaction and tier-eviction policies in IOx
 - **[Foundational]** Idreos, Kersten, Manegold. *Database Cracking.* CIDR, 2007. — [DBLP](https://dblp.uni-trier.de/pid/i/StratosIdreos.html)
 - **[SOTA]** Alagiannis, Idreos, Ailamaki. *H2O: A Hands-free Adaptive Store.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610502)
 - **[SOTA]** Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.uni-trier.de/rec/conf/cidr/PavloAALLMMMPQS17.html)
-- **[SOTA]** Bubeck, Lee, Li, Sellke. *Competitively Chasing Convex Bodies.* STOC, 2019. — [arXiv](https://arxiv.org/abs/1811.00887)
+- **[SOTA]** Bubeck, Lee, Li, Sellke. *Competitively Chasing Convex Bodies.* STOC, 2019. — [arXiv](https://arxiv.org/abs/1811.00887) — [DOI](https://doi.org/10.1137/20m1312332)
 - **[Survey]** Nemhauser, Wolsey, Fisher. *An Analysis of Approximations for Maximizing Submodular Set Functions.* Math. Programming, 1978. — [DOI](https://doi.org/10.1007/BF01588971)
 
 ## 10. Worked Example

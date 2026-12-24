@@ -4,11 +4,11 @@ title: "Abort-Free Concurrency Control Limits"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Abort-Free Concurrency Control Limits
@@ -67,7 +67,7 @@ The boundary between abort-admitting and abort-free workloads is only partially 
 ## 9. Key References
 - **[Foundational]** C. H. Papadimitriou. *The Serializability of Concurrent Database Updates.* JACM, 1979. — [DOI](https://doi.org/10.1145/322154.322158)
 - **[Foundational]** M. Herlihy. *Wait-Free Synchronization.* ACM TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
-- **[Foundational]** R. Guerraoui, M. Kapałka. *Principles of Transactional Memory.* Morgan & Claypool, 2010. — [ACM](https://dl.acm.org/doi/10.5555/3019225)
+- **[Foundational]** R. Guerraoui, M. Kapałka. *Principles of Transactional Memory.* Morgan & Claypool, 2010. — [ACM](https://dl.acm.org/doi/10.5555/3019225) — [DOI](https://doi.org/10.2200/s00253ed1v01y201009dct004)
 - **[SOTA]** A. Thomson, T. Diamond, S.-C. Weng, K. Ren, P. Shao, D. J. Abadi. *Calvin: Fast Distributed Transactions for Partitioned Database Systems.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213838)
 - **[SOTA]** N. Narula, C. Cutler, E. Kohler, R. Morris. *Phase Reconciliation for Contended In-Memory Transactions (Doppel).* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/narula)
 

@@ -4,11 +4,11 @@ title: "Crash-consistent persistent-memory indexes"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Crash-consistent persistent-memory indexes
@@ -48,11 +48,13 @@ Any durable update that crosses an 8-byte atomicity boundary provably needs at l
 
 For *unsorted* / hash and for *single-key* updates, theory and practice nearly meet: logging-free O(1)-flush protocols exist and are proven crash-consistent. The residual gap is concentrated on **structural modifications under concurrency**: combining lock-freedom, minimal flushes on split/merge, and durable linearizability simultaneously is done by separate systems but no single design provably optimizes all three, and there is no matching lower bound for sorted-node splits. Hence **partially-solved**. Real hardware shifts (Optane's discontinuation, CXL persistent tiers) also reopen the cost model.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Re-targeting PMEM index techniques to **CXL-attached memory and battery-backed DRAM**, since Optane's EOL changed the durability primitive's cost profile *(frontier — verify)*.
 - Formal verification of crash consistency (model-checking persist orders) — work from the persistency-semantics community (Vafeiadis et al.) *(frontier — verify)*.
 - Learned/adaptive node layouts minimizing flush counts. Active groups: UCSD (Swanson, NVSL), KAIST (Nam/Won), Virginia Tech, TU Dresden.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Karim et al. (2025) on *NVM in Data Storage: A Post-Optane Future* ([DOI](https://doi.org/10.1145/3731454)); and Li et al. (2024) on *A read-efficient and write-optimized hash table for Intel Optane DC Persistent Memory* ([DOI](https://doi.org/10.1016/j.future.2024.06.028)).
 
 ## 8. Future Work
 
@@ -69,6 +71,8 @@ For *unsorted* / hash and for *single-key* updates, theory and practice nearly m
 - **[SOTA]** Arulraj, Levandoski, Minhas, Larson. *BzTree: A High-Performance Latch-free Range Index for Non-Volatile Memory.* VLDB, 2018. — [DOI](https://doi.org/10.1145/3187009.3164147) — [DBLP](https://dblp.org/rec/journals/pvldb/ArulrajLML18.html)
 - **[SOTA]** Lu, Hao, Wang, Lo. *Dash: Scalable Hashing on Persistent Memory.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389134) — [arXiv](https://arxiv.org/abs/2003.07302)
 - **[Foundational]** Oukid, Lasperas, Nica, Willhalm, Lehner. *FPTree: A Hybrid SCM-DRAM Persistent and Concurrent B-Tree.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915251) — [DBLP](https://dblp.org/rec/conf/sigmod/OukidLNWL16.html)
+- **[SOTA]** Sajad Karim, Johannes Wünsche, et al.. *NVM in Data Storage: A Post-Optane Future.* 2025. — [DOI](https://doi.org/10.1145/3731454)
+- **[SOTA]** Zexuan Li, Kaixin Huang. *A read-efficient and write-optimized hash table for Intel Optane DC Persistent Memory.* 2024. — [DOI](https://doi.org/10.1016/j.future.2024.06.028)
 
 ## 10. Worked Example
 

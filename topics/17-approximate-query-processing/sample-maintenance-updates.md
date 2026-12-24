@@ -4,11 +4,11 @@ title: "Sample Maintenance Under Updates"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Sample Maintenance Under Updates
@@ -65,7 +65,7 @@ Active directions: delete-aware **sliding-window** and **expiring** sketches; me
 
 - **[Foundational]** J. S. Vitter. *Random Sampling with a Reservoir.* ACM TOMS, 1985. — [DOI](https://doi.org/10.1145/3147.3165)
 - **[Foundational]** R. Gemulla, W. Lehner, P. J. Haas. *Maintaining Bounded-Size Sample Synopses of Evolving Datasets.* VLDB Journal, 2008. — [DOI](https://doi.org/10.1007/s00778-007-0065-y)
-- **[SOTA]** H. Jowhari, M. Sağlam, G. Tardos. *Tight Bounds for $L_p$ Samplers, Finding Duplicates in Streams, and Related Problems.* PODS, 2011. — [arXiv](https://arxiv.org/abs/1012.4889)
+- **[SOTA]** H. Jowhari, M. Sağlam, G. Tardos. *Tight Bounds for $L_p$ Samplers, Finding Duplicates in Streams, and Related Problems.* PODS, 2011. — [arXiv](https://arxiv.org/abs/1012.4889) — [DOI](https://doi.org/10.1145/1989284.1989289)
 - **[SOTA]** E. Cohen, N. Duffield, H. Kaplan, C. Lund, M. Thorup. *Stream Sampling for Variance-Optimal Estimation of Subset Sums (VarOpt).* SODA, 2009. — [arXiv](https://arxiv.org/abs/0803.0473)
 - **[Survey]** G. Cormode, M. Garofalakis, P. J. Haas, C. Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
 

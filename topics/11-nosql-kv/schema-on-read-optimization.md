@@ -4,11 +4,11 @@ title: "Schema-on-Read Query Optimization"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema-on-Read Query Optimization
@@ -48,7 +48,7 @@ Directions: **learned cardinality estimation over JSON/semi-structured data** an
 - Integration of WCOJ guarantees with heterogeneous, partially-typed document data.
 
 ## 9. Key References
-- **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html)
+- **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html) — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Abiteboul, Buneman, Suciu. *Data on the Web: From Relations to Semistructured Data and XML.* Morgan Kaufmann, 2000. — [DBLP search](https://dblp.org/search?q=Data%20on%20the%20Web%20From%20Relations%20to%20Semistructured%20Data%20and%20XML)
 - **[Foundational]** Goldman, Widom. *DataGuides: Enabling Query Formulation and Optimization in Semistructured Databases.* VLDB, 1997. — [DBLP](https://dblp.org/rec/conf/vldb/GoldmanW97.html)
 - **[SOTA]** Ngo, Porat, Ré, Rudra. *Worst-case Optimal Join Algorithms.* JACM, 2018 (PODS 2012). — [DOI](https://doi.org/10.1145/3180143)

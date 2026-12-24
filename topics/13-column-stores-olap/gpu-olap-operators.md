@@ -4,11 +4,11 @@ title: "GPU-Accelerated OLAP Operators"
 topic: 13-column-stores-olap
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # GPU-Accelerated OLAP Operators
@@ -45,8 +45,10 @@ Any operator must move its input: $\Omega(D/B_{\text{pcie}})$ for non-resident d
 ## 6. The Gap
 Asymptotics are clear; the gap is **practical and regime-dependent**. GPUs win when (high intensity) ∧ (data resident or compressible) ∧ (regular access); they lose on transfer-bound, low-selectivity, wide-tuple, or pointer-chasing workloads. There is no robust, workload-agnostic GPU OLAP engine that beats a top CPU engine *across the board including transfer*. Closing the gap needs either ubiquitous fast interconnects (NVLink/CXL) or operators whose intensity and compression hide PCIe — plus a cost model that places work correctly.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (i) exploiting **NVLink/NVSwitch and CXL-attached memory** to dissolve the PCIe wall and enable out-of-core GPU joins (Lutz/Boncz lineage, CWI); (ii) GPU-resident compressed columnar formats with on-device decode; (iii) heterogeneous query optimizers that assign morsels to CPU vs. GPU by predicted intensity (Ailamaki/EPFL, Heimel/Markl/TU Berlin); (iv) multi-GPU and GPU+SSD (GPUDirect Storage) scan pipelines. Frontier: a *general-purpose GPU columnar engine that dominates CPU engines on full TPC-H/DS including transfer and updates* is not yet demonstrated *(frontier — verify)*; CXL 3.0 memory pooling reshaping the placement calculus is early *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kabić et al. (2025) on *Powerful GPUs or Fast Interconnects: Analyzing Relational Workloads on Modern GPUs* ([DOI](https://doi.org/10.14778/3749646.3749698)); and Wu et al. (2025) on *Efficiently Processing Joins and Grouped Aggregations on GPUs* ([DOI](https://doi.org/10.1145/3709689)).
 
 ## 8. Future Work
 - Cost models that decide CPU/GPU placement per operator under transfer + VRAM constraints with guarantees.
@@ -56,10 +58,12 @@ Active directions: (i) exploiting **NVLink/NVSwitch and CXL-attached memory** to
 
 ## 9. Key References
 - **[SOTA]** Shanbhag, Madden, Yu. *A Study of the Fundamental Performance Characteristics of GPUs and CPUs for Database Analytics.* SIGMOD 2020 (Crystal). — [DOI](https://doi.org/10.1145/3318464.3380595)
-- **[SOTA]** Sioulas, Chrysogelos, Karpathiotakis, Appuswamy, Ailamaki. *Hardware-Conscious Hash-Joins on GPUs.* ICDE 2019. — [DBLP](https://dblp.org/rec/conf/icde/SioulasCKAA19.html)
+- **[SOTA]** Sioulas, Chrysogelos, Karpathiotakis, Appuswamy, Ailamaki. *Hardware-Conscious Hash-Joins on GPUs.* ICDE 2019. — [DBLP](https://dblp.org/rec/conf/icde/SioulasCKAA19.html) — [DOI](https://doi.org/10.1109/icde.2019.00068)
 - **[SOTA]** Lutz, Breß, Zeuch, Rabl, Markl. *Pump Up the Volume: Processing Large Data on GPUs with Fast Interconnects.* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3389705)
-- **[SOTA]** Chrysogelos, Karpathiotakis, Appuswamy, Ailamaki. *HetExchange: Encapsulating Heterogeneous CPU-GPU Parallelism in JIT Compiled Engines.* VLDB 2019. — [VLDB PDF](http://www.vldb.org/pvldb/vol12/p544-chrysogelos.pdf)
+- **[SOTA]** Chrysogelos, Karpathiotakis, Appuswamy, Ailamaki. *HetExchange: Encapsulating Heterogeneous CPU-GPU Parallelism in JIT Compiled Engines.* VLDB 2019. — [VLDB PDF](http://www.vldb.org/pvldb/vol12/p544-chrysogelos.pdf) — [DOI](https://doi.org/10.14778/3303753.3303760)
 - **[Survey]** Breß, Heimel, Siegmund, Bellatreche, Saake. *GPU-Accelerated Database Systems: Survey and Open Challenges.* TLDKS, 2014. — [DOI](https://doi.org/10.1007/978-3-662-45761-0_1)
+- **[SOTA]** Marko Kabić, Bowen Wu, et al.. *Powerful GPUs or Fast Interconnects: Analyzing Relational Workloads on Modern GPUs.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749698)
+- **[SOTA]** Bowen Wu, Dimitrios Koutsoukos, Gustavo Alonso. *Efficiently Processing Joins and Grouped Aggregations on GPUs.* 2025. — [DOI](https://doi.org/10.1145/3709689)
 
 ## 10. Worked Example
 

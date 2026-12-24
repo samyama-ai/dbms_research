@@ -4,11 +4,11 @@ title: "Quorum Reads Without Round Trips"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Quorum Reads Without Round Trips
@@ -53,7 +53,7 @@ Active: **closed-timestamp / follower-read** improvements in CockroachDB and Yug
 ## 9. Key References
 - **[Foundational]** Herlihy, M., Wing, J. *Linearizability: A Correctness Condition for Concurrent Objects.* ACM TOPLAS, 1990. — [DOI](https://doi.org/10.1145/78969.78972)
 - **[Foundational]** Ongaro, D., Ousterhout, J. *In Search of an Understandable Consensus Algorithm (Raft).* USENIX ATC, 2014. — [USENIX](https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro)
-- **[SOTA]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Charapko, A., Ailijiang, A., Demirbas, M. *Linearizable Quorum Reads in Paxos (PQR).* HotStorage, 2019. — [USENIX](https://www.usenix.org/conference/hotstorage19/presentation/charapko)
 - **[Foundational]** Attiya, H., Bar-Noy, A., Dolev, D. *Sharing Memory Robustly in Message-Passing Systems (ABD).* JACM, 1995. — [DOI](https://doi.org/10.1145/200836.200869)
 

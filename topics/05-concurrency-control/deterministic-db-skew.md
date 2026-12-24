@@ -4,11 +4,11 @@ title: "Deterministic DB Throughput Under Skew"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Deterministic DB Throughput Under Skew
@@ -45,9 +45,11 @@ The hot-key critical path is a genuine lower bound: any execution equivalent to 
 
 **Empirically open.** We have systems (Aria, Bohm, QueCC) that dramatically improve skew throughput in practice, but no tight theory tying achievable deterministic throughput to the skew parameter $\theta$, batch size, and core count. The gap between the hot-key critical-path lower bound and what real schedulers attain (commutativity exploitation, version chains, sub-batching) is not characterized. Whether commutative/abstract-data-type writes can provably break the linear-in-skew barrier is unresolved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: exploiting **operation commutativity** (counters, sets) so hot-key updates need not be totally ordered, and **deterministic MVCC with version-chain pipelining** to overlap hot-key work *(frontier — verify)*. Groups: Abadi (UMD) and the Calvin/SLOG lineage, Sadoghi (UC Davis, QueCC/L-Store/ResilientDB), Madden/Lu (MIT, Aria). There is cross-pollination with smart-contract/blockchain deterministic execution where skew (hot accounts) is the dominant bottleneck.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Nguyen et al. (2025) on *Are Database System Researchers Making Correct Assumptions about Transaction Workloads?* ([DOI](https://doi.org/10.1145/3725268)); and Kniep et al. (2026) on *Pilotfish: Distributed Execution for Scalable Blockchains* ([DOI](https://doi.org/10.1007/978-3-032-07024-1_17)).
 
 ## 8. Future Work
 
@@ -64,6 +66,8 @@ Directions: exploiting **operation commutativity** (counters, sets) so hot-key u
 - **[SOTA]** Qadah, T.; Sadoghi, M. *QueCC: A Queue-Oriented, Control-Free Concurrency Architecture.* Middleware, 2018. — [DOI](https://doi.org/10.1145/3274808.3274810)
 - **[SOTA]** Ren, K.; Li, D.; Abadi, D. *SLOG: Serializable, Low-latency, Geo-replicated Transactions.* PVLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342647)
 - **[Survey]** Abadi, D.; Faleiro, J. *An Overview of Deterministic Database Systems.* Communications of the ACM, 2018. — [DOI](https://doi.org/10.1145/3181853)
+- **[SOTA]** Cuong D. T. Nguyen, Kevin Chen, et al.. *Are Database System Researchers Making Correct Assumptions about Transaction Workloads?.* 2025. — [DOI](https://doi.org/10.1145/3725268)
+- **[SOTA]** Quentin Kniep, Lefteris Kokoris-Kogias, et al.. *Pilotfish: Distributed Execution for Scalable Blockchains.* 2026. — [DOI](https://doi.org/10.1007/978-3-032-07024-1_17)
 
 ## 10. Worked Example
 

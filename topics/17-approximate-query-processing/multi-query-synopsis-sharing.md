@@ -4,11 +4,11 @@ title: "Multi-Query Synopsis Sharing"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Query Synopsis Sharing
@@ -38,8 +38,10 @@ Optimal multi-synopsis selection is **NP-hard**: it captures budgeted maximum co
 ## 6. The Gap
 The closed cases (single known group-by → Neyman; submodular selection → $(1-1/e)$) do not cover real workloads, which mix synopsis *types* with non-submodular cross-query coupling, uncertain/shifting query distributions, and join paths. The open gap: **no approximation algorithm with a workload-wide error guarantee for the full heterogeneous, coupled problem**, and no tight characterization of when sharing is provably beneficial vs. when per-query synopses are forced. Closing it needs either a structural condition restoring submodularity or a new approximation framework for the coupled, multi-type budget allocation.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: learned/data-driven models (`DeepDB`, sum-product networks) as *shared* synopses amortizing across a workload; workload-adaptive sample re-stratification under drift; coreset and sensitivity-sampling methods unifying multiple aggregate families; treating synopsis selection as online learning with regret bounds. *(frontier — verify)* Several 2025 systems claim joint optimization of mixed sketches+samples under one budget using learned cost models, but report empirical workload error rather than provable approximation ratios for the coupled objective.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jo et al. (2024) on *ThalamusDB: Approximate Query Processing on Multi-Modal Data* ([DOI](https://doi.org/10.1145/3654989)).
 
 ## 8. Future Work
 - Approximation algorithms with provable workload-error guarantees for heterogeneous, coupled synopsis sets.
@@ -52,6 +54,7 @@ Active directions: learned/data-driven models (`DeepDB`, sum-product networks) a
 - **[Foundational]** Nemhauser, G., Wolsey, L., Fisher, M. *An Analysis of Approximations for Maximizing Submodular Set Functions.* Mathematical Programming, 1978. — [DOI](https://doi.org/10.1007/BF01588971)
 - **[SOTA]** Hilprecht, B., Schmidt, A., Kulessa, M., Molina, A., Kersting, K., Binnig, C. *DeepDB: Learn from Data, Not from Queries!* VLDB, 2020. — [DOI](https://doi.org/10.14778/3384345.3384349) · [arXiv](https://arxiv.org/abs/1909.00607)
 - **[Survey]** Chaudhuri, S., Ding, B., Kandula, S. *Approximate Query Processing: No Silver Bullet.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056097)
+- **[SOTA]** Saehan Jo, Immanuel Trummer. *ThalamusDB: Approximate Query Processing on Multi-Modal Data.* 2024. — [DOI](https://doi.org/10.1145/3654989)
 
 ## 10. Worked Example
 

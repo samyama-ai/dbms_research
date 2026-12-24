@@ -4,11 +4,11 @@ title: "Buffer Pool Sizing Under Multi-Tenant Contention"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Buffer Pool Sizing Under Multi-Tenant Contention
@@ -58,11 +58,13 @@ MRCs are estimated cheaply via **reuse-distance histograms** (Mattson stack dist
 
 This is **partially solved**: the concave case is closed (exact, optimal, fast) and the cliffy case has a tight FPTAS. The remaining gaps are (i) **online sizing under drifting, non-concave MRCs with worst-case regret** — current results are empirical or assume concavity; (ii) **joint efficiency–fairness with SLA floors** lacks a clean optimal mechanism when utilities are non-concave; (iii) strategyproof sizing when tenants game MRC estimates. These are open but narrow — hence partially-solved rather than open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned/online MRC + reallocation** in serverless and disaggregated-memory settings (CXL pooled memory across tenants). *(frontier — verify)* on regret guarantees with cliffy MRCs.
 - **Auction/market-based memory sharing** with budgets and incentive compatibility (cloud-DB economics). *(frontier — verify)*
 - **RL controllers** for buffer sizing in autonomous DBs (CMU self-driving lineage, MSR). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sultan et al. (2024) on *TTLs Matter: Efficient Cache Sizing with TTL-Aware Miss Ratio Curves and Working Set Sizes* ([DOI](https://doi.org/10.1145/3627703.3650066)).
 
 ## 8. Future Work
 
@@ -74,11 +76,12 @@ This is **partially solved**: the concave case is closed (exact, optimal, fast) 
 ## 9. Key References
 
 - **[Foundational]** Mattson, Gecsei, Slutz, Traiger. *Evaluation Techniques for Storage Hierarchies (stack distance).* IBM Systems Journal, 1970. — [DOI](https://doi.org/10.1147/sj.92.0078)
-- **[SOTA]** Waldspurger, Park, Garthwaite, Ahmad. *Efficient MRC Construction with SHARDS.* FAST, 2015. — [USENIX](https://www.usenix.org/conference/fast15/technical-sessions/presentation/waldspurger)
+- **[SOTA]** Waldspurger, Park, Garthwaite, Ahmad. *Efficient MRC Construction with SHARDS.* FAST, 2015. — [USENIX](https://www.usenix.org/conference/fast15/technical-sessions/presentation/waldspurger) — [DOI](https://doi.org/10.5555/2750482.2750490)
 - **[SOTA]** Cidon, Eisenman, Alizadeh, Katti. *Cliffhanger: Scaling Performance Cliffs in Web Memory Caches.* NSDI, 2016. — [USENIX](https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/cidon)
 - **[Foundational]** Ghodsi, Zaharia, Hindman, Konwinski, Shenker, Stoica. *Dominant Resource Fairness.* NSDI, 2011. — [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
 - **[Foundational]** Fox. *Discrete Optimization via Marginal Analysis.* Management Science, 1966. — [DOI](https://doi.org/10.1287/mnsc.13.3.210)
-- **[SOTA]** Wires, Ingram, Drudi, Harvey, Warfield. *Characterizing Storage Workloads with Counter Stacks.* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/wires)
+- **[SOTA]** Wires, Ingram, Drudi, Harvey, Warfield. *Characterizing Storage Workloads with Counter Stacks.* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/wires) — [DOI](https://doi.org/10.5555/2685048.2685075)
+- **[SOTA]** Sari Sultan, Kia Shakiba, et al.. *TTLs Matter: Efficient Cache Sizing with TTL-Aware Miss Ratio Curves and Working Set Sizes.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650066)
 
 ## 10. Worked Example
 

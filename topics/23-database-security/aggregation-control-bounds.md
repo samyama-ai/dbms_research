@@ -4,11 +4,11 @@ title: "Aggregation Control Lower Bounds"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Aggregation Control Lower Bounds
@@ -62,12 +62,14 @@ Model the database as a secret vector $x \in \{0,1\}^n$. A query is a subset $q 
 
 The **noisy random-workload frontier is essentially closed** (Dinur–Nissim lower bound meets DP upper bounds; fingerprinting bounds are tight up to logs). The genuinely **open** parts: (1) *tight, per-workload* bounds for **structured** aggregate queries (range/marginal queries, OLAP cubes) where the worst-case bounds are loose — the exact query budget for a given workload geometry is unknown; (2) the **noiseless exact-reconstruction** combinatorial threshold for restricted query languages (with size/overlap controls) lacks matching upper and lower constructions; (3) bounds under **realistic adversary knowledge** (auxiliary data, partial schema) rather than worst-case. Closing these requires workload-aware lower bounds matching mechanism-specific upper bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Reconstruction attacks on real releases** (e.g., the US Census 2020 reconstruction debate) sharpening practical thresholds and per-workload bounds *(frontier — verify)*.
 - Tight error bounds for **marginal / range query workloads** via the matrix mechanism and discrete Gaussian, pushing toward instance-optimal budgets *(frontier — verify)*.
 - **Concentrated / zero-concentrated DP** accounting refining safe-budget constants for large adaptive workloads.
 - Lineage of Dwork, Nissim, Ullman, Steinke, Miklau remains central; Census/OpenDP engineering community active.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gadotti et al. (2024) on *Anonymization: The imperfect science of using data while preserving privacy* ([DOI](https://doi.org/10.1126/sciadv.adn7053)).
 
 ## 8. Future Work
 
@@ -84,6 +86,7 @@ The **noisy random-workload frontier is essentially closed** (Dinur–Nissim low
 - **[SOTA]** Chao Li, Gerome Miklau, Michael Hay, Andrew McGregor, Vibhor Rastogi. *The Matrix Mechanism: Optimizing Linear Counting Queries Under Differential Privacy.* VLDB Journal, 2015. — [DOI](https://doi.org/10.1007/s00778-015-0398-x)
 - **[Foundational]** Dorothy E. Denning, Peter J. Denning, Mayer D. Schwartz. *The Tracker: A Threat to Statistical Database Security.* ACM TODS, 1979. — [DOI](https://doi.org/10.1145/320064.320069)
 - **[Survey]** Cynthia Dwork, Aaron Roth. *The Algorithmic Foundations of Differential Privacy.* Foundations and Trends in Theoretical Computer Science, 2014. — [DOI](https://doi.org/10.1561/0400000042)
+- **[SOTA]** Andrea Gadotti, Luc Rocher, et al.. *Anonymization: The imperfect science of using data while preserving privacy.* 2024. — [DOI](https://doi.org/10.1126/sciadv.adn7053)
 
 ## 10. Worked Example
 

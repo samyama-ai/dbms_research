@@ -4,11 +4,11 @@ title: "Heterogeneous CPU-GPU query plan optimization"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Heterogeneous CPU-GPU query plan optimization
@@ -35,8 +35,10 @@ The placement problem is **strongly NP-hard** (reduction from scheduling unrelat
 ## 6. The Gap
 The decision/optimization problem is provably NP-hard, so the "gap" is not closed vs. open in the math sense — it is **empirically open**: we lack (i) cost models whose error is bounded enough that an approximation guarantee would be meaningful, and (ii) practical algorithms with *any* worst-case placement guarantee. Real systems win or lose by cardinality estimation and transfer modeling, not by combinatorial optimality. Closing it requires robust cost models + approximation algorithms that respect them.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **learned/adaptive placement** (RL and cost-model learning à la Bao/Neo carried to heterogeneous targets) *(frontier — verify)*; Grace-Hopper / unified-memory machines that shrink transfer edges and shift the optimal toward more GPU offload *(frontier — verify)*; CXL memory pooling changing the $M$ constraint from hard to soft. Groups: EPFL DIAS (Ailamaki), TUM (Neumann/Leis), MIT DSAIL, Microsoft GSL (TQP), and the Heidelberg/TU Berlin GPU-DB communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yogatama et al. (2024) on *Scaling your Hybrid CPU-GPU DBMS to Multiple GPUs* ([DOI](https://doi.org/10.14778/3704965.3704977)).
 
 ## 8. Future Work
 Approximation algorithms for placement under realistic communication models; integrating robust (worst-case/bounded-error) cardinality estimates with device costing; multi-GPU and disaggregated-memory placement; adaptive re-optimization that migrates pipelines mid-flight as observed cardinalities deviate.
@@ -47,6 +49,7 @@ Approximation algorithms for placement under realistic communication models; int
 - **[SOTA]** P. Chrysogelos, M. Karpathiotakis, R. Appuswamy, A. Ailamaki. *HetExchange: Encapsulating Heterogeneous CPU-GPU Parallelism in JIT Compiled Engines.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3303753.3303760)
 - **[SOTA]** D. He, S. Nakandala, M. Interlandi et al. *Query Processing on Tensor Computation Runtimes (TQP).* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2203.01877) · [DOI](https://doi.org/10.14778/3551793.3551833)
 - **[Survey]** S. Breß, H. Funke, J. Teubner. *Robust Query Processing in Co-Processor-accelerated Databases.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882936)
+- **[SOTA]** Bobbi W. Yogatama, Weiwei Gong, Xiangyao Yu. *Scaling your Hybrid CPU-GPU DBMS to Multiple GPUs.* 2024. — [DOI](https://doi.org/10.14778/3704965.3704977)
 
 ## 10. Worked Example
 

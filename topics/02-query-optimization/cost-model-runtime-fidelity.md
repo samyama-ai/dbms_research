@@ -4,11 +4,11 @@ title: "Cost models that predict real runtime"
 topic: 02-query-optimization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost models that predict real runtime
@@ -82,13 +82,15 @@ retraining, and (c) any theoretical handle on when a surrogate provably preserve
 the obstacle is observability rather than computational hardness, the problem stays "empirically-open"
 — progress is measured on real systems, not closed by a proof.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Hybrid analytic+learned cost models with uncertainty and transfer learning across hardware (TUM,
   MIT, CMU). *(frontier — verify)*
 - Zero-shot / pre-trained cost models that generalize to unseen databases (e.g. the "zero-shot cost
   estimation" line). *(frontier — verify)*
 - Hardware-aware costing for GPUs, NVMe, and disaggregated cloud storage; costing under concurrency.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)); and Weng et al. (2024) on *Eraser: Eliminating Performance Regression on Learned Query Optimizer* ([DOI](https://doi.org/10.14778/3641204.3641205)).
 
 ## 8. Future Work
 
@@ -104,6 +106,8 @@ the obstacle is observability rather than computational hardness, the problem st
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** Marcus, Negi, Mao, et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342644)
 - **[Survey]** Lan, Bao, Peng. *A Survey on Advancing the DBMS Query Optimizer: Cardinality Estimation, Cost Model, and Plan Enumeration.* Data Science and Engineering, 2021. — [DOI](https://doi.org/10.1007/s41019-020-00149-7)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
+- **[SOTA]** Lianggui Weng, Rong Zhu, et al.. *Eraser: Eliminating Performance Regression on Learned Query Optimizer.* 2024. — [DOI](https://doi.org/10.14778/3641204.3641205)
 
 ## 10. Worked Example
 

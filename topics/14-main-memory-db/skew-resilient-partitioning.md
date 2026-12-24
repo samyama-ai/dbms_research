@@ -4,11 +4,11 @@ title: "Skew-Resilient Partitioned IMDB"
 topic: 14-main-memory-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Skew-Resilient Partitioned IMDB
@@ -43,8 +43,10 @@ Balanced graph/hypergraph partitioning is **NP-hard** (Min-Bisection is NP-hard;
 ## 6. The Gap
 Static partitioning is "solved" up to NP-hardness (good heuristics, hardness floor). The real gap is **online**: practical systems (Clay) work well on realistic, slowly-shifting skew, but the $\Omega(k)$ adversarial competitive lower bound means there is *no algorithm that is provably good under arbitrary dynamic skew*. The open question is whether *learning-augmented* or *beyond-worst-case* (smoothed / stochastically-shifting) models admit policies with provable bounded migration and bounded distributed-transaction rate — closing the gap between strong empirical behavior and bleak worst-case theory.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: learned cost models predicting hot-key drift; reinforcement-learning repartitioning; beyond-worst-case competitive analysis for online balanced partitioning with predictions; and hardware-assisted approaches that tolerate skew without repartitioning (lock-free hot-key handling, delegation). Groups: MIT (Madden), CMU (Pavlo — self-driving DB lineage), EPFL/TU Munich (Leis, Neumann morsel-driven analytics), and the online-algorithms community on dynamic balanced partitioning. Learning-augmented partitioning with provable robustness/consistency tradeoffs is an active 2025-2026 frontier *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Enhancing Storage Efficiency and Performance: A Survey of Data Partitioning Techniques* ([DOI](https://doi.org/10.1007/s11390-024-3538-1)).
 
 ## 8. Future Work
 - Competitive online repartitioning under stochastic skew models with bounded migration.
@@ -59,6 +61,7 @@ Directions: learned cost models predicting hot-key drift; reinforcement-learning
 - **[SOTA]** Leis, Boncz, Kemper, Neumann. *Morsel-Driven Parallelism: A NUMA-Aware Query Evaluation Framework for the Many-Core Age.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610507)
 - **[Foundational]** Krauthgamer, Naor, Schwartz. *Partitioning Graphs into Balanced Components.* SODA, 2009. — [DOI](https://doi.org/10.1137/1.9781611973068.102)
 - **[Foundational]** Kallman et al., Stonebraker. *H-Store: A High-Performance, Distributed Main Memory Transaction Processing System.* VLDB, 2008. — [DOI](https://doi.org/10.14778/1454159.1454211)
+- **[SOTA]** Pengju Liu, Cuiping Li, Hong Chen. *Enhancing Storage Efficiency and Performance: A Survey of Data Partitioning Techniques.* 2024. — [DOI](https://doi.org/10.1007/s11390-024-3538-1)
 
 ## 10. Worked Example
 

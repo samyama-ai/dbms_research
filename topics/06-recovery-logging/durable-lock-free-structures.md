@@ -4,11 +4,11 @@ title: "Durable lock-free data structures"
 topic: 06-recovery-logging
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Durable lock-free data structures
@@ -56,9 +56,11 @@ Persistence cost lower bounds are per-model and partial:
 
 Partially solved: we have working low-cost structures and general transforms, but the transforms are not flush-optimal and the optimal hand-tuned bounds are not matched by any automatic method. The gap is between $O(1)$-per-*access* (transforms) and $O(1)$-per-*operation* (best manual). Closing it needs a flush-minimizing compiler/transform with a matching lower bound parameterized by the object's dependency structure, under a realistic persistency model rather than idealized stable stores.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: detectable recoverable objects and their inherent cost (Attiya, Ben-Baruch, Hendler); flush-minimizing transforms and verified persistency (the Scott/Rochester group, Technion); formal persistency semantics (Px86, ARMv8) feeding mechanized proofs of crash consistency *(frontier — verify)*. There is growing interest in CXL-attached memory shifting the persistency model and reviving these questions for disaggregated PM *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Assa et al. (2026) on *A Programming Model for Disaggregated Memory over CXL* ([DOI](https://doi.org/10.1145/3779212.3790121)).
 
 ## 8. Future Work
 
@@ -71,9 +73,10 @@ Active directions: detectable recoverable objects and their inherent cost (Attiy
 
 - **[Foundational]** Maurice Herlihy, Jeannette Wing. *Linearizability: A Correctness Condition for Concurrent Objects.* ACM TOPLAS, 1990. — [DOI](https://doi.org/10.1145/78969.78972)
 - **[Foundational]** Joseph Izraelevitz, Hammurabi Mendes, Michael L. Scott. *Linearizability of Persistent Memory Objects under a Full-System-Crash Failure Model.* DISC, 2016. — [DOI](https://doi.org/10.1007/978-3-662-53426-7_23)
-- **[SOTA]** Michal Friedman, Naama Ben-David, Yuanhao Wei, Guy Blelloch, Erez Petrank. *NVTraverse: In NVRAM Data Structures, the Destination Is More Important than the Journey.* PLDI, 2020. — [arXiv](https://arxiv.org/abs/2004.02841)
-- **[SOTA]** Se Kwon Lee, Jayashree Mohan, Sanidhya Kashyap, Taesoo Kim, Vijay Chidambaram. *RECIPE: Converting Concurrent DRAM Indexes to Persistent-Memory Indexes.* SOSP, 2019. — [arXiv](https://arxiv.org/abs/1909.13670)
+- **[SOTA]** Michal Friedman, Naama Ben-David, Yuanhao Wei, Guy Blelloch, Erez Petrank. *NVTraverse: In NVRAM Data Structures, the Destination Is More Important than the Journey.* PLDI, 2020. — [arXiv](https://arxiv.org/abs/2004.02841) — [DOI](https://doi.org/10.1145/3385412.3386031)
+- **[SOTA]** Se Kwon Lee, Jayashree Mohan, Sanidhya Kashyap, Taesoo Kim, Vijay Chidambaram. *RECIPE: Converting Concurrent DRAM Indexes to Persistent-Memory Indexes.* SOSP, 2019. — [arXiv](https://arxiv.org/abs/1909.13670) — [DOI](https://doi.org/10.1145/3341301.3359635)
 - **[SOTA]** Joy Arulraj, Justin Levandoski, Umar Farooq Minhas, Per-Åke Larson. *BzTree: A High-Performance Latch-free Range Index for Non-Volatile Memory.* VLDB, 2018. — [DOI](https://doi.org/10.1145/3187009.3164147)
+- **[SOTA]** Gal Assa, Moritz Lumme, et al.. *A Programming Model for Disaggregated Memory over CXL.* 2026. — [DOI](https://doi.org/10.1145/3779212.3790121)
 
 ## 10. Worked Example
 

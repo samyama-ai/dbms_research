@@ -4,11 +4,11 @@ title: "Robust Optimization Under Estimation Uncertainty"
 topic: 26-cardinality-estimation
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Robust Optimization Under Estimation Uncertainty
@@ -60,12 +60,14 @@ The plan search space itself is the System R / dynamic-programming lattice (Seli
 
 **Partially solved.** Practically effective heuristics exist (plan reduction, adaptive joins, pessimistic bounds) and ship in real systems. What's missing: (1) a *principled* uncertainty set $U$ derived from calibrated CIs (links to the CI problem in this topic) rather than ad-hoc; (2) tractable regret-optimal join ordering with guarantees; (3) a unified theory connecting estimation-error magnitude to plan-cost robustness. The gap between "works empirically" and "provably robust within a stated uncertainty model" is the open core.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Uncertainty-aware optimizers consuming intervals/distributions from conformal or pessimistic CE and optimizing CVaR/worst-case cost *(frontier — verify)*.
 - Learned-yet-safe optimizers (Bao, Balsa, Lero) that hedge model risk with bandit/RL exploration and guardrails; groups at MIT (Kraska, Marcus), TUM (Neumann, Kemper), IISc (Haritsa).
 - Robust operator design (adaptive hash/merge selection, smooth scan) and re-optimization triggers driven by runtime cardinality feedback (DB2 LEO-style learning optimizers).
 - Theory of plan-diagram complexity and provable anorexic-reduction bounds.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 
@@ -83,6 +85,7 @@ The plan search space itself is the System R / dynamic-programming lattice (Seli
 - **[Foundational]** Kabra, DeWitt. *Efficient Mid-Query Re-Optimization of Sub-Optimal Query Execution Plans.* SIGMOD, 1998. — [DOI](https://doi.org/10.1145/276304.276315)
 - **[SOTA]** Marcus et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838) — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html)
 - **[Survey]** Kouvelis, Yu. *Robust Discrete Optimization and Its Applications.* Springer, 1997. — [DOI](https://doi.org/10.1007/978-1-4757-2620-6)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

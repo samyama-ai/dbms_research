@@ -4,11 +4,11 @@ title: "Datalog Optimization and Compilation at Scale"
 topic: 25-query-languages-expressiveness
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Datalog Optimization and Compilation at Scale
@@ -57,12 +57,14 @@ Each rule body is a **conjunctive query** (a multiway join). The modern join-cos
 
 There is **no asymptotic gap to close** for a single rule body (WCOJ is AGM-optimal). The genuinely open, *empirical* gap is at the **program/system level**: choosing join orders, indices, materialization, magic-set vs. eager evaluation, and parallel/distributed partitioning so a compiled Datalog program matches a hand-written engine across diverse workloads. No optimizer reliably does this; the search space is NP-hard and the cost models are imperfect for recursion (delta-size estimation under fixpoints is hard). Closing it means better *recursive cardinality estimation*, learned or adaptive plan selection, and integrating WCOJ + semi-naive + demand transformations coherently — an engineering-and-modeling frontier rather than a theorem.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **WCOJ-in-recursion** and **Free Join** generalizations integrated with semi-naive evaluation (Suciu, Willsey; UW). *(frontier — verify)* adaptive mixing of binary and worst-case-optimal joins per iteration.
 - **Compilation & specialization:** Soufflé's continued index/auto-scheduling work; GPU and SIMD Datalog (**GPUDatalog/cuDF-based** engines). *(frontier — verify)*
 - **Incremental & streaming Datalog** via Differential Dataflow / DBSP (Budiu, McSherry) and **provenance-aware** demand evaluation.
 - **Learned cardinality estimation for recursion** and cost-based magic-set decisions. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abeysinghe et al. (2024) on *Flan: An Expressive and Efficient Datalog Compiler for Program Analysis* ([DOI](https://doi.org/10.1145/3632928)); and Birler et al. (2024) on *Robust Join Processing with Diamond Hardened Joins* ([DOI](https://doi.org/10.14778/3681954.3681995)).
 
 ## 8. Future Work
 
@@ -74,11 +76,13 @@ There is **no asymptotic gap to close** for a single rule body (WCOJ is AGM-opti
 
 - **[Foundational]** Bancilhon, Maier, Sagiv, Ullman. *Magic Sets and Other Strange Ways to Implement Logic Programs.* PODS, 1986. — [DOI](https://doi.org/10.1145/6012.15399)
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* SIAM J. Computing / FOCS, 2008/2013 (AGM bound). — [DOI](https://doi.org/10.1109/FOCS.2008.43)
-- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** Scholz, Jordan, Subotić, Westmann. *On Fast Large-Scale Program Analysis in Datalog (Soufflé).* CC, 2016. — [DOI](https://doi.org/10.1145/2892208.2892226)
 - **[SOTA]** Wang, Willsey, Suciu. *Free Join: Unifying Worst-Case-Optimal and Traditional Joins.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589295)
 - **[SOTA]** McSherry, Murray, Isaacs, Isard. *Differential Dataflow.* CIDR, 2013. — [DBLP](https://dblp.org/rec/conf/cidr/McSherryMII13.html)
 - **[Foundational]** Abiteboul, Hull, Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (semi-naive, Datalog complexity). — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
+- **[SOTA]** Supun Abeysinghe, Anxhelo Xhebraj, Tiark Rompf. *Flan: An Expressive and Efficient Datalog Compiler for Program Analysis.* 2024. — [DOI](https://doi.org/10.1145/3632928)
+- **[SOTA]** Altan Birler, Alfons Kemper, Thomas Neumann. *Robust Join Processing with Diamond Hardened Joins.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681995)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Verifiable Private Outsourced Queries"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifiable Private Outsourced Queries
@@ -45,12 +45,14 @@ Privacy side: hiding access patterns inherits the **$\Omega(\log n)$ ORAM bandwi
 
 **Partially solved.** Verifiability alone (ADS) and privacy alone (ORAM/SE) are each mature; general-purpose ZK verifiable computation (SNARKs) covers both *in principle* but is **impractically expensive** for large databases and rich queries, and ADS-completeness leaks boundaries unless ORAM-wrapped. The open gap: **practical** protocols giving correctness + completeness + access-pattern privacy for **joins and aggregates** (not just point/range) at sub-SNARK cost with bounded (ideally DP) leakage. Closing it needs either cheaper specialized proofs for SQL operators or ADS variants whose completeness witnesses are themselves access-pattern-private.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - zk-SNARK / **zk-rollup-style verifiable databases** with incremental/updatable commitments for SQL workloads, lowering prover cost via lookup arguments and folding schemes (Nova-style) *(frontier — verify)*.
 - Combining **structured encryption** completeness proofs with DP-bounded boundary leakage rather than full ORAM *(frontier — verify)*.
 - Verifiable + private **outsourced joins/aggregates** via authenticated set operations and polynomial commitments.
 - Groups: Papamanthou/Katz/Zhang (authenticated structures, vSQL, IntegriDB), the SNARK-systems community (Setty/Walfish — Spartan/lasso), and structured-encryption researchers (Kamara–Moataz).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kothapalli et al. (2024) on *HyperNova: Recursive Arguments for Customizable Constraint Systems* ([DOI](https://doi.org/10.1007/978-3-031-68403-6_11)).
 
 ## 8. Future Work
 
@@ -65,8 +67,9 @@ Privacy side: hiding access patterns inherits the **$\Omega(\log n)$ ORAM bandwi
 - **[Foundational]** Parno, Howell, Gentry, Raykova. *Pinocchio: Nearly Practical Verifiable Computation.* IEEE S&P, 2013. — [DOI](https://doi.org/10.1109/SP.2013.47) · [ePrint](https://eprint.iacr.org/2013/279)
 - **[Foundational]** Larsen, Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18) · [DBLP](https://dblp.org/rec/conf/crypto/LarsenN18.html)
 - **[SOTA]** Zhang, Katz, Papamanthou. *IntegriDB: Verifiable SQL for Outsourced Databases.* CCS, 2015. — [DOI](https://doi.org/10.1145/2810103.2813711) · [DBLP](https://dblp.org/rec/conf/ccs/ZhangKP15.html)
-- **[SOTA]** Zhang, Genkin, Katz, Papadopoulos, Papamanthou. *vSQL: Verifying Arbitrary SQL Queries over Dynamic Outsourced Databases.* IEEE S&P, 2017. — [DBLP](https://dblp.org/rec/conf/sp/ZhangGKPP17.html) · [ePrint](https://eprint.iacr.org/2017/1145)
+- **[SOTA]** Zhang, Genkin, Katz, Papadopoulos, Papamanthou. *vSQL: Verifying Arbitrary SQL Queries over Dynamic Outsourced Databases.* IEEE S&P, 2017. — [DBLP](https://dblp.org/rec/conf/sp/ZhangGKPP17.html) · [ePrint](https://eprint.iacr.org/2017/1145) — [DOI](https://doi.org/10.1109/sp.2017.43)
 - **[Foundational]** Gentry, Wichs. *Separating Succinct Non-Interactive Arguments from All Falsifiable Assumptions.* STOC, 2011. — [DOI](https://doi.org/10.1145/1993636.1993651) · [DBLP](https://dblp.org/rec/conf/stoc/GentryW11.html)
+- **[SOTA]** Abhiram Kothapalli, Srinath Setty. *HyperNova: Recursive Arguments for Customizable Constraint Systems.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-68403-6_11)
 
 ## 10. Worked Example
 

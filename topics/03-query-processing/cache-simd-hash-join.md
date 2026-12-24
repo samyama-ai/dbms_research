@@ -4,11 +4,11 @@ title: "Cache- and SIMD-optimal hash joins"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cache- and SIMD-optimal hash joins
@@ -95,7 +95,7 @@ prefetch distance, and partition/no-partition choice. Closing it means either an
 auto-tuning/learned selector with guarantees, or a single layout that is robust across all
 these axes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Architecture-portable auto-tuning** of radix fan-out, prefetch distance, and the
   partition/no-partition decision via lightweight micro-benchmarks or learned cost models.
@@ -104,6 +104,8 @@ these axes.
   of hashing. *(frontier — verify)*
 - **NUMA-coupled join layouts** that co-optimize partitioning with socket-local placement
   (see numa-aware-execution). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Maltenberger et al. (2025) on *Efficiently Joining Large Relations on Multi-GPU Systems* ([DOI](https://doi.org/10.14778/3749646.3749720)); and Lutsch et al. (2024) on *Benchmarking Analytical Query Processing in Intel SGXv2* ([DOI](https://doi.org/10.48786/edbt.2025.41)).
 
 ## 8. Future Work
 
@@ -119,6 +121,8 @@ these axes.
 - **[SOTA]** Polychroniou, Raghavan, Ross. *Rethinking SIMD Vectorization for In-Memory Databases.* SIGMOD 2015. — [DOI](https://doi.org/10.1145/2723372.2747645)
 - **[Survey]** Schuh, Chen, Dittrich. *An Experimental Comparison of Thirteen Relational Equi-Joins in Main Memory.* SIGMOD 2016. — [DOI](https://doi.org/10.1145/2882903.2882917)
 - **[SOTA]** Blanas, Li, Patel. *Design and Evaluation of Main Memory Hash Join Algorithms for Multi-core CPUs.* SIGMOD 2011. — [DOI](https://doi.org/10.1145/1989323.1989328)
+- **[SOTA]** Tobias Maltenberger, Ilin Tolovski, Tilmann Rabl. *Efficiently Joining Large Relations on Multi-GPU Systems.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749720)
+- **[SOTA]** Adrian Lutsch, Muhammad El-Hindi, et al.. *Benchmarking Analytical Query Processing in Intel SGXv2.* 2024. — [DOI](https://doi.org/10.48786/edbt.2025.41)
 
 ## 10. Worked Example
 

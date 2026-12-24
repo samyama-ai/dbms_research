@@ -4,11 +4,11 @@ title: "Optimal Stratified Sample Design"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Stratified Sample Design
@@ -46,7 +46,7 @@ Provable regret bounds for online stratum redesign; minimax-optimal multi-column
 - **[Foundational]** Neyman. *On the Two Different Aspects of the Representative Method.* J. Royal Statistical Society, 1934. — [DOI](https://doi.org/10.2307/2342192)
 - **[Foundational]** Acharya, Gibbons, Poosala. *Congressional Samples for Approximate Answering of Group-By Queries.* SIGMOD 2000. — [DOI](https://doi.org/10.1145/342009.335450)
 - **[SOTA]** Agarwal, Mozafari, Panda, Milner, Madden, Stoica. *BlinkDB.* EuroSys 2013. — [DOI](https://doi.org/10.1145/2465351.2465355)
-- **[SOTA]** Ding, Huang, Chaudhuri, Chakrabarti, Wang. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD 2016. — [DBLP](https://dblp.org/rec/conf/sigmod/DingHCC016.html)
+- **[SOTA]** Ding, Huang, Chaudhuri, Chakrabarti, Wang. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD 2016. — [DBLP](https://dblp.org/rec/conf/sigmod/DingHCC016.html) — [DOI](https://doi.org/10.1145/2882903.2915249)
 - **[Foundational]** Feige. *A Threshold of ln n for Approximating Set Cover.* J. ACM, 1998. — [DOI](https://doi.org/10.1145/285055.285059)
 
 ## 10. Worked Example

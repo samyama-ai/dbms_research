@@ -4,11 +4,11 @@ title: "Optimal hybrid binary/WCOJ plans"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal hybrid binary/WCOJ plans
@@ -60,7 +60,7 @@ Directions: (1) **continuous-relaxation optimizers** built on Free Join trie sch
 - **[Foundational]** Abo Khamis, Ngo, Rudra. *FAQ: Questions Asked Frequently.* PODS 2016 (InsideOut, decomposition-driven evaluation). — [arXiv](https://arxiv.org/abs/1504.04044)
 - **[Foundational]** Marx. *Tractable Hypergraph Properties for CSP and Conjunctive Queries.* JACM, 2013 (submodular width). — [DOI](https://doi.org/10.1145/2535926)
 - **[SOTA]** Aberger, Tu, Olukotun, Ré. *EmptyHeaded: A Relational Engine for Graph Processing.* ACM TODS, 2017 (GHD optimizer + WCOJ). — [DOI](https://doi.org/10.1145/3129246)
-- **[SOTA]** Wang, Willsey, Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD 2023. — [arXiv](https://arxiv.org/abs/2301.10841)
+- **[SOTA]** Wang, Willsey, Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD 2023. — [arXiv](https://arxiv.org/abs/2301.10841) — [DOI](https://doi.org/10.1145/3589295)
 - **[Foundational]** Fischl, Gottlob, Pichler. *General and Fractional Hypertree Decompositions: Hard and Easy Cases.* PODS 2018 / JACM 2021. — [arXiv](https://arxiv.org/abs/1611.01090)
 - **[Survey]** Gottlob, Greco, Leone, Scarcello. *Hypertree Decompositions: Questions and Answers.* PODS 2016. — [DOI](https://doi.org/10.1145/2902251.2902309)
 

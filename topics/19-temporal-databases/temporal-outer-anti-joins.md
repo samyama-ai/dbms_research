@@ -4,11 +4,11 @@ title: "Temporal Outer & Anti Joins"
 topic: 19-temporal-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Outer & Anti Joins
@@ -109,7 +109,7 @@ unify inner and outer cases.
 - **[SOTA]** A. Dignös, M. Böhlen, J. Gamper, C. Jensen. *Extending the Kernel of a Relational
   DBMS with Comprehensive Support for Sequenced Temporal Queries.* ACM TODS, 2016. — [ACM](https://dl.acm.org/doi/10.1145/2967608)
 - **[Foundational]** H. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory
-  of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+  of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 
 ## 10. Worked Example
 

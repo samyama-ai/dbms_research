@@ -4,11 +4,11 @@ title: "Elastic index build and maintenance"
 topic: 30-cloud-serverless-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Elastic index build and maintenance
@@ -65,7 +65,7 @@ Directions: serverless index/compaction offload (RocksDB-Cloud, Iceberg auto-com
 
 - **[Foundational]** R. P. Brent. *The Parallel Evaluation of General Arithmetic Expressions.* JACM, 1974. — [DOI](https://doi.org/10.1145/321812.321815)
 - **[Foundational]** A. Aggarwal, J. S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[SOTA]** M. Athanassoulis et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
+- **[SOTA]** M. Athanassoulis et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[SOTA]** S. J. Subramanya, R. Krishnaswamy, et al. *DiskANN: Fast Accurate Billion-point ANN Search on a Single Node.* NeurIPS, 2019. — [NeurIPS](https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)
 - **[Survey]** C. Luo, M. J. Carey. *LSM-based storage techniques: a survey.* The VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00555-y)
 

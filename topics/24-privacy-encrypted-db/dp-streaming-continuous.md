@@ -4,11 +4,11 @@ title: "DP for Streaming and Continuous Queries"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # DP for Streaming and Continuous Queries
@@ -36,8 +36,10 @@ Continual counting (event-level, central, $(\varepsilon,\delta)$ or pure-$\varep
 ## 6. The Gap
 For **continual counting / prefix sums** the gap is essentially **closed**: matching $\Theta(\varepsilon^{-1}\log T)$ upper and lower bounds, even to leading constants. This is why the problem is "partially solved." The **open** part: (i) **turnstile** aggregates with deletions, where distinct-count and quantiles have polynomial gaps; (ii) **rich relational workloads** (joins, group-bys over streams) lacking tight factorization analyses; (iii) **unbounded $T$** without knowing the horizon (online/doubling tricks lose constants); (iv) tight **user-level** continual bounds for general aggregates.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Hot directions: optimal/near-optimal **banded and Toeplitz factorizations** for streaming ML and analytics, including continual release with **amplification by sampling/shuffling** *(frontier — verify)*; private **continual histograms and quantiles** with poly-log error (Cohen, Lyu, Nelson, Steinke, Stemmer line); **continual release lower bounds for dynamic graph problems** (edge/triangle counting) extending Jain et al.; and **sketch + MF hybrids** for frequency moments. Groups: Henzinger & Upadhyay (ISTA/Vienna, Apple), McMahan/Choquette-Choo/Kairouz (Google), Smith/Raskhodnikova (BU), Stemmer (Tel Aviv/Google). A 2025–2026 frontier item: near-tight continual release for sliding-window and time-decayed aggregates *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dvijotham et al. (2024) on *Efficient and Near-Optimal Noise Generation for Streaming Differential Privacy* ([DOI](https://doi.org/10.1109/focs61266.2024.00135)); and Henzinger et al. (2024) on *A Unifying Framework for Differentially Private Sums under Continual Observation* ([DOI](https://doi.org/10.1137/1.9781611977912.38)).
 
 ## 8. Future Work
 - Tight bounds for turnstile $F_0$/distinct elements and quantiles under continual release.
@@ -52,7 +54,9 @@ Hot directions: optimal/near-optimal **banded and Toeplitz factorizations** for 
 - **[SOTA]** Henzinger, Upadhyay, Upadhyay. *Almost Tight Error Bounds on Differentially Private Continual Counting.* SODA, 2023. — [DOI](https://doi.org/10.1137/1.9781611977554.ch183) · [arXiv](https://arxiv.org/abs/2211.05006)
 - **[SOTA]** Fichtenberger, Henzinger, Upadhyay. *Constant Matters: Fine-Grained Error Bound on Differentially Private Continual Observation.* ICML, 2023. — [PMLR](https://proceedings.mlr.press/v202/fichtenberger23a.html) · [arXiv](https://arxiv.org/abs/2202.11205)
 - **[SOTA]** Kairouz, McMahan, Song, Thakkar, Thakurta, Xu. *Practical and Private (Deep) Learning without Sampling or Shuffling (DP-FTRL).* ICML, 2021. — [PMLR](https://proceedings.mlr.press/v139/kairouz21b.html) · [arXiv](https://arxiv.org/abs/2103.00039)
-- **[SOTA]** Jain, Kalemaj, Raskhodnikova, Sivakumar, Smith. *Counting Distinct Elements in the Turnstile Model with Differential Privacy under Continual Observation.* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2306.06723) · [NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2023/hash/0ef1afa0daa888d695dcd5e9513bafa3-Abstract-Conference.html)
+- **[SOTA]** Jain, Kalemaj, Raskhodnikova, Sivakumar, Smith. *Counting Distinct Elements in the Turnstile Model with Differential Privacy under Continual Observation.* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2306.06723) · [NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2023/hash/0ef1afa0daa888d695dcd5e9513bafa3-Abstract-Conference.html) — [DOI](https://doi.org/10.52202/075280-0205)
+- **[SOTA]** Krishnamurthy Dj Dvijotham, H. Brendan McMahan, et al.. *Efficient and Near-Optimal Noise Generation for Streaming Differential Privacy.* 2024. — [DOI](https://doi.org/10.1109/focs61266.2024.00135)
+- **[SOTA]** Monika Rauch Henzinger, Jalaj Upadhyay, Sarvagya Upadhyay. *A Unifying Framework for Differentially Private Sums under Continual Observation.* 2024. — [DOI](https://doi.org/10.1137/1.9781611977912.38)
 
 ## 10. Worked Example
 

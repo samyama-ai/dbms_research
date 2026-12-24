@@ -4,11 +4,11 @@ title: "DP-Encrypted Co-Design Against Leakage"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # DP-Encrypted Co-Design Against Leakage
@@ -47,11 +47,13 @@ Strict (zero-leakage) ORAM has a **$\Omega(\log n)$ per-access bandwidth lower b
 
 The gap is **genuinely open** and multi-dimensional. (1) The $\Omega(\log n)$ ORAM bound is for $\varepsilon=0$; the exact Pareto frontier of *bandwidth vs. $(\varepsilon,\delta)$* across the full leakage range is not tight. (2) Composition over long query streams blows the budget up by $\sqrt t$, but no scheme matches a proven optimal per-query/total trade-off under continual observation. (3) Correlated leakage (volume × access × search pattern *jointly*) lacks a unified sensitivity/DP analysis — most results treat one channel. Closing it needs a model that simultaneously bounds all channels under adaptive, long-horizon queries with a matching lower bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Unifying volume-, access-, and search-pattern leakage under a single DP accountant with a numerical PLD-style composition for encrypted streams *(frontier — verify)*.
 - DP-relaxed Oblivious RAM / oblivious data structures proving $o(\log n)$ amortized cost at fixed $\varepsilon$ *(frontier — verify)*.
 - Groups: Paterson/Minaud/Lacharité (leakage cryptanalysis & defenses), Kamara–Moataz (structured encryption), the EPFL/Demertzis line (SEAL/locality), and the oblivious-query-processing group around Rogers/Bater/Kantarcioglu (Shrinkwrap lineage).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zheng et al. (2024) on *SWAT: A System-Wide Approach to Tunable Leakage Mitigation in Encrypted Data Stores* ([DOI](https://doi.org/10.14778/3675034.3675038)); and Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)).
 
 ## 8. Future Work
 
@@ -68,6 +70,8 @@ The gap is **genuinely open** and multi-dimensional. (1) The $\Omega(\log n)$ OR
 - **[SOTA]** Bater, He, Ehrich, Machanavajjhala, Rogers. *Shrinkwrap: Efficient SQL Query Processing in Differentially Private Data Federations.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3291264.3291274) · [PDF](http://www.vldb.org/pvldb/vol12/p307-bater.pdf) · [arXiv](https://arxiv.org/abs/1810.01816)
 - **[SOTA]** Patel, Persiano, Yeo, Yung. *Mitigating Leakage in Secure Cloud-Hosted Data Structures: Volume-Hiding for Multi-Maps via Hashing.* CCS, 2019. — [DOI](https://doi.org/10.1145/3319535.3354213) · [DBLP](https://dblp.org/rec/conf/ccs/PatelPYY19.html) · [ePrint](https://eprint.iacr.org/2019/1292)
 - **[SOTA]** Demertzis, Papadopoulos, Papamanthou, Shintre. *SEAL: Attack Mitigation for Encrypted Databases via Adjustable Leakage.* USENIX Security, 2020. — [USENIX](https://www.usenix.org/conference/usenixsecurity20/presentation/demertzis) · [ePrint](https://eprint.iacr.org/2019/811)
+- **[SOTA]** Leqian Zheng, Lei Xu, et al.. *SWAT: A System-Wide Approach to Tunable Leakage Mitigation in Encrypted Data Stores.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675038)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
 
 ## 10. Worked Example
 

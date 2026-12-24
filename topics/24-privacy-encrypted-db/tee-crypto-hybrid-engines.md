@@ -4,11 +4,11 @@ title: "Hybrid TEE + Crypto Query Engines"
 topic: 24-privacy-encrypted-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hybrid TEE + Crypto Query Engines
@@ -43,8 +43,10 @@ No single tight bound — the field reports **empirical Pareto frontiers** rathe
 ## 6. The Gap
 The gap is **definitional and empirical, not asymptotic**. We lack (i) a *compositional leakage algebra* that lets you certify a hybrid plan's leakage from its parts, and (ii) a cost model that the optimizer can trust across heterogeneous TEE/crypto operators. Until composed leakage is formalized, "optimal placement" is ill-posed — hence *empirically-open*: systems demonstrate good points on a Pareto curve but cannot prove the curve, nor that a chosen plan meets a stated adversary's budget.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **compositional leakage frameworks** extending SSE leakage profiles to multi-operator plans; **leakage-aware query optimizers** that treat $\ell$ as a first-class cost dimension; confidential-computing stacks on **Intel TDX / AMD SEV-SNP / ARM CCA / NVIDIA confidential GPUs** broadening the TEE substrate *(frontier — verify)*; **FHE-offload accelerators** changing the crossover point where crypto beats oblivious-enclave execution *(frontier — verify)*. Groups: Costa/Vaswani (Microsoft Research), Zaharia/Eskandarian (Stanford/GWU), Popa (Berkeley, RISELab/encrypted systems), Kerschbaum (Waterloo), Fuller/Kamara (Brown/MongoDB) on leakage definitions.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption* ([DOI](https://doi.org/10.1145/3658644.3670384)); and Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)).
 
 ## 8. Future Work
 - A leakage algebra with a soundness theorem for plan composition.
@@ -60,6 +62,8 @@ Directions: **compositional leakage frameworks** extending SSE leakage profiles 
 - **[SOTA]** Eskandarian, Zaharia. *ObliDB: Oblivious Query Processing for Secure Databases.* PVLDB, 2019. — [DOI](https://doi.org/10.14778/3364324.3364331) · [DBLP](https://dblp.org/rec/journals/pvldb/EskandarianZ19.html)
 - **[SOTA]** Arasu, Eguro, Kaushik, et al. *Transaction Processing on Confidential Data using Cipherbase.* ICDE, 2015. — [DOI](https://doi.org/10.1109/ICDE.2015.7113304)
 - **[Survey]** Fuller, Varia, Hamlin, et al. *SoK: Cryptographically Protected Database Search.* IEEE S&P, 2017. — [arXiv](https://arxiv.org/abs/1703.02014) · [DBLP](https://dblp.org/rec/conf/sp/FullerVYSHGSMC17.html)
+- **[SOTA]** Zhou Zhang, Song Bian, et al.. *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption.* 2024. — [DOI](https://doi.org/10.1145/3658644.3670384)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
 
 ## 10. Worked Example
 

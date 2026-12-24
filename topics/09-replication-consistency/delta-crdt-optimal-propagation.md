@@ -4,11 +4,11 @@ title: "Delta-state CRDTs with optimal delta propagation"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Delta-state CRDTs with optimal delta propagation
@@ -43,8 +43,10 @@ With **join-decomposition + digests**, anti-entropy ships only the join-irreduci
 ## 6. The Gap
 For the **state-bit** objective, join-decomposition is **essentially optimal** — that part is largely closed. The open gap is the **metadata and reconciliation** side: combining minimal-payload deltas with *sublinear* causal metadata and *digest-light* peer-knowledge estimation. Practically, replicas still over-ship because exact peer state is unknown without a reconciliation round, and version-vector metadata grows with replica count and churn. Closing it needs reconciliation protocols hitting the Minsky–Trachtenberg communication floor *together with* compressed/stable causal metadata, plus tight bounds on identifier growth for ordered types.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: Baquero, Almeida, Shoker (Minho/INESC TEC, Portugal) on optimal delta-CRDTs and causal stability; the **Automerge** and **Yjs** communities on metadata compression and run-length delta encoding; Kleppmann (TU Munich) on local-first / interleaving-free sequence CRDTs. Frontier threads: invertible-Bloom-filter / rateless set reconciliation to approach the communication lower bound for anti-entropy *(frontier — verify)*; provably interleaving-free sequence CRDTs (Fugue and successors) with bounded identifier growth *(frontier — verify)*; stable-snapshot GC integrated with delta buffers under high churn *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)); and Prymushko et al. (2025) on *Efficient State Synchronization in Distributed Electrical Grid Systems Using Conflict-Free Replicated Data Types* ([DOI](https://doi.org/10.3390/iot6010006)).
 
 ## 8. Future Work
 - Anti-entropy that provably meets the $\Omega(d\log u)$ reconciliation bound while preserving causal-stability GC.
@@ -55,10 +57,12 @@ Active: Baquero, Almeida, Shoker (Minho/INESC TEC, Portugal) on optimal delta-CR
 ## 9. Key References
 - **[Foundational]** Shapiro, Preguiça, Baquero, Zawirski. *Conflict-Free Replicated Data Types.* SSS, 2011. — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
 - **[SOTA]** Almeida, Shoker, Baquero. *Delta State Replicated Data Types.* JPDC, 2018. — [DOI](https://doi.org/10.1016/j.jpdc.2017.08.003)
-- **[SOTA]** Almeida, Baquero, et al. *Efficient Synchronization of State-based CRDTs (Join Decomposition).* (PaPoC / preprint), 2018. — [arXiv](https://arxiv.org/abs/1803.02750)
+- **[SOTA]** Almeida, Baquero, et al. *Efficient Synchronization of State-based CRDTs (Join Decomposition).* (PaPoC / preprint), 2018. — [arXiv](https://arxiv.org/abs/1803.02750) — [DOI](https://doi.org/10.1109/icde.2019.00022)
 - **[Foundational]** Minsky, Trachtenberg, Zippel. *Set Reconciliation with Nearly Optimal Communication Complexity.* IEEE Trans. Information Theory, 2003. — [DOI](https://doi.org/10.1109/TIT.2003.815784)
 - **[SOTA]** Kleppmann. *Interleaving Anomalies in Collaborative Text Editors.* PaPoC, 2019. — [DOI](https://doi.org/10.1145/3301419.3323972)
 - **[Foundational]** Charron-Bost. *Concerning the Size of Logical Clocks.* IPL, 1991. — [DBLP](https://dblp.org/rec/journals/ipl/Charron-Bost91.html)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
+- **[SOTA]** Arsentii Prymushko, Ivan Puchko, et al.. *Efficient State Synchronization in Distributed Electrical Grid Systems Using Conflict-Free Replicated Data Types.* 2025. — [DOI](https://doi.org/10.3390/iot6010006)
 
 ## 10. Worked Example
 

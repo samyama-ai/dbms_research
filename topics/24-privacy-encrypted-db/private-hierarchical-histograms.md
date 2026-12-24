@@ -4,11 +4,11 @@ title: "Truthful Private Histograms over Hierarchies"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Truthful Private Histograms over Hierarchies
@@ -45,11 +45,13 @@ Any DP mechanism answering all 1-D range queries has worst-case error $\Omega(\l
 
 In **1-D**, the problem is **largely closed**: matched discrepancy upper/lower bounds give constant-factor-optimal mechanisms, and consistency is free — hence "partially-solved." The remaining gaps: (i) the $\sqrt{\log n}$ pure-vs-approximate gap for all-ranges; (ii) **multi-dimensional** hierarchies, where optimal constants and the right dependence on $d$ are open; (iii) **non-negativity + integrality** consistency provably preserving near-optimal error (TopDown's constrained projection lacks tight utility guarantees). Closing (ii)/(iii) is the active frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Near-optimal *factorization mechanisms* for multi-dimensional and continual-release hierarchies; matrix-factorization for DP-SGD reuses the same machinery *(frontier — verify)*.
 - Provable-utility consistency under non-negativity/integrality for census-style releases beyond heuristic NNLS *(frontier — verify)*.
 - Banded/streaming factorizations (Henzinger, Kairouz, McMahan et al.) lowering constants for hierarchical continual counting *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Pillutla et al. (2026) on *Correlated noise mechanisms for differentially private learning: a tutorial on mathematical foundations and practical aspects* ([DOI](https://doi.org/10.1108/ftsec-08-2025-0052)).
 
 ## 8. Future Work
 
@@ -60,13 +62,14 @@ In **1-D**, the problem is **largely closed**: matched discrepancy upper/lower b
 
 ## 9. Key References
 
-- **[Foundational]** Hay, Rastogi, Miklau, Suciu. *Boosting the Accuracy of Differentially Private Histograms Through Consistency.* VLDB, 2010. — [arXiv](https://arxiv.org/abs/0904.0942) — [DBLP](https://dblp.org/rec/journals/pvldb/HayRMS10.html)
+- **[Foundational]** Hay, Rastogi, Miklau, Suciu. *Boosting the Accuracy of Differentially Private Histograms Through Consistency.* VLDB, 2010. — [arXiv](https://arxiv.org/abs/0904.0942) — [DBLP](https://dblp.org/rec/journals/pvldb/HayRMS10.html) — [DOI](https://doi.org/10.14778/1920841.1920970)
 - **[Foundational]** Dwork, Naor, Pitassi, Rothblum. *Differential Privacy Under Continual Observation.* STOC, 2010. — [DOI](https://doi.org/10.1145/1806689.1806787)
 - **[Foundational]** Chan, Shi, Song. *Private and Continual Release of Statistics.* ICALP, 2010 / ACM TISSEC, 2011 (binary mechanism). — [DOI](https://doi.org/10.1007/978-3-642-14162-1_34) — [TISSEC DOI](https://doi.org/10.1145/2043621.2043626)
 - **[SOTA]** Nikolov, Talwar, Zhang. *The Geometry of Differential Privacy: The Sparse and Approximate Cases.* STOC, 2013. — [DOI](https://doi.org/10.1145/2488608.2488652) — [arXiv](https://arxiv.org/abs/1212.0297)
 - **[SOTA]** McKenna, Miklau, Hay, Machanavajjhala. *Optimizing Error of High-Dimensional Statistical Queries (HDMM).* VLDB, 2018. — [DOI](https://doi.org/10.14778/3231751.3231769) — [arXiv](https://arxiv.org/abs/1808.03537)
 - **[SOTA]** Henzinger, Upadhyay, Upadhyay. *Almost Tight Error Bounds for Differentially Private Continual Counting.* SODA, 2023. — [DOI](https://doi.org/10.1137/1.9781611977554.ch183) — [arXiv](https://arxiv.org/abs/2211.05006)
 - **[Survey]** Abowd et al. *The 2020 Census Disclosure Avoidance System TopDown Algorithm.* Harvard Data Science Review, 2022. — [DOI](https://doi.org/10.1162/99608f92.529e3cb9) — [arXiv](https://arxiv.org/abs/2204.08986)
+- **[SOTA]** Krishna Pillutla, Jalaj Upadhyay, et al.. *Correlated noise mechanisms for differentially private learning: a tutorial on mathematical foundations and practical aspects.* 2026. — [DOI](https://doi.org/10.1108/ftsec-08-2025-0052)
 
 ## 10. Worked Example
 

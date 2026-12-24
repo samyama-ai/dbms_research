@@ -4,11 +4,11 @@ title: "Tight Competitive Ratio for Weighted Caching with Variable Page Sizes"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tight Competitive Ratio for Weighted Caching with Variable Page Sizes
@@ -57,10 +57,12 @@ later improved to a $(2+\epsilon)$ / near-2 approximation via LP rounding (Adama
 ## 6. The Gap
 For **weighted caching** the picture is closed: $\Theta(\log k)$ randomized, exactly $k$ deterministic. For **general caching** (variable size *and* cost) the gap is genuinely open: we have $O(\log k)$ upper bounds that often need $O(1)$ resource augmentation, but no augmentation-free matching bound, and the *exact* offline approximation constant is not pinned down. Closing it means either an augmentation-free $O(\log k)$ randomized online algorithm with a matching lower bound, or proving augmentation is necessary.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Online primal-dual and the **covering-LP / $k$-server** lens continue to drive progress (Bansal, Buchbinder, Naor, Coester, Koutsoupias) *(frontier — verify latest constants)*.
 - **Learning-augmented general caching** (predictions for next request, robust+consistent ratios) is very active (Lykouris–Vassilvitskii line, FAST/ICML 2023–2025) and increasingly handles variable sizes.
 - Caching-with-**reduced/limited adaptivity** and the connection to the *Allocation/MTS* framework.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tan et al. (2025) on *Asymptotically Tight Approximation for Online File Caching With Delayed Hits and Bypassing* ([DOI](https://doi.org/10.1109/ton.2025.3549289)).
 
 ## 8. Future Work
 Eliminate resource augmentation in online general caching; settle the exact offline approximation constant; tighten learning-augmented bounds (Pareto-optimal consistency/robustness) under variable sizes; bridge to deployed size-aware admission policies with provable guarantees.
@@ -70,8 +72,9 @@ Eliminate resource augmentation in online general caching; settle the exact offl
 - **[Foundational]** P. Cao, S. Irani. *Cost-Aware WWW Proxy Caching Algorithms (GreedyDual-Size).* USENIX Symp. Internet Tech., 1997. — [USENIX](https://www.usenix.org/conference/usits-97/cost-aware-www-proxy-caching-algorithms)
 - **[Foundational]** M. Chrobak, H. Karloff, T. Payne, S. Vishwanathan. *New Results on Server Problems.* SIAM J. Discrete Math, 1991. — [DOI](https://doi.org/10.1137/0404017)
 - **[SOTA]** N. Bansal, N. Buchbinder, J. Naor. *Randomized Competitive Algorithms for Generalized Caching.* STOC 2008 / SIAM J. Comput. — [DOI](https://doi.org/10.1137/090779000)
-- **[SOTA]** A. Adamaszek, A. Czumaj, M. Englert, H. Räcke. *An $O(\log k)$-Competitive Algorithm for Generalized Caching.* SODA 2012. — [DBLP](https://dblp.org/rec/conf/soda/AdamaszekCER12.html)
+- **[SOTA]** A. Adamaszek, A. Czumaj, M. Englert, H. Räcke. *An $O(\log k)$-Competitive Algorithm for Generalized Caching.* SODA 2012. — [DBLP](https://dblp.org/rec/conf/soda/AdamaszekCER12.html) — [DOI](https://doi.org/10.1137/1.9781611973099.133)
 - **[Survey]** A. Borodin, R. El-Yaniv. *Online Computation and Competitive Analysis.* Cambridge Univ. Press, 1998. — [ACM](https://dl.acm.org/doi/book/10.5555/290169)
+- **[SOTA]** Haisheng Tan, Yi Wang, et al.. *Asymptotically Tight Approximation for Online File Caching With Delayed Hits and Bypassing.* 2025. — [DOI](https://doi.org/10.1109/ton.2025.3549289)
 
 ## 10. Worked Example
 

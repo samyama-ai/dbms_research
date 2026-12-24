@@ -4,11 +4,11 @@ title: "Wide-Table and Sparse-Column Storage"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Wide-Table and Sparse-Column Storage
@@ -44,12 +44,14 @@ Optimal **vertical partitioning / column grouping** is NP-hard (reduction from b
 ## 6. The Gap
 The gap is **open and largely empirical**: industrial systems handle sparse wide tables pragmatically (Dremel shredding, VARIANT/JSON sub-columnarization), but there is no principled, workload-optimal theory tying (a) which sparse keys to promote to dense columns, (b) how to group thousands of columns, and (c) how to bound metadata/planning cost — with provable competitiveness. Optimal grouping is NP-hard, so the realistic target is **approximation / online competitiveness guarantees** and self-tuning promotion, which remain unsolved at the thousands-of-columns scale.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Adaptive sub-columnarization**: automatically promoting frequently-accessed JSON/VARIANT paths to physical columns with statistics; ClickHouse dynamic columns, Snowflake's typed VARIANT pruning *(frontier — verify)*.
 - **ML feature-store storage**: thousands of sparse features, point-in-time joins; research on layout co-design with training/inference access (Tecton, Feast, Hopsworks).
 - **Learned / workload-aware vertical partitioning** revisited with RL.
 - Groups: Google (Dremel/Capacitor lineage), CWI/DuckDB on nested + sparse encodings, CMU-DB on self-driving layout, feature-store vendors.
 - Standardization of nested/sparse via **Arrow** and **Parquet v2 / Lance / Nimble (Meta)** new columnar file formats targeting wide ML tables.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2025) on *Data formats in analytical DBMSs: performance trade-offs and future directions* ([DOI](https://doi.org/10.1007/s00778-025-00911-1)).
 
 ## 8. Future Work
 - Approximation algorithms with guarantees for column grouping at $m\sim10^4$.
@@ -58,12 +60,13 @@ The gap is **open and largely empirical**: industrial systems handle sparse wide
 - Co-design with vectorized execution so projecting $k\ll m$ columns has no $m$-dependent overhead.
 
 ## 9. Key References
-- **[Foundational]** Melnik et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010. — [DBLP](https://dblp.uni-trier.de/rec/journals/pvldb/MelnikGLRSTV10.html)
+- **[Foundational]** Melnik et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010. — [DBLP](https://dblp.uni-trier.de/rec/journals/pvldb/MelnikGLRSTV10.html) — [DOI](https://doi.org/10.14778/1920841.1920886)
 - **[Foundational]** Beckmann, Halverson, Krishnamurthy, Naughton. *Extending RDBMSs To Support Sparse Datasets.* ICDE, 2006. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/BeckmannHKN06.xml)
 - **[SOTA]** Abadi, Madden, Hachem. *Column-Stores vs. Row-Stores: How Different Are They Really?* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376712)
 - **[SOTA]** *Apache Arrow / Parquet* columnar format specifications (project documentation). — [Parquet format](https://parquet.apache.org/docs/file-format/)
 - **[Foundational]** Navathe, Ceri, Wiederhold, Dou. *Vertical Partitioning Algorithms for Database Design.* ACM TODS, 1984. — [DOI](https://doi.org/10.1145/1994.2209)
 - **[Survey]** Abadi, Boncz, Harizopoulos et al. *The Design and Implementation of Modern Column-Oriented Database Systems.* Foundations and Trends in Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
+- **[SOTA]** Chunwei Liu, Anna Pavlenko, et al.. *Data formats in analytical DBMSs: performance trade-offs and future directions.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00911-1)
 
 ## 10. Worked Example
 

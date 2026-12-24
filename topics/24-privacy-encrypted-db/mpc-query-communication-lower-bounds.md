@@ -4,11 +4,11 @@ title: "Communication Lower Bounds for MPC Queries"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Communication Lower Bounds for MPC Queries
@@ -59,7 +59,7 @@ Directions: (a) **information-complexity** techniques sharpened for secure-compu
 
 ## 9. Key References
 - **[Foundational]** A. Yao. *Some Complexity Questions Related to Distributive Computing.* STOC, 1979. — [DOI](https://doi.org/10.1145/800135.804414) · [DBLP](https://dblp.org/rec/conf/stoc/Yao79.html)
-- **[Foundational]** E. Kushilevitz, N. Nisan. *Communication Complexity.* Cambridge University Press, 1997. — [DBLP search](https://dblp.org/search?q=Kushilevitz+Nisan+Communication+Complexity)
+- **[Foundational]** E. Kushilevitz, N. Nisan. *Communication Complexity.* Cambridge University Press, 1997. — [DBLP search](https://dblp.org/search?q=Kushilevitz+Nisan+Communication+Complexity) — [DOI](https://doi.org/10.1017/cbo9780511574948)
 - **[Foundational]** R. Bar-Yehuda, B. Chor, E. Kushilevitz, A. Orlitsky. *Privacy, Additional Information, and Communication.* IEEE Trans. Information Theory, 1993. — [DOI](https://doi.org/10.1109/18.265501)
 - **[Foundational]** Z. Bar-Yossef, T. S. Jayram, R. Kumar, D. Sivakumar. *An Information Statistics Approach to Data Stream and Communication Complexity.* JCSS / FOCS, 2002/2004. — [DOI](https://doi.org/10.1016/j.jcss.2003.11.006)
 - **[SOTA]** D. Data, M. M. Prabhakaran, V. M. Prabhakaran. *On the Communication Complexity of Secure Computation.* CRYPTO, 2014. — [DOI](https://doi.org/10.1007/978-3-662-44381-1_12) · [arXiv](https://arxiv.org/abs/1311.7584)

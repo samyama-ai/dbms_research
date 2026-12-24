@@ -4,11 +4,11 @@ title: "Predictive vs. reactive elasticity bounds"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Predictive vs. reactive elasticity bounds
@@ -65,7 +65,7 @@ Active: **learning-augmented online algorithms** specialized to autoscaling with
 - **[SOTA]** M. Lin, Z. Liu, A. Wierman, L. L. H. Andrew. *Online Algorithms for Geographical Load Balancing / Averaging Fixed Horizon Control.* IGCC, 2012. — [DOI](https://doi.org/10.1109/IGCC.2012.6322266) · [DBLP](https://dblp.org/rec/conf/green/LinLWA12.html)
 - **[SOTA]** M. Purohit, Z. Svitkina, R. Kumar. *Improving Online Algorithms via ML Predictions.* NeurIPS, 2018. — [NeurIPS](https://proceedings.neurips.cc/paper/2018/hash/73a427badebe0e32caa2e1fc7530b7f3-Abstract.html)
 - **[SOTA]** T. Lykouris, S. Vassilvitskii. *Competitive Caching with Machine Learned Advice.* ICML 2018 / JACM, 2021. — [DOI](https://doi.org/10.1145/3447579) · [arXiv](https://arxiv.org/abs/1802.05399)
-- **[SOTA]** C. J. Argue, A. Gupta, G. Guruganesh, Z. Tang. *Chasing Convex Bodies with Linear Competitive Ratio.* SODA, 2020. — [arXiv](https://arxiv.org/abs/1905.11877) · [DBLP](https://dblp.org/rec/journals/jacm/ArgueGTG21.html)
+- **[SOTA]** C. J. Argue, A. Gupta, G. Guruganesh, Z. Tang. *Chasing Convex Bodies with Linear Competitive Ratio.* SODA, 2020. — [arXiv](https://arxiv.org/abs/1905.11877) · [DBLP](https://dblp.org/rec/journals/jacm/ArgueGTG21.html) — [DOI](https://doi.org/10.1137/1.9781611975994.93)
 - **[SOTA]** K. Rzadca et al. *Autopilot: Workload Autoscaling at Google.* EuroSys, 2020. — [DOI](https://doi.org/10.1145/3342195.3387524) · [DBLP](https://dblp.org/rec/conf/eurosys/RzadcaFSZBKNSWH20.html)
 - **[SOTA]** E. Cortez et al. *Resource Central: Understanding and Predicting Workloads for Improved Resource Management in Large Cloud Platforms.* SOSP, 2017. — [DOI](https://doi.org/10.1145/3132747.3132772) · [DBLP](https://dblp.org/rec/conf/sosp/CortezBMRFB17.html)
 

@@ -4,11 +4,11 @@ title: "Temporal Data Model Concurrency"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Data Model Concurrency
@@ -61,7 +61,7 @@ Active directions: (i) extending serializable MVCC validation (HyPer/Umbra linea
 - **[Foundational]** Papadimitriou, C. *The Serializability of Concurrent Database Updates.* JACM, 1979. (NP-completeness of serializability testing) — [DOI](https://doi.org/10.1145/322154.322158)
 - **[SOTA]** Cahill, M., Röhm, U., Fekete, A. *Serializable Isolation for Snapshot Databases.* SIGMOD 2008 / ACM TODS, 2009. — [DOI](https://doi.org/10.1145/1620585.1620587)
 - **[SOTA]** Neumann, T., Mühlbauer, T., Kemper, A. *Fast Serializable Multi-Version Concurrency Control for Main-Memory Database Systems.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2749436)
-- **[Foundational]** Adya, A., Liskov, B., O'Neil, P. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html)
+- **[Foundational]** Adya, A., Liskov, B., O'Neil, P. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html) — [DOI](https://doi.org/10.1109/icde.2000.839388)
 - **[Survey]** Kulkarni, K., Michels, J.-E. *Temporal Features in SQL:2011.* SIGMOD Record, 2012. — [ACM](https://dl.acm.org/doi/10.1145/2380776.2380786)
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [ACM](https://dl.acm.org/doi/10.1145/564585.564601)
 

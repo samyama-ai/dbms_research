@@ -4,11 +4,11 @@ title: "Scalable multicore log manager"
 topic: 06-recovery-logging
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Scalable multicore log manager
@@ -50,9 +50,11 @@ Any protocol that produces a *single totally ordered* durable log has an inheren
 
 Largely closed *in practice* for OLTP throughput: epoch commit + partitioned logs scale. The residual gaps: (1) recovery-time scalability and parallelism are less studied than commit-time; (2) coarse epoch durability widens the *durability window* (data loss bound), trading latency for throughput — the optimal point is workload-dependent and not characterized; (3) cross-partition / distributed transactions reintroduce ordering bottlenecks; (4) no tight theory of the minimum cross-log ordering information. Hence *partially-solved*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: log-as-the-database / log-is-the-truth designs (e.g., Amazon Aurora's "the log is the database," Socrates) push logging into a scalable storage tier; parallel recovery and **instant/constant-time recovery** integration with multicore logging; NVM/CXL-attached memory for cheap per-core durable logs *(frontier — verify)*. Groups: Ailamaki (EPFL DIAS), Madden/Liskov-lineage (MIT), Johnson, and cloud-DB teams (AWS, Microsoft). A 2025–2026 thread reconstructs global order from RDMA/CXL-shared timestamps to scale distributed commit *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)).
 
 ## 8. Future Work
 
@@ -68,6 +70,7 @@ Active: log-as-the-database / log-is-the-truth designs (e.g., Amazon Aurora's "t
 - **[SOTA]** Stephen Tu, Wenting Zheng, Eddie Kohler, Barbara Liskov, Samuel Madden. *Speedy Transactions in Multicore In-Memory Databases (Silo).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522713)
 - **[SOTA]** Tianzheng Wang, Ryan Johnson. *Scalable Logging through Emerging Non-Volatile Memory.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732951.2732960)
 - **[SOTA]** Wenting Zheng et al. *Fast Databases with Fast Durability and Recovery through Multicore Parallelism (SiloR).* OSDI, 2014. — [DBLP](https://dblp.org/rec/conf/osdi/ZhengTKL14.html)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
 
 ## 10. Worked Example
 

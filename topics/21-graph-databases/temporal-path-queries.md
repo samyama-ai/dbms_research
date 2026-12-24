@@ -4,11 +4,11 @@ title: "Temporal and time-respecting path queries"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal and time-respecting path queries
@@ -62,7 +62,7 @@ Active groups: Molter/Zschoche/Niedermeier-lineage on parameterized temporal-gra
 
 ## 9. Key References
 - **[Foundational]** Wu, Cheng, Huang, Ke, Lu, Xu. *Path problems in temporal graphs.* PVLDB, 2014. — [DOI](https://doi.org/10.14778/2732939.2732945)
-- **[SOTA]** Wu, Huang, Cheng, Zhou, Yu, Lu. *Reachability and time-based path queries in temporal graphs (TopChain).* ICDE, 2016. — [arXiv](https://arxiv.org/abs/1601.05909)
+- **[SOTA]** Wu, Huang, Cheng, Zhou, Yu, Lu. *Reachability and time-based path queries in temporal graphs (TopChain).* ICDE, 2016. — [arXiv](https://arxiv.org/abs/1601.05909) — [DOI](https://doi.org/10.1109/icde.2016.7498236)
 - **[Foundational]** Casteigts, Himmel, Molter, Zschoche. *Finding temporal paths under waiting-time constraints.* Algorithmica, 2021. — [DOI](https://doi.org/10.1007/s00453-021-00831-w)
 - **[Survey]** Holme, Saramäki. *Temporal networks.* Physics Reports, 2012. — [DOI](https://doi.org/10.1016/j.physrep.2012.03.001)
 - **[Survey]** Michail. *An introduction to temporal graphs: An algorithmic perspective.* Internet Mathematics, 2016. — [DOI](https://doi.org/10.1080/15427951.2016.1177801)

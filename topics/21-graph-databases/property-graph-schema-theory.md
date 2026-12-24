@@ -4,11 +4,11 @@ title: "Property-graph schema and constraint theory"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Property-graph schema and constraint theory
@@ -54,11 +54,13 @@ Key theoretical scaffolding:
 ## 6. The Gap
 There is **no canonical model**, so "the" upper/lower bounds depend on which formalism one adopts — the field has not converged. Relational theory has Codd's normal forms, Armstrong's axioms, and a complete implication theory; property graphs have *competing* partial theories (PG-Schema, SHACL, GKeys) with no unifying axiomatization, no sound-and-complete inference system covering keys + topology + properties jointly, and unsettled open/closed-world semantics. The open problem is **foundational unification**: a single calculus with decidable, well-characterized validation and implication.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Standardizing schema/constraints inside **GQL** (post-2024 amendments) — keys, cardinalities, mandatory properties *(frontier — verify)*.
 - Decidable fragments of recursive SHACL and their PG-Schema analogues.
 - Combining **PG-Schema + PG-Keys** into one inference system with a chase-style procedure *(frontier — verify)*.
 - Groups: LDBC schema working group; Bonifati (Lyon), Hidders/Fletcher (Eindhoven), Reutter/Arenas (IMFD Chile), Martens (Bayreuth), Fan (Edinburgh).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ahmetaj et al. (2025) on *Common Foundations for SHACL, ShEx, and PG-Schema* ([DOI](https://doi.org/10.1145/3696410.3714694)); and Rabbani et al. (2024) on *Transforming RDF Graphs to Property Graphs using Standardized Schemas* ([DOI](https://doi.org/10.1145/3698817)).
 
 ## 8. Future Work
 - A sound-and-complete axiomatization (Armstrong-style) for graph keys + dependencies.
@@ -73,7 +75,9 @@ There is **no canonical model**, so "the" upper/lower bounds depend on which for
 - **[SOTA]** Angles, R., et al. *PG-Keys: Keys for Property Graphs.* SIGMOD 2021. — [DOI](https://doi.org/10.1145/3448016.3457561)
 - **[SOTA]** Fan, W., Fan, Z., Tian, C., Dong, X. L. *Keys for Graphs.* VLDB 2015. — [DOI](https://doi.org/10.14778/2824032.2824056)
 - **[Lower bound]** Corman, J., Reutter, J., Savković, O. *Semantics and Validation of Recursive SHACL.* ISWC 2018. — [DOI](https://doi.org/10.1007/978-3-030-00671-6_19)
-- **[Survey]** Bonifati, A., Fletcher, G., Voigt, H., Yakovets, N. *Querying Graphs.* Morgan & Claypool Synthesis Lectures, 2018. — [DBLP](https://dblp.org/rec/series/synthesis/2018Bonifati.html)
+- **[Survey]** Bonifati, A., Fletcher, G., Voigt, H., Yakovets, N. *Querying Graphs.* Morgan & Claypool Synthesis Lectures, 2018. — [DBLP](https://dblp.org/rec/series/synthesis/2018Bonifati.html) — [DOI](https://doi.org/10.2200/s00873ed1v01y201808dtm051)
+- **[SOTA]** Shqiponja Ahmetaj, Iovka Boneva, et al.. *Common Foundations for SHACL, ShEx, and PG-Schema.* 2025. — [DOI](https://doi.org/10.1145/3696410.3714694)
+- **[SOTA]** Kashif Rabbani, Matteo Lissandrini, et al.. *Transforming RDF Graphs to Property Graphs using Standardized Schemas.* 2024. — [DOI](https://doi.org/10.1145/3698817)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Deletion Propagation Approximability"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Deletion Propagation Approximability
@@ -54,9 +54,11 @@ VSE deletion propagation is **NP-hard and APX-hard** for self-join-free CQs viol
 
 For **self-join-free CQs**, VSE and resilience/SSE are **essentially closed** (dichotomy + matching approximation thresholds). The **open** part: (1) a complete classification **with self-joins**; (2) sharp VSE approximation ratios in the APX-hard regime (gap between the best $1-1/e$/constant upper bounds and the APX-hardness constant); (3) **multi-target / weighted** variants. Hence *partially solved*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: **resilience with self-joins** (Gatterbauer, Meliou, Makhija) — recent papers push the dichotomy into self-join territory and connect resilience to **causal responsibility** and **unique-witness** structure. *(frontier — verify)* 2024–2025 work uses **integer-programming / FAQ-style** formulations and **information-theoretic (Shannon-flow) lower bounds** to characterize resilience, and ties deletion propagation to the broader **reverse data management** dichotomy program. Approximation via **submodular and LP-hierarchy** methods is being sharpened.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hu et al. (2026) on *Finding Smallest Witnesses for Conjunctive Queries* ([DOI](https://doi.org/10.1145/3786785)).
 
 ## 8. Future Work
 
@@ -72,6 +74,7 @@ Active: **resilience with self-joins** (Gatterbauer, Meliou, Makhija) — recent
 - **[SOTA]** Freire, Gatterbauer, Immerman, Meliou. *The Complexity of Resilience and Responsibility for Self-Join-Free Conjunctive Queries.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1507.00674) · [DOI](https://doi.org/10.14778/2850583.2850592)
 - **[Foundational]** Cong, Fan, Geerts. *Annotation Propagation Revisited for Key Preserving Views.* CIKM, 2006. — [DOI](https://doi.org/10.1145/1183614.1183705)
 - **[Survey]** Cheney, Chiticariu, Tan. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
+- **[SOTA]** Xiao Hu, Stavros Sintos. *Finding Smallest Witnesses for Conjunctive Queries.* 2026. — [DOI](https://doi.org/10.1145/3786785)
 
 ## 10. Worked Example
 

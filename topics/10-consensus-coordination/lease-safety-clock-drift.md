@@ -4,11 +4,11 @@ title: "Lease Safety Under Clock Drift"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lease Safety Under Clock Drift
@@ -46,7 +46,7 @@ Threads: **clock-uncertainty-aware** consensus shrinking $\varepsilon$ with bett
 
 ## 9. Key References
 - **[Foundational]** Gray, C., Cheriton, D. *Leases: An Efficient Fault-Tolerant Mechanism for Distributed File Cache Consistency.* SOSP, 1989. — [ACM](https://dl.acm.org/doi/10.1145/74850.74870)
-- **[SOTA]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Kulkarni, S., et al. *Logical Physical Clocks (HLC).* OPODIS, 2014. — [DOI](https://doi.org/10.1007/978-3-319-14472-6_2)
 - **[SOTA]** Demirbas, M., et al. *Hybrid Logical Clocks and Clock Bound Synchronization in Practice.* (CockroachDB / HLC deployment analyses), 2018–2020. — [DBLP search](https://dblp.org/search?q=Hybrid%20Logical%20Clocks%20clock%20bound%20synchronization) *(unverified)*
 - **[Survey]** Cristian, F. *Probabilistic Clock Synchronization.* Distributed Computing, 1989. — [DOI](https://doi.org/10.1007/BF01784024)

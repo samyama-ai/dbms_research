@@ -4,11 +4,11 @@ title: "Elastic Rebalancing Under Churn"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Elastic Rebalancing Under Churn
@@ -69,8 +69,8 @@ Steady-state movement is closed (matching $1/m$ bounds). The open gap is the **d
 
 - **[Foundational]** Karger, D. et al. *Consistent Hashing and Random Trees.* STOC, 1997. — [DOI](https://doi.org/10.1145/258533.258660)
 - **[Foundational]** DeCandia, G. et al. *Dynamo: Amazon's Highly Available Key-Value Store.* SOSP, 2007. — [DOI](https://doi.org/10.1145/1294261.1294281)
-- **[Foundational]** Das, A., Gupta, I., Motivala, A. *SWIM: Scalable Weakly-Consistent Infection-Style Process Group Membership Protocol.* DSN, 2002. — [DBLP](https://dblp.org/rec/conf/dsn/DasGM02.html)
-- **[SOTA]** Adya, A. et al. *Slicer: Auto-Sharding for Datacenter Applications.* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/adya)
+- **[Foundational]** Das, A., Gupta, I., Motivala, A. *SWIM: Scalable Weakly-Consistent Infection-Style Process Group Membership Protocol.* DSN, 2002. — [DBLP](https://dblp.org/rec/conf/dsn/DasGM02.html) — [DOI](https://doi.org/10.1109/dsn.2002.1028914)
+- **[SOTA]** Adya, A. et al. *Slicer: Auto-Sharding for Datacenter Applications.* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/adya) — [DOI](https://doi.org/10.5555/3026877.3026934)
 - **[SOTA]** Mirrokni, V., Thorup, M., Zadimoghaddam, M. *Consistent Hashing with Bounded Loads.* SODA, 2018. — [arXiv](https://arxiv.org/abs/1608.01350)
 - **[Foundational]** Neamtiu, I. / Tarui & SWIM follow-ups; Lalith Suresh et al. *Stable and Consistent Membership at Scale with Rapid.* USENIX ATC, 2018. — [arXiv](https://arxiv.org/abs/1803.03620)
 

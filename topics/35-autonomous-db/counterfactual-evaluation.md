@@ -4,11 +4,11 @@ title: "Counterfactual Action Evaluation"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Counterfactual Action Evaluation
@@ -58,7 +58,7 @@ Active threads: (a) propensity *estimation/imputation* for deterministic logs pl
 
 ## 9. Key References
 - **[Foundational]** M. Dudík, J. Langford, L. Li. *Doubly Robust Policy Evaluation and Learning.* ICML, 2011. — [arXiv](https://arxiv.org/abs/1103.4601)
-- **[Foundational]** C. F. Manski. *Identification for Prediction and Decision.* Harvard University Press, 2007. — [DBLP search](https://dblp.org/search?q=Manski%20Identification%20for%20Prediction%20and%20Decision)
+- **[Foundational]** C. F. Manski. *Identification for Prediction and Decision.* Harvard University Press, 2007. — [DBLP search](https://dblp.org/search?q=Manski%20Identification%20for%20Prediction%20and%20Decision) — [DOI](https://doi.org/10.4159/9780674033665)
 - **[SOTA]** Y. Su, M. Dimakopoulou, A. Krishnamurthy, M. Dudík. *Doubly Robust Off-Policy Evaluation with Shrinkage.* ICML, 2020. — [arXiv](https://arxiv.org/abs/1907.09623)
 - **[SOTA]** P. Thomas, G. Theocharous, M. Ghavamzadeh. *High-Confidence Off-Policy Evaluation.* AAAI, 2015. — [DOI](https://doi.org/10.1609/aaai.v29i1.9541)
 - **[Foundational]** S. Chaudhuri, V. Narasayya. *AutoAdmin "What-If" Index Analysis Utility.* SIGMOD, 1998. — [DOI](https://doi.org/10.1145/276304.276337)

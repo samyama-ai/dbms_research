@@ -4,11 +4,11 @@ title: "Sideways information passing at execution"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Sideways information passing at execution
@@ -42,9 +42,11 @@ For **cyclic** queries, no sequence of semijoins fully reduces the relations (Ya
 
 For **acyclic** SIP the picture is **closed** (Yannakakis optimal; LIP near-optimal filter ordering). The **partially-solved** label reflects the open pieces: (a) jointly optimal **selection + placement + sizing** of a *set* of filters across a bushy/cyclic plan with build/probe overhead is only greedily approximated, with no instance-optimal execution-time algorithm; (b) cyclic SIP's *partial* pruning has no tight cost/benefit characterization; (c) interaction with adaptivity (deciding at runtime whether a filter will pay off) lacks regret guarantees beyond the star-schema LIP case. Closing it means a provable cost model that picks the profitable filter set and placement on general plans.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Adaptive runtime-filter ordering & gating** beyond star schemas — generalizing LIP to bushy and cyclic plans with robustness guarantees. (2) **Cross-operator and cross-scan SIP** using zone maps / min-max + Bloom to prune storage I/O (lakehouse formats: Iceberg/Delta data skipping driven by runtime keys). (3) **Joint SIP + WCOJ** — passing information sideways inside worst-case-optimal join intersections. (4) **Learned filter sizing** (see adaptive-bloom-pushdown). Groups: Ross/Zhu (Columbia, LIP), the Trino/Presto and Spark runtime-filter teams, Suciu/Ngo on Yannakakis-with-filters. *(frontier — verify)* 2025–2026 work reports SIP integrated with Yannakakis-style execution in columnar engines giving provable pruning on acyclic analytics and heuristic gains on cyclic joins.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Birler et al. (2024) on *Robust Join Processing with Diamond Hardened Joins* ([DOI](https://doi.org/10.14778/3681954.3681995)).
 
 ## 8. Future Work
 
@@ -61,7 +63,8 @@ For **acyclic** SIP the picture is **closed** (Yannakakis optimal; LIP near-opti
 - **[Foundational]** Bloom. *Space/Time Trade-offs in Hash Coding with Allowable Errors.* CACM, 1970. — [DOI](https://doi.org/10.1145/362686.362692)
 - **[SOTA]** Zhu, Potti, Saurabh, Patel. *Looking Ahead Makes Query Plans Robust (Look-ahead Information Passing).* PVLDB 10(8), 2017. — [DBLP](https://dblp.org/rec/journals/pvldb/ZhuPSP17.html)
 - **[SOTA]** Ives, Taylor. *Sideways Information Passing for Push-Style Query Processing.* ICDE 2008. — [DOI](https://doi.org/10.1109/ICDE.2008.4497486)
-- **[Survey]** Pagh, Pagh, Rao. *An Optimal Bloom Filter Replacement.* SODA 2005. — [DBLP](https://dblp.org/rec/conf/soda/PaghPR05.html)
+- **[Survey]** Pagh, Pagh, Rao. *An Optimal Bloom Filter Replacement.* SODA 2005. — [DBLP](https://dblp.org/rec/conf/soda/PaghPR05.html) — [DOI](https://doi.org/10.5555/1070432.1070548)
+- **[SOTA]** Altan Birler, Alfons Kemper, Thomas Neumann. *Robust Join Processing with Diamond Hardened Joins.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681995)
 
 ## 10. Worked Example
 

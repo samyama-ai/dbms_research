@@ -4,11 +4,11 @@ title: "Multi-tenant performance isolation guarantees"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-tenant performance isolation guarantees
@@ -56,7 +56,7 @@ Active: hardware-assisted isolation (Intel RDT/MBA), interference-aware placemen
 ## 9. Key References
 
 - **[Foundational]** Demers, Keshav, Shenker. *Analysis and Simulation of a Fair Queueing Algorithm.* SIGCOMM, 1989. — [DOI](https://doi.org/10.1145/75247.75248) · [DBLP](https://dblp.org/rec/conf/sigcomm/DemersKS89.html)
-- **[Foundational]** Ghodsi, Zaharia, et al. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [DBLP](https://dblp.org/rec/conf/nsdi/GhodsiZHKSS10.html) · [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
+- **[Foundational]** Ghodsi, Zaharia, et al. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [DBLP](https://dblp.org/rec/conf/nsdi/GhodsiZHKSS10.html) · [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types) — [DOI](https://doi.org/10.5555/1972457.1972490)
 - **[SOTA]** Gulati, Merchant, Varman. *mClock: Handling Throughput Variability for Hypervisor IO Scheduling.* OSDI, 2010. — [USENIX](https://www.usenix.org/conference/osdi10/mclock-handling-throughput-variability-hypervisor-io-scheduling) · [DBLP](https://dblp.org/rec/conf/osdi/GulatiMV10.html)
 - **[SOTA]** Shue, Freedman, Shaikh. *Performance Isolation and Fairness for Multi-Tenant Cloud Storage (Pisces).* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/shue)
 - **[SOTA]** Lo, Cheng, et al. *Heracles: Improving Resource Efficiency at Scale.* ISCA, 2015. — [DOI](https://doi.org/10.1145/2749469.2749475) · [DBLP](https://dblp.org/rec/conf/isca/LoCGRK15.html)

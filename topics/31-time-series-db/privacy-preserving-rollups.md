@@ -4,11 +4,11 @@ title: "Privacy-preserving release of rollups"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Privacy-preserving release of rollups
@@ -41,8 +41,10 @@ Continual counting requires error $\Omega(\log T)$ for pure DP — *no* mechanis
 ## 6. The Gap
 For the canonical **continual-counting** primitive the gap is essentially **closed** ($\Theta(\mathrm{polylog}\,T)$, with constants now near-tight). The problem is **open** at the *systems and modeling* level: (i) no TSDB natively enforces DP across its rollup/downsample pipeline; (ii) realistic rollups mix counts, sums, *percentiles*, and *rates* (high-sensitivity, reset-prone — see `counter-reset-handling`) whose joint private release lacks tight mechanisms; (iii) the right privacy granularity for telemetry (event vs. user vs. w-event) and budget management across multi-resolution tiers is unsettled; (iv) utility-vs-privacy for high-cardinality label spaces is poorly characterized. Closing it requires private rollup operators integrated with downsampling, with end-to-end budget accounting.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: near-optimal factorization mechanisms for continual release applied to streaming telemetry and to DP-SGD-style training on metrics *(frontier — verify)*; private quantile/percentile rollups and private histograms over streams; DP integrated into observability pipelines and federated/aggregated telemetry *(frontier — verify)*. Groups: Microsoft Research / IST Austria (Henzinger, Upadhyay) on optimal continual release; Google DP team (Thakurta, Kairouz); Miklau/McGregor (UMass) on the matrix mechanism and workload optimization; OpenDP/Tumult.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gadotti et al. (2024) on *Anonymization: The imperfect science of using data while preserving privacy* ([DOI](https://doi.org/10.1126/sciadv.adn7053)).
 
 ## 8. Future Work
 - Native DP rollup operators (count/sum/quantile/rate) with composition-aware budgeting inside TSDBs.
@@ -58,6 +60,7 @@ Directions: near-optimal factorization mechanisms for continual release applied 
 - **[SOTA]** Kellaris, Papadopoulos, Xiao, Papadias. *Differentially Private Event Sequences over Infinite Streams (w-event).* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732977.2732989), [DBLP](https://dblp.org/rec/journals/pvldb/KellarisPXP14.html)
 - **[Foundational]** Li, Hay, Rastogi, Miklau, McGregor. *Optimizing Linear Counting Queries under Differential Privacy (The Matrix Mechanism).* PODS, 2010. — [DOI](https://doi.org/10.1145/1807085.1807104)
 - **[Survey]** Dwork, Roth. *The Algorithmic Foundations of Differential Privacy.* Foundations and Trends in TCS, 2014. — [DOI](https://doi.org/10.1561/0400000042)
+- **[SOTA]** Andrea Gadotti, Luc Rocher, et al.. *Anonymization: The imperfect science of using data while preserving privacy.* 2024. — [DOI](https://doi.org/10.1126/sciadv.adn7053)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Provably-Correct Recovery Verification"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provably-Correct Recovery Verification
@@ -41,8 +41,10 @@ General verification is **undecidable** (Rice's theorem / reduction from halting
 ## 6. The Gap
 We can verify *specific* engines at great cost, and we can model-check *bounded* instances, but there is **no scalable, reusable methodology** that takes a real IMDB's logging+checkpoint+replay and yields a machine-checked external-consistency proof against a realistic persistency model with concurrency — proofs don't compose across the live concurrency-control layer and the crash-recovery layer cleanly, and persistency-model fidelity to real hardware/replication is incomplete. Genuinely open: closing it needs compositional crash+concurrency logics and far lower proof cost (more automation/synthesis).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Threads: compositional crash-and-concurrency separation logics (Perennial line) extended to full transactional engines; verified MVCC + recovery co-proofs; auto-active verification (Dafny/Verus) to cut proof cost; SMT/model-checking of persistency-model reorderings for recovery *(frontier — verify)*; verified durability over replicated (network-only) stable storage tying into consensus proofs. Groups: MIT (Kaashoek/Zeldovich — FSCQ/Perennial), CMU (Chajed), UW (Tatlock/Wang — verified systems, VeriBetrKV), Microsoft Research (IronFleet/Verus), Technion/EPFL (transactional opacity).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lattuada et al. (2024) on *Verus: A Practical Foundation for Systems Verification* ([DOI](https://doi.org/10.1145/3694715.3695952)).
 
 ## 8. Future Work
 - Compositional logics proving concurrency control and crash recovery *together* for one engine.
@@ -56,7 +58,8 @@ Threads: compositional crash-and-concurrency separation logics (Perennial line) 
 - **[SOTA]** Chajed, T., Tassarotti, J., Kaashoek, M. F., Zeldovich, N. *Verifying Concurrent, Crash-Safe Systems with Perennial.* SOSP, 2019. — [DOI](https://doi.org/10.1145/3341301.3359632)
 - **[SOTA]** Hance, T., et al. *Storage Systems are Distributed Systems (So Verify Them That Way) — VeriBetrKV.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/hance)
 - **[SOTA]** Hawblitzel, C., et al. *IronFleet: Proving Practical Distributed Systems Correct.* SOSP, 2015. — [DOI](https://doi.org/10.1145/2815400.2815428)
-- **[Foundational]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
+- **[SOTA]** Andrea Lattuada, Travis Hance, et al.. *Verus: A Practical Foundation for Systems Verification.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695952)
 
 ## 10. Worked Example
 

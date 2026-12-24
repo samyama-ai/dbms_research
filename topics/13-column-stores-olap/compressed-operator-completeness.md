@@ -4,11 +4,11 @@ title: "Direct Computation on Compressed Columns"
 topic: 13-column-stores-olap
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Direct Computation on Compressed Columns
@@ -57,12 +57,14 @@ For **general joins** and predicates that depend on cross-tuple value combinatio
 
 **Partially solved**: a clean, near-tight characterization exists for RLE, dictionary, and FOR/bit-packing under selection/projection/aggregation/group-by. The gap is for **multi-column predicates, joins, and arbitrary cascaded encodings**, where we lack a complete dichotomy ("which operator × encoding pairs admit $\tilde O(z)$ evaluation"). A full algebraic completeness theorem remains open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending direct execution to **string-heavy** workloads via FSST and to **nested/Arrow** data *(frontier — verify)*.
 - **Compressed joins** on dictionary-shared encodings and learned encodings that preserve order for range predicates *(frontier — verify)*.
 - Cross-pollination with grammar-compression theory to obtain provable overhead bounds for analytic operators.
 - Groups: CWI (Boncz), MIT/Stanford (Madden, Abadi lineage, Idreos), DuckDB Labs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *LeCo: Lightweight Compression via Learning Serial Correlations* ([DOI](https://doi.org/10.1145/3639320)); and Afroozeh et al. (2025) on *The FastLanes File Format* ([DOI](https://doi.org/10.14778/3749646.3749718)).
 
 ## 8. Future Work
 
@@ -75,8 +77,10 @@ For **general joins** and predicates that depend on cross-tuple value combinatio
 - **[Foundational]** Abadi, Madden, Ferreira. *Integrating Compression and Execution in Column-Oriented Database Systems.* SIGMOD, 2006. — [DOI](https://doi.org/10.1145/1142473.1142548)
 - **[Foundational]** Stonebraker et al. *C-Store: A Column-oriented DBMS.* VLDB, 2005. — [DBLP](https://dblp.uni-trier.de/rec/conf/vldb/StonebrakerABCCFLLMOORTZ05.html)
 - **[SOTA]** Zukowski, Heman, Nes, Boncz. *Super-Scalar RAM-CPU Cache Compression.* ICDE, 2006. — [DOI](https://doi.org/10.1109/ICDE.2006.150)
-- **[Survey]** Lohman, Lemire et al. on compressed integer decoding; Lemire, Boytsov. *Decoding Billions of Integers per Second through Vectorization.* Software: Practice and Experience, 2015. — [arXiv](https://arxiv.org/abs/1209.2137)
+- **[Survey]** Lohman, Lemire et al. on compressed integer decoding; Lemire, Boytsov. *Decoding Billions of Integers per Second through Vectorization.* Software: Practice and Experience, 2015. — [arXiv](https://arxiv.org/abs/1209.2137) — [DOI](https://doi.org/10.1002/spe.2203)
 - **[Survey]** Abadi, Boncz, Harizopoulos, Idreos, Madden. *The Design and Implementation of Modern Column-Oriented Database Systems.* Foundations and Trends in Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
+- **[SOTA]** Yihao Liu, Xinyu Zeng, Huanchen Zhang. *LeCo: Lightweight Compression via Learning Serial Correlations.* 2024. — [DOI](https://doi.org/10.1145/3639320)
+- **[SOTA]** Azim Afroozeh, Peter A. Boncz. *The FastLanes File Format.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749718)
 
 ## 10. Worked Example
 

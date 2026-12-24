@@ -4,11 +4,11 @@ title: "Sample-Based Estimation for Selective Joins"
 topic: 26-cardinality-estimation
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Sample-Based Estimation for Selective Joins
@@ -65,12 +65,14 @@ The unavoidable barrier: for a predicate of selectivity $s$, a uniform sample ne
 
 **Partially solved.** With *indexes*, Wander-Join-style and measure-biased methods are near-optimal in theory and strong in practice — the index-available case is largely closed. The genuinely open part is the **index-free / streaming** setting and *extreme selectivity* (rare needle joins), where every sampling estimator is provably weak; the practical answer is hybridizing with deterministic bounds, but a tight characterization of the achievable variance-vs-budget frontier across query shapes remains open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending random-walk estimators to cyclic queries, many-way joins, and adaptive walk-budget allocation (Yi, Wu, and collaborators).
 - Sample + pessimistic-bound hybrids that guarantee non-zero, upper-bounded estimates on selective joins (Suciu/Balazinska line) *(frontier — verify)*.
 - Learned importance/proposal distributions to steer walks toward surviving tuples (variance reduction via learned sampling).
 - AQP engines integrating CI-aware sampling directly into optimizer cost models.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ding et al. (2024) on *Learned Query Optimizers* ([DOI](https://doi.org/10.1561/1900000082)).
 
 ## 8. Future Work
 
@@ -84,9 +86,10 @@ The unavoidable barrier: for a predicate of selectivity $s$, a uniform sample ne
 - **[Foundational]** Haas, Hellerstein. *Ripple Joins for Online Aggregation.* SIGMOD, 1999. — [DOI](https://doi.org/10.1145/304181.304208) — [DBLP](https://dblp.org/rec/conf/sigmod/HaasH99.html)
 - **[SOTA]** Li, Wu, Yi, Zhao. *Wander Join: Online Aggregation via Random Walks.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915235) — [PDF](https://www.cse.ust.hk/~yike/sigmod16.pdf)
 - **[SOTA]** Chen, Yi. *Two-Level Sampling for Join Size Estimation.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3035921) — [PDF](https://www.cse.ust.hk/~yike/sigmod17.pdf)
-- **[Foundational]** Charikar, Chaudhuri, Motwani, Narasayya. *Towards Estimation Error Guarantees for Distinct Values.* PODS, 2000. — [DBLP](https://dblp.org/rec/conf/pods/CharikarCMN00.html)
+- **[Foundational]** Charikar, Chaudhuri, Motwani, Narasayya. *Towards Estimation Error Guarantees for Distinct Values.* PODS, 2000. — [DBLP](https://dblp.org/rec/conf/pods/CharikarCMN00.html) — [DOI](https://doi.org/10.1145/335168.335230)
 - **[SOTA]** Cai, Balazinska, Suciu. *Pessimistic Cardinality Estimation.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894) — [PDF](https://homes.cs.washington.edu/~suciu/sigmod-2019-pessimistic.pdf)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data.* Foundations and Trends in Databases, 2012. — [DOI](https://doi.org/10.1561/1900000004) — [PDF](https://dsf.berkeley.edu/cs286/papers/synopses-fntdb2012.pdf)
+- **[SOTA]** Bolin Ding, Rong Zhu, Jingren Zhou. *Learned Query Optimizers.* 2024. — [DOI](https://doi.org/10.1561/1900000082)
 
 ## 10. Worked Example
 

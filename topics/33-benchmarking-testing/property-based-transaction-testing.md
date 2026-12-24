@@ -4,11 +4,11 @@ title: "Property-Based Testing of Transaction APIs"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Property-Based Testing of Transaction APIs
@@ -52,12 +52,14 @@ Conflict-serializability checking is $O(|H| + E)$ (graph cycle detection). With 
 
 Partially solved. For histories with **recorded read-from**, polynomial checkers (Biswas–Enea, Elle) close the gap for causal/RA/SI and give witnesses. The remaining gaps: (1) **black-box** serializability is NP-complete and Cobra's tractability is empirical, not guaranteed; (2) **generation** has no theory of "interleaving coverage" that provably correlates with anomaly-finding power — DPOR reduces redundancy but the space is still exponential; (3) checking **mixed/heterogeneous** isolation (some txns SI, some serializable) lacks complete polynomial algorithms. Bridging needs both better recorded-metadata instrumentation and coverage-guided schedulers with formal guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Coverage-guided concurrency testing for databases combining DPOR with feedback (Elle-style witnesses driving the next schedule) *(frontier — verify)*.
 - Extending polynomial isolation checkers to **transactional causal consistency** and **mixed isolation**, and to **predicate reads/range queries** (Enea group, IMDEA/Gotsman lineage) *(frontier — verify)*.
 - Cobra-style SMT verification scaled with incremental/online checking for long-running production traces.
 - MonkeyDB-style configurable mock stores to test *application-level* invariants under weak isolation (note: such mocks are testing scaffolds, not production substitutes).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)); and Ghasemirad et al. (2025) on *VerIso: Verifiable Isolation Guarantees for Database Transactions* ([DOI](https://doi.org/10.14778/3718057.3718065)).
 
 ## 8. Future Work
 
@@ -74,6 +76,8 @@ Partially solved. For histories with **recorded read-from**, polynomial checkers
 - **[SOTA]** K. Kingsbury, P. Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3430915.3430918)
 - **[SOTA]** C. Tan, C. Zhao, S. Mu, M. Walfish. *Cobra: Making Transactional Key-Value Stores Verifiably Serializable.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/tan)
 - **[Foundational]** A. Fekete, D. Liarokapis, E. O'Neil, P. O'Neil, D. Shasha. *Making Snapshot Isolation Serializable.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1071610.1071615)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
+- **[SOTA]** Shabnam Ghasemirad, Si Liu, et al.. *VerIso: Verifiable Isolation Guarantees for Database Transactions.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718065)
 
 ## 10. Worked Example
 

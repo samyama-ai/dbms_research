@@ -4,11 +4,11 @@ title: "Cardinality Estimation for Cyclic Joins"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality Estimation for Cyclic Joins
@@ -58,12 +58,14 @@ Exact counting for cyclic patterns is hard: counting triangles / $k$-cliques is 
 
 For **worst-case bounds**, the gap is essentially closed: AGM/polymatroid bounds are tight given the available statistics, and matching WCO algorithms exist. The **open** problem is **average-case / instance-optimal estimation**: closing the often orders-of-magnitude gap between a (correct but loose) upper bound and the true cardinality for real, skewed, correlated data. What would close it: estimators that interpolate provably between worst-case bounds and data-dependent refinements (richer statistics — degree sequences, conditional sketches) with quantified error, plus a theory of which statistics suffice for which cycle structures.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Tighter degree-aware bounds** and their use as optimizer-safe estimates (Suciu, Ngo, Abo Khamis lineage; SafeBound follow-ups) *(frontier — verify)*.
 - **FactorJoin** and factorized learned estimators combining bounds with learned corrections.
 - **Sketch-based join-size estimation** with correlation awareness (Count-Min/AGMS for multi-way joins).
 - Information-theoretic accounting of **what statistics are worth collecting** for cyclic queries.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2024) on *Join Size Bounds using l p -Norms on Degree Sequences* ([DOI](https://doi.org/10.1145/3651597)); and Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)).
 
 ## 8. Future Work
 
@@ -74,12 +76,14 @@ For **worst-case bounds**, the gap is essentially closed: AGM/polymatroid bounds
 
 ## 9. Key References
 
-- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [arXiv](https://arxiv.org/abs/1711.03860)
-- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 (JACM 2018). — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
+- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 (JACM 2018). — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA).* PODS, 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 - **[SOTA]** Cai, Balazinska, Suciu. *Pessimistic Cardinality Estimation: Tighter Upper Bounds for Intermediate Join Cardinalities.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
-- **[SOTA]** Deeds, Suciu, Balazinska, et al. *SafeBound: A Practical System for Generating Cardinality Bounds.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2211.09864)
-- **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Deeds, Suciu, Balazinska, et al. *SafeBound: A Practical System for Generating Cardinality Bounds.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2211.09864) — [DOI](https://doi.org/10.1145/3588907)
+- **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Mahmoud Abo Khamis, Vasileios Nakos, et al.. *Join Size Bounds using l p -Norms on Degree Sequences.* 2024. — [DOI](https://doi.org/10.1145/3651597)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
 
 ## 10. Worked Example
 

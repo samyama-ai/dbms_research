@@ -4,11 +4,11 @@ title: "Write-Skew Detection and Repair"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Write-Skew Detection and Repair
@@ -47,9 +47,11 @@ Exact dynamic detection (abort *only* genuine non-serializable executions, never
 
 **Partially solved.** For fixed, known-read/write-set templates the detection question is closed (PTIME), and SSI is a deployed, sound dynamic enforcer. Open gaps: (i) closing the false-abort rate of online detection toward the true non-serializable set; (ii) decidability/complexity for predicate, insert, and delete semantics; (iii) provably minimum-cost repair, where only heuristics exist. The minimal-serialization-overhead objective has no matching upper/lower bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 The Hasselt/Antwerp group (Neven, Vandevoort, Ketsman) extends template robustness to predicates and inserts *(frontier — verify)*. There is renewed interest in **learned conflict prediction** to pre-emptively promote likely-skew reads, and in compiling static skew certificates into ORMs and query optimizers so applications get serializability for free where possible. Lower false-abort SSI variants and deterministic alternatives that sidestep skew entirely are actively compared.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Shioi et al. (2024) on *Read-safe snapshots: An abort/wait-free serializable read method for read-only transactions on mixed OLTP/OLAP workloads* ([DOI](https://doi.org/10.1016/j.is.2024.102385)).
 
 ## 8. Future Work
 
@@ -64,8 +66,9 @@ The Hasselt/Antwerp group (Neven, Vandevoort, Ketsman) extends template robustne
 - **[Foundational]** Berenson, H.; Bernstein, P.; Gray, J.; Melton, J.; O'Neil, E.; O'Neil, P. *A Critique of ANSI SQL Isolation Levels.* SIGMOD, 1995. — [DOI](https://doi.org/10.1145/223784.223785)
 - **[SOTA]** Jorwekar, S.; Fekete, A.; Ramamritham, K.; Sudarshan, S. *Automating the Detection of Snapshot Isolation Anomalies.* VLDB, 2007. — [ACM](https://dl.acm.org/doi/10.5555/1325851.1325995)
 - **[SOTA]** Cahill, M.; Röhm, U.; Fekete, A. *Serializable Isolation for Snapshot Databases.* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376690)
-- **[SOTA]** Vandevoort, B.; Ketsman, B.; Koch, C.; Neven, F. *Robustness Against Read Committed for Transaction Templates.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2107.12239)
+- **[SOTA]** Vandevoort, B.; Ketsman, B.; Koch, C.; Neven, F. *Robustness Against Read Committed for Transaction Templates.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2107.12239) — [DOI](https://doi.org/10.14778/3476249.3476268)
 - **[Survey]** Adya, A. *Weak Consistency: A Generalized Theory and Optimistic Implementations for Distributed Transactions.* PhD thesis, MIT, 1999. — [MIT](https://pmg.csail.mit.edu/papers/adya-phd.pdf)
+- **[SOTA]** Takamitsu Shioi, Takashi Kambayashi, et al.. *Read-safe snapshots: An abort/wait-free serializable read method for read-only transactions on mixed OLTP/OLAP workloads.* 2024. — [DOI](https://doi.org/10.1016/j.is.2024.102385)
 
 ## 10. Worked Example
 

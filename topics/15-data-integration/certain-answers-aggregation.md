@@ -4,11 +4,11 @@ title: "Certain Answers for Aggregate Queries"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Certain Answers for Aggregate Queries
@@ -63,7 +63,7 @@ Active work continues the **"certain answers with nulls / approximate certain an
 ## 9. Key References
 
 - **[Foundational]** T. Imieliński, W. Lipski. *Incomplete Information in Relational Databases.* JACM, 1984. (c-tables.) — [DOI](https://doi.org/10.1145/1634.1886)
-- **[Foundational]** F. Afrati, P. Kolaitis. *Answering Aggregate Queries in Data Exchange.* PODS, 2008. — [DBLP](https://dblp.org/rec/conf/pods/AfratiK08.html)
+- **[Foundational]** F. Afrati, P. Kolaitis. *Answering Aggregate Queries in Data Exchange.* PODS, 2008. — [DBLP](https://dblp.org/rec/conf/pods/AfratiK08.html) — [DOI](https://doi.org/10.1145/1376916.1376936)
 - **[Foundational]** M. Arenas, L. Bertossi, J. Chomicki. *Consistent Query Answers in Inconsistent Databases.* PODS, 1999. (Related certainty semantics.) — [DOI](https://doi.org/10.1145/303976.303983)
 - **[SOTA]** P. Guagliardo, L. Libkin. *Making SQL Queries Correct on Incomplete Databases.* PODS, 2016. — [DOI](https://doi.org/10.1145/2902251.2902297)
 - **[SOTA]** M. Console, P. Guagliardo, L. Libkin. *Approximations and Refinements of Certain Answers via Many-Valued Logics.* KR, 2016. — [AAAI](https://aaai.org/papers/36-12813-approximations-and-refinements-of-certain-answers-via-many-valued-logics/)

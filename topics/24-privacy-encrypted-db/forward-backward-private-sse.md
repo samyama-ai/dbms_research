@@ -4,11 +4,11 @@ title: "Forward/Backward Private Dynamic SSE"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Forward/Backward Private Dynamic SSE
@@ -47,8 +47,10 @@ Model: $\mathcal{L}$-adaptive SSE security with PRFs/TDPs (and ORAM for Type-I).
 ## 6. The Gap
 Forward privacy and Type-II/III backward privacy are essentially **solved** with near-optimal $O(a_w)$ search and small update cost — hence "partially solved." The open gaps: (i) **Type-I (strongest) backward privacy without the ORAM $\log^2 n$ / multi-roundtrip tax** — is the ORAM barrier fundamental here? (ii) jointly achieving strong backward privacy *and* good **locality** (the Cash–Tessaro frontier) at scale; (iii) suppressing residual *search-pattern*/query-equality leakage that backward privacy does not cover; (iv) efficient multi-client/verifiable variants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (a) closing the Type-I cost gap with lighter oblivious maps and lazy deletion *(frontier — verify)*; (b) **leakage-suppressed** SSE (SWiSSSE, query-equality hiding) merging forward/backward privacy with volume/search-pattern hiding *(frontier — verify)*; (c) hardware-enclave-assisted DSSE shifting obliviousness into TEEs; (d) verifiable and multi-writer DSSE; (e) new leakage-abuse attacks targeting backward-private schemes' update-timing leakage. Groups: Brown/MongoDB (Kamara/Moataz), SAP/Waterloo (Bost/Kerschbaum lineage), USC (Ghareh Chamani/Papamanthou), Royal Holloway (Paterson/Minaud), Monash/CSIRO.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bulbul et al. (2024) on *A provably lightweight and secure DSSE scheme, with a constant storage cost for a smart device client* ([DOI](https://doi.org/10.1371/journal.pone.0301277)); and Zuo et al. (2025) on *Searchable Encryption for Conjunctive Queries with Extended Forward and Backward Privacy* ([DOI](https://doi.org/10.56553/popets-2025-0024)).
 
 ## 8. Future Work
 - Type-I backward privacy with $O(a_w)$ search and $o(\log^2 n)$ overhead, or a matching lower bound.
@@ -64,6 +66,8 @@ Directions: (a) closing the Type-I cost gap with lighter oblivious maps and lazy
 - **[Attack]** Y. Zhang, J. Katz, C. Papamanthou. *All Your Queries Are Belong to Us: The Power of File-Injection Attacks on Searchable Encryption.* USENIX Security, 2016. — [USENIX](https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/zhang) · [ePrint](https://eprint.iacr.org/2016/172)
 - **[Lower bound]** D. Cash, S. Tessaro. *The Locality of Searchable Symmetric Encryption.* EUROCRYPT, 2014. — [DOI](https://doi.org/10.1007/978-3-642-55220-5_20) · [ePrint](https://eprint.iacr.org/2014/308)
 - **[SOTA]** Z. Gui, K. Paterson, S. Patranabis, et al. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* PoPETs, 2024. — [PoPETs](https://petsymposium.org/popets/2024/popets-2024-0032.pdf) · [ePrint](https://eprint.iacr.org/2020/1328)
+- **[SOTA]** Salim Sabah Bulbul, Zaid Ameen Abduljabbar, et al.. *A provably lightweight and secure DSSE scheme, with a constant storage cost for a smart device client.* 2024. — [DOI](https://doi.org/10.1371/journal.pone.0301277)
+- **[SOTA]** Cong Zuo, Shangqi Lai, et al.. *Searchable Encryption for Conjunctive Queries with Extended Forward and Backward Privacy.* 2025. — [DOI](https://doi.org/10.56553/popets-2025-0024)
 
 ## 10. Worked Example
 

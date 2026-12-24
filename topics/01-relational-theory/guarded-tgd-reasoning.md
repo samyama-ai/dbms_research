@@ -4,11 +4,11 @@ title: "Separability and Decidable Guarded TGDs"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Separability and Decidable Guarded TGDs
@@ -54,9 +54,11 @@ The relevant abstract notion is **bounded-treewidth model property** (BTW): quer
 
 For the named fragments the bounds are **tight** (matching upper/lower) — these are *closed*. The genuinely **open** frontier is: (i) maximal *decidable* superclasses unifying guarded, sticky, and acyclic without losing PTIME data; (ii) precise **FO-/Datalog-rewritability** boundaries (which decidable fragments are also rewritable, crucial for OBDA); (iii) decidable, *broad* separability criteria for egds beyond non-conflicting keys; (iv) tight bounds for *combinations* (e.g., frontier-guarded + transitivity / counting).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Groups: **Gottlob / Pieris / Sallinger (Oxford, Edinburgh, TU Wien — VADALOG)**, **Mugnier / Thomazo / Bourhis (Montpellier/Lille)**, **Benedikt / Bourhis / Vanden Boom (Oxford)**, **Calautti / Console**. Threads: **warded** and **protected** Datalog$^\pm$ (VADALOG's tractable-data fragment) for enterprise reasoning; rewritability and **bounded-derivation-depth** characterizations; **separability** generalizations and chase optimization; and integrating existential-rule reasoning with **probabilistic / neuro-symbolic** pipelines *(frontier — verify)*. Renewed work links guarded fragments to **knowledge-graph** query answering at scale.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bellomarini et al. (2024) on *The Vadalog Parallel System: Distributed Reasoning with Datalog+/-* ([DOI](https://doi.org/10.14778/3704965.3704970)); and Feller et al. (2025) on *Decidability of Querying First-Order Theories via Countermodels of Finite Width* ([DOI](https://doi.org/10.46298/lmcs-21(2:7)2025)).
 
 ## 8. Future Work
 
@@ -68,9 +70,11 @@ Groups: **Gottlob / Pieris / Sallinger (Oxford, Edinburgh, TU Wien — VADALOG)*
 - **[Foundational]** Calì, Gottlob, Lukasiewicz. *A General Datalog-Based Framework for Tractable Query Answering over Ontologies (Datalog$^\pm$).* PODS 2009 / JWS. — [DOI](https://doi.org/10.1145/1559795.1559809)
 - **[SOTA]** Calì, Gottlob, Pieris. *Towards More Expressive Ontology Languages: The Query Answering Problem* (separability, non-conflicting keys). Artificial Intelligence, 2012. — [DOI](https://doi.org/10.1016/j.artint.2012.08.002)
 - **[SOTA]** Baget, Leclère, Mugnier, Salvat. *On Rules with Existential Variables: Walking the Decidability Line.* Artificial Intelligence, 2011. — [DOI](https://doi.org/10.1016/j.artint.2011.03.002)
-- **[SOTA]** Bárány, Gottlob, Otto. *Querying the Guarded Fragment.* LICS 2010 / LMCS. — [arXiv](https://arxiv.org/abs/1309.5822)
+- **[SOTA]** Bárány, Gottlob, Otto. *Querying the Guarded Fragment.* LICS 2010 / LMCS. — [arXiv](https://arxiv.org/abs/1309.5822) — [DOI](https://doi.org/10.2168/lmcs-10(2:3)2014)
 - **[SOTA]** Bellomarini, Gottlob, Sallinger. *The Vadalog System: Datalog-based Reasoning for Knowledge Graphs.* VLDB 2018. — [DOI](https://doi.org/10.14778/3213880.3213888)
 - **[Survey]** Mugnier, Thomazo. *An Introduction to Ontology-Based Query Answering with Existential Rules.* Reasoning Web, 2014. — [DOI](https://doi.org/10.1007/978-3-319-10587-1_6)
+- **[SOTA]** Luigi Bellomarini, Davide Benedetto, et al.. *The Vadalog Parallel System: Distributed Reasoning with Datalog+/-.* 2024. — [DOI](https://doi.org/10.14778/3704965.3704970)
+- **[SOTA]** Thomas Feller, Tim S. Lyon, et al.. *Decidability of Querying First-Order Theories via Countermodels of Finite Width.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:7)2025)
 
 ## 10. Worked Example
 

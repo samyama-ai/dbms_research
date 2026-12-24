@@ -4,11 +4,11 @@ title: "Compressed Page Recompression Scheduling"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compressed Page Recompression Scheduling
@@ -61,7 +61,7 @@ Open. The *single-page* rent-or-buy theory is tight, but the realistic problem �
 - **[SOTA]** Kuschewski, Sauerwein, Alhomssi, Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589263)
 - **[Foundational]** Karlin, Manasse, McGeoch, Owicki. *Competitive Randomized Algorithms for Nonuniform Problems (Ski-Rental).* Algorithmica, 1994. — [DOI](https://doi.org/10.1007/BF01189993)
 - **[Foundational]** Borodin, Linial, Saks. *An Optimal Online Algorithm for Metrical Task Systems.* JACM, 1992. — [DOI](https://doi.org/10.1145/146585.146588)
-- **[Survey]** Bubeck, Cohen, Lee, Lee, Madry. *k-server via Multiscale Entropic Regularization / MTS advances.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1711.01085)
+- **[Survey]** Bubeck, Cohen, Lee, Lee, Madry. *k-server via Multiscale Entropic Regularization / MTS advances.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1711.01085) — [DOI](https://doi.org/10.1145/3188745.3188798)
 
 ## 10. Worked Example
 

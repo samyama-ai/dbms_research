@@ -4,11 +4,11 @@ title: "Local-DP SQL Analytics with Joins"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Local-DP SQL Analytics with Joins
@@ -45,11 +45,13 @@ LDP imposes a fundamental $\Omega(\sqrt{n})$ penalty even for single-bit means (
 
 **Genuinely open.** We have (a) strong LDP lower bounds for correlation-type functionals and (b) only narrow positive results (edge-LDP subgraph counting, shuffle-model sums) — but **no general characterization** of which multi-table/join workloads are LDP-feasible, nor tight error bounds for those that are. The gap is between "single-table LDP is solved" and "joins seem impossible but lack a clean impossibility theorem covering all variants." Closing it needs either (i) a general LDP/shuffle join impossibility (info-theoretic), or (ii) a surprising positive protocol (likely interactive or shuffle/MPC-assisted) with provable accuracy.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Shuffle-model and **single-server MPC + DP** hybrids for two-table joins / private-join-and-compute with DP output *(frontier — verify)*.
 - Multi-round edge-/node-LDP graph analytics pushing subgraph-counting accuracy (Murakami, Imola, Cormode groups) *(frontier — verify)*.
 - Characterizing the *interactivity hierarchy* for LDP relational queries — which joins need how many rounds *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Eden et al. (2025) on *Triangle Counting With Local Edge Differential Privacy* ([DOI](https://doi.org/10.1002/rsa.70002)); and Cummings et al. (2024) on *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment* ([DOI](https://doi.org/10.1162/99608f92.d3197524)).
 
 ## 8. Future Work
 
@@ -65,8 +67,10 @@ LDP imposes a fundamental $\Omega(\sqrt{n})$ penalty even for single-bit means (
 - **[Foundational]** Erlingsson, Pihur, Korolova. *RAPPOR: Randomized Aggregatable Privacy-Preserving Ordinal Response.* CCS, 2014. — [DOI](https://doi.org/10.1145/2660267.2660348) · [arXiv](https://arxiv.org/abs/1407.6981)
 - **[SOTA]** Cheu, Smith, Ullman, Zeber, Zhilyaev. *Distributed Differential Privacy via Shuffling.* EUROCRYPT, 2019. — [DOI](https://doi.org/10.1007/978-3-030-17653-2_13) · [arXiv](https://arxiv.org/abs/1808.01394)
 - **[SOTA]** Imola, Murakami, Chaudhuri. *Locally Differentially Private Analysis of Graph Statistics (Triangle/Subgraph Counting).* USENIX Security, 2021. — [USENIX](https://www.usenix.org/conference/usenixsecurity21/presentation/imola)
-- **[SOTA]** Joseph, Mao, Neel, Roth. *The Role of Interactivity in Local Differential Privacy.* FOCS, 2019. — [arXiv](https://arxiv.org/abs/1904.03564) · [IEEE](https://ieeexplore.ieee.org/document/8948625/)
+- **[SOTA]** Joseph, Mao, Neel, Roth. *The Role of Interactivity in Local Differential Privacy.* FOCS, 2019. — [arXiv](https://arxiv.org/abs/1904.03564) · [IEEE](https://ieeexplore.ieee.org/document/8948625/) — [DOI](https://doi.org/10.1109/focs.2019.00015)
 - **[Survey]** Cormode, Jha, Kulkarni, Li, Srivastava, Wang. *Privacy at Scale: Local Differential Privacy in Practice.* SIGMOD Tutorial, 2018. — [DOI](https://doi.org/10.1145/3183713.3197390)
+- **[SOTA]** Talya Eden, Quanquan C. Liu, et al.. *Triangle Counting With Local Edge Differential Privacy.* 2025. — [DOI](https://doi.org/10.1002/rsa.70002)
+- **[SOTA]** Rachel Cummings, Damien Desfontaines, et al.. *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment.* 2024. — [DOI](https://doi.org/10.1162/99608f92.d3197524)
 
 ## 10. Worked Example
 

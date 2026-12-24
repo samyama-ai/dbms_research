@@ -4,11 +4,11 @@ title: "Action-Planning Horizon & Sequencing"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Action-Planning Horizon & Sequencing
@@ -44,8 +44,10 @@ For a known finite-horizon MDP with $|S|$ states and $|A|$ actions, the optimal 
 ## 6. The Gap
 **Genuinely open.** Static selection (NP-hard but with good approximations) and abstract online chasing (tight competitive bounds) are each fairly well understood, but the *combined* DBMS problem — sequencing under **build cost + transient degradation + drifting forecast + resource contention** — has no algorithm with end-to-end guarantees. The gap between the $(1-1/e)$ static bound and the $\Omega(\log n)$ online competitive floor is real, and neither captures transient-state cost. Closing it needs a model that unifies switching-cost online optimization with factored-MDP planning and forecast error.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Threads: (a) **forecast-driven, look-ahead deployment** (build indexes *before* a predicted demand spike) extending NoisePage-style action scheduling *(frontier — verify)*; (b) RL / Monte-Carlo-tree-search planners over joint design actions amortizing build cost (UDO lineage); (c) **smoothed online learning / convex-body-chasing** applied to elastic resource and configuration changes; (d) transient-aware cost models that price the degradation window of an online index build. Groups: Pavlo/CMU, Trummer/Cornell, Krause/ETH (online convex optimization with switching costs), and competitive-analysis theorists (Bubeck, Sellke).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *The Holon Approach for Simultaneously Tuning Multiple Components in a Self-Driving Database Management System with Machine Learning via Synthesized Proto-Actions* ([DOI](https://doi.org/10.14778/3681954.3682007)).
 
 ## 8. Future Work
 - Competitive or regret bounds that explicitly charge transient-degradation cost, not just movement cost.
@@ -58,8 +60,9 @@ Threads: (a) **forecast-driven, look-ahead deployment** (build indexes *before* 
 - **[SOTA]** L. Ma, D. Van Aken, A. Hefny, G. Mezerhane, A. Pavlo, G. Gordon. *Query-based Workload Forecasting for Self-Driving Database Management Systems.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196908)
 - **[Foundational]** S. Chaudhuri, V. Narasayya. *An Efficient Cost-Driven Index Selection Tool for Microsoft SQL Server (AutoAdmin).* VLDB, 1997. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN97.html)
 - **[SOTA]** M. Sellke. *Chasing Convex Bodies Optimally.* SODA, 2020. — [arXiv](https://arxiv.org/abs/1905.11968)
-- **[SOTA]** J. Wang, I. Trummer, D. Basu. *UDO: Universal Database Optimization using Reinforcement Learning.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2104.01744)
+- **[SOTA]** J. Wang, I. Trummer, D. Basu. *UDO: Universal Database Optimization using Reinforcement Learning.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2104.01744) — [DOI](https://doi.org/10.14778/3484224.3484236)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
+- **[SOTA]** William Zhang, Wan Shen Lim, et al.. *The Holon Approach for Simultaneously Tuning Multiple Components in a Self-Driving Database Management System with Machine Learning via Synthesized Proto-Actions.* 2024. — [DOI](https://doi.org/10.14778/3681954.3682007)
 
 ## 10. Worked Example
 

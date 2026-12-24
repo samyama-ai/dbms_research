@@ -4,11 +4,11 @@ title: "Co-Partitioning for Join Graphs"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Co-Partitioning for Join Graphs
@@ -51,7 +51,7 @@ Active in distributed-SQL systems (Citus, CockroachDB, Spanner) on automatic co-
 - **[Foundational]** Zilio, Rao, Lightstone, Lohman et al. *DB2 Design Advisor: Integrated Automatic Physical Database Design.* VLDB, 2004. — [ACM](https://dl.acm.org/doi/10.5555/1316689.1316783)
 - **[SOTA]** Curino, Jones, Zhang, Madden. *Schism: A Workload-Driven Approach to Replication and Partitioning.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1920853)
 - **[Foundational]** Abiteboul, Hull, Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (acyclicity, chase, dependencies). — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
-- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database* (interleaved tables / co-location). OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database* (interleaved tables / co-location). OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Survey]** Özsu, Valduriez. *Principles of Distributed Database Systems* (4th ed.). Springer, 2020. — [DOI](https://doi.org/10.1007/978-3-030-26253-2)
 
 ## 10. Worked Example

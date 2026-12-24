@@ -4,11 +4,11 @@ title: "Graph analytics vs. query engine unification"
 topic: 21-graph-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Graph analytics vs. query engine unification
@@ -61,11 +61,11 @@ GQL/SQL:2023 PGQ standardization is driving convergence onto relational engines 
 
 ## 9. Key References
 - **[Foundational]** Abiteboul, Hull, Vianu. *Foundations of Databases* (Datalog, fixpoint semantics). Addison-Wesley, 1995. — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
-- **[Foundational]** Kepner et al. *Mathematical foundations of the GraphBLAS.* IEEE HPEC, 2016. — [arXiv](https://arxiv.org/abs/1606.05790)
+- **[Foundational]** Kepner et al. *Mathematical foundations of the GraphBLAS.* IEEE HPEC, 2016. — [arXiv](https://arxiv.org/abs/1606.05790) — [DOI](https://doi.org/10.1109/hpec.2016.7761646)
 - **[SOTA]** Abo Khamis, Ngo, Rudra. *FAQ: Questions asked frequently.* PODS, 2016. — [arXiv](https://arxiv.org/abs/1504.04044)
-- **[SOTA]** Mhedhbi, Salihoğlu et al. *GraphflowDB / Optimizing subgraph queries by combining binary and worst-case optimal joins.* PVLDB, 2019. — [arXiv](https://arxiv.org/abs/1903.02076)
+- **[SOTA]** Mhedhbi, Salihoğlu et al. *GraphflowDB / Optimizing subgraph queries by combining binary and worst-case optimal joins.* PVLDB, 2019. — [arXiv](https://arxiv.org/abs/1903.02076) — [DOI](https://doi.org/10.14778/3342263.3342643)
 - **[SOTA]** McSherry, Murray, Isaacs, Isard. *Differential dataflow.* CIDR, 2013. — [PDF](https://www.cidrdb.org/cidr2013/Papers/CIDR13_Paper111.pdf)
-- **[Survey]** Sahu, Mhedhbi, Salihoğlu, Lin, Özsu. *The ubiquity of large graphs and surprising challenges of graph processing.* PVLDB, 2017. — [arXiv](https://arxiv.org/abs/1709.03188)
+- **[Survey]** Sahu, Mhedhbi, Salihoğlu, Lin, Özsu. *The ubiquity of large graphs and surprising challenges of graph processing.* PVLDB, 2017. — [arXiv](https://arxiv.org/abs/1709.03188) — [DOI](https://doi.org/10.1007/s00778-019-00548-x)
 
 ## 10. Worked Example
 

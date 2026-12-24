@@ -4,11 +4,11 @@ title: "Probabilistic-DB Provenance Hardness"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Probabilistic-DB Provenance Hardness
@@ -56,9 +56,11 @@ Theory-SOTA: the **Dalvi–Suciu dichotomy** (PODS 2007; JACM 2012) completely c
 
 The **exact** boundary is **closed** for UCQs (full dichotomy, matching compilation lower bounds) — a landmark. The **open part is approximation**: although each *monotone* DNF answer admits a Karp–Luby FPRAS, there is **no full dichotomy for approximability** of structured/recursive queries, queries with **negation/aggregation**, or **uniform** approximation across all answers; and the interaction of safety with **correlated (not tuple-independent)** models (block-independent, pc-tables, Markov-logic) is only partly mapped. Closing the gap means an *approximation dichotomy* (FPRAS-vs-not) parallel to the exact one, plus extension beyond TID and beyond monotone lineage.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Approximation dichotomies** and FPRAS frontiers for unsafe queries, including self-joins and recursion (Suciu, Van den Broeck, Amarilli, Monet) *(frontier — verify)*. (2) **Lifted inference ↔ safe queries** cross-pollination with probabilistic-programming and neuro-symbolic systems (Van den Broeck, Suciu). (3) **ProvSQL / circuit-based** engines extending compilation to aggregates and where-provenance with anytime bounds (Senellart). (4) **Provenance for probabilistic + differential-privacy** combinations, and reliability over learned/correlated models *(frontier — verify)*. (5) Fine-grained / treewidth-parameterized exact algorithms with matching conditional lower bounds.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Amarilli et al. (2024) on *Tractable Circuits in Database Theory* ([DOI](https://doi.org/10.1145/3685980.3685982)); and Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)).
 
 ## 8. Future Work
 
@@ -75,6 +77,8 @@ The **exact** boundary is **closed** for UCQs (full dichotomy, matching compilat
 - **[SOTA]** A. Amarilli, P. Bourhis, P. Senellart. *Provenance Circuits for Trees and Treelike Instances / Bounded Treewidth.* ICALP, 2015. — [arXiv](https://arxiv.org/abs/1511.08723) · [DOI](https://doi.org/10.1007/978-3-662-47666-6_5)
 - **[SOTA]** P. Senellart, L. Jachiet, S. Maniu, Y. Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253) · [DBLP](https://dblp.org/rec/journals/pvldb/SenellartJMR18.html)
 - **[Survey]** D. Suciu, D. Olteanu, C. Ré, C. Koch. *Probabilistic Databases.* Morgan & Claypool, 2011. — [DOI](https://doi.org/10.2200/S00362ED1V01Y201105DTM016)
+- **[SOTA]** Antoine Amarilli, Florent Capelli. *Tractable Circuits in Database Theory.* 2024. — [DOI](https://doi.org/10.1145/3685980.3685982)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Serializable MVCC With One Version Read"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Serializable MVCC With One Version Read
@@ -58,7 +58,7 @@ Directions: deterministic/Calvin-style sequencing to make version visibility pre
 ## 9. Key References
 - **[Foundational]** Bernstein, Hadzilacos, Goodman. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/rec/books/aw/BernsteinHG87.html)
 - **[Foundational]** Cahill, Röhm, Fekete. *Serializable Isolation for Snapshot Databases.* SIGMOD/TODS, 2008/2009. — [ACM](https://dl.acm.org/doi/10.1145/1376616.1376690)
-- **[SOTA]** Ports, Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1208.4179)
+- **[SOTA]** Ports, Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1208.4179) — [DOI](https://doi.org/10.14778/2367502.2367523)
 - **[SOTA]** Yabandeh, Gómez Ferro. *A Critique of Snapshot Isolation (Write-Snapshot Isolation).* EuroSys, 2012. — [ACM](https://dl.acm.org/doi/10.1145/2168836.2168853)
 - **[SOTA]** Faleiro, Abadi. *Rethinking Serializable Multiversion Concurrency Control (BOHM).* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1412.2324)
 - **[SOTA]** Tu, Zheng, Kohler, Liskov, Madden. *Speedy Transactions in Multicore In-Memory Databases (Silo).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522713)

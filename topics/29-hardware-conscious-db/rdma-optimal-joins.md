@@ -4,11 +4,11 @@ title: "RDMA-optimal distributed join algorithms"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # RDMA-optimal distributed join algorithms
@@ -63,11 +63,11 @@ Theory (MPC/AGM/WCOJ) gives tight single-round bounds in an *abstract* cost mode
 ## 9. Key References
 
 - **[Foundational]** Beame, Koutris, Suciu. *Communication Steps for Parallel Query Processing.* PODS, 2013. — [arXiv](https://arxiv.org/abs/1306.5972)
-- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS, 2012 (JACM 2018). — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS, 2012 (JACM 2018). — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** Barthels, Müller, Schneider, Alonso, Hoefler. *Distributed Join Algorithms on Thousands of Cores.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3055540.3055545)
-- **[SOTA]** Rödiger, Idicula, Kemper, Neumann. *Flow-Join: Adaptive Skew Handling for Distributed Joins over High-Speed Networks.* ICDE, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/RodigerIK016.html)
-- **[Foundational]** Dragojević, Narayanan, Castro, Hodson. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87)
-- **[Survey]** Binnig, Crotty, Galakatos, Kraska, Zamanian et al. *The End of Slow Networks: It's Time for a Redesign.* VLDB, 2016. — [arXiv](https://arxiv.org/abs/1504.01048)
+- **[SOTA]** Rödiger, Idicula, Kemper, Neumann. *Flow-Join: Adaptive Skew Handling for Distributed Joins over High-Speed Networks.* ICDE, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/RodigerIK016.html) — [DOI](https://doi.org/10.1109/icde.2016.7498324)
+- **[Foundational]** Dragojević, Narayanan, Castro, Hodson. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87) — [DOI](https://doi.org/10.5555/2616448.2616486)
+- **[Survey]** Binnig, Crotty, Galakatos, Kraska, Zamanian et al. *The End of Slow Networks: It's Time for a Redesign.* VLDB, 2016. — [arXiv](https://arxiv.org/abs/1504.01048) — [DOI](https://doi.org/10.14778/2904483.2904485)
 
 ## 10. Worked Example
 

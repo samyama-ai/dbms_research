@@ -4,11 +4,11 @@ title: "Cardinality Estimation Benchmarks & Metrics"
 topic: 26-cardinality-estimation
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-07
-last_substantive_update: 2026-07
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality Estimation Benchmarks & Metrics
@@ -63,12 +63,14 @@ This is a methodological problem, so "bounds" are about metric guarantees:
 
 We have good *workloads* (JOB, STATS-CEB) but no *metric* that is both cheap and provably plan-faithful, and no consensus protocol for drift/updates and tail reporting. The gap is **empirically open**: Flow-Loss and runtime-based evaluation point the right way but lack guarantees and broad adoption. Closing it needs a metric with stochastic-dominance guarantees over a stated optimizer class, plus standardized OOD/update splits.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Plan-cost-aware surrogates (Flow-Loss and successors) and end-to-end runtime-regret leaderboards *(frontier — verify)*.
 - Drift/update benchmarks (STATS-CEB with insertions; dynamic-workload suites).
 - Tail-focused reporting (p99/p99.9 q-error) replacing median; per-subplan error attribution.
 - Active groups: TUM (Leis/Neumann/Kemper, JOB), MIT (Negi, Kraska, Flow-Loss/CEB), and STATS-CEB authors (Han et al.); reproducibility efforts in the VLDB/SIGMOD communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kim et al. (2024) on *ASM: Harmonizing Autoregressive Model, Sampling, and Multi-dimensional Statistics Merging for Cardinality Estimation* ([DOI](https://doi.org/10.1145/3639300)); and Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)).
 
 ## 8. Future Work
 
@@ -86,6 +88,8 @@ We have good *workloads* (JOB, STATS-CEB) but no *metric* that is both cheap and
 - **[Survey/SOTA]** Wang, Qu, Wu, Wang, Zhou. *Are We Ready for Learned Cardinality Estimation?* VLDB, 2021. — [DOI](https://doi.org/10.14778/3461535.3461552), [DBLP](https://dblp.org/rec/journals/pvldb/WangQWWZ21.html)
 - **[Artifact]** Negi, Marcus, Mao, Tatbul, Kraska, Alizadeh. *Cardinality Estimation Benchmark (CEB).* (artifact/workload), 2021. — [GitHub](https://github.com/learnedsystems/CEB)
 - **[SOTA]** Samyama Research. *When Does q-error Predict Plan Regret? Three Regimes of Cardinality-Estimation Error.* arXiv:2606.15600 (cs.DB), 2026. — [arXiv](https://arxiv.org/abs/2606.15600) · [code](https://github.com/samyama-ai/ce-metric-eval)
+- **[SOTA]** Kyoungmin Kim, Sangoh Lee, et al.. *ASM: Harmonizing Autoregressive Model, Sampling, and Multi-dimensional Statistics Merging for Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.1145/3639300)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
 
 ## 10. Worked Example
 

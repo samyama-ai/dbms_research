@@ -4,11 +4,11 @@ title: "Asynchronous BFT Throughput Limits"
 topic: 10-consensus-coordination
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Asynchronous BFT Throughput Limits
@@ -66,10 +66,10 @@ There is no asymptotic complexity gap — DAG-BFT is provably near-optimal in me
 
 - **[Foundational]** M. Fischer, N. Lynch, M. Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[Foundational]** D. Dolev, R. Reischuk. *Bounds on Information Exchange for Byzantine Agreement.* JACM, 1985. — [DOI](https://doi.org/10.1145/2455.214112)
-- **[SOTA]** I. Keidar, E. Kokoris-Kogias, O. Naor, A. Spiegelman. *All You Need is DAG (DAG-Rider).* PODC, 2021. — [arXiv](https://arxiv.org/abs/2102.08325)
+- **[SOTA]** I. Keidar, E. Kokoris-Kogias, O. Naor, A. Spiegelman. *All You Need is DAG (DAG-Rider).* PODC, 2021. — [arXiv](https://arxiv.org/abs/2102.08325) — [DOI](https://doi.org/10.1145/3465084.3467905)
 - **[SOTA]** G. Danezis, L. Kokoris-Kogias, A. Sonnino, A. Spiegelman. *Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus.* EuroSys, 2022. — [arXiv](https://arxiv.org/abs/2105.11827)
 - **[SOTA]** A. Spiegelman, N. Giridharan, A. Sonnino, L. Kokoris-Kogias. *Bullshark: DAG BFT Protocols Made Practical.* ACM CCS, 2022. — [arXiv](https://arxiv.org/abs/2201.05677)
-- **[SOTA]** K. Babel, A. Chursin, G. Danezis, A. Sonnino, et al. *Mysticeti: Reaching the Limits of Latency with Uncertified DAGs.* 2024 (preprint). — [arXiv](https://arxiv.org/abs/2310.14821)
+- **[SOTA]** K. Babel, A. Chursin, G. Danezis, A. Sonnino, et al. *Mysticeti: Reaching the Limits of Latency with Uncertified DAGs.* 2024 (preprint). — [arXiv](https://arxiv.org/abs/2310.14821) — [DOI](https://doi.org/10.14722/ndss.2025.240929)
 
 ## 10. Worked Example
 

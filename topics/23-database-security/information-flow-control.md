@@ -4,11 +4,11 @@ title: "Information Flow Control in DBMS"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Information Flow Control in DBMS
@@ -64,7 +64,7 @@ Active directions: **provenance-driven IFC** that unifies why/how-provenance wit
 - **[Foundational]** Denning, D.E. *A Lattice Model of Secure Information Flow.* Communications of the ACM, 1976. — [DOI](https://doi.org/10.1145/360051.360056)
 - **[Foundational]** Myers, A.C., Liskov, B. *A Decentralized Model for Information Flow Control.* SOSP, 1997. — [DOI](https://doi.org/10.1145/268998.266669)
 - **[Foundational]** Goguen, J.A., Meseguer, J. *Security Policies and Security Models.* IEEE S&P, 1982. — [DOI](https://doi.org/10.1109/SP.1982.10014)
-- **[SOTA]** Schultz, D., Liskov, B. *IFDB: Decentralized Information Flow Control for Databases.* EuroSys, 2013. — [DBLP](https://dblp.org/rec/conf/eurosys/SchultzL13.html)
+- **[SOTA]** Schultz, D., Liskov, B. *IFDB: Decentralized Information Flow Control for Databases.* EuroSys, 2013. — [DBLP](https://dblp.org/rec/conf/eurosys/SchultzL13.html) — [DOI](https://doi.org/10.1145/2465351.2465357)
 - **[SOTA]** Green, T.J., Karvounarakis, G., Tannen, V. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Survey]** Sabelfeld, A., Myers, A.C. *Language-Based Information-Flow Security.* IEEE JSAC, 2003. — [DOI](https://doi.org/10.1109/JSAC.2002.806121)
 - **[Survey]** Sabelfeld, A., Sands, D. *Declassification: Dimensions and Principles.* Journal of Computer Security, 2009. — [DOI](https://doi.org/10.3233/JCS-2009-0352)

@@ -4,11 +4,11 @@ title: "Compaction scheduling under bursty writes"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compaction scheduling under bursty writes
@@ -46,11 +46,13 @@ Lower bounds exist for the *static* tradeoff: the write-optimized lower bound (B
 ## 6. The Gap
 The gap is between (a) **steady-state amplification theory** (tight) and **robust-policy selection** (Endure), and (b) the **online, temporal scheduling problem under bursts**, which is treated heuristically with empirical SLAs but no competitive guarantee. It is open whether a scheduler can be provably $O(\text{polylog})$-competitive on joint p99-read and write-stall under bounded-burst-envelope arrivals. Closing it needs a formal online/queueing model with matching upper and lower competitive bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned / RL-based compaction schedulers** that predict bursts and pre-compact, evaluated on tail latency *(frontier — verify)*.
 - **Burst-envelope-aware admission and bandwidth partitioning** with provable stall bounds (control-theoretic) *(frontier — verify)*.
 - **Disaggregated / remote-storage compaction** where bandwidth and latency are shared and metered (ties to disaggregated-index).
 - Groups: Athanassoulis (BU), Dayan (Pliops/industry), EPFL (Balmau, SILK lineage), CMU (Pavlo / self-driving DB), ScyllaDB/RocksDB teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)); and Huynh et al. (2024) on *Towards flexibility and robustness of LSM trees* ([DOI](https://doi.org/10.1007/s00778-023-00826-9)).
 
 ## 8. Future Work
 - A competitive-analysis framework for online compaction scheduling under bounded bursts.
@@ -59,11 +61,13 @@ The gap is between (a) **steady-state amplification theory** (tight) and **robus
 
 ## 9. Key References
 - **[Foundational]** P. O'Neil, E. Cheng, D. Gawlick, E. O'Neil. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DOI](https://doi.org/10.1007/s002360050048)
-- **[Foundational]** G. Brodal, R. Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html)
+- **[Foundational]** G. Brodal, R. Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html) — [DOI](https://doi.org/10.5555/644108.644201)
 - **[SOTA]** N. Dayan, S. Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[SOTA]** O. Balmau, et al. *SILK: Preventing Latency Spikes in Log-Structured Merge Key-Value Stores.* USENIX ATC, 2019. — [USENIX](https://www.usenix.org/conference/atc19/presentation/balmau)
-- **[SOTA]** A. Huynh, et al. *Endure: A Robust Tuning Paradigm for LSM Trees Under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801)
+- **[SOTA]** A. Huynh, et al. *Endure: A Robust Tuning Paradigm for LSM Trees Under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801) — [DOI](https://doi.org/10.14778/3529337.3529345)
 - **[Survey]** C. Luo, M. Carey. *LSM-based Storage Techniques: A Survey.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00555-y)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
+- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, et al.. *Towards flexibility and robustness of LSM trees.* 2024. — [DOI](https://doi.org/10.1007/s00778-023-00826-9)
 
 ## 10. Worked Example
 

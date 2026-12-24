@@ -4,11 +4,11 @@ title: "Cardinality Constraints in the Chase"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality Constraints in the Chase
@@ -67,12 +67,14 @@ $$|Q| \le \prod_e |R_e|^{x_e},\quad x \text{ a fractional edge cover}.$$
 
 This is genuinely **open**. There is no canonical "chase with counting" with proven soundness, completeness, and a termination theory analogous to weak acyclicity. The gap separates: (a) decidable, well-understood CC-consistency *without* generating rules, and (b) undecidable TGD/EGD reasoning *with* unbounded generation — with the interesting middle (bounded CCs + guarded TGDs) only partially mapped. Closing it requires a chase variant whose counting actions have a termination criterion and a matching complexity classification, likely via Presburger-guarded fragments.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Cardinality estimation meets constraints:** pessimistic/bound-based estimators (Suciu group; degree-sequence and LP bounds) increasingly fold in declared keys and FDs to tighten bounds *(frontier — verify)*.
 - **Existential rules + arithmetic / aggregation:** extending Datalog$^\pm$ and Vadalog with counting and numeric reasoning (Gottlob, Pieris, and collaborators) *(frontier — verify)*.
 - **Information-theoretic cardinality bounds** beyond AGM (Khamis–Ngo–Suciu, entropy/Shannon-inequality LPs) provide the most principled current handle on counting in joins.
 - Probabilistic/numeric constraints in the chase for data cleaning and repair.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)); and Khamis et al. (2025) on *Pessimistic Cardinality Estimation* ([DOI](https://doi.org/10.1145/3712311.3712313)).
 
 ## 8. Future Work
 
@@ -83,11 +85,13 @@ This is genuinely **open**. There is no canonical "chase with counting" with pro
 
 ## 9. Key References
 
-- **[Foundational]** Lenzerini, M., Nobili, P. *On the Satisfiability of Dependency Constraints in Entity-Relationship Schemata.* Information Systems, 1990. — [DBLP](https://dblp.org/db/journals/is/is15.html)
+- **[Foundational]** Lenzerini, M., Nobili, P. *On the Satisfiability of Dependency Constraints in Entity-Relationship Schemata.* Information Systems, 1990. — [DBLP](https://dblp.org/db/journals/is/is15.html) — [DOI](https://doi.org/10.1016/0306-4379(90)90048-t)
 - **[Foundational]** Atserias, A., Grohe, M., Marx, D. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Comput. / FOCS, 2008/2013. — [DOI](https://doi.org/10.1137/110859440)
 - **[SOTA]** Abo Khamis, M., Ngo, H., Suciu, D. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another?* PODS, 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 - **[SOTA]** Cai, W., Balazinska, M., Suciu, D. *Pessimistic Cardinality Estimation: Tighter Upper Bounds for Intermediate Join Cardinalities.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
 - **[Survey]** Calì, A., Gottlob, G., Lukasiewicz, T. *A General Datalog-based Framework for Tractable Query Answering over Ontologies (Datalog±).* J. Web Semantics, 2012. — [ScienceDirect](https://www.sciencedirect.com/science/article/abs/pii/S1570826812000388)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
+- **[SOTA]** Mahmoud Abo Khamis, Kyle Deeds, et al.. *Pessimistic Cardinality Estimation.* 2025. — [DOI](https://doi.org/10.1145/3712311.3712313)
 
 ## 10. Worked Example
 

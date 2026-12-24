@@ -4,11 +4,11 @@ title: "Late vs. Early Materialization Optimization"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Late vs. Early Materialization Optimization
@@ -69,7 +69,7 @@ The general DAG version (shared intermediates, operators that permute positions)
 
 ## 9. Key References
 
-- **[Foundational]** Abadi, Myers, DeWitt, Madden. *Materialization Strategies in a Column-Oriented DBMS.* ICDE, 2007. — [PDF](http://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf)
+- **[Foundational]** Abadi, Myers, DeWitt, Madden. *Materialization Strategies in a Column-Oriented DBMS.* ICDE, 2007. — [PDF](http://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf) — [DOI](https://doi.org/10.1109/icde.2007.367892)
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[SOTA]** Behm et al. *Photon: A Fast Query Engine for Lakehouse Systems.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3526054)
 - **[Foundational]** Stonebraker et al. *C-Store: A Column-oriented DBMS.* VLDB, 2005. — [DBLP](https://dblp.org/rec/conf/vldb/StonebrakerABCCFLLMOORTZ05.html)

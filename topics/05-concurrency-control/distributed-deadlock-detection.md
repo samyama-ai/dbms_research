@@ -4,11 +4,11 @@ title: "Distributed Deadlock Detection Optimality"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed Deadlock Detection Optimality
@@ -68,7 +68,7 @@ Upper bounds ($O(|E|)$ messages, $O(\text{cycle length})$ latency) are not prove
 - **[Foundational]** D. P. Mitchell, M. J. Merritt. *A Distributed Algorithm for Deadlock Detection and Resolution.* PODC, 1984. — [DOI](https://doi.org/10.1145/800222.806755)
 - **[Survey]** E. Knapp. *Deadlock Detection in Distributed Databases.* ACM Computing Surveys, 1987. — [DOI](https://doi.org/10.1145/45075.46163)
 - **[Foundational]** M. J. Fischer, N. A. Lynch, M. S. Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
-- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 
 ## 10. Worked Example
 

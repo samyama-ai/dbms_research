@@ -4,11 +4,11 @@ title: "Quantization error vs. recall theory"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Quantization error vs. recall theory
@@ -43,8 +43,10 @@ Information-theoretic lower bounds come from rate–distortion: at rate $b$, exp
 ## 6. The Gap
 Genuinely open. We have (a) mature MSE rate–distortion theory, (b) per-scheme distance-error bounds (RaBitQ being the rigorous frontier), and (c) abundant empirical recall curves — but **no predictive bridge** from bit-rate to top-$k$ recall that holds across quantizer families and is parameterized by clean dataset statistics. The crux is characterizing the **near-neighbor gap distribution** and composing it with estimator-noise concentration into a tight two-sided recall bound. Closing it would let practitioners compute $b^\*(\rho)$ a priori instead of sweeping bit-rates, and would unify SQ/PQ/AQ/RaBitQ under one rate–recall function with matching lower bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) provable quantizers — RaBitQ and its multi-bit extensions, pushing rigorous distance-error guarantees *(frontier — verify)*; (ii) characterizing gap/margin distributions of real embeddings and tying them to recall; (iii) learned/end-to-end quantization (DiffPQ-style, catalyst/distillation) with generalization analysis; (iv) bit-allocation as constrained rate-distortion across subspaces and across the index hierarchy (coarse IVF + fine PQ). Groups/people: Jianyang Gao and Cheng Long (RaBitQ, NTU), Hervé Jégou / Matthijs Douze (FAISS, PQ/OPQ lineage), Artem Babenko (additive quantization), and information-theory researchers connecting sketching lower bounds to ANN. *(frontier — verify)* Several 2025 papers report rate–recall curves with theoretical fits on standard embedding benchmarks.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)); and Pan et al. (2024) on *Survey of vector database management systems* ([DOI](https://doi.org/10.1007/s00778-024-00864-x)).
 
 ## 8. Future Work
 - A closed-form (or tightly bounded) rate–recall function parameterized by the gap distribution.
@@ -57,8 +59,10 @@ Directions: (i) provable quantizers — RaBitQ and its multi-bit extensions, pus
 - **[Foundational]** H. Jégou, M. Douze, C. Schmid. *Product Quantization for Nearest Neighbor Search.* IEEE TPAMI, 2011. — [DOI](https://doi.org/10.1109/TPAMI.2010.57)
 - **[SOTA]** T. Ge, K. He, Q. Ke, J. Sun. *Optimized Product Quantization.* IEEE TPAMI, 2014. — [DOI](https://doi.org/10.1109/TPAMI.2013.240)
 - **[SOTA]** J. Gao, C. Long. *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search.* SIGMOD, 2024. — [DOI](https://doi.org/10.1145/3654970)
-- **[Foundational]** K. G. Larsen, J. Nelson. *Optimality of the Johnson-Lindenstrauss Lemma.* FOCS, 2017. — [arXiv](https://arxiv.org/abs/1609.02094)
+- **[Foundational]** K. G. Larsen, J. Nelson. *Optimality of the Johnson-Lindenstrauss Lemma.* FOCS, 2017. — [arXiv](https://arxiv.org/abs/1609.02094) — [DOI](https://doi.org/10.1109/focs.2017.64)
 - **[Foundational]** T. M. Cover, J. A. Thomas. *Elements of Information Theory.* Wiley, 2006. — [DOI](https://doi.org/10.1002/047174882X)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Survey of vector database management systems.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00864-x)
 
 ## 10. Worked Example
 

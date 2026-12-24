@@ -4,11 +4,11 @@ title: "Learned CE Under Joins and Correlation"
 topic: 27-learned-db-components
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned CE Under Joins and Correlation
@@ -117,8 +117,8 @@ residual mutual information certify the estimator's accuracy.
 - **[Foundational]** M. Abo Khamis, H. Ngo, A. Rudra. *FAQ: Questions Asked Frequently.* PODS 2016. — [arXiv](https://arxiv.org/abs/1504.04044)
 - **[Foundational]** D. Marx. *Tractable Hypergraph Properties for Constraint Satisfaction and Conjunctive Queries (submodular width).* J. ACM, 2013. — [DOI](https://doi.org/10.1145/2535926)
 - **[SOTA]** Z. Yang et al. *NeuroCard: One Cardinality Estimator for All Tables.* VLDB 2021. — [arXiv](https://arxiv.org/abs/2006.08109)
-- **[SOTA]** Z. Wu et al. *FactorJoin: A New Cardinality Estimation Framework for Join Queries.* SIGMOD 2023. — [arXiv](https://arxiv.org/abs/2212.05526)
-- **[Survey]** Y. Han et al. *Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation.* VLDB 2022. — [arXiv](https://arxiv.org/abs/2109.05877)
+- **[SOTA]** Z. Wu et al. *FactorJoin: A New Cardinality Estimation Framework for Join Queries.* SIGMOD 2023. — [arXiv](https://arxiv.org/abs/2212.05526) — [DOI](https://doi.org/10.1145/3588721)
+- **[Survey]** Y. Han et al. *Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation.* VLDB 2022. — [arXiv](https://arxiv.org/abs/2109.05877) — [DOI](https://doi.org/10.14778/3503585.3503586)
 
 ## 10. Worked Example
 

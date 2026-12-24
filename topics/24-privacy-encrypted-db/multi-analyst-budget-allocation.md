@@ -4,11 +4,11 @@ title: "Multi-Analyst Fair Budget Allocation"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Analyst Fair Budget Allocation
@@ -47,12 +47,14 @@ No-free-lunch results in fair division apply: **truthfulness, Pareto-efficiency,
 
 The gap is **genuinely open**. We have (a) clean convex-program allocators for the *cooperative, truthful-valuation* case and (b) admission-control systems (PrivateKube) that respect the cap — but **no mechanism that is simultaneously truthful, fair (envy-free/max-min), and welfare-near-optimal** under strategic analysts and online arrival. Missing pieces: a pricing of irreversible privacy that internalizes the negative externality, and competitive-ratio-optimal online allocators. Closing it likely needs combining DP composition accounting with mechanism design for a non-replenishable, externality-bearing resource.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Treating privacy budget as a **schedulable cloud resource** with SLA-style fairness (PrivateKube lineage), extended to multi-tenant DP warehouses *(frontier — verify)*.
 - Mechanism-design for truthful elicitation of accuracy needs, pricing budget to internalize composition externalities *(frontier — verify)*.
 - Census Bureau and national statistical offices publishing *budget-allocation rationales* across query tiers as policy artifacts — empirical input to the theory.
 - Groups: Lécuyer/Geambasu (systems), Machanavajjhala/He (DP-SQL), and fair-division theorists (Nash welfare) crossing into DP.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cummings et al. (2024) on *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment* ([DOI](https://doi.org/10.1162/99608f92.d3197524)).
 
 ## 8. Future Work
 
@@ -68,6 +70,7 @@ The gap is **genuinely open**. We have (a) clean convex-program allocators for t
 - **[SOTA]** Lécuyer, Spahn, Vodrahalli, Geambasu, Hsu. *Privacy Accounting and Quality Control in the Sage Differentially Private ML Platform / PrivateKube.* SOSP, 2019. — [DOI](https://doi.org/10.1145/3341301.3359639) — [arXiv](https://arxiv.org/abs/1909.01502)
 - **[SOTA]** Pujol, McKenna, Kuppam, Hay, Machanavajjhala, Miklau. *Fair Decision Making Using Privacy-Protected Data.* ACM FAT\*, 2020. — [DOI](https://doi.org/10.1145/3351095.3372872) — [arXiv](https://arxiv.org/abs/1905.12744)
 - **[Foundational]** Eisenberg, Gale. *Consensus of Subjective Probabilities: The Pari-Mutuel Method (Nash welfare / market equilibrium).* Annals of Mathematical Statistics, 1959. — [DOI](https://doi.org/10.1214/aoms/1177706369)
+- **[SOTA]** Rachel Cummings, Damien Desfontaines, et al.. *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment.* 2024. — [DOI](https://doi.org/10.1162/99608f92.d3197524)
 
 ## 10. Worked Example
 

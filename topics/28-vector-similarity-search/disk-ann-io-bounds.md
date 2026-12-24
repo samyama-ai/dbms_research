@@ -4,11 +4,11 @@ title: "Disk-resident ANN I/O lower bounds"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Disk-resident ANN I/O lower bounds
@@ -43,8 +43,10 @@ For **exact** high-dimensional NN, asymmetric communication complexity (Borodin�
 ## 6. The Gap
 The gap is genuine and structural. Practice achieves $O(1)$ reads by amortizing navigation into a RAM-resident compressed index; theory's lower bounds either assume no such RAM (EM-only, too weak vs. practice) or target exact NN (too strong). What is missing is a **joint $(M, B, S, \rho)$ lower bound** in a model that charges for the compressed-index RAM and the recall guarantee simultaneously — a "compressed indexability" theorem. Closing it requires proving that any structure achieving recall $\rho$ with $M$ words of RAM needs $\Omega(f(\rho,\epsilon))$ random reads, matching DiskANN-style upper bounds up to constants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: (i) layout optimization to minimize random reads via graph-partitioning (Starling, SIGMOD 2024); (ii) information-theoretic accounting of the RAM-resident PQ navigator vs. on-disk re-rank, formalizing the budget split *(frontier — verify)*; (iii) CXL / NVMe-oF and computational-storage offload that change the cost model (Microsoft Research, and academic groups at UW, CMU, and IIT). (iv) Theoretical work extending Andoni–Razenshteyn data-dependent LSH bounds into the EM model. People/groups: Harsha Vardhan Simhadri and the DiskANN/BigANN-benchmarks team, Andoni–Razenshteyn (LSH theory), the SPANN/SPTAG group at MSRA.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)); and Yang et al. (2025) on *Revisiting the Index Construction of Proximity Graph-Based Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.14778/3725688.3725709)).
 
 ## 8. Future Work
 - A clean lower-bound model (joint RAM+I/O+recall) with matching upper bounds.
@@ -59,6 +61,8 @@ Active threads: (i) layout optimization to minimize random reads via graph-parti
 - **[SOTA]** Q. Chen et al. *SPANN: Highly-efficient Billion-scale Approximate Nearest Neighbor Search.* NeurIPS, 2021. — [arXiv](https://arxiv.org/abs/2111.08566)
 - **[SOTA]** M. Wang et al. *Starling: An I/O-Efficient Disk-Resident Graph Index Framework.* SIGMOD, 2024. — [arXiv](https://arxiv.org/abs/2401.02116) · [DOI](https://doi.org/10.1145/3639269)
 - **[Foundational]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
+- **[SOTA]** Shuo Yang, Jiadong Xie, et al.. *Revisiting the Index Construction of Proximity Graph-Based Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.14778/3725688.3725709)
 
 ## 10. Worked Example
 

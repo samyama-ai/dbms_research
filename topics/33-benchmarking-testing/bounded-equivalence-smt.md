@@ -4,11 +4,11 @@ title: "Bounded-Equivalence Oracle via SMT"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bounded-Equivalence Oracle via SMT
@@ -68,12 +68,14 @@ The SMT approach encodes bounded equivalence: introduce symbolic tuples (boolean
 
 For **CQs**, theory is closed (NP-complete, decidable). The genuinely **open** region is *full SQL bag semantics with NULLs, three-valued logic, aggregation, window functions, and recursion*, where equivalence is undecidable and even bounded checking lacks a complete, efficient encoding for all features. Current provers cover growing fragments; the gap is the unmodeled tail (correlated subqueries, complex NULL propagation, ordering-sensitive operators). Closing it = either a larger decidable fragment with a complete procedure, or a bounded encoding proven to capture all bugs of a defined class.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending U-semiring / SQLSolver-style provers to **window functions, `DISTINCT ON`, and richer NULL handling** *(frontier — verify)*.
 - LLM-assisted generation of candidate rewrite rules, then SMT/U-semiring verification (WeTune lineage) to filter unsound ones.
 - Tighter integration of bounded-equivalence oracles into continuous fuzzers (combining Rigger-group oracles with SMT fallback for ambiguous cases).
 - Provenance/K-relation-based encodings that make multiplicity reasoning native in cvc5.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *LLM-SQL-Solver: Can LLMs Determine SQL Equivalence?* ([DOI](https://doi.org/10.1109/bigdata66926.2025.11401595)); and He et al. (2024) on *VeriEQL: Bounded Equivalence Verification for Complex SQL Queries with Integrity Constraints* ([DOI](https://doi.org/10.1145/3649849)).
 
 ## 8. Future Work
 
@@ -90,6 +92,8 @@ For **CQs**, theory is closed (NP-complete, decidable). The genuinely **open** r
 - **[SOTA]** S. Chu, A. Cheung, D. Suciu. *Axiomatic Foundations and Algorithms for Deciding Semantic Equivalences of SQL Queries (U-semiring).* VLDB, 2018. — [DOI](https://doi.org/10.14778/3236187.3236200)
 - **[SOTA]** Z. Wang et al. *WeTune: Automatic Discovery and Verification of Query Rewrite Rules.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3526125)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (CQ equivalence, decidability boundaries). — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
+- **[SOTA]** Fuheng Zhao, Jiayue Chen, et al.. *LLM-SQL-Solver: Can LLMs Determine SQL Equivalence?.* 2025. — [DOI](https://doi.org/10.1109/bigdata66926.2025.11401595)
+- **[SOTA]** Yang He, P. Zhao, et al.. *VeriEQL: Bounded Equivalence Verification for Complex SQL Queries with Integrity Constraints.* 2024. — [DOI](https://doi.org/10.1145/3649849)
 
 ## 10. Worked Example
 

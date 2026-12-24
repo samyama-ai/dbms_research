@@ -4,11 +4,11 @@ title: "Reproducible benchmarking of optimizer quality"
 topic: 02-query-optimization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Reproducible benchmarking of optimizer quality
@@ -46,12 +46,14 @@ The fundamental obstacle is **non-identifiability / confounding**: end-to-end la
 
 The gap is **empirical, not mathematical**: there is broad agreement that *true-cardinality injection* is the right lever to isolate planning, but no community-standard, system-agnostic harness that (a) injects oracle statistics portably across PostgreSQL/commercial engines, (b) controls for adaptive runtime and hardware, and (c) reports a metric (P-error / SubOpt) that is comparable across optimizers. Closing it requires an agreed protocol + shared artifact, not a theorem. The Join Order Benchmark plus P-error are the closest to a standard but coverage of cloud/distributed and learned optimizers is incomplete.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Benchmarks for learned optimizers** (Bao, Balsa, Neo, LEON) emphasizing *regression-safety* and generalization, not just mean speedup; calls for standardized train/test splits to avoid leakage. *(frontier — verify)*
 - **Cardinality-estimation benchmarks** (STATS-CEB, CEB) with end-to-end *and* estimator-only metrics; debate over whether lower Q-error reliably yields better plans (P-error as the better proxy). *(frontier — verify)*
 - SIGMOD/VLDB **reproducibility (artifact evaluation)** initiatives pushing containerized, re-runnable optimizer experiments.
 - Methodology for **distributed/cloud** optimizer benchmarking where \$-cost and elasticity confound latency. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schmidt et al. (2025) on *SQLStorm: Taking Database Benchmarking into the LLM Era* ([DOI](https://doi.org/10.14778/3749646.3749683)); and Wu et al. (2024) on *Stage: Query Execution Time Prediction in Amazon Redshift* ([DOI](https://doi.org/10.1145/3626246.3653391)).
 
 ## 8. Future Work
 
@@ -64,10 +66,12 @@ The gap is **empirical, not mathematical**: there is broad agreement that *true-
 
 - **[Foundational]** V. Leis, A. Gubichev, A. Mirchev, P. Boncz, A. Kemper, T. Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015 (Join Order Benchmark). — [DOI](https://doi.org/10.14778/2850583.2850594)
 - **[Foundational]** G. Moerkotte, T. Neumann, G. Steidl. *Preventing Bad Plans by Bounding the Impact of Cardinality Estimation Errors.* VLDB, 2009 (Q-error). — [DOI](https://doi.org/10.14778/1687627.1687738)
-- **[SOTA]** Y. Han et al. *Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation.* VLDB, 2021 (P-error, STATS-CEB). — [arXiv](https://arxiv.org/abs/2109.05877)
+- **[SOTA]** Y. Han et al. *Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation.* VLDB, 2021 (P-error, STATS-CEB). — [arXiv](https://arxiv.org/abs/2109.05877) — [DOI](https://doi.org/10.14778/3503585.3503586)
 - **[SOTA]** R. Marcus et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** B. Ding et al. *DSB: A Decision Support Benchmark for Workload-Driven and Traditional Database Systems.* VLDB, 2021. — [DOI](https://doi.org/10.14778/3484224.3484234)
 - **[Survey]** TPC. *TPC-H and TPC-DS Benchmark Specifications.* Transaction Processing Performance Council. — [TPC](https://www.tpc.org/tpch/)
+- **[SOTA]** Tobias Schmidt, Viktor Leis, et al.. *SQLStorm: Taking Database Benchmarking into the LLM Era.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749683)
+- **[SOTA]** Ziniu Wu, Ryan C. Marcus, et al.. *Stage: Query Execution Time Prediction in Amazon Redshift.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653391)
 
 ## 10. Worked Example
 

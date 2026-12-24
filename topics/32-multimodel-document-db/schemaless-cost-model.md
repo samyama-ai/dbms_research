@@ -4,11 +4,11 @@ title: "Cost model for schemaless document scans"
 topic: 32-multimodel-document-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost model for schemaless document scans
@@ -44,10 +44,12 @@ With per-path synopses, presence selectivity and distinct counts are estimable w
 ## 6. The Gap
 The status is **empirically-open**: the building blocks (sketches, sampling, AGM) are theoretically solid for single paths, but there is **no validated end-to-end model** that (a) handles field-presence and type-polymorphism jointly, (b) models per-document variable cost under different physical layouts, and (c) has been benchmarked to show robust accuracy across real document workloads. The gap is less an upper/lower bound separation than the absence of a model that is simultaneously sound, learnable from one pass, and empirically accurate — and a benchmark to falsify it. Closing it requires both a principled correlation-aware presence/value model and a standardized accuracy evaluation.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned cardinality estimation** (deep/auto-regressive density models à la Naru/MSCN) extended to semi-structured presence patterns *(frontier — verify; document-specific learned estimators are nascent)*.
 - **Variant shredding cost models** in lakehouse engines (Spark/Delta Variant, DuckDB JSON, ClickHouse JSON type) that learn which sub-paths to materialize and cost scans accordingly.
 - Robust/worst-case-guarantee optimizers (pessimistic cardinality estimation, Cai–Balazinska lineage) applied to path predicates.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)).
 
 ## 8. Future Work
 - Joint presence+value+type synopsis with provable conjunction error bounds.
@@ -61,6 +63,8 @@ The status is **empirically-open**: the building blocks (sketches, sampling, AGM
 - **[SOTA]** Z. Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1905.04278) · [DOI](https://doi.org/10.14778/3368289.3368294)
 - **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Computing, 2013. — [DOI](https://doi.org/10.1137/110859440) · [arXiv](https://arxiv.org/abs/1711.03860)
 - **[Survey]** V. Leis et al. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594) · [PDF](https://www.vldb.org/pvldb/vol9/p204-leis.pdf)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Verifiable KV Store Correctness"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifiable KV Store Correctness
@@ -54,13 +54,15 @@ Point membership + integrity: proof and verify time $O(\log n)$ in the **standar
 
 Integrity and completeness are **essentially closed**: $O(\log n)$ proofs match memory-checking lower bounds, and deferred checking attains optimal amortized cost. The genuinely open frontier is **freshness without trusted hardware or synchronous anchoring**: fork-consistency is detectable-only (not preventable), and the cost of practical, low-latency freshness for *single* clients against a Byzantine server remains a gap. A second gap is **general-query** verifiability at low prover overhead — SNARK provers are still orders of magnitude too slow for OLTP-rate KV workloads, so the practical gap (not the asymptotic one) is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Transparency-log designs (Merkle² , append-only with efficient audit) for KV/PKI directories; gossip-based freshness.
 - Verkle trees and KZG-based vector commitments to cut proof sizes for stateless clients — heavily pursued by the Ethereum research community and adapted to databases. *(frontier — verify: production Verkle-backed KV stores reported 2025.)*
 - Hybrid TEE + crypto designs that minimize the trusted base while keeping enclave-speed verification.
 - Incrementally-verifiable computation / folding schemes (Nova) to amortize SNARK prover cost across a write stream. *(frontier — verify)*
 - Groups: Reyzin/Boston U. (ADS), Papamanthou (Yale, vector commitments/verifiable DBs), Microsoft Research (Concerto/EnclaveDB lineage), MPI/IST and the SNARK community.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Burke et al. (2026) on *Fast Integrity Checking for Secure Cloud Storage: A Quantitative Approach* ([DOI](https://doi.org/10.1145/3816432)).
 
 ## 8. Future Work
 
@@ -77,6 +79,7 @@ Integrity and completeness are **essentially closed**: $O(\log n)$ proofs match 
 - **[Foundational]** Mazières, D., Shasha, D. *Building Secure File Systems out of Byzantine Storage (SUNDR / fork consistency).* PODC, 2002. — [DOI](https://doi.org/10.1145/571825.571840)
 - **[SOTA]** Melara, M. et al. *CONIKS: Bringing Key Transparency to End Users.* USENIX Security, 2015. — [USENIX](https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/melara)
 - **[Survey]** Tamassia, R. *Authenticated Data Structures.* ESA, 2003. — [DOI](https://doi.org/10.1007/978-3-540-39658-1_2)
+- **[SOTA]** Quinn K. Burke, Ryan Sheatsley, et al.. *Fast Integrity Checking for Secure Cloud Storage: A Quantitative Approach.* 2026. — [DOI](https://doi.org/10.1145/3816432)
 
 ## 10. Worked Example
 

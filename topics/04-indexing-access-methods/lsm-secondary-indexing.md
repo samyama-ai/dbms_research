@@ -4,11 +4,11 @@ title: "Secondary indexing on LSM-trees"
 topic: 04-indexing-access-methods
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Secondary indexing on LSM-trees
@@ -48,11 +48,13 @@ No tight unconditional lower bound is known. Constraint: any scheme keeping inge
 ## 6. The Gap
 The eager↔lazy spectrum is *engineered* but not *characterized*: no theorem states, for a given $(\sigma, \text{churn}, \text{read/write mix})$, which point on the maintenance-cost/query-cost curve is optimal, nor a matching lower bound. Closing it requires a cost model unifying validation cost, compaction-time repair, and filter allocation into one optimality statement — analogous to what Monkey/Dostoevsky did for primary lookups.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Compaction-integrated index repair** piggybacking reconciliation on merges to bound staleness with provable freshness windows *(frontier — verify)*.
 - **Learned validation skipping**: predicting which candidates are stale to avoid primary probes *(frontier — verify)*.
 - Secondary indexing for **key-value-separated** LSMs (WiscKey/BlobDB lineage), where the value log complicates validation.
 - Groups: UC Irvine (AsterixDB / Carey, Luo), Harvard DASlab, BU (Athanassoulis), DataStax SAI and CockroachDB teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ming-xin et al. (2024) on *A Survey of Multi-Dimensional Indexes: Past and Future Trends* ([DOI](https://doi.org/10.1109/tkde.2024.3364183)).
 
 ## 8. Future Work
 - A Pareto-optimality theorem for LSM secondary-index maintenance across $(\sigma, \text{churn})$.
@@ -61,10 +63,11 @@ The eager↔lazy spectrum is *engineered* but not *characterized*: no theorem st
 
 ## 9. Key References
 - **[Foundational]** P. O'Neil, E. Cheng, D. Gawlick, E. O'Neil. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DOI](https://doi.org/10.1007/s002360050048)
-- **[SOTA]** C. Luo, M. Carey. *Efficient Data Ingestion and Query Processing for LSM-Based Storage Systems.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1808.08896)
+- **[SOTA]** C. Luo, M. Carey. *Efficient Data Ingestion and Query Processing for LSM-Based Storage Systems.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1808.08896) — [DOI](https://doi.org/10.14778/3303753.3303759)
 - **[SOTA]** S. Alsubaiee, et al. *Storage Management in AsterixDB.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732951.2732958)
 - **[Survey]** C. Luo, M. Carey. *LSM-based Storage Techniques: A Survey.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00555-y)
 - **[SOTA]** S. Dharmasiri, et al. *Storage-Attached Indexing for Apache Cassandra.* (DataStax / industrial track), 2023. — [DBLP search](https://dblp.org/search?q=Storage-Attached%20Indexing%20Apache%20Cassandra)
+- **[SOTA]** Li Ming-xin, Hancheng Wang, et al.. *A Survey of Multi-Dimensional Indexes: Past and Future Trends.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3364183)
 
 ## 10. Worked Example
 

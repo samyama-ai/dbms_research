@@ -4,11 +4,11 @@ title: "In-Memory MVCC Version Storage"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # In-Memory MVCC Version Storage
@@ -47,11 +47,13 @@ No unconditional super-linear lower bound is known; the hardness is *adversarial
 ## 6. The Gap
 The retention lower bound is fundamental, but it only bites for keys actually touched by both the long reader's snapshot and the writers. The open question is the gap between worst-case $\Omega(r\cdot L)$ and achievable per-key, per-workload retention: can GC provably track the *minimal* live set (the information-theoretic floor) online, without scan-time penalty and without aborting long readers? STEAM closes much of this empirically for OLTP; a workload-independent algorithm with a proven competitive ratio, and tight bounds for HTAP scan-heavy workloads, remain open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Decoupling OLAP snapshots from OLTP version chains so analytic long-runners do not pin OLTP GC — extensions of HyPer/Umbra-style separate columnar snapshots *(frontier — verify)*.
 - GC for disaggregated / CXL-attached memory tiers, where dead-version migration cost reshapes the policy *(frontier — verify)*.
 - Learned / lifetime-predicting GC schedulers that anticipate reader durations to pre-compact chains *(frontier — verify)*.
 - Groups: CMU Database Group (Pavlo), TUM (Neumann/Kemper), Microsoft Research (Larson lineage), and the Umbra effort at TUM.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)); and Blelloch et al. (2024) on *VERLIB: Concurrent Versioned Pointers* ([DOI](https://doi.org/10.1145/3627535.3638501)).
 
 ## 8. Future Work
 - A provably competitive online GC algorithm parameterized by reader-lifetime distribution.
@@ -65,6 +67,8 @@ The retention lower bound is fundamental, but it only bites for keys actually to
 - **[Foundational]** P.-Å. Larson, S. Blanas, C. Diaconu, C. Freedman, J. Patel, M. Zwilling. *High-Performance Concurrency Control Mechanisms for Main-Memory Databases.* VLDB, 2011. — [DOI](https://doi.org/10.14778/2095686.2095689)
 - **[SOTA]** J. Böttcher, V. Leis, T. Neumann, A. Kemper. *Scalable Garbage Collection for In-Memory MVCC Systems (STEAM).* VLDB, 2019. — [DOI](https://doi.org/10.14778/3364324.3364328)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems / In-Memory OLTP lectures.* CMU 15-721 course materials. — [course site](https://15721.courses.cs.cmu.edu/)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
+- **[SOTA]** Guy E. Blelloch, Yuanhao Wei. *VERLIB: Concurrent Versioned Pointers.* 2024. — [DOI](https://doi.org/10.1145/3627535.3638501)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Cross-media log tiering"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-media log tiering
@@ -65,7 +65,7 @@ Active directions: log-as-a-service architectures (Aurora, Socrates, Neon, Polar
 ## 9. Key References
 
 - **[Foundational]** Daniel Sleator, Robert Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
-- **[Foundational]** Amos Fiat, Richard Karp, Michael Luby, Lyle McGeoch, Daniel Sleator, Neal Young. *Competitive Paging Algorithms.* J. Algorithms, 1991. — [arXiv](https://arxiv.org/abs/cs/0205038)
+- **[Foundational]** Amos Fiat, Richard Karp, Michael Luby, Lyle McGeoch, Daniel Sleator, Neal Young. *Competitive Paging Algorithms.* J. Algorithms, 1991. — [arXiv](https://arxiv.org/abs/cs/0205038) — [DOI](https://doi.org/10.1016/0196-6774(91)90041-v)
 - **[SOTA]** Alexandre Verbitski, Anurag Gupta, et al. *Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056101)
 - **[SOTA]** Panagiotis Antonopoulos, Alex Budovski, et al. *Socrates: The New SQL Server in the Cloud.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3314047)
 - **[Foundational]** Jim Gray, Andreas Reuter. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)

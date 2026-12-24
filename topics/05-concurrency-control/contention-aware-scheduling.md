@@ -4,11 +4,11 @@ title: "Contention-Aware Scheduling Optimality"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Contention-Aware Scheduling Optimality
@@ -66,7 +66,7 @@ Active directions: **learned and adaptive CC** (Polyjuice, CormCC-style hybrids)
 - **[SOTA]** Prasaad, G.; Cheung, A.; Suciu, D. *Handling Highly Contended OLTP Workloads Using Fast Dynamic Partitioning (Strife).* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389764)
 - **[SOTA]** Yan, C.; Cheung, A. *Leveraging Lock Contention to Improve OLTP Application Performance (Quro).* PVLDB, 2016. — [DOI](https://doi.org/10.14778/2876473.2876479)
 - **[SOTA]** Wang, Z.; Mu, S.; Cui, Y.; Yi, H.; Chen, H.; Li, J. *Scaling Multicore Databases via Constrained Parallel Execution (IC3).* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882934)
-- **[SOTA]** Wang, J.; Ding, D.; Wang, H.; Christensen, C.; Wang, Z.; Chen, H.; Li, J. *Polyjuice: High-Performance Transactions via Learned Concurrency Control.* OSDI, 2021. — [USENIX](https://www.usenix.org/conference/osdi21/presentation/wang-jiachen)
+- **[SOTA]** Wang, J.; Ding, D.; Wang, H.; Christensen, C.; Wang, Z.; Chen, H.; Li, J. *Polyjuice: High-Performance Transactions via Learned Concurrency Control.* OSDI, 2021. — [USENIX](https://www.usenix.org/conference/osdi21/presentation/wang-jiachen) — [arXiv:2105.10329](https://arxiv.org/abs/2105.10329)
 - **[Foundational]** Garey, M. R.; Johnson, D. S. *Computers and Intractability: A Guide to the Theory of NP-Completeness.* W. H. Freeman, 1979. — [DBLP](https://dblp.org/rec/books/fm/GareyJ79.html)
 
 ## 10. Worked Example

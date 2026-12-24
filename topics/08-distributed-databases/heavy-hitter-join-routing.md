@@ -4,11 +4,11 @@ title: "Heavy-Hitter-Aware Join Routing"
 topic: 08-distributed-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Heavy-Hitter-Aware Join Routing
@@ -59,7 +59,7 @@ For *binary* joins under one round, upper and lower bounds essentially match (Be
 
 ## 9. Key References
 - **[Foundational]** Y. Xu, P. Kostamaa, X. Zhou, L. Chen. *Handling Data Skew in Parallel Joins in Shared-Nothing Systems.* SIGMOD, 2008. (PRPD.) — [DOI](https://doi.org/10.1145/1376616.1376720)
-- **[SOTA]** P. Beame, P. Koutris, D. Suciu. *Skew in Parallel Query Processing.* PODS, 2014. — [arXiv](https://arxiv.org/abs/1401.1872)
+- **[SOTA]** P. Beame, P. Koutris, D. Suciu. *Skew in Parallel Query Processing.* PODS, 2014. — [arXiv](https://arxiv.org/abs/1401.1872) — [DOI](https://doi.org/10.1145/2594538.2594558)
 - **[SOTA]** O. Polychroniou, R. Sen, K. Ross. *Track Join: Distributed Joins with Minimal Network Traffic.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610521)
 - **[SOTA]** W. Rödiger et al. *Flow-Join: Adaptive Skew Handling for Distributed Joins over High-Speed Networks.* ICDE, 2016. — [DOI](https://doi.org/10.1109/ICDE.2016.7498324)
 - **[Foundational]** J. Misra, D. Gries. *Finding Repeated Elements.* Science of Computer Programming, 1982. (Heavy hitters.) — [DOI](https://doi.org/10.1016/0167-6423(82)90012-0)

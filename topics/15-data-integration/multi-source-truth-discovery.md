@@ -4,11 +4,11 @@ title: "Multi-Source Data Fusion Truth Discovery"
 topic: 15-data-integration
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Source Data Fusion Truth Discovery
@@ -48,12 +48,14 @@ There is an **information-theoretic minimax lower bound**: below a redundancy/re
 
 The **theory is tight in the idealized model** (independent, non-adversarial sources: minimax rates known and achieved). The problem is **empirically open** because real data integration violates every assumption: sources **copy**, coverage is skewed, errors are **structured** (not i.i.d.), and adversaries collude. No method offers **certified accuracy under correlation + adversarial sources** simultaneously; heuristics dominate practice and are evaluated only empirically (benchmark wins, not bounds). Closing the gap means recovery guarantees under realistic dependence and adversary models, plus identifiability conditions stating *when truth is recoverable at all*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Robust / Byzantine-resilient truth discovery** with provable recovery under a bounded fraction of colluding sources, importing Byzantine-aggregation tools from federated learning. *(frontier — verify)*
 - **LLMs as sources / fusers:** treating model outputs as additional fallible sources, calibrating their trust, and detecting LLM "copying" from shared training data. *(frontier — verify)*
 - Truth discovery integrated with **uncertain/probabilistic data exchange** and provenance, propagating source-trust into query answers. *(frontier — verify)*
 - Causal / temporal truth discovery where values legitimately change over time (Dong, Berti-Équille lines). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jarnac et al. (2024) on *Uncertainty Management in the Construction of Knowledge Graphs: A Survey* ([DOI](https://doi.org/10.4230/tgdk.3.1.3)).
 
 ## 8. Future Work
 
@@ -71,6 +73,7 @@ The **theory is tight in the idealized model** (independent, non-adversarial sou
 - **[Foundational]** A. P. Dawid, A. M. Skene. *Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm.* Applied Statistics, 1979. — [DOI](https://doi.org/10.2307/2346806)
 - **[Survey]** Y. Li, J. Gao, C. Meng, Q. Li, L. Su, B. Zhao, W. Fan, J. Han. *A Survey on Truth Discovery.* SIGKDD Explorations, 2016. — [DOI](https://doi.org/10.1145/2897350.2897352)
 - **[Foundational]** D. R. Karger, S. Oh, D. Shah. *Iterative Learning for Reliable Crowdsourcing Systems.* NeurIPS, 2011. — [DBLP](https://dblp.org/rec/conf/nips/KargerOS11.html)
+- **[SOTA]** Lucas Jarnac, Yoan Chabot, Miguel Couceiro. *Uncertainty Management in the Construction of Knowledge Graphs: A Survey.* 2024. — [DOI](https://doi.org/10.4230/tgdk.3.1.3)
 
 ## 10. Worked Example
 

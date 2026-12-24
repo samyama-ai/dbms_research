@@ -4,11 +4,11 @@ title: "Streaming sketches under deletions and expiry"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Streaming sketches under deletions and expiry
@@ -87,8 +87,8 @@ The tension is captured information-theoretically: hard-window + deletions must 
 - **[Foundational]** Charikar, Chen, Farach-Colton. *Finding Frequent Items in Data Streams.* ICALP / TCS, 2002. — [DOI](https://doi.org/10.1007/3-540-45465-9_59)
 - **[SOTA]** Karnin, Lang, Liberty. *Optimal Quantile Approximation in Streams.* FOCS, 2016. — [DOI](https://doi.org/10.1109/FOCS.2016.17) — [arXiv](https://arxiv.org/abs/1603.05346)
 - **[SOTA]** Agarwal, Cormode, Huang, Phillips, Wei, Yi. *Mergeable Summaries.* ACM TODS, 2013. — [DOI](https://doi.org/10.1145/2500128)
-- **[Foundational]** Cormode, Korn, Tirthapura. *Time-Decaying Aggregates in Out-of-Order Streams.* PODS, 2008. — [DBLP](https://dblp.org/rec/conf/pods/CormodeKT08.html)
-- **[SOTA]** Ben-Eliezer, Jayaram, Woodruff, Yogev. *A Framework for Adversarially Robust Streaming Algorithms.* PODS, 2020. — [arXiv](https://arxiv.org/abs/2003.14265)
+- **[Foundational]** Cormode, Korn, Tirthapura. *Time-Decaying Aggregates in Out-of-Order Streams.* PODS, 2008. — [DBLP](https://dblp.org/rec/conf/pods/CormodeKT08.html) — [DOI](https://doi.org/10.1145/1376916.1376930)
+- **[SOTA]** Ben-Eliezer, Jayaram, Woodruff, Yogev. *A Framework for Adversarially Robust Streaming Algorithms.* PODS, 2020. — [arXiv](https://arxiv.org/abs/2003.14265) — [DOI](https://doi.org/10.1145/3498334)
 - **[Foundational]** Jowhari, Sağlam, Tardos. *Tight Bounds for $L_p$ Samplers, Finding Duplicates, and Streaming Algorithms.* PODS, 2011. — [DOI](https://doi.org/10.1145/1989284.1989289) — [arXiv](https://arxiv.org/abs/1012.4889)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Phantom Prevention Without Predicate Locks"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Phantom Prevention Without Predicate Locks
@@ -43,8 +43,10 @@ A phantom-safe protocol must distinguish "the set matching $\varphi$ was stable"
 ## 6. The Gap
 Partially solved: phantoms are *prevented* cheaply in practice via gap locks / node validation / SIREAD. The open gap is *optimality* — these methods generate **false conflicts** (range locks over-cover; node validation aborts on unrelated co-located inserts) and are tied to a specific index. No protocol is known that achieves minimal false-conflict rate for arbitrary predicates with structure-independent, near-tight tracking. Closing it needs predicate-aware coarsenings with provable false-conflict bounds, or a matching lower bound showing the current linear-footprint cost is essentially optimal.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: learned/range-summary predicate coarsenings (e.g. using learned indexes / Bloom-style range fingerprints) to shrink false conflicts; phantom-safe validation for LSM and learned-index structures; precision-locking revivals for in-memory engines. *(frontier — verify)* 2025–2026 work integrating predicate-lock approximations with vectorized/columnar scans and with serializable snapshot isolation on cloud-native (disaggregated) storage appears active at SIGMOD/VLDB.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Clark et al. (2024) on *Validating Database System Isolation Level Implementations with Version Certificate Recovery* ([DOI](https://doi.org/10.1145/3627703.3650080)).
 
 ## 8. Future Work
 - False-conflict-optimal predicate coarsenings with provable bounds.
@@ -55,9 +57,10 @@ Directions: learned/range-summary predicate coarsenings (e.g. using learned inde
 - **[Foundational]** Eswaran, Gray, Lorie, Traiger. *The Notions of Consistency and Predicate Locks in a Database System.* CACM, 1976. — [DOI](https://doi.org/10.1145/360363.360369)
 - **[Foundational]** Mohan. *ARIES/KVL: A Key-Value Locking Method for Concurrency Control of Multiaction Transactions on B-Tree Indexes.* VLDB, 1990. — [ACM](https://dl.acm.org/doi/10.5555/645916.672135)
 - **[SOTA]** Cahill, Röhm, Fekete. *Serializable Isolation for Snapshot Databases.* SIGMOD/TODS, 2008/2009. — [ACM](https://dl.acm.org/doi/10.1145/1376616.1376690)
-- **[SOTA]** Ports, Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1208.4179)
+- **[SOTA]** Ports, Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1208.4179) — [DOI](https://doi.org/10.14778/2367502.2367523)
 - **[SOTA]** Tu, Zheng, Kohler, Liskov, Madden. *Speedy Transactions in Multicore In-Memory Databases (Silo).* SOSP, 2013.
 - **[Foundational]** Bernstein, Hadzilacos, Goodman. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/rec/books/aw/BernsteinHG87.html)
+- **[SOTA]** Jack Clark, Alastair F. Donaldson, et al.. *Validating Database System Isolation Level Implementations with Version Certificate Recovery.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650080)
 
 ## 10. Worked Example
 

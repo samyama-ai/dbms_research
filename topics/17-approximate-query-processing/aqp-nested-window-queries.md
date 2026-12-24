@@ -4,11 +4,11 @@ title: "AQP for Nested and Window Queries"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # AQP for Nested and Window Queries
@@ -56,8 +56,10 @@ Flat AQP rests on the linearity of sample-based estimators: $\widehat{\mathrm{SU
 ## 6. The Gap
 This is **genuinely open**. Flat AQP is closed; nested/window AQP is not even at parity: there is **no general framework with provable CIs** for correlated subqueries with non-linear outer predicates, for order-sensitive window frames, or for `RANK`/`LAG` over samples. The gap is both *theoretical* (no matching upper/lower bounds for composed operators; error propagation through non-linear, order-dependent operators is unsolved in general) and *systems* (bootstrap-based tools give heuristic, not certified, intervals). Closing it requires (a) **stratified/group-aware** sampling that bounds per-group variance, (b) **frame-aware** estimators that model the bias from missing neighbors, and (c) a compositional **error-propagation calculus** across operators.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (1) **compositional error bounds** — a calculus that propagates and certifies CIs through stacked sample/window/aggregate operators *(frontier — verify)*; (2) learned + sampling hybrids (DeepDB/DBEst descendants) answering nested patterns from densities with calibrated uncertainty; (3) **stratified and outlier-indexed** sampling so correlated subqueries and rare partitions retain accuracy; (4) approximate ranking/top-k windows via per-partition quantile sketches. Groups: Mozafari (Michigan; VerdictDB, analytical bootstrap), Kandula/Chaudhuri (Microsoft; Quickr), the BlinkDB/Berkeley lineage, and the learned-AQP community (Binnig, Kraska, density-model groups).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhu et al. (2025) on *PilotDB: Database-Agnostic Online Approximate Query Processing with A Priori Error Guarantees* ([DOI](https://doi.org/10.1145/3725335)); and Jo et al. (2025) on *SpareLLM: Automatically Selecting Task-Specific Minimum-Cost Large Language Models under Equivalence Constraint* ([DOI](https://doi.org/10.1145/3725356)).
 
 ## 8. Future Work
 - A general, certified error-propagation framework for nested/window SQL.
@@ -74,6 +76,8 @@ Active directions: (1) **compositional error bounds** — a calculus that propag
 - **[SOTA]** S. Kandula et al. *Quickr: Lazily Approximating Complex Ad-Hoc Queries in Big Data Clusters.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882940)
 - **[Foundational]** S. Agarwal et al. *BlinkDB: Queries with Bounded Errors and Bounded Response Times on Very Large Data.* EuroSys, 2013. — [DOI](https://doi.org/10.1145/2465351.2465355)
 - **[Survey]** S. Chaudhuri, B. Ding, S. Kandula. *Approximate Query Processing: No Silver Bullet.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056097)
+- **[SOTA]** Yuxuan Zhu, Tengjun Jin, et al.. *PilotDB: Database-Agnostic Online Approximate Query Processing with A Priori Error Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725335)
+- **[SOTA]** Saehan Jo, Immanuel Trummer. *SpareLLM: Automatically Selecting Task-Specific Minimum-Cost Large Language Models under Equivalence Constraint.* 2025. — [DOI](https://doi.org/10.1145/3725356)
 
 ## 10. Worked Example
 

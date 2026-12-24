@@ -4,11 +4,11 @@ title: "GPU-resident index structures"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # GPU-resident index structures
@@ -47,12 +47,12 @@ Active threads: warp-cooperative dynamic trees and hash tables (Owens group, UC 
 - Energy-aware index design and multi-GPU sharding with NVLink-aware traversal.
 
 ## 9. Key References
-- **[SOTA]** S. Ashkiani, M. Farach-Colton, J. D. Owens. *A Dynamic Hash Table for the GPU (SlabHash).* IPDPS, 2018. — [arXiv](https://arxiv.org/abs/1710.11246)
+- **[SOTA]** S. Ashkiani, M. Farach-Colton, J. D. Owens. *A Dynamic Hash Table for the GPU (SlabHash).* IPDPS, 2018. — [arXiv](https://arxiv.org/abs/1710.11246) — [DOI](https://doi.org/10.1109/ipdps.2018.00052)
 - **[SOTA]** M. A. Awad, S. Ashkiani, R. Johnson, M. Farach-Colton, J. D. Owens. *Engineering a High-Performance GPU B-Tree.* PPoPP, 2019. — [DOI](https://doi.org/10.1145/3293883.3295706)
 - **[SOTA]** Z. Yan, Y. Lin, L. Peng, W. Zhang. *Harmonia: A High Throughput B+tree for GPUs.* PPoPP, 2019. — [DOI](https://doi.org/10.1145/3293883.3295704)
 - **[SOTA]** A. Kipf, R. Marcus, A. van Renen, M. Stoian, A. Kemper, T. Kraska, T. Neumann. *RadixSpline: A Single-Pass Learned Index.* aiDM @ SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2004.14541)
-- **[Foundational]** M. Pătrașcu, M. Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
-- **[SOTA]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** M. Pătrașcu, M. Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
+- **[SOTA]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 
 ## 10. Worked Example
 

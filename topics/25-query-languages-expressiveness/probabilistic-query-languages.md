@@ -4,11 +4,11 @@ title: "Query Language Power Over Probabilistic Databases"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Query Language Power Over Probabilistic Databases
@@ -46,10 +46,12 @@ Exact evaluation of **unsafe** UCQs is **#P-hard** (Dalvi–Suciu); the canonica
 ## 6. The Gap
 For **UCQs the gap is essentially closed** (full dichotomy), which is why the status is *partially-solved*. It remains **open** to push a clean dichotomy beyond UCQs: with **inequalities/negation**, **aggregation**, **recursion (Datalog)**, **disjointness/correlations** (block-independent-disjoint and pc-tables), and **continuous/numerical attributes**. Whether a dichotomy holds for full relational calculus or for queries over more expressive correlation models is genuinely open, as is tightening approximation lower bounds for structured (low-treewidth) lineage.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Unifying PDB dichotomies with **lifted inference** and **#CSP** dichotomy machinery; dichotomies for queries with **self-joins** beyond the known partial results *(frontier — full self-join dichotomy still partial; verify scope)*.
 - **Provenance semirings** and **differentiable / gradient** weighted model counting for ML-in-the-database; neuro-symbolic PDBs.
 - PDBs over **open-world / infinite domains** and **continuous** attributes (Grohe–Lindner measure-theoretic PDBs), and complexity of expectation/aggregate queries.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kara et al. (2024) on *From Shapley Value to Model Counting and Back* ([DOI](https://doi.org/10.1145/3651142)); and Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 - A complete dichotomy for UCQ + aggregation and for safe recursion.
@@ -63,6 +65,8 @@ For **UCQs the gap is essentially closed** (full dichotomy), which is why the st
 - **[Foundational]** T. Green, G. Karvounarakis, V. Tannen. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[SOTA]** G. Van den Broeck, D. Suciu. *Query Processing on Probabilistic Data: A Survey.* Foundations and Trends in Databases, 2017. — [DOI](https://doi.org/10.1561/1900000052)
 - **[Foundational]** R. Karp, M. Luby, N. Madras. *Monte-Carlo Approximation Algorithms for Enumeration Problems.* J. Algorithms, 1989. — [DOI](https://doi.org/10.1016/0196-6774(89)90038-2)
+- **[SOTA]** Ahmet Kara, Dan Olteanu, Dan Mircea Suciu. *From Shapley Value to Model Counting and Back.* 2024. — [DOI](https://doi.org/10.1145/3651142)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

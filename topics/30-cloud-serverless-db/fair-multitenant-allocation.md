@@ -4,11 +4,11 @@ title: "Fair resource allocation across tenants"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Fair resource allocation across tenants
@@ -60,7 +60,7 @@ DRF closes the divisible, SLO-free case optimally. The **open** gap is the *comb
 - Hierarchical fairness across nested tenants (orgs → teams → apps).
 
 ## 9. Key References
-- **[Foundational]** Ghodsi, A. et al. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
+- **[Foundational]** Ghodsi, A. et al. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types) — [DOI](https://doi.org/10.5555/1972457.1972490)
 - **[SOTA]** Caragiannis, I. et al. *The Unreasonable Fairness of Maximum Nash Welfare.* ACM EC, 2016. — [DOI](https://doi.org/10.1145/2940716.2940726)
 - **[Systems]** Shue, D., Freedman, M., Shaikh, A. *Performance Isolation and Fairness for Multi-Tenant Cloud Storage (Pisces).* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/shue)
 - **[Systems]** Mace, J., Bodik, P., Fonseca, R., Musuvathi, M. *Retro: Targeted Resource Management in Multi-tenant Distributed Systems.* NSDI, 2015. — [USENIX](https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/mace)

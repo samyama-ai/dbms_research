@@ -4,11 +4,11 @@ title: "Approximate Median and Quantile Queries"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate Median and Quantile Queries
@@ -52,8 +52,10 @@ Space landscape (comparison model, $N$ items, error $\varepsilon$):
 ## 6. The Gap
 For **rank (additive) error** the gap is **closed**: KLL (randomized) and GK (deterministic) match their respective $\Omega$ lower bounds up to constants. The **open** frontier is: (i) tightening *relative-error* space to remove remaining polylog factors; (ii) fully **dynamic** quantiles (arbitrary deletes, sliding windows) with optimal space; (iii) multi-dimensional / vector quantiles and quantiles under correlated streams; and (iv) practical structures (t-digest) lacking matching worst-case proofs. Hence "partially solved": the headline 1-D streaming case is settled, the harder regimes are not.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (1) **relative-error and tail-accurate** mergeable sketches with provably optimal space (ReqSketch lineage) and closing remaining polylog gaps *(frontier — verify)*; (2) **differentially-private quantiles** (private KLL/median selection) and their utility-space-privacy trade-offs; (3) quantiles over **sliding windows** and fully dynamic streams; (4) hardware/GPU and distributed-merge-optimized implementations in Apache DataSketches. Groups: Cormode (Warwick) and Veselý on quantile lower bounds and relative error; the Liberty/Karnin/Lang (DataSketches) lineage; Dunning (t-digest); the differential-privacy community (e.g., private selection).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gupta et al. (2024) on *Optimal Quantile Estimation: Beyond the Comparison Model* ([DOI](https://doi.org/10.1109/focs61266.2024.00075)); and Łukasiewicz et al. (2025) on *SplineSketch: Even More Accurate Quantiles with Error Guarantees* ([DOI](https://doi.org/10.1145/3769827)).
 
 ## 8. Future Work
 - Optimal-space relative-error and biased (tail-focused) quantile sketches.
@@ -63,12 +65,14 @@ Active directions: (1) **relative-error and tail-accurate** mergeable sketches w
 
 ## 9. Key References
 - **[Foundational]** M. Greenwald, S. Khanna. *Space-Efficient Online Computation of Quantile Summaries (GK).* SIGMOD, 2001. — [ACM](https://dl.acm.org/doi/10.1145/375663.375670)
-- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
-- **[SOTA]** G. Cormode, Z. Karnin, E. Liberty, J. Thaler, P. Veselý. *Relative Error Streaming Quantiles (ReqSketch).* PODS, 2021 / JACM, 2023. — [arXiv](https://arxiv.org/abs/2004.01668)
+- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
+- **[SOTA]** G. Cormode, Z. Karnin, E. Liberty, J. Thaler, P. Veselý. *Relative Error Streaming Quantiles (ReqSketch).* PODS, 2021 / JACM, 2023. — [arXiv](https://arxiv.org/abs/2004.01668) — [DOI](https://doi.org/10.1145/3452021.3458323)
 - **[Foundational]** P. K. Agarwal, G. Cormode, Z. Huang, J. Phillips, Z. Wei, K. Yi. *Mergeable Summaries.* PODS, 2012 / ACM TODS, 2013. — [DOI](https://doi.org/10.1145/2500128)
-- **[SOTA]** G. Cormode, P. Veselý. *A Tight Lower Bound for Comparison-Based Quantile Summaries.* PODS, 2020. — [arXiv](https://arxiv.org/abs/1905.03838)
+- **[SOTA]** G. Cormode, P. Veselý. *A Tight Lower Bound for Comparison-Based Quantile Summaries.* PODS, 2020. — [arXiv](https://arxiv.org/abs/1905.03838) — [DOI](https://doi.org/10.1145/3375395.3387650)
 - **[Foundational]** N. Shrivastava, C. Buragohain, D. Agrawal, S. Suri. *Medians and Beyond: New Aggregation Techniques for Sensor Networks (Q-digest).* SenSys, 2004. — [arXiv](https://arxiv.org/abs/cs/0408039)
 - **[SOTA]** T. Dunning, O. Ertl. *Computing Extremely Accurate Quantiles Using t-Digests.* 2019 (preprint / Software: Practice and Experience). — [arXiv](https://arxiv.org/abs/1902.04023)
+- **[SOTA]** Meghal Gupta, Mihir Singhal, Hongxun Wu. *Optimal Quantile Estimation: Beyond the Comparison Model.* 2024. — [DOI](https://doi.org/10.1109/focs61266.2024.00075)
+- **[SOTA]** Aleksander Łukasiewicz, Jakub Tětek, Pavel Veselý. *SplineSketch: Even More Accurate Quantiles with Error Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3769827)
 
 ## 10. Worked Example
 

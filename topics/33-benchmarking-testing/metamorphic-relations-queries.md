@@ -4,11 +4,11 @@ title: "Metamorphic Relations for Query Engines"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Metamorphic Relations for Query Engines
@@ -57,12 +57,14 @@ Applying one MR costs a constant number of extra query executions, $O(\text{cost
 
 For the *decidable* conjunctive/positive fragment, sound MR discovery is "solved" in principle but intractable (NP-hard) and not exhaustively engineered. For the *full* SQL surface (windows, recursion, NULL-sensitive aggregates, JSON), there is **no complete catalogue** and no proof that current MRs cover even a characterized fraction of bug classes — hence *partially-solved*. Closing it needs (a) a mechanized SQL semantics to certify MRs and (b) a coverage theory quantifying what each MR can witness.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Automated MR synthesis** via equational rewriting plus SMT/proof-assistant certification *(frontier — verify)*.
 - Extending EET-style equivalent-expression generation to window functions and recursive CTEs *(frontier — verify)*.
 - Coverage-guided MR selection combining fuzzer feedback with submodular budgeting.
 - Groups: Manuel Rigger (NUS), the EET authors, Alvin Cheung/Shumo Chu/Dan Suciu (formal semantics), T.Y. Chen lineage (metamorphic-testing theory).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liang et al. (2024) on *Mozi: Discovering DBMS Bugs via Configuration-Based Equivalent Transformation* ([DOI](https://doi.org/10.1145/3597503.3639112)).
 
 ## 8. Future Work
 
@@ -79,6 +81,7 @@ For the *decidable* conjunctive/positive fragment, sound MR discovery is "solved
 - **[SOTA]** X. Jiang et al. *Detecting Logic Bugs in Database Engines via Equivalent Expression Transformation (EET).* OSDI, 2024. — [USENIX](https://www.usenix.org/conference/osdi24/presentation/jiang)
 - **[Survey]** S. Segura, G. Fraser, A. B. Sánchez, A. Ruiz-Cortés. *A Survey on Metamorphic Testing.* IEEE TSE, 2016. — [DOI](https://doi.org/10.1109/TSE.2016.2532875)
 - **[Foundational]** U. Feige. *A Threshold of ln n for Approximating Set Cover.* JACM, 1998. — [DOI](https://doi.org/10.1145/285055.285059)
+- **[SOTA]** Jie Liang, Zhiyong Wu, et al.. *Mozi: Discovering DBMS Bugs via Configuration-Based Equivalent Transformation.* 2024. — [DOI](https://doi.org/10.1145/3597503.3639112)
 
 ## 10. Worked Example
 

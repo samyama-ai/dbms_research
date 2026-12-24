@@ -4,11 +4,11 @@ title: "Provenance for Full Relational Algebra"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance for Full Relational Algebra
@@ -38,8 +38,10 @@ Soundness has an inherent *impossibility flavor*: no commutative semiring withou
 ## 6. The Gap
 We have *two* sound models for restricted regimes (naturally-ordered $m$-semirings; absorptive dual-indeterminate semirings for FO), but **no single structure that is simultaneously sound for all RA-with-difference, fully homomorphism-commuting, and specializing correctly to ordinary bag counts and probabilities**. The $m$-semiring approach sacrifices some RA equivalences; the FO approach requires absorption that collapses multiplicities (losing bag semantics). Closing the gap means either an impossibility theorem showing no such universal structure exists, or a new algebraic object that reconciles monus with multiplicity tracking.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Grädel's Aachen group and Tannen (Penn) are extending dual-indeterminate provenance from FO to fixed-point and modal logics. *(frontier — verify)* recent work explores provenance for **SQL's three-valued NULL logic** and for negation in Datalog$^\neg$ under stable/well-founded semantics, where negative provenance must respect non-monotone fixpoints. Glavic's group (IIT) pushes practical negative provenance (the "why-not"/missing-answer line, Chapman–Jagadish, Herschel) into systems. Active question: a clean compositional account of *why-not* that coincides with the algebraic negative provenance.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Grädel et al. (2025) on *Provenance Analysis and Semiring Semantics for First-Order Logic* ([DOI](https://doi.org/10.1007/978-3-031-86319-6_21)).
 
 ## 8. Future Work
 Open directions: a universal sound structure or its impossibility; reconciling monus with aggregation; provenance for SQL NULLs; scalable negative/why-not provenance with ranked minimal explanations; and integrating negation-provenance into incremental view maintenance and data repair.
@@ -50,6 +52,7 @@ Open directions: a universal sound structure or its impossibility; reconciling m
 - **[SOTA]** K. Dannert, E. Grädel, M. Naaf, V. Tannen. *Semiring Provenance for Fixed-Point Logic.* CSL, 2021. — [DOI](https://doi.org/10.4230/LIPIcs.CSL.2021.17)
 - **[SOTA]** B. Glavic, R. J. Miller, et al. *Reexamining Some Holy Grails of Data Provenance.* TaPP, 2011. — [USENIX](https://www.usenix.org/conference/tapp11/reexamining-some-holy-grails-data-provenance)
 - **[Survey]** A. Chapman, H. V. Jagadish. *Why Not? (Explaining Missing Answers).* SIGMOD, 2009. — [DOI](https://doi.org/10.1145/1559845.1559901)
+- **[SOTA]** Erich Grädel, Val Tannen. *Provenance Analysis and Semiring Semantics for First-Order Logic.* 2025. — [DOI](https://doi.org/10.1007/978-3-031-86319-6_21)
 
 ## 10. Worked Example
 

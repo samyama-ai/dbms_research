@@ -4,11 +4,11 @@ title: "Adaptive isolation level selection"
 topic: 12-newsql-distributed-sql
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive isolation level selection
@@ -125,10 +125,10 @@ thread.
 
 - **[Foundational]** Fekete. *Allocating Isolation Levels to Transactions.* PODS, 2005. — [DOI](https://doi.org/10.1145/1065167.1065193)
 - **[Foundational]** Fekete, Liarokapis, O'Neil, O'Neil, Shasha. *Making Snapshot Isolation Serializable.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1071610.1071615)
-- **[SOTA]** Beillahi, Bouajjani, Enea. *Robustness Against Transactional Causal Consistency / Snapshot Isolation.* CONCUR/CAV, 2019–2020. — [arXiv](https://arxiv.org/abs/1905.08406)
+- **[SOTA]** Beillahi, Bouajjani, Enea. *Robustness Against Transactional Causal Consistency / Snapshot Isolation.* CONCUR/CAV, 2019–2020. — [arXiv](https://arxiv.org/abs/1905.08406) — [DOI](https://doi.org/10.1007/978-3-030-25543-5_17)
 - **[SOTA]** Su, Crooks, Ding, Alvisi, Xie. *Bringing Modular Concurrency Control to the Next Level (Tebaldi).* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064031)
 - **[SOTA]** Sivaramakrishnan, Kaki, Jagannathan. *Declarative Programming over Eventually Consistent Data Stores (Quelea).* PLDI, 2015. — [DOI](https://doi.org/10.1145/2737924.2737981)
-- **[Foundational]** Bailis, Fekete, Franklin, Ghodsi, Hellerstein, Stoica. *Coordination Avoidance in Database Systems.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1402.2237)
+- **[Foundational]** Bailis, Fekete, Franklin, Ghodsi, Hellerstein, Stoica. *Coordination Avoidance in Database Systems.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1402.2237) — [DOI](https://doi.org/10.14778/2735508.2735509)
 
 ## 10. Worked Example
 

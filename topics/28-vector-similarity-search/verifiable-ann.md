@@ -4,11 +4,11 @@ title: "Authenticated/verifiable ANN results"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Authenticated/verifiable ANN results
@@ -60,7 +60,7 @@ The completeness requirement inherits ANN's **curse of dimensionality**: any *ce
 - **[Foundational]** Tamassia, R. *Authenticated Data Structures.* ESA, 2003. — [DOI](https://doi.org/10.1007/978-3-540-39658-1_2)
 - **[Foundational]** Yang, Y., Papadias, D., Papadopoulos, S., Kalnis, P. *Authenticated Join Processing in Outsourced Databases.* SIGMOD, 2009. — [DOI](https://doi.org/10.1145/1559845.1559849)
 - **[SOTA]** Liu, T., Xie, X., Zhang, Y. *zkCNN: Zero Knowledge Proofs for Convolutional Neural Network Predictions.* CCS, 2021. — [DOI](https://doi.org/10.1145/3460120.3485379)
-- **[Lower bound]** Rubinstein, A. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904)
+- **[Lower bound]** Rubinstein, A. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904) — [DOI](https://doi.org/10.1145/3188745.3188916)
 - **[Survey]** Setty, S., et al. *Survey/Foundations of Succinct Arguments (SNARKs/STARKs).* (e.g. Spartan, CRYPTO 2020; and STARK transparency work). — [Spartan eprint](https://eprint.iacr.org/2019/550)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Robust runtime adaptivity (eddies redux)"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Robust runtime adaptivity (eddies redux)
@@ -41,9 +41,11 @@ Online filter ordering has matching competitive lower bounds (the $O(1)$-competi
 
 Filters: essentially **closed** (tight regret/competitive bounds). Joins: **empirically-open** — production systems (Spark AQE, POP, adaptive plans) demonstrably reduce catastrophic regressions, but there is *no proof* that mid-query join re-optimization never regresses below the static plan beyond a bounded factor, and the metrical-task-system lower bound says unrestricted mid-pipeline switching *cannot* be strictly no-regret. The gap is between strong empirical robustness at coarse (materialization-boundary) granularity and the absence of a fine-grained mechanism with a provable competitive ratio that accounts for sunk hash/sort state.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Adaptive Query Execution** maturing in Spark/Photon/Databricks and cloud warehouses, expanding re-optimization triggers beyond shuffle boundaries. (2) **Learned & robust optimization** — Bao, Balsa, LEO-style feedback, and "robust plan" selection that bounds worst-case regret over an uncertainty set rather than reacting online. (3) **Bandit/RL formulations** of operator routing with regret analysis (revisiting eddies with modern online-learning theory). (4) **Parametric / robust cost models** that pre-compute switch-safe plan families. Groups: Hellerstein (Berkeley) lineage, the Spark/Databricks AQE team, Marcus/Kraska (MIT) on learned/robust optimization, Markl (TU Berlin). *(frontier — verify)* 2025–2026 work claims regret-bounded adaptive join routing for restricted (acyclic, bounded-width) queries; general no-regression remains unproven.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Xue et al. (2024) on *Adaptive and Robust Query Execution for Lakehouses at Scale* ([DOI](https://doi.org/10.14778/3685800.3685818)).
 
 ## 8. Future Work
 
@@ -62,6 +64,8 @@ Filters: essentially **closed** (tight regret/competitive bounds). Joins: **empi
 - **[SOTA]** Marcus, Negi, Mao, et al. *Bao: Learning to Steer Query Optimizers.* SIGMOD 2021. — [arXiv](https://arxiv.org/abs/2004.03814) — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** Armbrust et al. *Spark SQL / Adaptive Query Execution.* SIGMOD 2015 + Databricks AQE writeups. — [DOI](https://doi.org/10.1145/2723372.2742797)
 - **[Survey]** Deshpande, Ives, Raman. *Adaptive Query Processing.* Foundations and Trends in Databases, 2007. — [DOI](https://doi.org/10.1561/1900000001)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Maryann Xue, Yingyi Bu, et al.. *Adaptive and Robust Query Execution for Lakehouses at Scale.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685818)
 
 ## 10. Worked Example
 

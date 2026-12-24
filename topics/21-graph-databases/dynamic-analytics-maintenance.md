@@ -4,11 +4,11 @@ title: "Dynamic graph analytics with bounded recomputation"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Dynamic graph analytics with bounded recomputation
@@ -66,12 +66,12 @@ Active groups: Saranurak/Nanongkai (expander-based dynamic algorithms), Dhulipal
 
 ## 9. Key References
 - **[Foundational]** Holm, de Lichtenberg, Thorup. *Poly-logarithmic deterministic fully-dynamic algorithms for connectivity, MST, 2-edge and biconnectivity.* JACM, 2001. — [DOI](https://doi.org/10.1145/502090.502095)
-- **[Foundational]** Henzinger, Krinninger, Nanongkai, Saranurak. *Unifying and strengthening hardness for dynamic problems via the online matrix-vector multiplication conjecture.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1511.06773)
-- **[SOTA]** Chuzhoy, Gao, Li, Nanongkai, Peng, Saranurak. *A deterministic algorithm for balanced cut with applications to dynamic connectivity.* FOCS, 2020. — [arXiv](https://arxiv.org/abs/1910.08025)
+- **[Foundational]** Henzinger, Krinninger, Nanongkai, Saranurak. *Unifying and strengthening hardness for dynamic problems via the online matrix-vector multiplication conjecture.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1511.06773) — [DOI](https://doi.org/10.1145/2746539.2746609)
+- **[SOTA]** Chuzhoy, Gao, Li, Nanongkai, Peng, Saranurak. *A deterministic algorithm for balanced cut with applications to dynamic connectivity.* FOCS, 2020. — [arXiv](https://arxiv.org/abs/1910.08025) — [DOI](https://doi.org/10.1109/focs46700.2020.00111)
 - **[SOTA]** Sariyüce, Gedik, Jacques-Silva, Wu, Çatalyürek. *Streaming algorithms for k-core decomposition.* PVLDB, 2013. — [DOI](https://doi.org/10.14778/2536336.2536344)
 - **[SOTA]** Vora, Gupta, et al. *KickStarter: Fast and accurate computations on streaming graphs via trimmed approximations.* ASPLOS, 2017. — [DOI](https://doi.org/10.1145/3037697.3037748)
-- **[SOTA]** Dhulipala, Blelloch, Shun. *Low-latency graph streaming using compressed purely-functional trees (Aspen).* PLDI, 2019. — [arXiv](https://arxiv.org/abs/1904.08380)
-- **[Survey]** Bergamini, Meyerhenke. *Approximating betweenness centrality in fully dynamic networks.* Internet Mathematics, 2016. — [arXiv](https://arxiv.org/abs/1510.07971)
+- **[SOTA]** Dhulipala, Blelloch, Shun. *Low-latency graph streaming using compressed purely-functional trees (Aspen).* PLDI, 2019. — [arXiv](https://arxiv.org/abs/1904.08380) — [DOI](https://doi.org/10.1145/3314221.3314598)
+- **[Survey]** Bergamini, Meyerhenke. *Approximating betweenness centrality in fully dynamic networks.* Internet Mathematics, 2016. — [arXiv](https://arxiv.org/abs/1510.07971) — [DOI](https://doi.org/10.1080/15427951.2016.1177802)
 
 ## 10. Worked Example
 

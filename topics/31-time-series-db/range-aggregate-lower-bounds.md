@@ -4,11 +4,11 @@ title: "Range-aggregate query lower bounds"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -80,7 +80,7 @@ For **static, uncompressed** arrays the picture is essentially tight: $O(1)$/$\T
 - **[Foundational]** A. C. Yao. *Space-Time Tradeoff for Answering Range Queries.* STOC, 1982. — [DOI](https://doi.org/10.1145/800070.802185)
 - **[Foundational]** M. Pătraşcu, E. Demaine. *Lower Bounds for Dynamic Connectivity / Tight Bounds for the Partial-Sums Problem.* SODA, 2004. — [arXiv](https://arxiv.org/abs/cs/0502041) — [ACM](https://dl.acm.org/doi/10.5555/982792.982796)
 - **[Foundational]** N. Alon, B. Schieber. *Optimal Preprocessing for Answering On-Line Product Queries.* TR 71/87, Tel Aviv Univ., 1987. — [arXiv (2024 repost)](https://arxiv.org/abs/2406.06321)
-- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[Foundational]** M. Pătraşcu. *Succincter.* FOCS, 2008. — [DOI](https://doi.org/10.1109/FOCS.2008.83) — [DBLP](https://dblp.org/rec/conf/focs/Patrascu08.html)
 - **[Survey]** P. Bose et al. / G. Navarro. *Compact Data Structures: A Practical Approach.* Cambridge Univ. Press, 2016. — [ACM](https://dl.acm.org/doi/book/10.5555/3092586)
 

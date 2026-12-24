@@ -4,11 +4,11 @@ title: "Subquery decorrelation and unnesting completeness"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Subquery decorrelation and unnesting completeness
@@ -58,9 +58,11 @@ The decorrelation *rewrite* is not where hardness lies; the hardness is downstre
 
 For the **algorithmic decorrelation** of the SQL-expressible fragment, the gap is essentially *closed*: Neumann–Kemper give a complete, polynomial procedure, matching the trivial lower bound. The remaining openness is twofold and genuine: (i) **cost-awareness** — deciding *when* unnesting helps and *which* unnested form is cheapest is entangled with NP-hard join ordering, and no tight approximation is known; (ii) **completeness beyond the standard fragment** — correlations involving recursion, window functions, ordered/array semantics, and user-defined aggregates are not uniformly covered, and certifying correctness of aggressive rewrites runs into undecidable equivalence. Hence "partially solved": the syntactic backbone is solved; the cost-optimal and full-language frontier is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) **extending general unnesting** to window functions, recursive CTEs, and lateral/array correlations (TUM Umbra, DuckDB, CedarDB) *(frontier — verify)*; (ii) **cost-based unnesting** that interleaves decorrelation with join enumeration rather than rewriting eagerly (Microsoft, Snowflake) *(frontier — verify)*; (iii) **verified rewrites** — using Cosette-style SQL equivalence solvers / proof assistants to certify decorrelation rules over bag semantics; (iv) decorrelation for **distributed/streaming** engines where dependent joins are especially costly. Key people/groups: Neumann & Kemper (TUM/CedarDB), Galindo-Legaria (Microsoft), the DuckDB team (CWI), and SQL-equivalence theorists (Chu, Cheung, Suciu — Cosette/UDP).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ding et al. (2024) on *Extensible Query Optimizers in Practice* ([DOI](https://doi.org/10.1561/1900000077)).
 
 ## 8. Future Work
 
@@ -78,6 +80,7 @@ Active directions: (i) **extending general unnesting** to window functions, recu
 - **[SOTA]** T. Neumann, A. Kemper. *Unnesting Arbitrary Queries.* BTW (Datenbanksysteme für Business, Technologie und Web), 2015. — [DBLP](https://dblp.org/rec/conf/btw/0001K15.html)
 - **[Foundational]** F. Bancilhon, D. Maier, Y. Sagiv, J. D. Ullman. *Magic Sets and Other Strange Ways to Implement Logic Programs.* PODS, 1986. — [ACM](https://dl.acm.org/doi/10.1145/6012.15399)
 - **[SOTA]** S. Chu, K. Weitz, A. Cheung, D. Suciu. *HoTTSQL / Cosette: Proving Query Rewrites with Univalent SQL Semantics.* PLDI / CIDR, 2017–2018. — [ACM](https://dl.acm.org/doi/10.1145/3062341.3062348)
+- **[SOTA]** Bailu Ding, Vivek R. Narasayya, Surajit Chaudhuri. *Extensible Query Optimizers in Practice.* 2024. — [DOI](https://doi.org/10.1561/1900000077)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Entity Resolution at Billion-Record Scale"
 topic: 16-data-cleaning-quality
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Entity Resolution at Billion-Record Scale
@@ -55,12 +55,14 @@ With LSH blocking + linear-cost matcher: end-to-end work $\tilde O(n^{1+\rho})$,
 
 The theory bounds (constant-factor clustering, $\tilde O(n^{1+\rho})$ blocking) are *known and nearly tight*; the open gap is **empirical/systems**: nobody has demonstrated high-accuracy ER at $10^9$ records within tight latency *and* memory *and* cost using modern (neural/LLM) matchers, because per-call accuracy and per-call cost trade off sharply and skew/distribution-shift degrade the recall guarantees from blocking. Closing it needs cheaper-yet-accurate matchers (distillation, cascades), provable budget-aware pipeline optimization, and consolidation that scales the constant-factor guarantees to MPC without blowups.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Matcher cascades: cheap filter $\to$ embedding $\to$ LLM only on the hard residual, to amortize cost over $10^9$ records *(frontier — verify)*.
 - Distilled / small-LM matchers approaching LLM accuracy at $100\times$ lower cost *(frontier — verify)*.
 - Budget-aware end-to-end pipeline optimizers (jointly tuning blocking recall, matcher choice, clustering).
 - Active groups: Rahm (Leipzig), Doan/Konda (Wisconsin), Tang/Ouzzani (QCRI), Palpanas/Papadakis (Paris/Athens), Gemmell/industry ER teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Brinkmann et al. (2024) on *SC-Block: Supervised Contrastive Blocking Within Entity Resolution Pipelines* ([DOI](https://doi.org/10.1007/978-3-031-60626-7_7)); and Steiner et al. (2025) on *Fine-Tuning Large Language Models for Entity Matching* ([DOI](https://doi.org/10.1109/icdew67478.2025.00006)).
 
 ## 8. Future Work
 
@@ -77,6 +79,8 @@ The theory bounds (constant-factor clustering, $\tilde O(n^{1+\rho})$ blocking) 
 - **[Foundational]** Fellegi, Sunter. *A Theory for Record Linkage.* JASA, 1969. — [DOI](https://doi.org/10.1080/01621459.1969.10501049)
 - **[SOTA]** Kolb, Thor, Rahm. *Dedoop: Efficient Deduplication with Hadoop.* PVLDB, 2012. — [DOI](https://doi.org/10.14778/2367502.2367527)
 - **[Survey]** Christophides, Efthymiou, Palpanas, Papadakis, Stefanidis. *An Overview of End-to-End Entity Resolution for Big Data.* ACM Computing Surveys, 2021. — [DOI](https://doi.org/10.1145/3418896)
+- **[SOTA]** Alexander Brinkmann, Roee Shraga, Christian Bizer. *SC-Block: Supervised Contrastive Blocking Within Entity Resolution Pipelines.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-60626-7_7)
+- **[SOTA]** Aaron Steiner, Ralph Peeters, Christian Bizer. *Fine-Tuning Large Language Models for Entity Matching.* 2025. — [DOI](https://doi.org/10.1109/icdew67478.2025.00006)
 
 ## 10. Worked Example
 

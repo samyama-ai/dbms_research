@@ -4,11 +4,11 @@ title: "Redundancy and Anomaly Detection in Legacy Schemas"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Redundancy and Anomaly Detection in Legacy Schemas
@@ -46,8 +46,10 @@ Given $F$, BCNF violation testing is **PTIME** (check each FD's LHS closure for 
 ## 6. The Gap
 For the *checking* side, bounds are essentially closed (PTIME given FDs; NP-completeness of primality known). The open gap is on **discovery at legacy scale**: between worst-case exponential FD output and the typically modest true set, and between $O(r^2)$ row-pair cost and faster sampling with error guarantees. Partially solved: we can reliably surface violations on medium schemas, but ranking by real-world anomaly severity and scaling exact denial-constraint discovery to enterprise legacy schemas remain open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (1) **incremental/streaming** FD and DC discovery under updates; (2) **approximate and relaxed** dependencies (metric/ matching dependencies) to tolerate dirty legacy data; (3) **LLM-assisted** interpretation that proposes which discovered dependencies are semantically meaningful schema constraints *(frontier — verify)*; (4) integration with data-cataloging and "data-debt" tooling for prioritized remediation. Groups: Naumann/Papenbrock (HPI), Ilyas (Waterloo, cleaning), Kimelfeld (Technion). Information-theoretic normalization (Arenas–Libkin) continues to inform severity scoring.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bleifuß et al. (2024) on *Discovering Functional Dependencies through Hitting Set Enumeration* ([DOI](https://doi.org/10.1145/3639298)); and Fan et al. (2024) on *Discovering Top-k Relevant and Diversified Rules* ([DOI](https://doi.org/10.1145/3677131)).
 
 ## 8. Future Work
 - Output-sensitive, sampling-based discovery with provable recall on holding dependencies.
@@ -62,6 +64,8 @@ Active directions: (1) **incremental/streaming** FD and DC discovery under updat
 - **[SOTA]** Papenbrock, T., Naumann, F. *A Hybrid Approach to Functional Dependency Discovery (HyFD).* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915203)
 - **[SOTA]** Bleifuß, T., Kruse, S., Naumann, F. *Efficient Denial Constraint Discovery with Hydra.* PVLDB, 2017. — [DOI](https://doi.org/10.14778/3157794.3157800)
 - **[Survey]** Papenbrock, T., et al. *Functional Dependency Discovery: An Experimental Evaluation of Seven Algorithms.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2794367.2794377)
+- **[SOTA]** Tobias Bleifuß, Thorsten Papenbrock, et al.. *Discovering Functional Dependencies through Hitting Set Enumeration.* 2024. — [DOI](https://doi.org/10.1145/3639298)
+- **[SOTA]** Wenfei Fan, Ziyan Han, et al.. *Discovering Top-k Relevant and Diversified Rules.* 2024. — [DOI](https://doi.org/10.1145/3677131)
 
 ## 10. Worked Example
 

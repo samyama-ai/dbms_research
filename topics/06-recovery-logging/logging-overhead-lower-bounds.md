@@ -4,11 +4,11 @@ title: "Lower bounds on logging overhead"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower bounds on logging overhead
@@ -74,7 +74,7 @@ Active threads: fine-grained "persist cost" accounting for NVM data structures a
 - **[Foundational]** C. Mohan et al. *ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging.* ACM TODS, 1992. — [DOI](https://dl.acm.org/doi/10.1145/128765.128770)
 - **[SOTA]** Goetz Graefe, Mark Lillibridge, Harumi Kuno, et al. *Controlled Lock Violation.* SIGMOD, 2013. — [DOI](https://dl.acm.org/doi/10.1145/2463676.2465325)
 - **[SOTA]** Joseph Izraelevitz, Hammurabi Mendes, Michael L. Scott. *Linearizability of Persistent Memory Objects under a Full-System-Crash Failure Model.* DISC, 2016. — [DOI](https://doi.org/10.1007/978-3-662-53426-7_23)
-- **[Survey]** Alexander van Renen, Viktor Leis, et al. *Persistent Memory I/O Primitives / managing NVM.* (survey-style treatments of persist cost), 2019. — [arXiv](https://arxiv.org/abs/1904.01614)
+- **[Survey]** Alexander van Renen, Viktor Leis, et al. *Persistent Memory I/O Primitives / managing NVM.* (survey-style treatments of persist cost), 2019. — [arXiv](https://arxiv.org/abs/1904.01614) — [DOI](https://doi.org/10.1145/3329785.3329930)
 
 ## 10. Worked Example
 

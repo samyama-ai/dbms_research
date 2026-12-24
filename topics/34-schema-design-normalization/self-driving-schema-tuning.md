@@ -4,11 +4,11 @@ title: "Self-Driving Continuous Schema Tuning"
 topic: 34-schema-design-normalization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Self-Driving Continuous Schema Tuning
@@ -42,12 +42,14 @@ Two compounding lower bounds: (1) the per-step selection problem is **NP-hard** 
 ## 6. The Gap
 The gap is **genuinely open**: between deployed self-driving systems that empirically track drift with rollback safety, and a theory delivering simultaneous guarantees on (a) low dynamic regret vs. the best configuration sequence, (b) bounded reorganization/switching cost, and (c) non-disruption SLOs — all under realistic, possibly adversarial drift. Closing it requires online algorithms instantiated with validated DB cost+transition models, drift-robust forecasting with confidence, and provably non-disruptive reorganization primitives.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Forecast-driven action planning with horizon optimization and switching-cost awareness (QB5000 lineage) *(frontier — verify)*.
 - Safe continuous tuning with automatic regression detection + rollback as a first-class guarantee *(frontier — verify)*.
 - Online convex optimization / MTS theory applied with realistic transition cost models *(frontier — verify)*.
 - Low-disruption / incremental reorganization primitives (lock-free, MVCC-aware schema change) *(frontier — verify)*.
 - Groups: Pavlo (CMU self-driving DB), cloud autonomous-DB teams (Oracle, Microsoft, AWS), Aboulnaga (Apple/Waterloo), Kraska (MIT).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mozaffari et al. (2024) on *Self-tuning Database Systems: A Systematic Literature Review of Automatic Database Schema Design and Tuning* ([DOI](https://doi.org/10.1145/3665323)); and Zhang et al. (2024) on *The Holon Approach for Simultaneously Tuning Multiple Components in a Self-Driving Database Management System with Machine Learning via Synthesized Proto-Actions* ([DOI](https://doi.org/10.14778/3681954.3682007)).
 
 ## 8. Future Work
 - End-to-end competitive/regret guarantees combining selection hardness + switching costs.
@@ -62,6 +64,8 @@ The gap is **genuinely open**: between deployed self-driving systems that empiri
 - **[Foundational]** N. Bansal, N. Buchbinder, J. Naor. *A Primal-Dual Randomized Algorithm for Weighted Paging / Online Algorithms.* (online with switching costs lineage), FOCS/JACM, 2007–2012. — [DOI](https://doi.org/10.1145/2339123.2339126)
 - **[SOTA]** S. Das et al. *Automatically Indexing Millions of Databases in Microsoft Azure SQL Database.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3314035)
 - **[Survey]** P. Bernstein, et al. / G. Graefe. (autonomous & adaptive physical design surveys) — see also X. Zhou et al. *Database Meets AI: A Survey.* IEEE TKDE, 2022. — [DOI](https://doi.org/10.1109/TKDE.2020.2994641)
+- **[SOTA]** Maryam Mozaffari, Anton Dignös, et al.. *Self-tuning Database Systems: A Systematic Literature Review of Automatic Database Schema Design and Tuning.* 2024. — [DOI](https://doi.org/10.1145/3665323)
+- **[SOTA]** William Zhang, Wan Shen Lim, et al.. *The Holon Approach for Simultaneously Tuning Multiple Components in a Self-Driving Database Management System with Machine Learning via Synthesized Proto-Actions.* 2024. — [DOI](https://doi.org/10.14778/3681954.3682007)
 
 ## 10. Worked Example
 

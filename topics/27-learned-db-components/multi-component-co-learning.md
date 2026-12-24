@@ -4,11 +4,11 @@ title: "Joint Multi-Component Co-Learning"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Joint Multi-Component Co-Learning
@@ -40,8 +40,10 @@ When couplings are strong ($L \ge 1$), the joint update can have $\rho(\nabla T)
 ## 6. The Gap
 **Wide open.** Positive results need a contraction condition that real component couplings may violate (CE↔optimizer feedback is plausibly strong). There is no characterization of *when* DBMS component couplings are weak enough to guarantee stability, no end-to-end credit-assignment method with variance/convergence guarantees across non-differentiable boundaries, and no agreed benchmark for joint-system stability. Closing it requires (a) measuring real coupling strengths, (b) stability-certified joint training (e.g., regularizing toward contraction), and (c) hardness-aware approximation guarantees for the joint optimization.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (a) performative-prediction-based analyses of the CE↔optimizer loop, proving when retraining is stable *(frontier — verify)*; (b) staged/decoupled training schedules and trust regions that empirically tame oscillation; (c) end-to-end RL over the full stack with stability regularizers; (d) safe-deployment wrappers (Bao-style) generalized to multiple components so the joint system retains a worst-case fallback (links to hybrid-fallback guarantees). Groups: Kraska/Marcus (MIT, Bao/Neo/SageDB); Trummer (Cornell, UDO); Hardt/Perdomo (performative prediction theory); Stoica/Yang (Berkeley, Balsa). Whether a single shared representation across components helps or worsens coupling is an open empirical question.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2024) on *Stage: Query Execution Time Prediction in Amazon Redshift* ([DOI](https://doi.org/10.1145/3626246.3653391)); and Tan et al. (2025) on *Can Large Language Models Be Query Optimizer for Relational Databases?* ([DOI](https://doi.org/10.1145/3769771)).
 
 ## 8. Future Work
 - A stability theory for coupled learned components with measurable coupling strength.
@@ -52,10 +54,12 @@ Directions: (a) performative-prediction-based analyses of the CE↔optimizer loo
 ## 9. Key References
 - **[Foundational]** J. Perdomo, T. Zrnic, C. Mendler-Dünner, M. Hardt. *Performative Prediction.* ICML, 2020. — [arXiv](https://arxiv.org/abs/2002.06673)
 - **[SOTA]** R. Marcus, P. Negi, H. Mao, N. Tatbul, M. Alizadeh, T. Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
-- **[SOTA]** Z. Yang, W.-L. Chiang, S. Luan, G. Mittal, M. Luo, I. Stoica. *Balsa: Learning a Query Optimizer Without Expert Demonstrations.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2201.01441)
-- **[SOTA]** J. Wang, I. Trummer, D. Basu. *UDO: Universal Database Optimization using Reinforcement Learning.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2104.01744)
+- **[SOTA]** Z. Yang, W.-L. Chiang, S. Luan, G. Mittal, M. Luo, I. Stoica. *Balsa: Learning a Query Optimizer Without Expert Demonstrations.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2201.01441) — [DOI](https://doi.org/10.1145/3514221.3517885)
+- **[SOTA]** J. Wang, I. Trummer, D. Basu. *UDO: Universal Database Optimization using Reinforcement Learning.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2104.01744) — [DOI](https://doi.org/10.14778/3484224.3484236)
 - **[Foundational]** T. Kraska et al. *SageDB: A Learned Database System.* CIDR, 2019. — [DBLP](https://dblp.org/rec/conf/cidr/KraskaABCKLMMN19.html)
-- **[SOTA]** R. Marcus et al. *Neo: A Learned Query Optimizer.* PVLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711)
+- **[SOTA]** R. Marcus et al. *Neo: A Learned Query Optimizer.* PVLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711) — [DOI](https://doi.org/10.14778/3342263.3342644)
+- **[SOTA]** Ziniu Wu, Ryan C. Marcus, et al.. *Stage: Query Execution Time Prediction in Amazon Redshift.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653391)
+- **[SOTA]** Jie Tan, Kangfei Zhao, et al.. *Can Large Language Models Be Query Optimizer for Relational Databases?.* 2025. — [DOI](https://doi.org/10.1145/3769771)
 
 ## 10. Worked Example
 

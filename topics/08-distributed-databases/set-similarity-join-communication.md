@@ -4,11 +4,11 @@ title: "Communication Complexity of Set Joins"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Communication Complexity of Set Joins
@@ -67,8 +67,8 @@ Output-optimal MPC similarity/band joins (Yi, Tao, Hu — HKUST/CUHK); data-depe
 - **[Foundational]** F. Afrati, A. Sarma, D. Menestrina, A. Parameswaran, J. Ullman. *Fuzzy Joins Using MapReduce.* ICDE 2012. — [DOI](https://doi.org/10.1109/ICDE.2012.66)
 - **[Foundational]** P. Indyk, R. Motwani. *Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality.* STOC 1998 (LSH). — [DOI](https://doi.org/10.1145/276698.276876)
 - **[SOTA]** X. Hu, Y. Tao, K. Yi. *Output-Optimal Parallel Algorithms for Similarity / Distance Joins.* PODS/ICDT (2019–2021). — [DOI](https://doi.org/10.1145/3311967)
-- **[Foundational]** H. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013 (AGM / worst-case-optimal joins). — [arXiv](https://arxiv.org/abs/1310.3314)
-- **[Lower bound]** R. O'Donnell, Y. Wu, Y. Zhou. *Optimal Lower Bounds for Locality-Sensitive Hashing.* ITCS 2011. — [arXiv](https://arxiv.org/abs/0912.0250)
+- **[Foundational]** H. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013 (AGM / worst-case-optimal joins). — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[Lower bound]** R. O'Donnell, Y. Wu, Y. Zhou. *Optimal Lower Bounds for Locality-Sensitive Hashing.* ITCS 2011. — [arXiv](https://arxiv.org/abs/0912.0250) — [DOI](https://doi.org/10.1145/2578221)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Negative & Anti-Join Selectivity"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Negative & Anti-Join Selectivity
@@ -60,12 +60,14 @@ Estimating set difference / disjointness is communication-complexity hard: **set
 
 **Open.** Positive joins enjoy tight worst-case theory (AGM) and strong learned/sketch estimators; the **negative** operators have neither tight bounds nor reliable estimators, and the *difference-of-large-quantities* structure makes small results provably hard to estimate multiplicatively. The gap is widest precisely where it matters — highly selective anti-joins (almost all of $R$ matches, the result is small) — exactly the needle-in-haystack regime the lower bounds forbid solving cheaply. Closing it needs estimators that target the difference mass *directly* (sparse-recovery / set-difference sketches feeding the optimizer) with quantified error, plus a bound theory for negation analogous to AGM.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Sketch-native anti-join estimation**: feeding KMV/HLL/IBLT set-difference estimates directly into optimizer cost models *(frontier — verify)*.
 - **Learned estimators trained on negation**: extending autoregressive/factorized models to `NOT EXISTS` and set difference.
 - **Bound frameworks for negation** analogous to AGM/SafeBound for safe anti-join planning.
 - Robustness studies isolating semi/anti-join error in benchmark suites (JOB, CEB).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)).
 
 ## 8. Future Work
 
@@ -82,6 +84,7 @@ Estimating set difference / disjointness is communication-complexity hard: **set
 - **[Survey]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594), [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html)
 - **[Foundational]** Kalyanasundaram, Schnitger. *The Probabilistic Communication Complexity of Set Intersection.* SIAM J. Discrete Math, 1992. — [DOI](https://doi.org/10.1137/0405044)
 - **[SOTA]** Wu, Negi, Alizadeh, Kraska, Madden. *FactorJoin: A New Cardinality Estimation Framework for Join Queries.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3588721), [arXiv](https://arxiv.org/abs/2212.05526)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
 
 ## 10. Worked Example
 

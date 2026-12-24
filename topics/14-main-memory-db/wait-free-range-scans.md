@@ -4,11 +4,11 @@ title: "Wait-Free Range Scans on Concurrent Trees"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Wait-Free Range Scans on Concurrent Trees
@@ -44,8 +44,10 @@ Using vCAS-style version lists over a balanced concurrent search tree yields: ra
 ## 6. The Gap
 Feasibility is settled (wait-free scans exist with $O(1)$ amortized overhead), but the **worst-case** per-update overhead, the **tight space** for retained versions, and whether *all* operations (not just scans) can be wait-free with these costs are open. The amortized-vs-worst-case gap and the version-space lower bound are the crux; closing them needs both a starvation-free reclamation analysis and a structure-specific lower bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: (i) integrating wait-free snapshots with wait-free memory reclamation (interval-based reclamation, VBR) *(frontier — verify)*; (ii) reducing worst-case (de-amortized) update overhead for version lists; (iii) wait-free *aggregate* scans for analytical (HTAP) workloads. Groups: CMU (Blelloch, Ben-David, Wei), Technion (Petrank), Waterloo (Brown), Tel Aviv (Attiya).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jayanti et al. (2024) on *MemSnap: A Fast Adaptive Snapshot Algorithm for RMWable Shared-Memory* ([DOI](https://doi.org/10.1145/3662158.3662820)).
 
 ## 8. Future Work
 - De-amortized, worst-case $O(1)$ update overhead for wait-free scans.
@@ -55,10 +57,11 @@ Active: (i) integrating wait-free snapshots with wait-free memory reclamation (i
 ## 9. Key References
 - **[Foundational]** Herlihy, M. *Wait-Free Synchronization.* TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
 - **[Foundational]** Herlihy, M., Wing, J. *Linearizability.* TOPLAS, 1990. — [DOI](https://doi.org/10.1145/78969.78972)
-- **[SOTA]** Wei, Y., Ben-David, N., Blelloch, G., Fatourou, P., Ruppert, E., Sun, Y. *Constant-Time Snapshots with Applications to Concurrent Data Structures.* PPoPP, 2021. — [arXiv](https://arxiv.org/abs/2007.02372)
+- **[SOTA]** Wei, Y., Ben-David, N., Blelloch, G., Fatourou, P., Ruppert, E., Sun, Y. *Constant-Time Snapshots with Applications to Concurrent Data Structures.* PPoPP, 2021. — [arXiv](https://arxiv.org/abs/2007.02372) — [DOI](https://doi.org/10.1145/3437801.3441602)
 - **[SOTA]** Basin, D., Bortnikov, E., Braginsky, A., et al. *KiWi: A Key-Value Map for Scalable Real-Time Analytics.* PPoPP, 2017. — [DOI](https://doi.org/10.1145/3018743.3018761)
 - **[SOTA]** Bronson, N., Casper, J., Chafi, H., Olukotun, K. *A Practical Concurrent Binary Search Tree.* PPoPP, 2010. — [DOI](https://doi.org/10.1145/1693453.1693488)
 - **[Foundational]** Attiya, H., et al. *Laws of Order.* POPL, 2011. — [DOI](https://doi.org/10.1145/1926385.1926442)
+- **[SOTA]** Prasad Jayanti, Siddhartha Visveswara Jayanti, Sucharita Jayanti. *MemSnap: A Fast Adaptive Snapshot Algorithm for RMWable Shared-Memory.* 2024. — [DOI](https://doi.org/10.1145/3662158.3662820)
 
 ## 10. Worked Example
 

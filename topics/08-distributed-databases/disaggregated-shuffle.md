@@ -4,11 +4,11 @@ title: "Disaggregated-Storage Shuffle Design"
 topic: 08-distributed-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Disaggregated-Storage Shuffle Design
@@ -43,8 +43,10 @@ In the **external-memory (DAM) model**, permuting/transposing $N$ elements requi
 ## 6. The Gap
 The byte and I/O floors are classical and essentially tight (Aggarwal–Vitter). The open gap is the **request-cost + elasticity objective**: there is no algorithm with a proven approximation/competitive ratio that jointly minimizes object-store request count, bytes, and rescaling overhead under realistic tiered pricing, nor a matching lower bound in that combined model. Practice (Celeborn, Dataflow Shuffle, Cosco) shows order-of-magnitude wins via merging and managed services, but the design space (merge fan-in, object granularity, replication for durability, when to rescale) is explored empirically. Closing it requires a cost model that captures per-request pricing and online scale changes, plus an algorithm provably near-optimal in it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Remote/disaggregated shuffle services are an active systems area: Apache Celeborn maturation, push-based merge tuning, and serverless analytics that treat object storage as the only durable medium (Boxer, Pixels, successors to Lambada/Starling) *(frontier — verify)*. There is growing interest in **tiered intermediate storage** (fast NVMe cache in front of object store) and in **disaggregated memory (CXL/RDMA far memory)** as a faster shuffle substrate that changes the cost model *(frontier — verify)*. Theory groups are beginning to model object-store request pricing as a first-class cost in external-memory analyses.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Huang et al. (2025) on *Towards Efficient Serverless MapReduce Computing on Cloud-Native Platforms* ([DOI](https://doi.org/10.26599/bdma.2024.9020084)).
 
 ## 8. Future Work
 - A formal cost model unifying per-request pricing, byte cost, and elasticity, with a provably competitive elastic shuffle.
@@ -54,11 +56,12 @@ Remote/disaggregated shuffle services are an active systems area: Apache Celebor
 
 ## 9. Key References
 - **[Foundational]** A. Aggarwal, J. S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* Communications of the ACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** M. Frigo, C. Leiserson, H. Prokop, S. Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
+- **[Foundational]** M. Frigo, C. Leiserson, H. Prokop, S. Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
 - **[SOTA]** M. Shen et al. *Magnet: Push-based Shuffle Service for Large-scale Data Processing.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3415478.3415558)
-- **[SOTA]** I. Müller, R. Marroquín, G. Alonso. *Lambada: Interactive Data Analytics on Cold Data Using Serverless Cloud Infrastructure.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1912.00937)
-- **[SOTA]** M. Perron et al. *Starling: A Scalable Query Engine on Cloud Functions.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1911.11727)
+- **[SOTA]** I. Müller, R. Marroquín, G. Alonso. *Lambada: Interactive Data Analytics on Cold Data Using Serverless Cloud Infrastructure.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1912.00937) — [DOI](https://doi.org/10.1145/3318464.3389758)
+- **[SOTA]** M. Perron et al. *Starling: A Scalable Query Engine on Cloud Functions.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1911.11727) — [DOI](https://doi.org/10.1145/3318464.3380609)
 - **[Foundational]** P. Beame, P. Koutris, D. Suciu. *Communication Steps for Parallel Query Processing.* JACM, 2017. — [DOI](https://doi.org/10.1145/3125644)
+- **[SOTA]** Xu Huang, Rong Gu, Yihua Huang. *Towards Efficient Serverless MapReduce Computing on Cloud-Native Platforms.* 2025. — [DOI](https://doi.org/10.26599/bdma.2024.9020084)
 
 ## 10. Worked Example
 

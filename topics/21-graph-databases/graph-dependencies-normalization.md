@@ -4,11 +4,11 @@ title: "Keys, normalization and dependencies for graphs"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Keys, normalization and dependencies for graphs
@@ -55,11 +55,13 @@ Implication is governed by a **chase** over pattern-FD pairs; redundancy is info
 ## 6. The Gap
 Dependency *theory* (GFDs/GEDs with coNP implication, complete axioms) is comparatively mature; **normalization theory is essentially absent**. The open questions: (1) What is the right *information-theoretic* definition of graph redundancy under schema flexibility? (2) Is there a graph BCNF/4NF with a **lossless, dependency-preserving** decomposition theorem? (3) Can normalization operate *without* a fixed schema, treating structure itself as decomposable? No matching upper/lower bounds exist because the target object (the normal form) is undefined. Closing the gap requires first *defining* the normal form, then proving correctness/optimality.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Extending GEDs toward design guidance and data cleaning at scale; incremental GFD validation *(frontier — verify)*.
 - Information-theoretic redundancy measures for semi-structured/graph data, extending Arenas–Libkin *(frontier — verify)*.
 - Interaction of dependencies with PG-Schema open/closed types.
 - Groups: Fan (Edinburgh/Shenzhen) and collaborators (dominant on graph dependencies), Arenas/Barceló (IMFD Chile, info-theoretic foundations), Bonifati (Lyon).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hu et al. (2025) on *When GDD meets GNN: A knowledge-driven neural connection for effective entity resolution in property graphs* ([DOI](https://doi.org/10.1016/j.is.2025.102551)).
 
 ## 8. Future Work
 - A principled, schema-agnostic notion of graph redundancy and an associated normal form.
@@ -75,6 +77,7 @@ Dependency *theory* (GFDs/GEDs with coNP implication, complete axioms) is compar
 - **[SOTA]** Fan, W., Lu, P. *Dependencies for Graphs.* ACM TODS, 2019 (PODS 2017). — [DOI](https://doi.org/10.1145/3287285)
 - **[SOTA]** Fan, W., Fan, Z., Tian, C., Dong, X. L. *Keys for Graphs.* VLDB 2015. — [DOI](https://doi.org/10.14778/2824032.2824056)
 - **[Survey]** Abiteboul, S., Hull, R., Vianu, V. *Foundations of Databases.* Addison-Wesley, 1995. — [book site](http://webdam.inria.fr/Alice/)
+- **[SOTA]** Junwei Hu, Michael Bewong, et al.. *When GDD meets GNN: A knowledge-driven neural connection for effective entity resolution in property graphs.* 2025. — [DOI](https://doi.org/10.1016/j.is.2025.102551)
 
 ## 10. Worked Example
 

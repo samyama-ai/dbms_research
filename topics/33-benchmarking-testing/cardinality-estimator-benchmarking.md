@@ -4,11 +4,11 @@ title: "Cardinality-Estimator Accuracy Benchmarking"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality-Estimator Accuracy Benchmarking
@@ -50,11 +50,13 @@ Exact counting of conjunctive-query answers is **#P-hard** in general (Provan–
 ## 6. The Gap
 "Partially solved": ground-truth measurement and end-to-end protocols are mature, but **metric faithfulness and coverage guarantees are open**. We lack (a) a metric provably monotone in production regression rate under realistic (non-monotone, parallel) cost models, and (b) a generative procedure that certifies a workload covers a target region of correlation-entropy / predicate-VC space. Closing it requires either a faithful composite metric with proven plan-quality bounds, or acceptance that benchmarking must be *plan-centric and cost-model-specific* rather than estimator-centric.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Plan-centric, cost-model-aware metrics (P-error successors) and **robustness benchmarking** under distribution shift for learned estimators *(frontier — verify)*.
 - "Stress benchmarks" that *generate* correlated data to target estimator blind spots (overlaps with adversarial-workload work; CMU/TUM/Alibaba groups).
 - Reproducibility infrastructure shipping true sub-query cardinalities and Docker-pinned optimizers; LLM/embedding-based estimators being added to STATS-CEB-style harnesses *(frontier — verify)*.
 - Active groups: Leis (TUM/LMU), the DeepDB/learned-CE line (Binnig, TU Darmstadt), Han/Li (StatsCEB), and the WCOJ-sampling theory community (Yi, HKUST).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schmidt et al. (2025) on *SQLStorm: Taking Database Benchmarking into the LLM Era* ([DOI](https://doi.org/10.14778/3749646.3749683)); and Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 - A *certified-coverage* generator parameterized by mutual-information targets.
@@ -68,7 +70,9 @@ Exact counting of conjunctive-query answers is **#P-hard** in general (Provan–
 - **[SOTA]** Han, Wu, Wang, et al. *Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation (STATS-CEB).* VLDB 2021. — [DOI](https://doi.org/10.14778/3503585.3503586)
 - **[SOTA]** Ding, Chaudhuri, et al. *DSB: A Decision Support Benchmark for Workload-Driven and Traditional Database Systems.* VLDB 2021. — [DOI](https://doi.org/10.14778/3484224.3484234)
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Comput., 2013. — [DOI](https://doi.org/10.1137/110859440)
-- **[Survey]** Wang, Qu, Wu, Wang, Zhou. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743)
+- **[Survey]** Wang, Qu, Wu, Wang, Zhou. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
+- **[SOTA]** Tobias Schmidt, Viktor Leis, et al.. *SQLStorm: Taking Database Benchmarking into the LLM Era.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749683)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

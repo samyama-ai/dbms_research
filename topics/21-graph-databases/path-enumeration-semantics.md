@@ -4,11 +4,11 @@ title: "Enumerating paths with bag and trail semantics"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Enumerating paths with bag and trail semantics
@@ -41,8 +41,11 @@ For **walk** and **shortest-walk** semantics, RPQ-path enumeration is in **polyn
 ## 6. The Gap
 The dichotomy for **simple-path** RPQs is *closed* (tractable iff $R$ is in the Bagan–Bonifati–Groz tractable class). The genuinely **open** region is **trail** semantics for full GPML patterns (conjunctions of RPQs, with grouping, repetition, and data-value predicates): no tight characterization separates DelayP from hardness, and the exact delay for *all trails* (not just shortest) under arbitrary $R$ is unknown. Reconciling the standard's per-binding requirements (variable bindings, not just paths) with worst-case-optimal delay is unresolved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active work on enumeration complexity of GPML by **Martens, Niewerth, Trautner, Popp** (Bayreuth) and **Bonifati, Groz** (Lyon); formal-semantics teams (**Libkin, Vrgoč, Hartig, Reutter**) refining GQL path-mode semantics. *(frontier — verify)* recent results extend polynomial-delay enumeration to bounded-repetition GPML and to "any shortest" modes, and explore "ranked trail" enumeration. Work on DuckPGQ/Kùzu pushes WCOJ-backed path materialization into columnar engines.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Farías et al. (2024) on *PathFinder: Returning Paths in Graph Queries* ([DOI](https://doi.org/10.1007/978-3-031-77850-6_8)); and Libkin et al. (2025) on *Querying Graph Data: Where We Are and Where To Go* ([DOI](https://doi.org/10.1145/3722234.3725822)).
+- **Quantifier metamorphism & path-mode conformance (2026):** Mandarapu and Kunkunuru ([arXiv:2609.23032](https://arxiv.org/abs/2609.23032)) measure `WALK`/`TRAIL`/`ACYCLIC`/`SIMPLE` bag-multiplicity divergences across production engines using reference oracle witnesses and quantifier metamorphic relations.
 
 ## 8. Future Work
 - Tight DelayP-vs-hardness dichotomy for **trail** GPML patterns.
@@ -52,10 +55,13 @@ Active work on enumeration complexity of GPML by **Martens, Niewerth, Trautner, 
 
 ## 9. Key References
 - **[Foundational]** Mendelzon, Wood. *Finding Regular Simple Paths in Graph Databases.* SIAM J. Comput., 1995. — [DOI](https://doi.org/10.1137/S009753979122370X)
-- **[Foundational]** Bagan, Bonifati, Groz. *A Trichotomy for Regular Simple Path Queries on Graphs.* PODS 2013 / ACM TODS 2020. — [arXiv](https://arxiv.org/abs/1212.6857) · [DBLP](https://dblp.org/rec/conf/pods/BaganBG13.html)
+- **[Foundational]** Bagan, Bonifati, Groz. *A Trichotomy for Regular Simple Path Queries on Graphs.* PODS 2013 / ACM TODS 2020. — [arXiv](https://arxiv.org/abs/1212.6857) · [DBLP](https://dblp.org/rec/conf/pods/BaganBG13.html) — [DOI](https://doi.org/10.1145/2463664.2467795)
 - **[SOTA]** Martens, Niewerth, Popp, Rojas, Vansummeren, Vrgoč. *Representing Paths in Graph Database Pattern Matching.* PVLDB 16(7), 2023. — [DOI](https://doi.org/10.14778/3587136.3587151)
 - **[Foundational]** Eppstein. *Finding the k Shortest Paths.* SIAM J. Comput., 1998. — [DOI](https://doi.org/10.1137/S0097539795290477)
 - **[Survey]** Francis, Gheerbrant, Guagliardo, Libkin, Marsault, Martens, Murlak, Peterfreund, Rogova, Vrgoč. *A Researcher's Digest of GQL.* ICDT 2023. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2023.1)
+- **[SOTA]** Benjamín Farías, Wim Martens, et al.. *PathFinder: Returning Paths in Graph Queries.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-77850-6_8)
+- **[SOTA]** Leonid O. Libkin, Wim Martens, et al.. *Querying Graph Data: Where We Are and Where To Go.* 2025. — [DOI](https://doi.org/10.1145/3722234.3725822)
+- **[Recent]** Mandarapu, M., Kunkunuru, S. *Same Pattern, Different Answer: Reference Semantics, Separation Thresholds, and Cross-Engine Conformance for GQL and SQL/PGQ Path Patterns.* arXiv, 2026. — [arXiv](https://arxiv.org/abs/2609.23032)
 
 ## 10. Worked Example
 

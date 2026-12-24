@@ -4,11 +4,11 @@ title: "Update-Based Repairs with Value Imputation"
 topic: 16-data-cleaning-quality
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Update-Based Repairs with Value Imputation
@@ -60,12 +60,14 @@ For value choice in infinite domains, repairs may introduce **labeled nulls** an
 
 For finite domains and bounded-arity constraints the *combinatorial* side is well understood (NP/APX-hard with FPT and ILP solvers). The open gap is **value choice with guarantees**: no algorithm provably achieves a constant-factor trade-off between edit distance and imputation accuracy under interacting constraints, and there is no matching lower bound characterizing the best achievable accuracy/edit Pareto frontier. The continuous-domain and labeled-null version lacks even a clean optimality definition. Closing it needs a unified objective with provable approximation and an information-theoretic characterization of imputability.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **LLM- and foundation-model-driven imputation** integrated with constraint repair, with calibration/abstention to bound hallucinated values (Abedjan, Papotti, Ilyas groups). *(frontier — verify)*
 - **Differentiable repair** end-to-end optimized for downstream task loss. *(frontier — verify)*
 - **Weak-supervision / few-label** correction (Baran-style) extended with self-supervised value models. *(frontier — verify)*
 - Theoretical work on **sample complexity** of imputation under dependencies. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hofer et al. (2024) on *Construction of Knowledge Graphs: Current State and Challenges* ([DOI](https://doi.org/10.3390/info15080509)); and Côté et al. (2024) on *Data cleaning and machine learning: a systematic literature review* ([DOI](https://doi.org/10.1007/s10515-024-00453-w)).
 
 ## 8. Future Work
 
@@ -78,10 +80,12 @@ For finite domains and bounded-arity constraints the *combinatorial* side is wel
 
 - **[Foundational]** Wijsen. *Database Repairing Using Updates.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1093382.1093385)
 - **[Foundational]** Bohannon, Fan, Flaster, Rastogi. *A Cost-Based Model and Effective Heuristic for Repairing Constraints by Value Modification.* SIGMOD, 2005. — [DOI](https://doi.org/10.1145/1066157.1066175)
-- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
+- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[SOTA]** Geerts, Mecca, Papotti, Santoro. *The LLUNATIC Data-Cleaning Framework.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2536360.2536363)
 - **[SOTA]** Mahdavi, Abedjan, et al. *Raha / Baran: Configuration-Free and Few-Shot Error Detection & Correction.* SIGMOD, 2019 / VLDB, 2020. — [Raha DOI](https://doi.org/10.1145/3299869.3324956)
 - **[Survey]** Ilyas, Chu. *Data Cleaning.* ACM Books, 2019. — [DOI](https://doi.org/10.1145/3310205)
+- **[SOTA]** Marvin Hofer, Daniel Obraczka, et al.. *Construction of Knowledge Graphs: Current State and Challenges.* 2024. — [DOI](https://doi.org/10.3390/info15080509)
+- **[SOTA]** Pierre-Olivier Côté, Amin Nikanjam, et al.. *Data cleaning and machine learning: a systematic literature review.* 2024. — [DOI](https://doi.org/10.1007/s10515-024-00453-w)
 
 ## 10. Worked Example
 

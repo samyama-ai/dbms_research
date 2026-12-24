@@ -4,11 +4,11 @@ title: "Temporal Selectivity Estimation"
 topic: 19-temporal-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Selectivity Estimation
@@ -60,9 +60,11 @@ Multiplicative-error estimation of as-of counts in the *tail* (rare historical i
 
 The gap is **empirical, not asymptotic**: distribution-free additive guarantees (VC samples) exist but additive error is useless for the deep-history selective queries optimizers care about, while multiplicative accuracy is provably impossible in the tail. Between these poles, **no synopsis is known to be reliably accurate on real correlated temporal workloads** — learned models win benchmarks but lack guarantees and degrade under drift; classical 1-D histograms systematically mis-estimate as-of queries. Closing it means either a workload-aware estimator with PAC-style guarantees under a realistic correlation model, or a sharp characterization of which temporal distributions admit small accurate synopses.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: correlation-aware 2-D synopses over the endpoint cloud; **learned + sketch hybrids** that fall back to sampling for tail queries with confidence bounds *(frontier — verify)*; robustness of learned cardinality estimators under temporal drift (continual learning) *(frontier — verify)*; and selectivity for as-of queries in cloud system-versioned tables. Relevant communities: the cardinality-estimation line (Kipf/Boncz/Leis on benchmarks like JOB), sketching (Cormode), and temporal-join groups (Dignös/Böhlen). Benchmark-driven "are learned estimators ready?" studies continue to report fragility on skewed/correlated data *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)).
 
 ## 8. Future Work
 
@@ -79,6 +81,7 @@ Active: correlation-aware 2-D synopses over the endpoint cloud; **learned + sket
 - **[Foundational]** Haussler, D., Welzl, E. *Epsilon-Nets and Simplex Range Queries.* Discrete & Computational Geometry, 1987. — [DOI](https://doi.org/10.1007/BF02187876)
 - **[SOTA]** Kipf, A., Kipf, T., Radke, B., Leis, V., Boncz, P., Kemper, A. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning.* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[Foundational]** Pătraşcu, M. *Lower Bounds for 2-Dimensional Range Counting.* STOC, 2007. — [DOI](https://doi.org/10.1145/1250790.1250797)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
 
 ## 10. Worked Example
 

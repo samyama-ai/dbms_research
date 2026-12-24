@@ -4,11 +4,11 @@ title: "Minimal Why-Provenance Complexity"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Minimal Why-Provenance Complexity
@@ -33,8 +33,10 @@ With **self-joins**, deciding whether a *minimal* witness of a given form exists
 ## 6. The Gap
 The dividing line is **largely characterized**: self-join-free CQs are tractable (polynomial-delay enumeration, PTIME minimum witness); self-joins and richer queries are NP-/#P-hard. The remaining open parts: (i) a *complete dichotomy* for all CQs/UCQs classifying exactly which queries admit polynomial-delay minimal-witness enumeration vs. which are hard (analogous to the Dalvi–Suciu dichotomy but for minimality); (ii) tight approximation factors for minimum-cardinality witnesses on structured query classes; (iii) the complexity for aggregate and recursive queries, which is only partially mapped. Closing (i) is the main open frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Amarilli, Bourgaux, Bienvenu, and Capelli are actively pushing the **fine-grained complexity and enumeration** of why-provenance; the explicit "complexity of why-provenance for (unions of) conjunctive queries" results (ICDT/PODS 2023–2024) are the current reference points. *(frontier — verify)* recent work extends minimal why-provenance to **ontology-mediated queries and Datalog** and studies *bounded-delay* enumeration under updates. Glavic (IIT) and Deutch (Tel Aviv) connect minimal explanations to user-facing tools (summarized/most-responsible explanations). The causality–provenance bridge (Suciu, Gatterbauer, Meliou) remains an active theoretical thread.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 Articulated directions: a full enumeration-complexity dichotomy for minimal witnesses across CQs/UCQs; tight approximation and parameterized bounds for minimum-cardinality explanations; minimal why-provenance for aggregate, recursive, and ontology-mediated queries; incremental/under-updates minimal-witness maintenance; and human-centered ranking of minimal explanations by responsibility or cost.
@@ -45,6 +47,7 @@ Articulated directions: a full enumeration-complexity dichotomy for minimal witn
 - **[SOTA]** A. Meliou, W. Gatterbauer, K. F. Moore, D. Suciu. *The Complexity of Causality and Responsibility for Query Answers and Non-Answers.* VLDB, 2010. — [arXiv](https://arxiv.org/abs/1009.2021) · [DOI](https://doi.org/10.14778/1880172.1880176)
 - **[SOTA]** M. Bienvenu, C. Bourgaux, et al. *On the Complexity of Why-Provenance for Conjunctive Queries.* ICDT/PODS, 2023–2024. — [DBLP search](https://dblp.org/search?q=complexity%20why-provenance%20datalog%20queries) *(unverified; closest confirmed work is Calautti–Livshits–Pieris–Schneider, "The Complexity of Why-Provenance for Datalog Queries," PODS 2024, [DOI](https://doi.org/10.1145/3651146))*
 - **[Foundational]** N. Dalvi, D. Suciu. *The Dichotomy of Probabilistic Inference for Unions of Conjunctive Queries.* J. ACM, 2012. — [DOI](https://doi.org/10.1145/2395116.2395119)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Serverless OLAP shuffle without warm workers"
 topic: 30-cloud-serverless-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Serverless OLAP shuffle without warm workers
@@ -48,9 +48,11 @@ In the MPC model, **one-round** computation of certain queries (e.g., connectivi
 
 This is **partially solved**: serverless shuffle works and is cost-competitive for small-to-moderate $D$, but degrades at large scale because the $\Theta(mr)$ request cost and storage round-trips dominate, and warm-cluster shuffle still wins on large, latency-sensitive jobs. The open gap is a *tight* characterization of the minimal cost–latency frontier as a function of $(m,r,D,\text{skew})$ and the substrate's price/throughput, and whether the storage-indirection $2\times$ traffic and $\Omega(p)$ request floor can be beaten by a serverless-native exchange primitive (e.g., a thin relay or storage-side aggregation). Hardware/service trends (S3 Express One Zone low-latency, function-attached fast caches) keep moving the frontier rather than closing the theory.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: **storage-side aggregation / pushdown** (combiners executed inside the object store or a thin shuffle relay) to cut request count; low-latency object tiers (*S3 Express One Zone*, single-digit-ms) reshaping Locus-style mixing *(frontier — verify)*; and integrating serverless shuffle into managed lakehouse engines. Groups/people: Alonso's group (ETH Zürich — Lambada, serverless data processing), Stoica/RISELab→Sky Computing lineage (Locus, Ray-on-serverless), Perron/Madden (MIT — Starling), and the Spark/Celeborn disaggregated-shuffle community. A frontier claim: *fast single-AZ object tiers narrow the warm-vs-cold shuffle gap enough that ephemeral workers match dedicated shuffle services for mid-size OLAP* *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Werner et al. (2024) on *A reference architecture for serverless big data processing* ([DOI](https://doi.org/10.1016/j.future.2024.01.029)).
 
 ## 8. Future Work
 
@@ -67,6 +69,7 @@ Directions: **storage-side aggregation / pushdown** (combiners executed inside t
 - **[SOTA]** Q. Pu, S. Venkataraman, I. Stoica. *Shuffling, Fast and Slow: Scalable Analytics on Serverless Infrastructure (Locus).* NSDI, 2019. — [DBLP](https://dblp.org/rec/conf/nsdi/PuVS19.html)
 - **[SOTA]** M. Perron, R. Castro Fernandez, D. DeWitt, S. Madden. *Starling: A Scalable Query Engine on Cloud Functions.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3380609)
 - **[SOTA]** I. Müller, R. Marroquín, G. Alonso. *Lambada: Interactive Data Analytics on Cold Data Using Serverless Cloud Infrastructure.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389758), [arXiv](https://arxiv.org/abs/1912.00937)
+- **[SOTA]** Sebastian Werner, Stefan Tai. *A reference architecture for serverless big data processing.* 2024. — [DOI](https://doi.org/10.1016/j.future.2024.01.029)
 
 ## 10. Worked Example
 

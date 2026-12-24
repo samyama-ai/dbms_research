@@ -4,11 +4,11 @@ title: "Tail-latency control for ANN serving"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tail-latency control for ANN serving
@@ -47,8 +47,10 @@ No tail-specific algorithmic upper bound is established for graph ANN. Transfera
 ## 6. The Gap
 Mean-latency vs. recall is well charted; the *tail* vs. recall frontier under concurrency and skew is largely empirical. There is no accepted model that, given (index parameters, load, skew), predicts p99 with recall guarantees, and no scheduler proven to minimize a tail percentile for anytime graph search. Closing it requires coupling the per-query work distribution of graph search to a queueing/scheduling model and proving deadline-aware policies that bound p99 while certifying mean recall.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: GPU-native graph indexes with predictable latency (CAGRA / cuVS, NVIDIA); deadline-/budget-aware anytime ANN that early-exits per query to hit SLOs *(frontier — verify)*; learned routing and adaptive `ef`/`n_probe` selection per query to flatten the tail *(frontier — verify)*; and serving-systems work on disaggregating insert/compaction from the query path in vector DBs. Groups: NVIDIA RAPIDS, FAISS/Meta, and the major vector-DB vendors, plus systems-DB labs studying SLO-aware retrieval for RAG.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Douze et al. (2025) on *The Faiss Library* ([DOI](https://doi.org/10.1109/tbdata.2025.3618474)); and Zhao et al. (2026) on *Retrieval-Augmented Generation for AI-Generated Content: A Survey* ([DOI](https://doi.org/10.1007/s41019-025-00335-5)).
 
 ## 8. Future Work
 - A predictive model mapping (params, load, skew) → p99 with recall bounds.
@@ -63,6 +65,8 @@ Active directions: GPU-native graph indexes with predictable latency (CAGRA / cu
 - **[SOTA]** S. J. Subramanya, et al. *DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node.* NeurIPS, 2019. — [NeurIPS](https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html) — [DBLP](https://dblp.org/rec/conf/nips/SubramanyaDSKK19.html)
 - **[Foundational]** Y. Malkov, D. Yashunin. *Efficient and Robust Approximate Nearest Neighbor Search using HNSW graphs.* IEEE TPAMI, 2020. — [arXiv](https://arxiv.org/abs/1603.09320) — [DOI](https://doi.org/10.1109/TPAMI.2018.2889473)
 - **[Foundational]** J. Johnson, M. Douze, H. Jégou. *Billion-scale Similarity Search with GPUs (FAISS).* IEEE Transactions on Big Data, 2021. — [arXiv](https://arxiv.org/abs/1702.08734) — [DOI](https://doi.org/10.1109/TBDATA.2019.2921572)
+- **[SOTA]** Matthijs Douze, Alexandr Guzhva, et al.. *The Faiss Library.* 2025. — [DOI](https://doi.org/10.1109/tbdata.2025.3618474)
+- **[SOTA]** Penghao Zhao, Hailin Zhang, et al.. *Retrieval-Augmented Generation for AI-Generated Content: A Survey.* 2026. — [DOI](https://doi.org/10.1007/s41019-025-00335-5)
 
 ## 10. Worked Example
 

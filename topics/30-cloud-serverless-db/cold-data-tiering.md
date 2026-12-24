@@ -4,11 +4,11 @@ title: "Cold-data tiering with access-cost guarantees"
 topic: 30-cloud-serverless-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cold-data tiering with access-cost guarantees
@@ -48,9 +48,11 @@ Deterministic online tiering cannot beat **2-competitive** (ski-rental lower bou
 
 For the **per-object** and **single-cache-tier** abstractions the problem is essentially **solved** — ski-rental and weighted-caching upper/lower bounds meet, hence "partially-solved". The remaining open gaps: (1) the **joint multi-tier, migration-aware, residency-constrained** problem (with early-deletion fees making demotion partly irreversible) lacks a tight competitive characterization — it is an MTS variant whose optimal ratio for the specific hot/warm/cold metric with asymmetric costs is not pinned down; (2) **non-stationary / correlated** access (bursty re-access of "cold" data) defeats threshold rules and stationary analysis; (3) integrating tiering with the **disaggregated-I/O dollar model** and SLA latency guarantees jointly. Closing it needs competitive algorithms for the constrained multi-tier metric and learning-augmented bounds under non-stationarity.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: learning-augmented tiering (predict object temperature, plug into ski-rental with robustness guarantees) — actively extended post Purohit et al. *(frontier — verify)*; non-stationary and bandit formulations of tier placement; cost-aware caching theory under cloud pricing (groups around Stanford/MIT systems and the competitive-analysis community, e.g., work building on Greedy-Dual-Size); industrial autoclass/intelligent-tiering whose exact policies are undisclosed but increasingly ML-driven *(frontier — verify)*. Vector/embedding cold storage tiering for RAG corpora is an emerging niche.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Eliáš et al. (2024) on *Learning-Augmented Algorithms with Explicit Predictors* ([DOI](https://doi.org/10.52202/079017-3109)).
 
 ## 8. Future Work
 
@@ -67,6 +69,7 @@ Directions: learning-augmented tiering (predict object temperature, plug into sk
 - **[Foundational]** A. Borodin, N. Linial, M. Saks. *An Optimal On-Line Algorithm for Metrical Task Systems.* JACM, 1992. — [DOI](https://doi.org/10.1145/146585.146588)
 - **[SOTA]** M. Purohit, Z. Svitkina, R. Kumar. *Improving Online Algorithms via ML Predictions.* NeurIPS, 2018. — [NeurIPS](https://proceedings.neurips.cc/paper/2018/hash/73a427badebe0e32caa2e1fc7530b7f3-Abstract.html)
 - **[Survey]** A. Borodin, R. El-Yaniv. *Online Computation and Competitive Analysis.* Cambridge University Press, 1998. — [ACM](https://dl.acm.org/doi/book/10.5555/290169)
+- **[SOTA]** Marek Eliáš, Haim Y. Kaplan, et al.. *Learning-Augmented Algorithms with Explicit Predictors.* 2024. — [DOI](https://doi.org/10.52202/079017-3109)
 
 ## 10. Worked Example
 

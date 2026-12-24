@@ -4,11 +4,11 @@ title: "Multidimensional Learned Indexes"
 topic: 27-learned-db-components
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multidimensional Learned Indexes
@@ -44,11 +44,13 @@ The external-memory range-reporting lower bound $\Omega(n^{1-1/d} + k)$ (KRVV) a
 ## 6. The Gap
 Empirically open. Lower bounds are inherited from classical range-search theory; the gap is the **absence of any provable upper bound** for learned layouts that (a) certifies the empirical block-skipping wins and (b) characterizes which data/workload distributions admit them. Closing it needs a formal model of learned-layout cost and a two-sided (workload-parameterized) bound — currently only experiments exist.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Workload-adaptive layout learning** with optimization-theoretic guarantees on expected blocks scanned *(frontier — verify)*.
 - Learned **space-filling curves** that minimize range-query interval fragmentation provably *(frontier — verify)*.
 - Updatable multidimensional learned indexes and k-NN with pruning bounds.
 - Groups: MIT DSAIL (Flood/Tsunami, Nathan, Ding, Kraska); RMIT/UQ (RSMI, LISA, spatial learned indexing); ongoing spatial-DB integration.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 - Provable block-skipping bounds parameterized by data/query distribution.
@@ -56,11 +58,13 @@ Empirically open. Lower bounds are inherited from classical range-search theory;
 - Learned indexes for high-dimensional / vector k-NN with pruning guarantees.
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
-- **[SOTA]** V. Nathan, J. Ding, M. Alizadeh, T. Kraska. *Learning Multi-Dimensional Indexes (Flood).* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1912.01668)
-- **[SOTA]** J. Ding, et al. *Tsunami: A Learned Multi-dimensional Index for Correlated Data and Skewed Workloads.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.13282)
+- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
+- **[SOTA]** V. Nathan, J. Ding, M. Alizadeh, T. Kraska. *Learning Multi-Dimensional Indexes (Flood).* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1912.01668) — [DOI](https://doi.org/10.1145/3318464.3380579)
+- **[SOTA]** J. Ding, et al. *Tsunami: A Learned Multi-dimensional Index for Correlated Data and Skewed Workloads.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.13282) — [DOI](https://doi.org/10.14778/3425879.3425880)
 - **[SOTA]** P. Li, et al. *LISA: A Learned Index Structure for Spatial Data.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389703)
 - **[Foundational]** P. Kanellakis, S. Ramaswamy, D. Vengroff, J. Vitter. *Indexing for Data Models with Constraints and Classes.* PODS, 1993 (external-memory range-search bounds). — [DOI](https://doi.org/10.1145/153850.153884)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

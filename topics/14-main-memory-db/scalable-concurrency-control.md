@@ -4,11 +4,11 @@ title: "Concurrency Control Without Central Bottleneck"
 topic: 14-main-memory-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Concurrency Control Without Central Bottleneck
@@ -108,7 +108,7 @@ characterization of the achievable throughput frontier as a function of the cont
 parameter. Closing it needs either a contention-robust decentralized protocol with proven
 scaling, or an impossibility result delimiting it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: **contention-aware / hybrid** CC that switches between OCC, 2PL, and deterministic
 execution per partition (Bamboo, Polyjuice — learned CC) *(frontier — verify)*;
@@ -116,6 +116,8 @@ execution per partition (Bamboo, Polyjuice — learned CC) *(frontier — verify
 runtime coordination; CC for **disaggregated/CXL** and many-core (100s of cores) hardware;
 learned/RL-tuned protocol selection. Groups: MIT (Madden, Devadas — Silo/TicToc), CMU-DB
 (Pavlo — Cicada/Bamboo), Yale (Abadi — deterministic/Calvin), Tsinghua/HKUST on Polyjuice.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cheng et al. (2024) on *Towards Optimal Transaction Scheduling* ([DOI](https://doi.org/10.14778/3681954.3681956)); and Blelloch et al. (2024) on *VERLIB: Concurrent Versioned Pointers* ([DOI](https://doi.org/10.1145/3627535.3638501)).
 
 ## 8. Future Work
 
@@ -131,6 +133,8 @@ learned/RL-tuned protocol selection. Groups: MIT (Madden, Devadas — Silo/TicTo
 - **[SOTA]** X. Yu, A. Pavlo, D. Sanchez, S. Devadas. *TicToc: Time Traveling Optimistic Concurrency Control.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882935)
 - **[SOTA]** H. Lim, M. Kaminsky, D. Andersen. *Cicada: Dependably Fast Multi-Core In-Memory Transactions.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064015)
 - **[Survey]** X. Yu, G. Bezerra, A. Pavlo, S. Devadas, M. Stonebraker. *Staring into the Abyss: An Evaluation of Concurrency Control with One Thousand Cores.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2735508.2735511)
+- **[SOTA]** Audrey Cheng, Aaron Kabcenell, et al.. *Towards Optimal Transaction Scheduling.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681956)
+- **[SOTA]** Guy E. Blelloch, Yuanhao Wei. *VERLIB: Concurrent Versioned Pointers.* 2024. — [DOI](https://doi.org/10.1145/3627535.3638501)
 
 ## 10. Worked Example
 

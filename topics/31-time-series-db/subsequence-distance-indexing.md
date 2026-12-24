@@ -4,11 +4,11 @@ title: "Indexing for distance-based subsequence queries"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Indexing for distance-based subsequence queries
@@ -55,11 +55,13 @@ Dimensionality reduction maps: **PAA** (piecewise aggregate approx, contractive 
 
 For low-intrinsic-dimension Euclidean data the gap is small: iSAX-family indices give strong empirical sublinearity with exactness. The open gap is **(a)** an index with *provable* sublinear query for elastic distances with bounded recall, and **(b)** a unified structure handling **arbitrary query length** without rebuild and with worst-case guarantees. No index simultaneously beats the VA-file lower bound on high-dimension data and supports DTW exactly.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned indices for series** (replacing SAX symbolic boundaries with learned partitions) and GPU/SIMD iSAX (Hercules, MESSI line; Palpanas, LIPADE Paris) *(frontier — verify)*.
 - Progressive / approximate-with-guarantees query answering (return answers with shrinking error bars as scan proceeds).
 - Lower-bound design for DTW with learned envelopes; benchmarking via the **dsbench / data-series** suites.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schäfer et al. (2025) on *Fast and Exact Similarity Search in Less than a Blink of an Eye* ([DOI](https://doi.org/10.1109/icde65448.2025.00186)).
 
 ## 8. Future Work
 
@@ -75,6 +77,7 @@ For low-intrinsic-dimension Euclidean data the gap is small: iSAX-family indices
 - **[SOTA]** M. Linardi, T. Palpanas. *ULISSE: ULtra Compact Index for Variable-Length Similarity Search.* ICDE, 2018 / VLDBJ. — [IEEE](https://ieeexplore.ieee.org/document/8509370) — [DOI](https://doi.org/10.1109/ICDE.2018.00149)
 - **[Foundational]** R. Weber, H.-J. Schek, S. Blott. *A Quantitative Analysis and Performance Study for Similarity-Search Methods in High-Dimensional Spaces.* VLDB, 1998. — [DBLP](https://dblp.org/rec/conf/vldb/WeberSB98.html)
 - **[Survey]** T. Palpanas, V. Beckmann. *Report on Data Series Management.* SIGMOD Record, 2019. — [DBLP search](https://dblp.org/search?q=Palpanas+Beckmann+data+series+management+2019)
+- **[SOTA]** Patrick Schäfer, Jakob Brand, et al.. *Fast and Exact Similarity Search in Less than a Blink of an Eye.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00186)
 
 ## 10. Worked Example
 

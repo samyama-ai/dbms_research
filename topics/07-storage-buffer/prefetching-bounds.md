@@ -4,11 +4,11 @@ title: "Provably Good Prefetching from Access Sequences"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provably Good Prefetching from Access Sequences
@@ -66,7 +66,7 @@ A tight lookahead–stall tradeoff theory; learning-augmented prefetching with p
 - **[Foundational]** P. Cao, E. Felten, A. Karlin, K. Li. *A Study of Integrated Prefetching and Caching Strategies.* SIGMETRICS 1995. — [DOI](https://doi.org/10.1145/223586.223608)
 - **[Foundational]** T. Kimbrel, A. Karlin. *Near-Optimal Parallel Prefetching and Caching.* SIAM J. Comput., 2000. — [DOI](https://doi.org/10.1137/S0097539797326976)
 - **[SOTA]** S. Albers, N. Garg, S. Leonardi. *Minimizing Stall Time in Single and Parallel Disk Systems.* JACM, 2000. — [DOI](https://doi.org/10.1145/355541.355542)
-- **[SOTA]** H. A. Maruf, M. Chowdhury. *Effectively Prefetching Remote Memory with Leap.* USENIX ATC 2020. — [USENIX](https://www.usenix.org/conference/atc20/presentation/al-maruf)
+- **[SOTA]** H. A. Maruf, M. Chowdhury. *Effectively Prefetching Remote Memory with Leap.* USENIX ATC 2020. — [USENIX](https://www.usenix.org/conference/atc20/presentation/al-maruf) — [arXiv:1911.09829](https://arxiv.org/abs/1911.09829)
 - **[Foundational]** A. Aggarwal, J. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[Survey]** S. Mittal. *A Survey of Recent Prefetching Techniques for Processor Caches.* ACM Computing Surveys, 2016. — [DOI](https://doi.org/10.1145/2907071)
 

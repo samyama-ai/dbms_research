@@ -4,11 +4,11 @@ title: "Optimal index for mixed point/range workloads"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal index for mixed point/range workloads
@@ -44,11 +44,13 @@ Range queries inherit the **cell-probe predecessor lower bound** of Pătraşcu�
 ## 6. The Gap
 The gap is between rich *empirical* Pareto frontiers (learned hybrids dominate on SOSD-style mixes) and the *absence of a matching optimality theorem or impossibility result*. It is genuinely open whether a single $O(n)$-space dynamic structure can be simultaneously instance-optimal for points and ranges, or whether a provable tradeoff forbids it. Closing it requires either (a) a construction with a two-sided optimality proof, or (b) a cell-probe lower bound separating the combined object.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Workload-adaptive / self-designing** indexes that morph between hash-like and tree-like layouts as $p$ shifts (Idreos's "data calculator" lineage) *(frontier — verify)*.
 - **Learned indexes with worst-case guarantees** (PGM descendants) extended to mixed workloads with provable range *and* point bounds *(frontier — verify)*.
 - **Robustness to skew and adversarial inserts** in learned hybrids — closing the gap between average-case wins and worst-case guarantees.
 - Groups: Tim Kraska (MIT), Stratos Idreos (Harvard DASlab), Ferragina–Vinciguerra (Pisa), Athanassoulis (BU).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 - A provably instance-optimal dynamic structure for mixed point/range workloads.
@@ -56,12 +58,14 @@ The gap is between rich *empirical* Pareto frontiers (learned hybrids dominate o
 - Online learning of $p$ with regret bounds against the best fixed structure.
 
 ## 9. Key References
-- **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
-- **[Foundational]** M. Athanassoulis, et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
-- **[SOTA]** T. Kraska, A. Beutel, E. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
+- **[Foundational]** M. Athanassoulis, et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
+- **[SOTA]** T. Kraska, A. Beutel, E. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-index: A Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
-- **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898)
+- **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898) — [DOI](https://doi.org/10.1145/3318464.3389711)
 - **[Survey]** R. Marcus, et al. *Benchmarking Learned Indexes (SOSD).* VLDB, 2020. — [PDF](https://vldb.org/pvldb/vol14/p1-marcus.pdf)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

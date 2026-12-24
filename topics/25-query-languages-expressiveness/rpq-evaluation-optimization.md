@@ -4,11 +4,11 @@ title: "Regular Path Query Evaluation and Optimization"
 topic: 25-query-languages-expressiveness
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Regular Path Query Evaluation and Optimization
@@ -56,7 +56,7 @@ Hot directions: **WCOJ + automaton** integration for UCRPQ; **GraphBLAS / linear
 - **[Foundational]** A. Mendelzon, P. Wood. *Finding regular simple paths in graph databases.* SIAM J. Computing, 1995. — [DOI](https://doi.org/10.1137/S009753979122370X)
 - **[Foundational]** H. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case optimal join algorithms.* JACM, 2018. — [DOI](https://doi.org/10.1145/3180143)
 - **[SOTA]** A. Bonifati, G. Fletcher, H. Voigt, N. Yakovets. *Querying Graphs.* Morgan & Claypool (Synthesis Lectures), 2018. — [DOI](https://doi.org/10.2200/S00873ED1V01Y201808DTM051)
-- **[SOTA]** D. Vrgoč et al. *MillenniumDB: An open-source graph database system.* Data Intelligence / SIGMOD demos, 2023. — [DBLP](https://dblp.org/rec/journals/dint/VrgocRAAABHNRR23.html) — [arXiv](https://arxiv.org/abs/2111.01540)
+- **[SOTA]** D. Vrgoč et al. *MillenniumDB: An open-source graph database system.* Data Intelligence / SIGMOD demos, 2023. — [DBLP](https://dblp.org/rec/journals/dint/VrgocRAAABHNRR23.html) — [arXiv](https://arxiv.org/abs/2111.01540) — [DOI](https://doi.org/10.1162/dint_a_00209)
 - **[Survey]** R. Angles, M. Arenas, P. Barceló, A. Hogan, J. Reutter, D. Vrgoč. *Foundations of modern query languages for graph databases.* ACM Computing Surveys, 2017. — [DOI](https://doi.org/10.1145/3104031) — [arXiv](https://arxiv.org/abs/1610.06264)
 - **[SOTA]** N. Francis et al. *GQL and SQL/PGQ: The ISO standards for property graph querying.* SIGMOD, 2023. — [DBLP search](https://dblp.org/search?q=GQL%20and%20SQL%2FPGQ%20The%20ISO%20standards%20for%20property%20graph%20querying)
 

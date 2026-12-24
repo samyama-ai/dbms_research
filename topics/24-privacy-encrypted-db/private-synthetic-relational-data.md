@@ -4,11 +4,11 @@ title: "Private Synthetic Relational Data with Utility Guarantees"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Private Synthetic Relational Data with Utility Guarantees
@@ -45,12 +45,14 @@ DP linear-query release has a **discrepancy / hereditary-discrepancy lower bound
 
 The gap is **partially closed for single tables, open for relational data**. Single-table marginal workloads have matching discrepancy-tight bounds and excellent practical methods (PGM/AIM). For **multi-table**: there is no general algorithm with provable utility for join-aggregate workloads over arbitrary (esp. cyclic / many-to-many) schemas, and the right *sensitivity model* (how to bound a row's join multiplicity DP-soundly without crippling bias) is unsettled. Closing it needs a join-aware sensitivity/utility theory connecting AGM-style join bounds to DP error, plus model-selection over FK-co-occurrence statistics with guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - FK-aware / schema-following synthetic generators that chain Private-PGM models along the join graph with budget allocated per relationship *(frontier — verify)*.
 - DP synthetic data with **downstream-query-aware** objectives (optimize for a declared join/aggregate workload rather than generic marginals) *(frontier — verify)*.
 - Bridging **worst-case optimal join** sensitivity (Ngo–Re–Rudra lineage) with DP noise calibration for relational release.
 - Groups: Miklau/McKenna/Sheldon (PGM/AIM), Machanavajjhala/He (relational DP), NIST PSCR benchmark community.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Drechsler et al. (2024) on *30 Years of Synthetic Data* ([DOI](https://doi.org/10.1214/24-sts927)); and Chen et al. (2025) on *Benchmarking Differentially Private Tabular Data Synthesis: [Experiments & Analysis]* ([DOI](https://doi.org/10.1145/3769764)).
 
 ## 8. Future Work
 
@@ -67,6 +69,8 @@ The gap is **partially closed for single tables, open for relational data**. Sin
 - **[SOTA]** McKenna, Miklau, Sheldon, et al. *AIM: An Adaptive and Iterative Mechanism for Differentially Private Synthetic Data.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.12677) — [DOI](https://doi.org/10.14778/3551793.3551817)
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Computing / FOCS, 2008. — [DOI](https://doi.org/10.1137/110859440) — [arXiv](https://arxiv.org/abs/1711.03860)
 - **[Survey]** Bowen, Liu. *Comparative Study of Differentially Private Data Synthesis Methods.* Statistical Science, 2020. — [DOI](https://doi.org/10.1214/19-STS742) — [arXiv](https://arxiv.org/abs/1602.01063)
+- **[SOTA]** Jörg Drechsler, Anna‐Carolina Haensch. *30 Years of Synthetic Data.* 2024. — [DOI](https://doi.org/10.1214/24-sts927)
+- **[SOTA]** Kai Chen, Xiaochen Li, et al.. *Benchmarking Differentially Private Tabular Data Synthesis: [Experiments & Analysis].* 2025. — [DOI](https://doi.org/10.1145/3769764)
 
 ## 10. Worked Example
 

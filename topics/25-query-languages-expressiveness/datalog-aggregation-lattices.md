@@ -4,11 +4,11 @@ title: "Datalog with Aggregation and Lattice Semantics"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Datalog with Aggregation and Lattice Semantics
@@ -41,19 +41,23 @@ Without monotonicity, the problem is **undecidable**: deciding whether an arbitr
 ## 6. The Gap
 The **monotone / ACC / PreM fragment is solved**: deterministic lfp semantics, convergence, and efficient evaluation are established and deployed. The gap is the **non-monotone and unbounded-domain** territory: (1) a general, decidable-enough static analysis that certifies convergence for `SUM`/`COUNT` over unbounded numeric lattices (where monotonicity fails); (2) a canonical semantics when aggregation interacts with **negation** (well-founded vs stable models with aggregates — multiple competing definitions); (3) tight expressiveness/complexity characterization of exactly which recursive-aggregate queries are PTIME.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Zaniolo's group continues PreM and "scaling recursive aggregation"; Lhoták/Madsen evolve **Flix** with richer lattice inference and effect/monotonicity types; Arntzenius–Krishnaswami extend **Datafun**'s monotonicity type theory. Active: integrating recursive aggregation with **incremental/differential** evaluation (DDlog, Differential Dataflow) and with **provenance semirings** (tropical/absorptive) for a unified algebra *(frontier — verify the 2024–2026 unification results)*; semantics for aggregation under the **stable-model** view in modern ASP solvers; and `WITH RECURSIVE ... GROUP BY` standardization in SQL engines (DuckDB, Umbra) *(frontier — verify which engines now accept recursive aggregation)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2024) on *Convergence of datalog over (Pre-) Semirings* ([DOI](https://doi.org/10.1145/3643027)); and Abeysinghe et al. (2024) on *Flan: An Expressive and Efficient Datalog Compiler for Program Analysis* ([DOI](https://doi.org/10.1145/3632928)).
 
 ## 8. Future Work
 A decidable, expressive monotonicity/termination analysis spanning unbounded numeric lattices; a single agreed semantics for recursion + aggregation + negation; complexity dichotomies for recursive-aggregate query classes; and tight integration with incremental maintenance and provenance so that one engine convergently evaluates, updates, and explains recursive-aggregate views.
 
 ## 9. Key References
-- **[Foundational]** K. A. Ross, Y. Sagiv. *Monotonic Aggregation in Deductive Databases.* PODS 1992. — [DBLP](https://dblp.org/rec/conf/pods/RossS92.html)
+- **[Foundational]** K. A. Ross, Y. Sagiv. *Monotonic Aggregation in Deductive Databases.* PODS 1992. — [DBLP](https://dblp.org/rec/conf/pods/RossS92.html) — [DOI](https://doi.org/10.1145/137097.137852)
 - **[SOTA]** M. Madsen, M.-H. Yee, O. Lhoták. *From Datalog to Flix: A Declarative Language for Fixed Points on Lattices.* PLDI 2016. — [DOI](https://doi.org/10.1145/2908080.2908096)
 - **[SOTA]** M. Arntzenius, N. Krishnaswami. *Datafun: A Functional Datalog.* ICFP 2016. — [DOI](https://doi.org/10.1145/2951913.2951948)
 - **[SOTA]** A. Shkapsky, M. Yang, M. Interlandi, H. Mousavi, T. Condie, C. Zaniolo. *Big Data Analytics with Datalog Queries on Spark (BigDatalog).* SIGMOD 2016. — [DOI](https://doi.org/10.1145/2882903.2915229)
-- **[SOTA]** C. Zaniolo, M. Yang, A. Das, et al. *Fixpoint Semantics and Optimization of Recursive Datalog Programs with Aggregates.* Theory and Practice of Logic Programming (TPLP), 2017. — [arXiv](https://arxiv.org/abs/1707.05681)
+- **[SOTA]** C. Zaniolo, M. Yang, A. Das, et al. *Fixpoint Semantics and Optimization of Recursive Datalog Programs with Aggregates.* Theory and Practice of Logic Programming (TPLP), 2017. — [arXiv](https://arxiv.org/abs/1707.05681) — [DOI](https://doi.org/10.1017/s1471068417000436)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (Datalog and fixpoint semantics). — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
+- **[SOTA]** Mahmoud Abo Khamis, Hung Quoc Ngo, et al.. *Convergence of datalog over (Pre-) Semirings.* 2024. — [DOI](https://doi.org/10.1145/3643027)
+- **[SOTA]** Supun Abeysinghe, Anxhelo Xhebraj, Tiark Rompf. *Flan: An Expressive and Efficient Datalog Compiler for Program Analysis.* 2024. — [DOI](https://doi.org/10.1145/3632928)
 
 ## 10. Worked Example
 

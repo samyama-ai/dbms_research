@@ -4,11 +4,11 @@ title: "Optimal Bag-Semantics CQ Equivalence"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Bag-Semantics CQ Equivalence
@@ -75,7 +75,7 @@ This is a rare **decidability gap that has stayed open for 30+ years**. Bag *equ
 - **[Foundational]** S. Chaudhuri, M. Y. Vardi. *Optimization of Real Conjunctive Queries.* PODS, 1993. — [DOI](https://doi.org/10.1145/153850.153856)
 - **[SOTA]** T. S. Jayram, P. G. Kolaitis, E. Vee. *The Containment Problem for Real Conjunctive Queries with Inequalities.* PODS, 2006. — [DOI](https://doi.org/10.1145/1142351.1142363)
 - **[Foundational]** T. J. Green, G. Karvounarakis, V. Tannen. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
-- **[SOTA]** M. A. Khamis, P. G. Kolaitis, H. Q. Ngo, D. Suciu. *Bag Query Containment and Information Theory.* PODS / TODS, 2020–2021. — [arXiv](https://arxiv.org/abs/1906.09727)
+- **[SOTA]** M. A. Khamis, P. G. Kolaitis, H. Q. Ngo, D. Suciu. *Bag Query Containment and Information Theory.* PODS / TODS, 2020–2021. — [arXiv](https://arxiv.org/abs/1906.09727) — [DOI](https://doi.org/10.1145/3375395.3387645)
 - **[Foundational]** Y. E. Ioannidis, R. Ramakrishnan. *Containment of Conjunctive Queries: Beyond Relations as Sets.* TODS, 1995. — [DOI](https://doi.org/10.1145/211414.211419)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
 

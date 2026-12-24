@@ -4,11 +4,11 @@ title: "Hybrid BFT-CFT Protocols"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hybrid BFT-CFT Protocols
@@ -47,10 +47,12 @@ Without trusted hardware or extra assumptions, masking $f$ Byzantine faults *req
 ## 6. The Gap
 There is no protocol that is *simultaneously* CFT-cheap in replica count, masking (not merely detecting) Byzantine faults, and free of trusted hardware — the $2f+1$ vs $3f+1$ gap is provably unbridgeable for masking without extra assumptions. The genuinely open engineering gap is making the *graceful degradation* curve smooth: today's optimistic protocols can suffer a cliff (full slow-path cost, or liveness loss) the instant a single fault appears. Closing it means protocols whose cost rises proportionally to the *number* of faults actually exhibited, with formal worst-case bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Flexible/heterogeneous fault models (alive-but-corrupt, mixed CFT/BFT quorums) and accountable BFT with slashing for blockchain settings. *(frontier — verify.)*
 - DAG-BFT (Narwhal/Bullshark/Mysticeti) achieving high throughput with amortized cost, and optimistic fast paths over them.
 - Groups: VMware/Aptos/Sui research lineages (Malkhi, Gueta, Yin), Cornell/CMU (Sirer, Abraham), UC Berkeley (BFT-forensics), Microsoft Research (CCF).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *Reaching Consensus in the Byzantine Empire: A Comprehensive Review of BFT Consensus Algorithms* ([DOI](https://doi.org/10.1145/3636553)); and Giridharan et al. (2024) on *Autobahn: Seamless high speed BFT* ([DOI](https://doi.org/10.1145/3694715.3695942)).
 
 ## 8. Future Work
 - Quantified graceful-degradation theorems: cost as a function of realized Byzantine count $b\le f$.
@@ -58,12 +60,14 @@ There is no protocol that is *simultaneously* CFT-cheap in replica count, maskin
 - Hybrid quorums that mix crash and Byzantine replicas with optimal placement.
 
 ## 9. Key References
-- **[Foundational]** Miguel Castro, Barbara Liskov. *Practical Byzantine Fault Tolerance.* OSDI, 1999. — [USENIX](https://www.usenix.org/conference/osdi-99/practical-byzantine-fault-tolerance)
+- **[Foundational]** Miguel Castro, Barbara Liskov. *Practical Byzantine Fault Tolerance.* OSDI, 1999. — [USENIX](https://www.usenix.org/conference/osdi-99/practical-byzantine-fault-tolerance) — [DOI](https://doi.org/10.5555/296806.296824)
 - **[Foundational]** Cynthia Dwork, Nancy Lynch, Larry Stockmeyer. *Consensus in the Presence of Partial Synchrony.* JACM, 1988. — [DOI](https://doi.org/10.1145/42282.42283)
 - **[SOTA]** Ramakrishna Kotla et al. *Zyzzyva: Speculative Byzantine Fault Tolerance.* SOSP, 2007. — [DOI](https://doi.org/10.1145/1294261.1294267)
 - **[SOTA]** Maofan Yin et al. *HotStuff: BFT Consensus with Linearity and Responsiveness.* PODC, 2019. — [DOI](https://doi.org/10.1145/3293611.3331591)
 - **[SOTA]** Dahlia Malkhi, Kartik Nayak, Ling Ren. *Flexible Byzantine Fault Tolerance.* ACM CCS, 2019. — [DOI](https://doi.org/10.1145/3319535.3354225)
 - **[SOTA]** Giuliana Santos Veronese et al. *Efficient Byzantine Fault Tolerance (MinBFT).* IEEE TC, 2013. — [DOI](https://doi.org/10.1109/TC.2011.221)
+- **[SOTA]** Gengrui Zhang, Fei Pan, et al.. *Reaching Consensus in the Byzantine Empire: A Comprehensive Review of BFT Consensus Algorithms.* 2024. — [DOI](https://doi.org/10.1145/3636553)
+- **[SOTA]** Neil Giridharan, Florian Suri-Payer, et al.. *Autobahn: Seamless high speed BFT.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695942)
 
 ## 10. Worked Example
 

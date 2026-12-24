@@ -4,11 +4,11 @@ title: "Provenance across multi-model transformations"
 topic: 32-multimodel-document-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance across multi-model transformations
@@ -59,12 +59,14 @@ For **positive relational algebra (+ projection, join, union)**, how-provenance 
 
 **Open.** The semiring framework cleanly closes the positive RA case, but multi-model pipelines need **uniform** provenance across (a) **nest/unnest** boundaries, (b) **graph recursion**, (c) **aggregation**, and (d) **type coercion/shredding** — each handled by a *separate* extension (semimodules, circuits, m-semirings) with no single account that composes them. Open problems: a provenance algebra closed under all multi-model operators; tractable where-provenance across shredding; bounded-size provenance for recursive cross-model queries; and reconciling negation. Closing it needs a unifying algebraic structure plus matching tractability/intractability dichotomies.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending ProvSQL/GProM-style capture to JSON-shredding and graph traversal in one engine *(frontier — verify)*.
 - Provenance for nested-relational and document transformations with where-provenance preserved *(frontier — verify)*.
 - Provenance circuits as the substrate for explanation/debugging of multi-model ETL (why-not provenance, responsibility).
 - Groups: UPenn (Tannen, Davidson), Inria/IPP (Senellart — ProvSQL), IIT (Glavic — GProM), Tel Aviv (Deutch), Edinburgh (Buneman lineage).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)); and Chapman et al. (2024) on *Supporting Better Insights of Data Science Pipelines with Fine-grained Provenance* ([DOI](https://doi.org/10.1145/3644385)).
 
 ## 8. Future Work
 
@@ -82,6 +84,8 @@ For **positive relational algebra (+ projection, join, union)**, how-provenance 
 - **[SOTA]** Senellart, Jachiet, Maniu, Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* VLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[SOTA]** Arab, Feng, Glavic, et al. *GProM — A Swiss Army Knife for Your Provenance Needs.* IEEE Data Eng. Bulletin, 2018. — [DBLP](https://dblp.org/rec/journals/debu/ArabFGLNZ18.html)
 - **[Foundational]** Dalvi, Suciu. *The Dichotomy of Probabilistic Inference for Unions of Conjunctive Queries.* JACM, 2012. — [DOI](https://doi.org/10.1145/2395116.2395119)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
+- **[SOTA]** Adriane P. Chapman, Luca Lauro, et al.. *Supporting Better Insights of Data Science Pipelines with Fine-grained Provenance.* 2024. — [DOI](https://doi.org/10.1145/3644385)
 
 ## 10. Worked Example
 

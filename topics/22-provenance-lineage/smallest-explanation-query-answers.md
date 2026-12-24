@@ -4,11 +4,11 @@ title: "Smallest-Explanation Query Answers"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Smallest-Explanation Query Answers
@@ -55,9 +55,11 @@ Computing a **minimum-size prime implicant** of a monotone Boolean formula is **
 
 For single-answer monotone CQ/Datalog the problem is essentially **closed** (PTIME via tropical evaluation). For *aggregate*, *non-monotone*, and *multi-answer* explanations the gap is between the $\ln n$ greedy upper bound and the matching $\ln n$ hardness — **closed up to constants** for the set-cover core, but **open** for richer cost models (e.g., diversity-aware or rule-level explanations) where no tight approximability is known.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **explanations for ML-over-DB pipelines** and natural-language verbalization of provenance (Deutch's Tel Aviv group), and **explanation summarization** that trades minimality for readability. *(frontier — verify)* Recent work couples smallest-explanation with **LLM-generated rationales** grounded in provenance, and explores **submodular surrogate objectives** to get better-than-greedy bounds for diverse explanations. There is growing interest in *responsibility-ranked* smallest explanations unifying this page with counterfactual responsibility.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Fan et al. (2025) on *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations* ([DOI](https://doi.org/10.1109/icde65448.2025.00010)).
 
 ## 8. Future Work
 
@@ -68,11 +70,12 @@ Active directions: **explanations for ML-over-DB pipelines** and natural-languag
 
 ## 9. Key References
 
-- **[Foundational]** Buneman, Khanna, Tan. *Why and Where: A Characterization of Data Provenance.* ICDT, 2001. — [DBLP](https://dblp.org/rec/conf/icdt/BunemanKT01.html)
-- **[SOTA]** Roy, Suciu. *A Formal Approach to Finding Explanations for Database Queries.* SIGMOD, 2014. — [DBLP](https://dblp.org/rec/conf/sigmod/RoyS14.html)
-- **[SOTA]** Wu, Madden. *Scorpion: Explaining Away Outliers in Aggregate Queries.* VLDB, 2013. — [DBLP](https://dblp.org/rec/journals/pvldb/0002M13.html)
-- **[SOTA]** Deutch, Gilad, Moskovitch. *Selective Provenance for Datalog Programs Using Top-K Queries.* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/DeutchGM15.html)
+- **[Foundational]** Buneman, Khanna, Tan. *Why and Where: A Characterization of Data Provenance.* ICDT, 2001. — [DBLP](https://dblp.org/rec/conf/icdt/BunemanKT01.html) — [DOI](https://doi.org/10.1007/3-540-44503-x_20)
+- **[SOTA]** Roy, Suciu. *A Formal Approach to Finding Explanations for Database Queries.* SIGMOD, 2014. — [DBLP](https://dblp.org/rec/conf/sigmod/RoyS14.html) — [DOI](https://doi.org/10.1145/2588555.2588578)
+- **[SOTA]** Wu, Madden. *Scorpion: Explaining Away Outliers in Aggregate Queries.* VLDB, 2013. — [DBLP](https://dblp.org/rec/journals/pvldb/0002M13.html) — [DOI](https://doi.org/10.14778/2536354.2536356)
+- **[SOTA]** Deutch, Gilad, Moskovitch. *Selective Provenance for Datalog Programs Using Top-K Queries.* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/DeutchGM15.html) — [DOI](https://doi.org/10.14778/2824032.2824039)
 - **[Foundational]** Dinur, Steurer. *Analytical Approach to Parallel Repetition (Set Cover Inapproximability).* STOC, 2014. — [arXiv](https://arxiv.org/abs/1305.1979)
+- **[SOTA]** Yuankai Fan, Tonghui Ren, et al.. *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00010)
 
 ## 10. Worked Example
 

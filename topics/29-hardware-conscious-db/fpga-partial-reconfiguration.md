@@ -4,11 +4,11 @@ title: "Partial reconfiguration for query acceleration"
 topic: 29-hardware-conscious-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Partial reconfiguration for query acceleration
@@ -64,7 +64,7 @@ For the pure caching view the gap is *closed up to logs*: $\Omega(\log k)$ vs $O
 - **[Foundational]** Sleator, D. D., Tarjan, R. E. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
 - **[Foundational]** Bansal, N., Buchbinder, N., Naor, J. *A Primal-Dual Randomized Algorithm for Weighted Paging.* FOCS, 2007 / JACM. — [DOI](https://doi.org/10.1145/2339123.2339126)
 - **[SOTA]** Istvan, Z., Sidler, D., Alonso, G. *Caribou / Doppio: Active Storage and FPGA Operators for Databases.* VLDB / FPGA, 2017–2020. — [DOI](https://doi.org/10.14778/3137628.3137632)
-- **[SOTA]** Khawaja, A., et al. *Sharing, Protection, and Compatibility for Reconfigurable Fabric with AmorphOS.* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/khawaja)
+- **[SOTA]** Khawaja, A., et al. *Sharing, Protection, and Compatibility for Reconfigurable Fabric with AmorphOS.* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/khawaja) — [DOI](https://doi.org/10.5555/3291168.3291177)
 - **[SOTA]** Korolija, D., Roscoe, T., Alonso, G. *Do OS Abstractions Make Sense on FPGAs? (Coyote).* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/roscoe)
 - **[Survey]** Fang, J., Mulder, Y. T. B., Hidders, J., Lee, J., Hofstee, H. P. *In-Memory Database Acceleration on FPGAs: A Survey.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00581-w)
 

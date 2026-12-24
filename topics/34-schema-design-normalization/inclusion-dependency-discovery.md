@@ -4,11 +4,11 @@ title: "Inclusion Dependency and Foreign-Key Discovery"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Inclusion Dependency and Foreign-Key Discovery
@@ -46,8 +46,10 @@ Deciding whether a given set of INDs *implies* another is **PSPACE-complete** (C
 ## 6. The Gap
 For **unary** INDs the gap is essentially closed (sort-optimal). For **n-ary** discovery the gap is between worst-case exponential candidate space and the often-small valid output — open whether instance-adaptive enumeration can be made output-polynomial for all schemas. For **FK identification**, the gap is qualitative, not complexity-theoretic: there is no ground-truth-free guarantee, so research targets calibrated precision/recall rather than provable correctness.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: (1) GPU/columnar-vectorized IND discovery and incremental/streaming maintenance under updates; (2) **LLM-assisted FK inference** that combines structural IND validity with column-name/value semantics to rank referential intent *(frontier — verify)*; (3) data-lake-scale cross-table profiling integrated with table-discovery/union-search systems (Nargesian, Miller; the "table union search" line). Groups at HPI (Naumann, Papenbrock), Toronto (Miller), and the Metanome/Metacrate ecosystem remain central. Benchmark work increasingly measures FK *semantic* precision, not just IND validity.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2024) on *Enhancing AI System Privacy: An Automatic Tool for Achieving GDPR Compliance in NoSQL Databases* ([DOI](https://doi.org/10.32604/cmc.2024.052310)).
 
 ## 8. Future Work
 - Output-polynomial enumeration guarantees for n-ary INDs on realistic schemas.
@@ -62,6 +64,7 @@ Active threads: (1) GPU/columnar-vectorized IND discovery and incremental/stream
 - **[SOTA]** Bauckmann, J., Leser, U., Naumann, F. *Efficiently Detecting Inclusion Dependencies (SPIDER).* ICDE, 2007. — [DOI](https://doi.org/10.1109/ICDE.2007.369032) · [DBLP](https://dblp.org/rec/conf/icde/BauckmannLNT07.html)
 - **[SOTA]** Rostin, A., Albrecht, O., Bauckmann, J., Naumann, F., Leser, U. *A Machine Learning Approach to Foreign Key Discovery.* WebDB, 2009. — [DBLP](https://dblp.org/rec/conf/webdb/RostinABNL09.html)
 - **[Survey]** Abiteboul, S., Hull, R., Vianu, V. *Foundations of Databases.* Addison-Wesley, 1995 (IND theory, Ch. 9). — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
+- **[SOTA]** Yifei Zhao, Zhaohui Li, Siyi Lv. *Enhancing AI System Privacy: An Automatic Tool for Achieving GDPR Compliance in NoSQL Databases.* 2024. — [DOI](https://doi.org/10.32604/cmc.2024.052310)
 
 ## 10. Worked Example
 Two relations:

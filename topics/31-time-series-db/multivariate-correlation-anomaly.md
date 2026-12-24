@@ -4,11 +4,11 @@ title: "Multivariate correlation anomaly at scale"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multivariate correlation anomaly at scale
@@ -49,7 +49,7 @@ Threads: graph-based detectors (GDN-style) made **streaming with sketched adjace
 - **[Foundational]** G. Valiant. *Finding Correlations in Subquadratic Time, with Applications to Learning Parities and the Closest Pair Problem.* JACM, 2015. — [DOI](https://doi.org/10.1145/2728167)
 - **[Foundational]** M. Ghashami, E. Liberty, J. Phillips, D. Woodruff. *Frequent Directions: Simple and Deterministic Matrix Sketching.* SIAM J. Computing, 2016. — [DOI](https://doi.org/10.1137/15M1009718), [arXiv](https://arxiv.org/abs/1501.01711)
 - **[SOTA]** Y. Su, Y. Zhao, C. Niu, R. Liu, W. Sun, D. Pei. *Robust Anomaly Detection for Multivariate Time Series through Stochastic Recurrent Networks (OmniAnomaly).* KDD, 2019. — [DOI](https://doi.org/10.1145/3292500.3330672)
-- **[SOTA]** A. Deng, B. Hooi. *Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (GDN).* AAAI, 2021. — [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/16523), [arXiv](https://arxiv.org/abs/2106.06947)
+- **[SOTA]** A. Deng, B. Hooi. *Graph Neural Network-Based Anomaly Detection in Multivariate Time Series (GDN).* AAAI, 2021. — [AAAI](https://ojs.aaai.org/index.php/AAAI/article/view/16523), [arXiv](https://arxiv.org/abs/2106.06947) — [DOI](https://doi.org/10.1609/aaai.v35i5.16523)
 - **[Survey]** J. Friedman, T. Hastie, R. Tibshirani. *Sparse Inverse Covariance Estimation with the Graphical Lasso.* Biostatistics, 2008. — [DOI](https://doi.org/10.1093/biostatistics/kxm045)
 
 ## 10. Worked Example

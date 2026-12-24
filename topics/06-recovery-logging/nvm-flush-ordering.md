@@ -4,11 +4,11 @@ title: "NVM logging without flush ordering"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # NVM logging without flush ordering
@@ -50,9 +50,11 @@ Information-theoretic / adversarial, not computational. **Atomicity floor:** to 
 
 Genuinely open. We have order-free constructions per data structure and self-validating logs, but no general theory giving, for an arbitrary workload + persistency model, the *minimum* number of fences/epochs and matching protocol. The gap: between practical "few flushes" designs and a tight lower bound on persistence-ordering operations parameterized by the dependency DAG and the specific persistency model (Px86 vs ARMv8 vs epoch). Hardware shifts (eADR, CXL) keep moving the target. Closing it needs a unified cost model over persistency models and a matching adversary lower bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: persistency-aware program logics and verified order-free structures (Vafeiadis/Raad — MPI-SWS; Spirea, Pierogi) *(frontier — verify)*; CXL-attached memory and its (different) persistence semantics; exploiting **eADR** so flushes vanish and only ordering remains, redesigning logs accordingly; fence-minimization compilers that insert the provably-minimal fence set for a persistency model *(frontier — verify)*. Groups: Wenisch/Chen (Michigan, epoch persistency lineage), Swanson (UCSD, NOVA), Vafeiadis/Raad (persistency semantics), Arulraj/Pavlo (NVM systems).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Stefanesco et al. (2024) on *Specifying and Verifying Persistent Libraries* ([DOI](https://doi.org/10.1007/978-3-031-57267-8_8)); and Anand et al. (2024) on *Skip It: Take Control of Your Cache!* ([DOI](https://doi.org/10.1145/3620665.3640407)).
 
 ## 8. Future Work
 
@@ -68,6 +70,8 @@ Active: persistency-aware program logics and verified order-free structures (Vaf
 - **[SOTA]** Joy Arulraj, Justin Levandoski, Umar Farooq Minhas, Per-Åke Larson. *BzTree: A High-Performance Latch-Free Range Index for Non-Volatile Memory.* VLDB, 2018. — [DOI](https://dl.acm.org/doi/10.1145/3164135.3164147)
 - **[SOTA]** Deukyeon Hwang, Wook-Hee Kim, Youjip Won, Beomseok Nam. *Endurable Transient Inconsistency in Byte-Addressable Persistent B+-Tree (FAST&FAIR).* FAST, 2018. — [USENIX](https://www.usenix.org/conference/fast18/presentation/hwang)
 - **[SOTA]** Azalea Raad, John Wickerson, Gil Neiger, Viktor Vafeiadis. *Persistency Semantics of the Intel-x86 Architecture (Px86).* POPL, 2020. — [DOI](https://dl.acm.org/doi/10.1145/3371079)
+- **[SOTA]** Léo Stefanesco, Azalea Raad, Viktor Vafeiadis. *Specifying and Verifying Persistent Libraries.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-57267-8_8)
+- **[SOTA]** Shashank Anand, Michal Friedman, et al.. *Skip It: Take Control of Your Cache!.* 2024. — [DOI](https://doi.org/10.1145/3620665.3640407)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Tunable Consistency Cost Model"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tunable Consistency Cost Model
@@ -65,9 +65,9 @@ Active directions: ML-based / telemetry-calibrated staleness predictors that rel
 ## 9. Key References
 
 - **[Foundational]** Seth Gilbert, Nancy Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* ACM SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
-- **[SOTA]** Peter Bailis, Shivaram Venkataraman, Michael J. Franklin, Joseph M. Hellerstein, Ion Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[SOTA]** Peter Bailis, Shivaram Venkataraman, Michael J. Franklin, Joseph M. Hellerstein, Ion Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[SOTA]** Wojciech Golab, Muntasir R. Rahman, Alvin AuYoung, Kimberly Keeton, Indranil Gupta. *Client-Centric Benchmarking of Eventual Consistency for Cloud Storage Systems (and PCAP).* ICDCS 2014. — [DBLP](https://dblp.org/rec/conf/icdcs/GolabRAKG14.html)
-- **[SOTA]** Kyle Kingsbury, Peter Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB 2020. — [arXiv](https://arxiv.org/abs/2003.10554)
+- **[SOTA]** Kyle Kingsbury, Peter Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB 2020. — [arXiv](https://arxiv.org/abs/2003.10554) — [DOI](https://doi.org/10.14778/3430915.3430918)
 - **[Foundational]** Werner Vogels. *Eventually Consistent.* CACM, 2009. — [DOI](https://doi.org/10.1145/1435417.1435432)
 
 ## 10. Worked Example

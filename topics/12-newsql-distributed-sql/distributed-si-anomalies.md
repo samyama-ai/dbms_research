@@ -4,11 +4,11 @@ title: "Distributed snapshot isolation anomaly characterization"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed snapshot isolation anomaly characterization
@@ -101,7 +101,7 @@ the PSPACE robustness bound and known hardness for *interactive* multi-round tra
 (3) extending characterization to **dynamic** read/write sets and predicate reads
 (phantoms), where the DSG must account for gap locks / range anti-dependencies.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: axiomatic specification and robustness verification (Gotsman, Enea,
 Bouajjani groups); automated SI-robustness checkers integrated into CI for CockroachDB-
@@ -109,6 +109,8 @@ and Postgres-class workloads *(frontier — verify)*; and formal-methods work me
 the dangerous-structure theorem in Coq/Isabelle for distributed commit protocols. There is
 growing interest in characterizing anomalies under **HLC + bounded-staleness follower
 reads**, where the snapshot cut is intentionally stale *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ghasemirad et al. (2025) on *VerIso: Verifiable Isolation Guarantees for Database Transactions* ([DOI](https://doi.org/10.14778/3718057.3718065)); and Wei et al. (2025) on *Boosting End-to-End Database Isolation Checking via Mini-Transactions* ([DOI](https://doi.org/10.1109/icde65448.2025.00298)).
 
 ## 8. Future Work
 
@@ -125,9 +127,11 @@ reads**, where the snapshot cut is intentionally stale *(frontier — verify)*.
 - **[Foundational]** Berenson, Bernstein, Gray, Melton, O'Neil, O'Neil. *A Critique of ANSI SQL Isolation Levels.* SIGMOD, 1995. — [DOI](https://doi.org/10.1145/223784.223785)
 - **[Foundational]** Fekete, Liarokapis, O'Neil, O'Neil, Shasha. *Making Snapshot Isolation Serializable.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1071610.1071615)
 - **[SOTA]** Cerone, Bernardi, Gotsman. *A Framework for Transactional Consistency Models with Atomic Visibility.* CONCUR, 2015. — [DOI](https://doi.org/10.4230/LIPIcs.CONCUR.2015.58)
-- **[SOTA]** Beillahi, Bouajjani, Enea. *Checking Robustness Against Snapshot Isolation.* CAV, 2019. — [arXiv](https://arxiv.org/abs/1905.08406)
+- **[SOTA]** Beillahi, Bouajjani, Enea. *Checking Robustness Against Snapshot Isolation.* CAV, 2019. — [arXiv](https://arxiv.org/abs/1905.08406) — [DOI](https://doi.org/10.1007/978-3-030-25543-5_17)
 - **[Systems]** Du, Elnikety, Zwaenepoel. *Clock-SI: Snapshot Isolation for Partitioned Data Stores Using Loosely Synchronized Clocks.* SRDS, 2013. — [DOI](https://doi.org/10.1109/SRDS.2013.26)
 - **[Foundational]** Adya. *Weak Consistency: A Generalized Theory and Optimistic Implementations for Distributed Transactions.* PhD thesis, MIT, 1999. — [MIT](http://pmg.csail.mit.edu/papers/adya-phd.pdf)
+- **[SOTA]** Shabnam Ghasemirad, Si Liu, et al.. *VerIso: Verifiable Isolation Guarantees for Database Transactions.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718065)
+- **[SOTA]** Hengfeng Wei, Jiang Xiao, et al.. *Boosting End-to-End Database Isolation Checking via Mini-Transactions.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00298)
 
 ## 10. Worked Example
 

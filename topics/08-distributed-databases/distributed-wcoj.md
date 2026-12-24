@@ -4,11 +4,11 @@ title: "Worst-Case-Optimal Distributed Joins"
 topic: 08-distributed-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-Case-Optimal Distributed Joins
@@ -43,8 +43,10 @@ Sequential lower bound: $\Omega(\text{AGM}(Q))$ output-size lower bound is uncon
 ## 6. The Gap
 For specific cyclic queries (triangles, cycles, cliques) the distributed picture is essentially **tight**. For **arbitrary** queries there is a gap between the multi-round PANDA-style $N^{\text{subw}}$ upper bound and the AGM/$N^{\text{fhw}}$ targets, and between total-communication optimality and simultaneous **load** optimality. Status is **partially-solved**: optimal for a rich class, open in full generality and in tightly load-balanced regimes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Abo Khamis, Ngo, Rudra, Suciu (RelationalAI) on functional-aggregate queries and information-theoretic bounds; Yi/Hu on output-optimal distributed joins. Systems work integrating WCOJ into vectorized distributed engines (DuckDB-on-cluster, Kùzu distributed) is maturing *(frontier — verify)*. Information-theoretic lower bounds via **Shannon-type / polymatroid** inequalities are the leading route to closing the general-query gap *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Zhang et al. (2024) on *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction* ([DOI](https://doi.org/10.1145/3639315)).
 
 ## 8. Future Work
 - A distributed algorithm matching **submodular width** with provable per-machine load balance.
@@ -57,6 +59,8 @@ Abo Khamis, Ngo, Rudra, Suciu (RelationalAI) on functional-aggregate queries and
 - **[SOTA]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with...* (PANDA). PODS, 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 - **[SOTA]** Aberger, Lamb, Tu, Nötzli, Olukotun, Ré. *EmptyHeaded: A Relational Engine for Graph Processing.* TODS, 2017. — [DOI](https://doi.org/10.1145/3129246)
 - **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Zhijie Zhang, Yujie Lu, et al.. *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction.* 2024. — [DOI](https://doi.org/10.1145/3639315)
 
 ## 10. Worked Example
 

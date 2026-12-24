@@ -4,11 +4,11 @@ title: "Adversarial Robustness of Self-Driving DBs"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adversarial Robustness of Self-Driving DBs
@@ -48,10 +48,12 @@ Variants:
 ## 6. The Gap
 **Open.** Rigorous tools exist (learning-augmented online algorithms, certified ML, robust MDPs) but are **not assembled into a self-driving-DB threat model** with matching attack constructions and certified defenses that account for *asymmetric reconfiguration cost*, *online telemetry poisoning*, and *multi-tenant blast radius*. We lack both (a) a taxonomy of realizable attacks with provable victim-cost lower bounds and (b) tuners with certified consistency/robustness *and* anti-thrashing hysteresis. Closing it requires a DB-specific adversary model plus defenses proven within it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Adversarial-workload generation against learned cardinality estimators and tuners; poisoning of online RL knob-tuners. *(frontier — verify)*
 - Learning-augmented online algorithms with DB predictions (caching, index/view selection) and their consistency–robustness frontiers. *(frontier — verify)*
 - Anti-thrashing/hysteresis and rate-limited action policies as practical defenses; resource governors generalized to the controller. Groups: MIT/Berkeley (algorithms-with-predictions), CMU (Pavlo), Microsoft, security-DB crossover. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Chao et al. (2025) on *Jailbreaking Black Box Large Language Models in Twenty Queries* ([DOI](https://doi.org/10.1109/satml64287.2025.00010)); and Qi et al. (2024) on *Visual Adversarial Examples Jailbreak Aligned Large Language Models* ([DOI](https://doi.org/10.1609/aaai.v38i19.30150)).
 
 ## 8. Future Work
 - A formal threat model + benchmark of crafted workloads (ties to autonomous-benchmarking).
@@ -66,6 +68,8 @@ Variants:
 - **[SOTA]** J. Cohen, E. Rosenfeld, J. Z. Kolter. *Certified Adversarial Robustness via Randomized Smoothing.* ICML, 2019. — [arXiv](https://arxiv.org/abs/1902.02918)
 - **[Foundational]** S. A. Crosby, D. S. Wallach. *Denial of Service via Algorithmic Complexity Attacks.* USENIX Security, 2003. — [DBLP](https://dblp.org/rec/conf/uss/CrosbyW03.html)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
+- **[SOTA]** Patrick Chao, Alexander Robey, et al.. *Jailbreaking Black Box Large Language Models in Twenty Queries.* 2025. — [DOI](https://doi.org/10.1109/satml64287.2025.00010)
+- **[SOTA]** Xiangyu Qi, Kaixuan Huang, et al.. *Visual Adversarial Examples Jailbreak Aligned Large Language Models.* 2024. — [DOI](https://doi.org/10.1609/aaai.v38i19.30150)
 
 ## 10. Worked Example
 

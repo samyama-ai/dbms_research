@@ -4,11 +4,11 @@ title: "Cache-oblivious in-memory sorting"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cache-oblivious in-memory sorting
@@ -60,9 +60,9 @@ Directions: **portable SIMD sorting** via libraries like Google **Highway** (`vq
 - **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS 1999 / ACM TALG, 2012. — [DOI](https://doi.org/10.1145/2071379.2071383)
 - **[Foundational]** Brodal, Fagerberg. *Cache Oblivious Distribution Sweeping* and *On the Limits of Cache-Obliviousness.* ICALP 2002 / STOC, 2003. — [DOI (ICALP)](https://doi.org/10.1007/3-540-45465-9_37), [DBLP (STOC)](https://dblp.org/rec/conf/stoc/BrodalF03.html)
 - **[Foundational]** Aggarwal, Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[SOTA]** Axtmann, Witt, Ferizovic, Sanders. *In-Place Parallel Super Scalar Samplesort (IPS⁴o).* ESA, 2017 / J. ACM-style journal version. — [arXiv](https://arxiv.org/abs/1705.02257)
+- **[SOTA]** Axtmann, Witt, Ferizovic, Sanders. *In-Place Parallel Super Scalar Samplesort (IPS⁴o).* ESA, 2017 / J. ACM-style journal version. — [arXiv](https://arxiv.org/abs/1705.02257) — [DOI](https://doi.org/10.4230/lipics.esa.2017.9)
 - **[SOTA]** Edelkamp, Weiß. *BlockQuicksort: Avoiding Branch Mispredictions in Quicksort.* ESA 2016 / ACM JEA, 2019. — [arXiv](https://arxiv.org/abs/1604.06697), [DOI (JEA)](https://doi.org/10.1145/3274660)
-- **[SOTA]** Bramas. *A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512.* IJACSA, 2017; Intel *x86-simd-sort* (NumPy backend), 2023. — [arXiv](https://arxiv.org/abs/1704.08579)
+- **[SOTA]** Bramas. *A Novel Hybrid Quicksort Algorithm Vectorized using AVX-512.* IJACSA, 2017; Intel *x86-simd-sort* (NumPy backend), 2023. — [arXiv](https://arxiv.org/abs/1704.08579) — [DOI](https://doi.org/10.14569/ijacsa.2017.081044)
 
 ## 10. Worked Example
 

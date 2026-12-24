@@ -4,11 +4,11 @@ title: "Multi-model query optimization across models"
 topic: 32-multimodel-document-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-model query optimization across models
@@ -45,10 +45,12 @@ Decision/optimization variants: optimal join order is already the relational har
 ## 6. The Gap
 **Open.** Each model's optimization is individually mature, but there is no accepted **unified cost model and search algorithm** that provably trades off across models, nor a characterization of *when cross-model rewrites help*. The gap is (i) the absence of a single comparable cost metric (graph traversal vs. document parse vs. hash join), (ii) the explosion of the plan space with model-crossing operators and no good pruning theory, and (iii) cardinality estimation that spans models (see schemaless-cost-model). Closing it needs a common algebra with a complete, sound rewrite/equivalence theory, a unified cost calibration, and enumeration with provable optimality/quality on the cross-model lattice.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Compiling **SQL/PGQ + SQL/JSON** into a single relational-style plan in systems like DuckDB, Umbra, and Cosmos DB *(frontier — verify how much true cross-model cost-based rewriting ships vs. per-model)*.
 - **Factorized databases / FAQ** and worst-case-optimal joins as the unifying optimization substrate (Olteanu, Ngo, Abo Khamis groups).
 - Learned/RL-based join ordering (Bao, Balsa, Neo lineage) extended to heterogeneous operators.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)).
 
 ## 8. Future Work
 - A provably complete equivalence/rewrite system for nested-relational + transitive-closure algebra.
@@ -62,6 +64,8 @@ Decision/optimization variants: optimal join order is already the relational har
 - **[Foundational]** G. Moerkotte, T. Neumann. *Analysis of Two Existing and One New Dynamic Programming Algorithm for the Generation of Optimal Bushy Join Trees (DPccp).* VLDB, 2006. — [DBLP](https://dblp.org/rec/conf/vldb/MoerkotteN06.html)
 - **[Survey]** J. Lu, I. Holubová. *Multi-model Databases: A New Journey to Handle the Variety of Data.* ACM Computing Surveys, 2019. — [DOI](https://doi.org/10.1145/3323214)
 - **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* SIAM J. Computing, 2013. — [DOI](https://doi.org/10.1137/110859440)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
 
 ## 10. Worked Example
 

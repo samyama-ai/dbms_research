@@ -4,11 +4,11 @@ title: "Query execution over compressed data"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Query execution over compressed data
@@ -113,7 +113,7 @@ formats that retain random access and operator homomorphisms near the entropy bo
 cost models that pick, per column/operator, the encoding on the right point of the
 compression-vs-computability frontier. Cross-dictionary joins are the other open frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **CWI/TU Munich (Boncz, Neumann, Leis, Kuschewski)** — BtrBlocks, FSST, and successors
   targeting compute-friendly, randomly-accessible compressed formats *(frontier — verify)*.
@@ -123,6 +123,8 @@ compression-vs-computability frontier. Cross-dictionary joins are the other open
   are an active 2025–2026 direction *(frontier — verify)*.
 - **Compressed execution on accelerators** (GPU/FPGA decode fused into operators) and
   format unification across Arrow/Parquet/Lance *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Afroozeh et al. (2025) on *The FastLanes File Format* ([DOI](https://doi.org/10.14778/3749646.3749718)); and Liu et al. (2025) on *Data formats in analytical DBMSs: performance trade-offs and future directions* ([DOI](https://doi.org/10.1007/s00778-025-00911-1)).
 
 ## 8. Future Work
 
@@ -136,10 +138,12 @@ compression-vs-computability frontier. Cross-dictionary joins are the other open
 
 - **[Foundational]** D. Abadi, S. Madden, M. Ferreira. *Integrating Compression and Execution in Column-Oriented Database Systems.* SIGMOD, 2006. — [DOI](https://doi.org/10.1145/1142473.1142548)
 - **[Foundational]** D. Abadi, S. Madden, N. Hachem. *Column-Stores vs. Row-Stores: How Different Are They Really?* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376712)
-- **[SOTA]** P. Boncz, T. Neumann, V. Leis. *FSST: Fast Random Access String Compression.* PVLDB 13(11), 2020. — [DBLP](https://dblp.org/rec/journals/pvldb/Boncz0L20.html)
+- **[SOTA]** P. Boncz, T. Neumann, V. Leis. *FSST: Fast Random Access String Compression.* PVLDB 13(11), 2020. — [DBLP](https://dblp.org/rec/journals/pvldb/Boncz0L20.html) — [DOI](https://doi.org/10.14778/3407790.3407851)
 - **[SOTA]** M. Kuschewski, D. Sauerwein, A. Alhomssi, V. Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589263)
 - **[Survey]** P. Damme, A. Ungethüm, J. Hildebrandt, D. Habich, W. Lehner. *From a Comprehensive Experimental Survey to a Cost-based Selection Strategy for Lightweight Integer Compression Algorithms.* ACM TODS, 2019. — [DOI](https://doi.org/10.1145/3323991)
 - **[Foundational]** M. Zukowski, S. Héman, N. Nes, P. Boncz. *Super-Scalar RAM-CPU Cache Compression.* ICDE, 2006. — [DOI](https://doi.org/10.1109/ICDE.2006.150)
+- **[SOTA]** Azim Afroozeh, Peter A. Boncz. *The FastLanes File Format.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749718)
+- **[SOTA]** Chunwei Liu, Anna Pavlenko, et al.. *Data formats in analytical DBMSs: performance trade-offs and future directions.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00911-1)
 
 ## 10. Worked Example
 

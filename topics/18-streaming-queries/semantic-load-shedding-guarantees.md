@@ -4,11 +4,11 @@ title: "Semantic load shedding with answer guarantees"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Semantic load shedding with answer guarantees
@@ -80,8 +80,8 @@ For single-stream aggregates the gap is essentially **closed**: optimal variance
 
 ## 9. Key References
 
-- **[Foundational]** Tatbul, Çetintemel, Zdonik, Cherniack, Stonebraker. *Load Shedding in a Data Stream Manager.* VLDB, 2003. — [DBLP](https://dblp.org/rec/conf/vldb/TatbulCZCS03.html)
-- **[Foundational]** Babcock, Datar, Motwani. *Load Shedding for Aggregation Queries over Data Streams.* ICDE, 2004. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/BabcockDM04.xml)
+- **[Foundational]** Tatbul, Çetintemel, Zdonik, Cherniack, Stonebraker. *Load Shedding in a Data Stream Manager.* VLDB, 2003. — [DBLP](https://dblp.org/rec/conf/vldb/TatbulCZCS03.html) — [DOI](https://doi.org/10.1016/b978-012722442-8/50035-5)
+- **[Foundational]** Babcock, Datar, Motwani. *Load Shedding for Aggregation Queries over Data Streams.* ICDE, 2004. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/BabcockDM04.xml) — [DOI](https://doi.org/10.1109/icde.2004.1320010)
 - **[SOTA]** Tatbul, Zdonik. *Window-aware Load Shedding for Aggregation Queries over Data Streams.* VLDB, 2006. — [PDF](https://people.csail.mit.edu/tatbul/publications/vldb06.pdf)
 - **[SOTA]** Zhao, Christensen, Li, Hu, Yi. *Random Sampling over Joins Revisited.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3183739)
 - **[Foundational]** Atallah, Grama et al. / Datar, Gionis, Indyk, Motwani. *Maintaining Stream Statistics over Sliding Windows.* SODA / SIAM J. Comput., 2002. — [DOI](https://doi.org/10.1137/S0097539701398363)

@@ -4,11 +4,11 @@ title: "Schema-Mapping Inversion Semantics"
 topic: 15-data-integration
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema-Mapping Inversion Semantics
@@ -61,10 +61,10 @@ Active directions: **inverses for richer mappings** (existential rules, nested/R
 ## 9. Key References
 
 - **[Foundational]** R. Fagin. *Inverting Schema Mappings.* PODS 2006 / TODS, 2007. — [DOI](https://doi.org/10.1145/1292609.1292615)
-- **[Foundational]** R. Fagin, P. Kolaitis, L. Popa, W.-C. Tan. *Quasi-Inverses of Schema Mappings.* PODS 2007 / TODS, 2008. — [DBLP](https://dblp.org/rec/journals/tods/FaginKPT08.html)
+- **[Foundational]** R. Fagin, P. Kolaitis, L. Popa, W.-C. Tan. *Quasi-Inverses of Schema Mappings.* PODS 2007 / TODS, 2008. — [DBLP](https://dblp.org/rec/journals/tods/FaginKPT08.html) — [DOI](https://doi.org/10.1145/1366102.1366108)
 - **[SOTA]** M. Arenas, J. Pérez, C. Riveros. *The Recovery of a Schema Mapping: Bringing Exchanged Data Back.* PODS 2008 / TODS, 2009. (Maximum recovery.) — [PDF](https://www.cs.ox.ac.uk/people/cristian.riveros/papers/tods09.pdf)
-- **[SOTA]** M. Arenas, J. Pérez, J. Reutter. *Inverting Schema Mappings: Bridging the Gap between Theory and Practice.* VLDB, 2009. — [PDF](http://marceloarenas.cl/publications/vldb09.pdf)
-- **[Survey]** P. Barceló. *Logical Foundations of Relational Data Exchange.* SIGMOD Record, 2009. — [DBLP](https://dblp.uni-trier.de/db/journals/sigmod/sigmod38.html)
+- **[SOTA]** M. Arenas, J. Pérez, J. Reutter. *Inverting Schema Mappings: Bridging the Gap between Theory and Practice.* VLDB, 2009. — [PDF](http://marceloarenas.cl/publications/vldb09.pdf) — [DOI](https://doi.org/10.14778/1687627.1687742)
+- **[Survey]** P. Barceló. *Logical Foundations of Relational Data Exchange.* SIGMOD Record, 2009. — [DBLP](https://dblp.uni-trier.de/db/journals/sigmod/sigmod38.html) — [DOI](https://doi.org/10.1145/1558334.1558341)
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data exchange: semantics and query answering.* TCS, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
 
 ## 10. Worked Example

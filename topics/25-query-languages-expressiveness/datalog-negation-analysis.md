@@ -4,11 +4,11 @@ title: "Static Analysis of Datalog with Negation"
 topic: 25-query-languages-expressiveness
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Static Analysis of Datalog with Negation
@@ -81,7 +81,7 @@ The gap is one of **characterization**, not just numbers. General containment/eq
 - **[Foundational]** A. Van Gelder, K. Ross, J. Schlipf. *The well-founded semantics for general logic programs.* JACM, 1991. — [DOI](https://doi.org/10.1145/116825.116838)
 - **[Foundational]** M. Gelfond, V. Lifschitz. *The stable model semantics for logic programming.* ICLP/SLP 1988. — [DBLP](https://dblp.org/rec/conf/iclp/GelfondL88.html)
 - **[SOTA]** V. Lifschitz, D. Pearce, A. Valverde. *Strongly equivalent logic programs.* ACM TOCL, 2001. — [DOI](https://doi.org/10.1145/383779.383783)
-- **[SOTA]** T. Eiter, M. Fink, S. Woltran. *Semantical characterizations and complexity of equivalences in answer set programming.* ACM TOCL, 2007. — [DBLP](https://dblp.org/rec/journals/tocl/EiterFW07.html)
+- **[SOTA]** T. Eiter, M. Fink, S. Woltran. *Semantical characterizations and complexity of equivalences in answer set programming.* ACM TOCL, 2007. — [DBLP](https://dblp.org/rec/journals/tocl/EiterFW07.html) — [DOI](https://doi.org/10.1145/1243996.1244000)
 - **[Foundational]** S. Chaudhuri, M. Vardi. *On the equivalence of recursive and nonrecursive Datalog programs.* PODS 1992. — [DOI](https://doi.org/10.1145/137097.137109)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (negation chapters). — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
 

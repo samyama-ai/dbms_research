@@ -4,11 +4,11 @@ title: "Confidence Intervals for Complex Queries"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Confidence Intervals for Complex Queries
@@ -34,8 +34,10 @@ With the analytical bootstrap (ABS), valid CIs for relational-algebra-plus-aggre
 ## 6. The Gap
 Smooth, well-sampled aggregates are **solved** (CLT/delta/bootstrap give tight valid CIs). Open for: non-smooth estimators, heavy cross-level correlation, and the small-effective-sample regime. No procedure simultaneously (a) is provably valid for arbitrary nested queries, (b) avoids the $B\times$ bootstrap cost, and (c) self-diagnoses its own invalidity. Closing it likely needs query-class-specific consistency theorems plus a sound "cannot certify" fallback.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: conformal-prediction AQP CIs (distribution-free finite-sample coverage); selective-inference corrections when the query is chosen after seeing the sample; betting/e-value **confidence sequences** for *anytime-valid* online aggregation. Groups: Barzan Mozafari (Michigan/Keebo), Yongjoo Park (UIUC), Surajit Chaudhuri / Bolin Ding (MSR/Alibaba). *(frontier — verify)* conformal AQP claiming guaranteed coverage for arbitrary group-by-having pipelines.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hurst et al. (2024) on *PairwiseHist: Fast, Accurate and Space-Efficient Approximate Query Processing with Data Compression* ([DOI](https://doi.org/10.14778/3648160.3648181)); and Zhu et al. (2025) on *PilotDB: Database-Agnostic Online Approximate Query Processing with A Priori Error Guarantees* ([DOI](https://doi.org/10.1145/3725335)).
 
 ## 8. Future Work
 Anytime-valid confidence sequences inside online aggregation; automatic detection/reporting of non-diagnosable queries; CIs that compose operator-by-operator across an AQP plan; joint CIs over sampling noise plus differential-privacy noise.
@@ -47,6 +49,8 @@ Anytime-valid confidence sequences inside online aggregation; automatic detectio
 - **[SOTA]** Agarwal, Milner, Kleiner, Talwalkar, Jordan, Madden, Mozafari, Stoica. *Knowing When You're Wrong: Building Fast and Reliable AQP Systems.* SIGMOD 2014. — [DOI](https://doi.org/10.1145/2588555.2593667)
 - **[SOTA]** Park, Mozafari, Sorenson, Wang. *VerdictDB: Universalizing Approximate Query Processing.* SIGMOD 2018. — [DOI](https://doi.org/10.1145/3183713.3196905)
 - **[Foundational]** Politis, Romano, Wolf. *Subsampling.* Springer, 1999. — [DOI](https://doi.org/10.1007/978-1-4612-1554-7)
+- **[SOTA]** Aaron Hurst, Daniel E. Lucani, Qi Zhang. *PairwiseHist: Fast, Accurate and Space-Efficient Approximate Query Processing with Data Compression.* 2024. — [DOI](https://doi.org/10.14778/3648160.3648181)
+- **[SOTA]** Yuxuan Zhu, Tengjun Jin, et al.. *PilotDB: Database-Agnostic Online Approximate Query Processing with A Priori Error Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725335)
 
 ## 10. Worked Example
 

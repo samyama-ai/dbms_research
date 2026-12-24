@@ -4,11 +4,11 @@ title: "Robustness Against Snapshot Isolation Anomalies"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Robustness Against Snapshot Isolation Anomalies
@@ -43,9 +43,11 @@ When transaction programs include conditional control flow or unbounded loops, d
 
 The problem is **partially solved**: tight criteria and complexity exist for *fixed, known-read/write-set* templates (closed), but the gap remains open for (i) workloads with rich control flow and parameterized predicates, where decidability boundaries are not fully mapped; (ii) **multi-version / MVCC variants beyond standard SI** (e.g., RC, Parallel SI on real engines) where the dangerous-structure analogue is incompletely characterized; (iii) the optimization variant — minimum-cost promotion/allocation is not known to be polynomial.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 The Hasselt/Antwerp group (Neven, Vandevoort, Ketsman) continues to push robustness across isolation levels and toward *insert/delete and predicate* semantics *(frontier — verify)*. Cerone and Gotsman's axiomatic consistency line feeds robustness for replicated and transactional-causal systems. There is growing interest in **automatic level allocation** in cloud OLTP (e.g., serverless databases) and in compiling robustness certificates into the query optimizer.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ghasemirad et al. (2025) on *VerIso: Verifiable Isolation Guarantees for Database Transactions* ([DOI](https://doi.org/10.14778/3718057.3718065)); and Wei et al. (2025) on *Boosting End-to-End Database Isolation Checking via Mini-Transactions* ([DOI](https://doi.org/10.1109/icde65448.2025.00298)).
 
 ## 8. Future Work
 
@@ -60,8 +62,10 @@ The Hasselt/Antwerp group (Neven, Vandevoort, Ketsman) continues to push robustn
 - **[Foundational]** Fekete, A.; Liarokapis, D.; O'Neil, E.; O'Neil, P.; Shasha, D. *Making Snapshot Isolation Serializable.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1071610.1071615)
 - **[SOTA]** Cahill, M.; Röhm, U.; Fekete, A. *Serializable Isolation for Snapshot Databases.* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376690)
 - **[SOTA]** Cerone, A.; Bernardi, G.; Gotsman, A. *A Framework for Transactional Consistency Models with Atomic Visibility.* CONCUR, 2015. — [DOI](https://doi.org/10.4230/LIPIcs.CONCUR.2015.58)
-- **[SOTA]** Vandevoort, B.; Ketsman, B.; Koch, C.; Neven, F. *Robustness Against Read Committed for Transaction Templates.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2107.12239)
+- **[SOTA]** Vandevoort, B.; Ketsman, B.; Koch, C.; Neven, F. *Robustness Against Read Committed for Transaction Templates.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2107.12239) — [DOI](https://doi.org/10.14778/3476249.3476268)
 - **[Survey]** Adya, A. *Weak Consistency: A Generalized Theory and Optimistic Implementations for Distributed Transactions.* PhD thesis, MIT, 1999. — [MIT](https://pmg.csail.mit.edu/papers/adya-phd.pdf)
+- **[SOTA]** Shabnam Ghasemirad, Si Liu, et al.. *VerIso: Verifiable Isolation Guarantees for Database Transactions.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718065)
+- **[SOTA]** Hengfeng Wei, Jiang Xiao, et al.. *Boosting End-to-End Database Isolation Checking via Mini-Transactions.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00298)
 
 ## 10. Worked Example
 

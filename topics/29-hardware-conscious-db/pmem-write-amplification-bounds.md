@@ -4,11 +4,11 @@ title: "Persistent-memory write-amplification bounds"
 topic: 29-hardware-conscious-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Persistent-memory write-amplification bounds
@@ -74,7 +74,7 @@ The gap is wide and **genuinely open**: upper bounds come from clever representa
 - **[Foundational]** Pelley, Chen, Wenisch. *Memory Persistency.* ISCA, 2014. — [DOI](https://doi.org/10.1145/2678373.2665712) — [DBLP](https://dblp.org/rec/conf/isca/PelleyCW14.html)
 - **[SOTA]** Hwang, Kim, Won, Nam. *Endurable Transient Inconsistency in Byte-Addressable Persistent B+-Tree (FAST&FAIR).* FAST, 2018. — [USENIX](https://www.usenix.org/conference/fast18/presentation/hwang) — [DBLP](https://dblp.org/rec/conf/fast/HwangKWN18.html)
 - **[SOTA]** Zuo, Hua, Wu. *Write-Optimized and High-Performance Hashing Index Scheme for Persistent Memory (Level Hashing).* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/zuo) — [DBLP](https://dblp.org/rec/conf/osdi/ZuoHW18.html)
-- **[Foundational]** Brodal, Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html)
+- **[Foundational]** Brodal, Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html) — [DOI](https://doi.org/10.5555/644108.644201)
 - **[Survey]** Baldassin, Barreto, Castro, Romano. *Persistent Memory: A Survey of Programming Support and Implementations.* ACM Computing Surveys, 2021. — [DOI](https://doi.org/10.1145/3465402)
 
 ## 10. Worked Example

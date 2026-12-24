@@ -4,11 +4,11 @@ title: "Verifiable billing for cloud query services"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifiable billing for cloud query services
@@ -53,12 +53,14 @@ The third variant is the hard, genuinely **open** one: "cost" is plan-dependent,
 ## 6. The Gap
 *Answer*-correctness is essentially solved; *consumption-accuracy* is achievable in principle but with prohibitive prover overhead and no production deployment. The truly **open** problem is **non-inflation**: there is no agreed definition of, or efficient proof for, "the provider didn't waste resources to pad the bill," because optimal cost is NP-hard and honest costs vary by plan/hardware. Closing it needs (a) a *certifiable cost model* (a canonical, hardware-normalized resource accounting both parties accept), (b) succinct proofs cheap enough to attach to every billed query, and (c) handling non-determinism/elasticity (preemption, retries) inside the proof. All three are open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **ZK/SNARK proofs over SQL execution transcripts** that export resource counters as public outputs, tying bills to proven work *(frontier — verify)*.
 - **TEE-attested metering + transparency logs** as a pragmatic bridge while SNARK provers remain costly.
 - **Certifiable cost models** and hardware-normalized accounting so "compute-seconds" is well-defined across heterogeneous fleets.
 - Folding/accumulation schemes (Nova-style) to amortize prover cost across many queries; groups in ZK (Stanford, Berkeley), DB verifiability (UC Riverside, HKUST, Microsoft Research).
 - **AGM/WCOJ-bounded billing audits** as a lightweight statistical alternative to full proofs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kothapalli et al. (2024) on *HyperNova: Recursive Arguments for Customizable Constraint Systems* ([DOI](https://doi.org/10.1007/978-3-031-68403-6_11)).
 
 ## 8. Future Work
 - A formal, adopted definition of a *non-inflated bill* and a protocol proving it succinctly.
@@ -68,12 +70,13 @@ The third variant is the hard, genuinely **open** one: "cost" is plan-dependent,
 
 ## 9. Key References
 - **[Foundational]** Feifei Li, Marios Hadjieleftheriou, George Kollios, Leonid Reyzin. *Dynamic Authenticated Index Structures for Outsourced Databases.* SIGMOD, 2006. — [DOI](https://doi.org/10.1145/1142473.1142488)
-- **[Foundational]** Ralph C. Merkle. *A Digital Signature Based on a Conventional Encryption Function.* CRYPTO, 1987. — [DBLP](https://dblp.org/rec/conf/crypto/Merkle87.html)
-- **[SOTA]** Yupeng Zhang, Daniel Genkin, Jonathan Katz, Dimitrios Papadopoulos, Charalampos Papamanthou. *vSQL: Verifying Arbitrary SQL Queries over Dynamic Outsourced Databases.* IEEE S&P, 2017. — [DBLP](https://dblp.org/rec/conf/sp/ZhangGKPP17.html)
+- **[Foundational]** Ralph C. Merkle. *A Digital Signature Based on a Conventional Encryption Function.* CRYPTO, 1987. — [DBLP](https://dblp.org/rec/conf/crypto/Merkle87.html) — [DOI](https://doi.org/10.1007/3-540-48184-2_32)
+- **[SOTA]** Yupeng Zhang, Daniel Genkin, Jonathan Katz, Dimitrios Papadopoulos, Charalampos Papamanthou. *vSQL: Verifying Arbitrary SQL Queries over Dynamic Outsourced Databases.* IEEE S&P, 2017. — [DBLP](https://dblp.org/rec/conf/sp/ZhangGKPP17.html) — [DOI](https://doi.org/10.1109/sp.2017.43)
 - **[SOTA]** Jens Groth. *On the Size of Pairing-Based Non-interactive Arguments (Groth16).* EUROCRYPT, 2016. — [DBLP](https://dblp.org/rec/conf/eurocrypt/Groth16.html)
 - **[Foundational]** Shafi Goldwasser, Yael Tauman Kalai, Guy N. Rothblum. *Delegating Computation: Interactive Proofs for Muggles (GKR).* STOC, 2008 / JACM, 2015. — [DOI](https://doi.org/10.1145/1374376.1374396)
-- **[SOTA]** Hung Q. Ngo, Christopher Ré, Atri Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013 (AGM / worst-case-optimal joins as cost floor/ceiling). — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Hung Q. Ngo, Christopher Ré, Atri Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013 (AGM / worst-case-optimal joins as cost floor/ceiling). — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[Foundational]** Craig Gentry, Daniel Wichs. *Separating Succinct Non-Interactive Arguments from All Falsifiable Assumptions.* STOC, 2011. — [DOI](https://doi.org/10.1145/1993636.1993651)
+- **[SOTA]** Abhiram Kothapalli, Srinath Setty. *HyperNova: Recursive Arguments for Customizable Constraint Systems.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-68403-6_11)
 
 ## 10. Worked Example
 

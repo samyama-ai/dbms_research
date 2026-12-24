@@ -4,11 +4,11 @@ title: "Adaptive mid-query re-optimization"
 topic: 02-query-optimization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive mid-query re-optimization
@@ -53,9 +53,11 @@ No constant-competitive guarantee is possible for fully general online plan-swit
 
 In 1-D estimation-free execution, upper and lower MSO bounds are essentially matched (constant factor). The genuine openness is **multidimensional and dynamic**: no scheme achieves dimension-independent bounded sub-optimality, and there is no tight characterization of *optimal checkpoint placement* (how many, where) that balances information gained against materialization cost. Empirically, re-optimization helps dramatically on skewed/correlated data but can thrash; there is no accepted theory predicting when to stop re-optimizing. The gap is genuinely open and is as much a modeling gap (what is the right adversary/distribution) as an algorithmic one.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) **learned cardinality + re-optimization hybrids** — using ML estimators to shrink validity ranges so fewer checkpoints fire (work from CMU, TUM, MIT, Microsoft GSL); (ii) **AQE generalization** beyond shuffle boundaries in Spark/Photon and Velox, toward pipelined re-planning *(frontier — verify)*; (iii) **bandit / RL formulations** of the explore-exploit checkpoint decision (Marcus–Kraska Bao/Neo lineage). Haritsa's group continues robustness-guarantee work; TUM (Neumann/Leis) studies re-optimization in compiled, morsel-driven engines. Open question receiving attention: provable guarantees for re-optimization under *learned* estimators with calibrated uncertainty *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Justen et al. (2024) on *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance* ([DOI](https://doi.org/10.14778/3648160.3648175)); and Ding et al. (2024) on *Extensible Query Optimizers in Practice* ([DOI](https://doi.org/10.1561/1900000077)).
 
 ## 8. Future Work
 
@@ -70,9 +72,11 @@ Active directions: (i) **learned cardinality + re-optimization hybrids** — usi
 - **[Foundational]** N. Kabra, D. J. DeWitt. *Efficient Mid-Query Re-Optimization of Sub-Optimal Query Execution Plans.* SIGMOD, 1998. — [ACM](https://dl.acm.org/doi/10.1145/276304.276315)
 - **[Foundational]** R. Avnur, J. M. Hellerstein. *Eddies: Continuously Adaptive Query Processing.* SIGMOD, 2000. — [ACM](https://dl.acm.org/doi/10.1145/342009.335420)
 - **[SOTA]** V. Markl, V. Raman, D. Simmen, G. Lohman, H. Pirahesh, M. Cilimdzic. *Robust Query Processing through Progressive Optimization.* SIGMOD, 2004. — [ACM](https://dl.acm.org/doi/10.1145/1007568.1007642)
-- **[SOTA]** A. Dutt, J. R. Haritsa. *Plan Bouquets: Query Processing without Selectivity Estimation.* SIGMOD, 2014. — [PDF](https://dsl.cds.iisc.ac.in/publications/conference/bouquet.pdf)
+- **[SOTA]** A. Dutt, J. R. Haritsa. *Plan Bouquets: Query Processing without Selectivity Estimation.* SIGMOD, 2014. — [PDF](https://dsl.cds.iisc.ac.in/publications/conference/bouquet.pdf) — [DOI](https://doi.org/10.1145/2588555.2588566)
 - **[SOTA]** Naveen Reddy, J. R. Haritsa. *Analyzing Plan Diagrams of Database Query Optimizers.* VLDB, 2005. — [DBLP](https://dblp.org/rec/conf/vldb/ReddyH05.html)
-- **[Survey]** A. Deshpande, Z. Ives, V. Raman. *Adaptive Query Processing.* Foundations and Trends in Databases, 2007. — [PDF](https://www.cs.umd.edu/~amol/papers/fnt-aqp.pdf)
+- **[Survey]** A. Deshpande, Z. Ives, V. Raman. *Adaptive Query Processing.* Foundations and Trends in Databases, 2007. — [PDF](https://www.cs.umd.edu/~amol/papers/fnt-aqp.pdf) — [DOI](https://doi.org/10.1561/1900000001)
+- **[SOTA]** David Justen, Daniel Ritter, et al.. *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance.* 2024. — [DOI](https://doi.org/10.14778/3648160.3648175)
+- **[SOTA]** Bailu Ding, Vivek R. Narasayya, Surajit Chaudhuri. *Extensible Query Optimizers in Practice.* 2024. — [DOI](https://doi.org/10.1561/1900000077)
 
 ## 10. Worked Example
 

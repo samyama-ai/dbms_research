@@ -4,11 +4,11 @@ title: "Order Dependencies and Their Implication"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Order Dependencies and Their Implication
@@ -69,12 +69,14 @@ Model: finite relations under list/lexicographic order semantics.
 
 For the central case — **list-based OD implication** — the gap is essentially **closed**: a complete axiomatization plus matching coNP-completeness. Remaining open pieces are at the edges: (a) tight complexity and clean axiomatizations for **approximate / pointwise / bidirectional** ODs; (b) implication when ODs are **combined with FDs, INDs, or cardinality constraints**; (c) the *optimization* gap — how much real query speedup ODs unlock, which is empirical rather than complexity-theoretic. Closing these needs unified inference across mixed dependency classes and broader optimizer adoption.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Scalable and approximate OD discovery** on dirty/real data, including bidirectional ODs and incremental discovery (Szlichta and collaborators; the Naumann/HPI discovery community) *(frontier — verify)*.
 - **Optimizer integration**: using discovered ODs to remove sorts and group-bys, and to tighten cardinality estimates, with renewed interest in cloud query engines *(frontier — verify)*.
 - ODs over **temporal / streaming** data via sequential dependencies for data quality.
 - Combining ODs with **denial constraints** for unified data-cleaning frameworks.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kuang et al. (2024) on *Efficient Differential Dependency Discovery* ([DOI](https://doi.org/10.14778/3654621.3654624)); and Karegar et al. (2024) on *Discovering approximate implicit domain orders through order dependencies* ([DOI](https://doi.org/10.1007/s00778-024-00847-y)).
 
 ## 8. Future Work
 
@@ -90,6 +92,8 @@ For the central case — **list-based OD implication** — the gap is essentiall
 - **[SOTA]** Szlichta, J., Godfrey, P., Gryz, J. et al. *Effective and Complete Discovery of Order Dependencies via Set-based Axiomatization (FASTOD).* PVLDB, 2017. — [DOI](https://doi.org/10.14778/3067421.3067422)
 - **[Foundational]** Golab, L., Karloff, H., Korn, F., Saha, A., Srivastava, D. *Sequential Dependencies.* PVLDB, 2009. — [DOI](https://doi.org/10.14778/1687627.1687693)
 - **[Survey]** Szlichta, J., Godfrey, P., Gryz, J., Zuzarte, C. *Expressiveness and Complexity of Order Dependencies.* PVLDB, 2013. — [DOI](https://doi.org/10.14778/2556549.2556568)
+- **[SOTA]** Shulei Kuang, Yang Hong-hui, et al.. *Efficient Differential Dependency Discovery.* 2024. — [DOI](https://doi.org/10.14778/3654621.3654624)
+- **[SOTA]** Reza Karegar, Melicaalsadat Mirsafian, et al.. *Discovering approximate implicit domain orders through order dependencies.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00847-y)
 
 ## 10. Worked Example
 

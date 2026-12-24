@@ -4,11 +4,11 @@ title: "Convergent secondary indexes over CRDTs"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Convergent secondary indexes over CRDTs
@@ -42,11 +42,13 @@ Convergent indexing inherits the **metadata lower bounds of causal CRDTs**: Burc
 ## 6. The Gap
 **Genuinely open.** We have building blocks (Lasp, $\delta$-CRDTs, MRDTs) and matching metadata bounds for single OR-Sets, but *no* general theory characterizing which queries admit a convergent index of *bounded* (sub-linear, garbage-collectable) metadata, nor optimal tombstone-GC under causal stability. Range/top-$k$/multi-key-join convergent views lack tight bounds entirely. Closing the gap needs a query-class taxonomy mapped to achievable index metadata.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Pure-operation-based CRDTs** and causal-stability GC to bound index tombstones (Baquero, Almeida, Shoker).
 - Convergent IVM / "incremental Datalog over CRDTs" — extending Lasp's dataflow with negation and aggregation *(frontier — verify)*.
 - Verified merge synthesis (Katara, "Synthesizing CRDTs from sequential data types", Laddad et al., OOPSLA 2022) applied to index types.
 - Hydroflow/Hydro project work on convergent distributed dataflow at Berkeley (Hellerstein, Milano) *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)); and Haas et al. (2024) on *LoRe: A Programming Model for Verifiably Safe Local-first Software* ([DOI](https://doi.org/10.1145/3633769)).
 
 ## 8. Future Work
 - A complete characterization of queries with bounded-metadata convergent indexes.
@@ -60,6 +62,8 @@ Convergent indexing inherits the **metadata lower bounds of causal CRDTs**: Burc
 - **[SOTA]** Meiklejohn, Van Roy. *Lasp: A Language for Distributed, Coordination-Free Programming.* PPDP, 2015. — [DOI](https://doi.org/10.1145/2790449.2790525)
 - **[SOTA]** Kaki, Priya, Sivaramakrishnan, Jagannathan. *Mergeable Replicated Data Types.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360580)
 - **[Survey]** Preguiça. *Conflict-free Replicated Data Types: An Overview.* arXiv:1806.10254, 2018. — [arXiv](https://arxiv.org/abs/1806.10254)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
+- **[SOTA]** Julian Haas, Ragnar Mogk, et al.. *LoRe: A Programming Model for Verifiably Safe Local-first Software.* 2024. — [DOI](https://doi.org/10.1145/3633769)
 
 ## 10. Worked Example
 

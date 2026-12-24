@@ -4,11 +4,11 @@ title: "Spatiotemporal index for trajectory archives"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Spatiotemporal index for trajectory archives
@@ -46,11 +46,13 @@ Compression rests on **trajectory entropy**: successive samples are spatially au
 ## 6. The Gap
 Each axis is individually well understood — PR-trees nail worst-case window I/O, FM-index/wavelet trees nail succinct compressed search, LSM nails ingest — but **no single analyzed structure is simultaneously read-, write-, and space-optimal** for the mixed trajectory workload, and none provably exploits the *manifold* (per-object monotone) structure of trajectories to beat generic 3-D point bounds. The problem is empirically open: production systems pick a corner of the tradeoff (e.g. GeoMesa favors ingest+space, PR-tree favors reads) and tune heuristically. Closing it needs a structure with proven simultaneous bounds, or a proven impossibility (a three-way tradeoff lower bound) showing the corners cannot be unified.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned + SFC hybrids:** learned partitioning of the spatiotemporal key space to flatten skew and shrink the index, building on RMI/PGM ideas for trajectory keys *(frontier — verify)*.
 - **Compression-native indexing:** querying trajectories directly over compressed/segmented representations (semantic + Douglas–Peucker hierarchies) without full decode, joining the *spatial-join-on-compressed* thread.
 - **Tiered / cloud-object-store archives:** indexes designed for S3-style high-latency, immutable storage with aggressive prefetch and sketch-based pre-aggregation.
 - Active groups: Zimányi/Sakr (MobilityDB), Eldawy (UC Riverside, big spatial), the GeoMesa/GeoWave community, Jensen/Yang (Aalborg, trajectory data management) *(frontier — verify specific 2025–2026 results)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes He et al. (2024) on *TMan: A High-Performance Trajectory Data Management System Based on Key-Value Stores* ([DOI](https://doi.org/10.1109/icde60146.2024.00376)).
 
 ## 8. Future Work
 - A trajectory archive index with **provably** simultaneous near-optimal read/write/space bounds, or a matching three-way lower bound.
@@ -65,6 +67,7 @@ Each axis is individually well understood — PR-trees nail worst-case window I/
 - **[SOTA]** Hughes et al. *GeoMesa: A Distributed Architecture for Spatio-Temporal Fusion.* SPIE / GeoMesa, 2015. — [DOI](https://doi.org/10.1117/12.2177233)
 - **[SOTA]** Cudre-Mauroux, Wu, Madden. *TrajStore: An Adaptive Storage System for Very Large Trajectory Data Sets.* ICDE, 2010. — [DOI](https://doi.org/10.1109/ICDE.2010.5447829)
 - **[Survey]** Navarro. *Compact Data Structures: A Practical Approach.* Cambridge University Press, 2016. — [DOI](https://doi.org/10.1017/CBO9781316588284)
+- **[SOTA]** Huajun He, Zihang Xu, et al.. *TMan: A High-Performance Trajectory Data Management System Based on Key-Value Stores.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00376)
 
 ## 10. Worked Example
 

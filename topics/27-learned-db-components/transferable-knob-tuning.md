@@ -4,11 +4,11 @@ title: "Transferable Knob-Tuning Models"
 topic: 27-learned-db-components
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Transferable Knob-Tuning Models
@@ -42,8 +42,10 @@ Domain-adaptation **impossibility results** (Ben-David et al., "A theory of lear
 ## 6. The Gap
 The gap is **conceptual, not just quantitative**: there is no formal definition of when two DBMS contexts are "close enough" to permit transfer, hence neither matching upper nor lower bounds exist in a DBMS-grounded model. Systems show transfer *works* on benchmarks (TPC-C/H, YCSB) but generalization to genuinely novel hardware or major-version changes is unmeasured. Closing the gap requires (a) a measurable context-divergence metric predictive of transfer success and (b) negative-transfer detection with guarantees. This is why the status is *empirically-open* rather than open: positive empirical evidence exists, the theory does not.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (a) pretrained "foundation tuners" trained on large workload corpora for zero-shot config priors *(frontier — verify)*; (b) hardware-normalized cost features so policies survive CPU/SSD swaps; (c) version-robust featurization that ignores knob renamings across DBMS releases; (d) principled negative-transfer detectors using divergence estimates before spending budget. Groups: Pavlo/CMU (OtterTune); Li/Zhou (Tsinghua, ResTune/QTune lineage); Cereda/Doni (Politecnico di Milano, CGPTuner); plus cloud-vendor tuning teams. A 2025–26 thread asks whether LLM-driven config recommendation transfers via natural-language schema/workload descriptions *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lao et al. (2024) on *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization* ([DOI](https://doi.org/10.14778/3659437.3659449)).
 
 ## 8. Future Work
 - A DBMS context-distance metric with transfer guarantees.
@@ -57,6 +59,7 @@ Directions: (a) pretrained "foundation tuners" trained on large workload corpora
 - **[SOTA]** S. Cereda, S. Valladares, P. Cremonesi, S. Doni. *CGPTuner: a Contextual Gaussian Process Bandit Approach for the Automatic Tuning of IT Configurations.* PVLDB, 2021. — [DOI](https://doi.org/10.14778/3457390.3457404) — [PDF](http://www.vldb.org/pvldb/vol14/p1401-cereda.pdf)
 - **[Foundational]** A. Maurer, M. Pontil, B. Romera-Paredes. *The Benefit of Multitask Representation Learning.* JMLR, 2016. — [arXiv](https://arxiv.org/abs/1505.06279) — [JMLR](https://jmlr.org/papers/v17/15-242.html)
 - **[SOTA]** D. Van Aken, A. Pavlo, et al. *Automatic Database Management System Tuning Through Large-scale Machine Learning (OtterTune).* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
+- **[SOTA]** Jiale Lao, Yibo Wang, et al.. *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659449)
 
 ## 10. Worked Example
 

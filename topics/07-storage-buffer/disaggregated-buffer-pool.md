@@ -4,11 +4,11 @@ title: "Buffer Management for Disaggregated Memory"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Buffer Management for Disaggregated Memory
@@ -57,7 +57,7 @@ Standardize a benchmark and cost model for tiered far-memory buffer pools; prove
 - **[SOTA]** Z. Ruan, M. Schwarzkopf, et al. *AIFM: High-Performance, Application-Integrated Far Memory.* USENIX OSDI 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/ruan)
 - **[SOTA]** H. A. Maruf et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered-Memory.* ASPLOS 2023. — [DOI](https://doi.org/10.1145/3582016.3582063)
 - **[SOTA]** H. Li et al. *Pond: CXL-Based Memory Pooling Systems for Cloud Platforms.* ASPLOS 2023. — [DOI](https://doi.org/10.1145/3575693.3578835)
-- **[SOTA]** V. Leis et al. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE 2018. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/LeisHK018.html)
+- **[SOTA]** V. Leis et al. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE 2018. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/LeisHK018.html) — [DOI](https://doi.org/10.1109/icde.2018.00026)
 - **[Foundational]** N. Bansal, N. Buchbinder, A. Madry, J. Naor. *A Polylogarithmic-Competitive Algorithm for the k-Server Problem.* JACM, 2015. — [DOI](https://doi.org/10.1145/2783434)
 
 ## 10. Worked Example

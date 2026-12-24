@@ -4,11 +4,11 @@ title: "Cardinality explosion from high-dimensional labels"
 topic: 31-time-series-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality explosion from high-dimensional labels
@@ -58,7 +58,7 @@ Active directions: **adaptive cardinality limiting** in OTel collectors and Graf
 
 ## 9. Key References
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* SIAM Journal on Computing, 2013 (AGM bound). — [DOI](https://doi.org/10.1137/110859440) — [arXiv](https://arxiv.org/abs/1711.03860)
-- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [DMTCS](https://dmtcs.episciences.org/3545) — [HAL](https://hal.science/hal-00406166v2)
+- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [DMTCS](https://dmtcs.episciences.org/3545) — [HAL](https://hal.science/hal-00406166v2) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[SOTA]** Rabenstein, Volz. *Prometheus: A Next-Generation Monitoring System.* SoundCloud / SREcon, 2015 (label data model). — [USENIX](https://www.usenix.org/conference/srecon15europe/program/presentation/rabenstein)
 - **[SOTA]** VictoriaMetrics. *Engineering Articles on High-Cardinality Time Series Storage and Streaming Aggregation.* 2019–2024 (systems design). — [docs](https://docs.victoriametrics.com/keyConcepts.html)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data.* Foundations and Trends in Databases, 2012. — [DOI](https://doi.org/10.1561/1900000004)

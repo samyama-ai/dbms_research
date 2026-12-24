@@ -4,11 +4,11 @@ title: "Entity Resolution Under Differential Privacy"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Entity Resolution Under Differential Privacy
@@ -46,9 +46,11 @@ DP imposes an **information-theoretic accuracy floor**: releasing degree-sensiti
 
 **Genuinely open.** The relational structure of ER (many-to-many, transitive-closure clustering) gives the released object inherently **high sensitivity**, so strong DP either (a) requires aggressive truncation that *discards true matches* (recall loss) or (b) admits only aggregate releases, not the match set itself. There is **no tight theory of the privacy–accuracy frontier for the matching object** — only for join-size aggregates. The gap between the $\Theta(n)$ worst-case sensitivity and the much smaller *typical-case* sensitivity (under blocking, bounded duplication) is unquantified, and instance-/smooth-sensitivity or per-entity DP that exploits it is undeveloped. Closing it needs an accuracy–privacy dichotomy parameterized by blocking degree and match margin.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **per-entity / individualized DP** and **smooth sensitivity** for linkage exploiting realistic bounded duplication; combining **MPC + output-DP** with tight Rényi accounting. *(frontier — verify)* **Label-DP and propose-test-release** matchers that release confident matches and suppress ambiguous ones to bound sensitivity. *(frontier — verify)* DP-aware **blocking** that itself satisfies DP, and private linkage feeding **DP synthetic data** for downstream analytics. Groups: Machanavajjhala (Duke), Dwork (Harvard), Yi/Dong (HKUST), Kasiviswanathan, Vilhuber/Abowd (census/LEHD lineage), Christen (ANU, PPRL).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gadotti et al. (2024) on *Anonymization: The imperfect science of using data while preserving privacy* ([DOI](https://doi.org/10.1126/sciadv.adn7053)).
 
 ## 8. Future Work
 
@@ -62,9 +64,10 @@ Active directions: **per-entity / individualized DP** and **smooth sensitivity**
 - **[Foundational]** C. Dwork, F. McSherry, K. Nissim, A. Smith. *Calibrating noise to sensitivity in private data analysis.* TCC, 2006. — [DOI](https://doi.org/10.1007/11681878_14)
 - **[Foundational]** C. Dwork, A. Roth. *The algorithmic foundations of differential privacy.* Found. & Trends in TCS, 2014. — [DOI](https://doi.org/10.1561/0400000042)
 - **[SOTA]** W. Dong, K. Yi. *Residual sensitivity for differentially private multi-way joins.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452813)
-- **[SOTA]** J. Blocki, A. Blum, A. Datta, O. Sheffet. *Differentially private data analysis of social networks via restricted sensitivity.* ITCS, 2013. — [arXiv](https://arxiv.org/abs/1208.4586)
+- **[SOTA]** J. Blocki, A. Blum, A. Datta, O. Sheffet. *Differentially private data analysis of social networks via restricted sensitivity.* ITCS, 2013. — [arXiv](https://arxiv.org/abs/1208.4586) — [DOI](https://doi.org/10.1145/2422436.2422449)
 - **[Survey]** P. Christen, T. Ranbaduge, R. Schnell. *Linking Sensitive Data: Methods and Techniques for Privacy-Preserving Record Linkage.* Springer, 2020. — [DOI](https://doi.org/10.1007/978-3-030-59706-1)
 - **[Foundational]** I. Fellegi, A. Sunter. *A theory for record linkage.* Journal of the American Statistical Association, 1969. — [DOI](https://doi.org/10.1080/01621459.1969.10501049)
+- **[SOTA]** Andrea Gadotti, Luc Rocher, et al.. *Anonymization: The imperfect science of using data while preserving privacy.* 2024. — [DOI](https://doi.org/10.1126/sciadv.adn7053)
 
 ## 10. Worked Example
 

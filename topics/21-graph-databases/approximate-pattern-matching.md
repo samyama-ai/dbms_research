@@ -4,11 +4,11 @@ title: "Approximate and sampled pattern matching"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate and sampled pattern matching
@@ -64,9 +64,9 @@ Color-coding + succinct sampling continues to be pushed past 8-node motifs and o
 
 ## 9. Key References
 - **[Foundational]** Alon, Yuster, Zwick. *Color-Coding.* J. ACM, 1995. — [DOI](https://doi.org/10.1145/210332.210337)
-- **[Foundational]** Eden, Levi, Ron, Seshadhri. *Approximately Counting Triangles in Sublinear Time.* FOCS, 2015. — [arXiv](https://arxiv.org/abs/1504.00954)
+- **[Foundational]** Eden, Levi, Ron, Seshadhri. *Approximately Counting Triangles in Sublinear Time.* FOCS, 2015. — [arXiv](https://arxiv.org/abs/1504.00954) — [DOI](https://doi.org/10.1109/focs.2015.44)
 - **[SOTA]** Bressan, Leucci, Panconesi. *Motivo: Fast Motif Counting via Succinct Color Coding and Adaptive Sampling.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1906.01599)
-- **[SOTA]** Curticapean, Dell, Marx. *Homomorphisms Are a Good Basis for Counting Small Subgraphs.* STOC, 2017. — [arXiv](https://arxiv.org/abs/1705.01595)
+- **[SOTA]** Curticapean, Dell, Marx. *Homomorphisms Are a Good Basis for Counting Small Subgraphs.* STOC, 2017. — [arXiv](https://arxiv.org/abs/1705.01595) — [DOI](https://doi.org/10.1145/3055399.3055502)
 - **[SOTA]** Li, Wu, Yi, Zhao. *Wander Join: Online Aggregation via Random Walks.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915235)
 - **[Survey]** Seshadhri, Tirthapura. *Scalable Subgraph Counting: The Methods Behind the Madness.* WWW Tutorial / Foundations, 2019. — [DOI](https://doi.org/10.1145/3308560.3320092)
 

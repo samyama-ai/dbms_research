@@ -4,11 +4,11 @@ title: "Subgraph counting and homomorphism complexity"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Subgraph counting and homomorphism complexity
@@ -64,7 +64,7 @@ Active directions: GPU/WCOJ hybrids and learned cardinality estimation for cycli
 - Dynamic/streaming motif maintenance under edge updates with sublinear work.
 
 ## 9. Key References
-- **[Foundational]** Curticapean, Dell, Marx. *Homomorphisms are a good basis for counting small subgraphs.* STOC, 2017. — [arXiv](https://arxiv.org/abs/1705.01595)
+- **[Foundational]** Curticapean, Dell, Marx. *Homomorphisms are a good basis for counting small subgraphs.* STOC, 2017. — [arXiv](https://arxiv.org/abs/1705.01595) — [DOI](https://doi.org/10.1145/3055399.3055502)
 - **[Foundational]** Alon, Yuster, Zwick. *Finding and counting given length cycles.* Algorithmica, 1997. — [DOI](https://doi.org/10.1007/BF02523189)
 - **[Foundational]** Atserias, Grohe, Marx. *Size bounds and query plans for relational joins (AGM bound).* FOCS 2008 / SICOMP, 2013. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html)
 - **[SOTA]** Aberger, Lamb, Tu, Nötzli, Olukotun, Ré. *EmptyHeaded: A relational engine for graph processing.* ACM TODS, 2017. — [DOI](https://doi.org/10.1145/3129246)

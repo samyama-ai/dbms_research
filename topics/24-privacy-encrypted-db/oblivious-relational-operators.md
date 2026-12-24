@@ -4,11 +4,11 @@ title: "Oblivious Relational Operators at Scale"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Oblivious Relational Operators at Scale
@@ -46,8 +46,10 @@ For sort-based equi-join and group-by: $O((n+Z)\log(n+Z))$ oblivious work using 
 ## 6. The Gap
 For *sort-based* equi-join/group-by the gap is essentially the $\log n$ sort factor vs. linear plaintext hashing — modest and arguably near-closed in the oblivious-sort model. The genuinely **open** gaps: (i) closing the $O(\log^2 n)$ (bitonic, practical) vs. $O(\log n)$ (AKS, impractical-constant) divide with a *concretely fast* $O(n\log n)$ oblivious sort; (ii) oblivious worst-case-optimal *multiway* joins matching plaintext WCOJ on cyclic queries; (iii) whether general operators truly require the ORAM $\log n$ tax or can exploit non-adaptivity.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: (a) hardware-enclave operator libraries riding TDX/SEV-SNP with oblivious primitives and constant-time vectorized compaction; (b) "*differentially oblivious*" relaxations (Chan–Chung–Maggs–Shi, ITCS'19) trading a tiny $\epsilon$-leakage for near-linear cost — now extended to joins and group-by *(frontier — verify)*; (c) GPU-accelerated oblivious sort/compaction to shrink constants. Groups: Stanford (Zaharia/Eskandarian lineage), Waterloo (Kerschbaum), CMU/Cornell (Shi), Berkeley RISE-successors. Concrete oblivious WCOJ remains largely unbuilt *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ngai et al. (2024) on *Distributed & Scalable Oblivious Sorting and Shuffling* ([DOI](https://doi.org/10.1109/sp54263.2024.00153)); and Zhang et al. (2024) on *FedKNN: Secure Federated k-Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3639266)).
 
 ## 8. Future Work
 - A practical $O(n\log n)$ oblivious sort with small constants to replace bitonic in systems.
@@ -60,9 +62,11 @@ Active threads: (a) hardware-enclave operator libraries riding TDX/SEV-SNP with 
 - **[Foundational]** K. Batcher. *Sorting Networks and Their Applications.* AFIPS, 1968. — [DOI](https://doi.org/10.1145/1468075.1468121)
 - **[SOTA]** S. Eskandarian, M. Zaharia. *ObliDB: Oblivious Query Processing for Secure Databases.* PVLDB 13(2), 2019. — [DOI](https://doi.org/10.14778/3364324.3364331) — [arXiv](https://arxiv.org/abs/1710.00458)
 - **[SOTA]** W. Zheng et al. *Opaque: An Oblivious and Encrypted Distributed Analytics Platform.* NSDI, 2017. — [USENIX](https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/zheng)
-- **[SOTA]** S. Krastnikov, F. Kerschbaum, D. Stebila. *Efficient Oblivious Database Joins.* PVLDB 13(11), 2020. — [PVLDB](http://www.vldb.org/pvldb/vol13/p2132-krastnikov.pdf) — [arXiv](https://arxiv.org/abs/2003.09481)
+- **[SOTA]** S. Krastnikov, F. Kerschbaum, D. Stebila. *Efficient Oblivious Database Joins.* PVLDB 13(11), 2020. — [PVLDB](http://www.vldb.org/pvldb/vol13/p2132-krastnikov.pdf) — [arXiv](https://arxiv.org/abs/2003.09481) — [DOI](https://doi.org/10.14778/3407790.3407814)
 - **[SOTA]** K. G. Larsen, J. B. Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18) — [ePrint](https://eprint.iacr.org/2018/423)
 - **[Survey]** T-H. H. Chan, K-M. Chung, B. Maggs, E. Shi. *Foundations of Differentially Oblivious Algorithms.* ITCS/J. ACM, 2019/2022. — [DOI](https://doi.org/10.1145/3555984) — [ePrint](https://eprint.iacr.org/2017/1033)
+- **[SOTA]** Nicholas Ngai, Ioannis Demertzis, et al.. *Distributed & Scalable Oblivious Sorting and Shuffling.* 2024. — [DOI](https://doi.org/10.1109/sp54263.2024.00153)
+- **[SOTA]** Xinyi Zhang, Qichen Wang, et al.. *FedKNN: Secure Federated k-Nearest Neighbor Search.* 2024. — [DOI](https://doi.org/10.1145/3639266)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Rare Subpopulation and Outlier Queries"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Rare Subpopulation and Outlier Queries
@@ -41,7 +41,7 @@ Directions: learned predicate-importance sampling that predicts which rare regio
 Budgeted coverage of exponentially many selective conjunctions; provable guarantees for unanticipated rare predicates via adaptive indexing; unifying outlier indexes with sketches and samples under one error model; private rare-subpopulation estimation with utility floors.
 
 ## 9. Key References
-- **[Foundational]** Chaudhuri, Das, Datar, Motwani, Narasayya. *Overcoming Limitations of Sampling for Aggregation Queries.* ICDE 2001. — [DBLP](https://dblp.org/rec/conf/icde/ChaudhuriDMN01.html)
+- **[Foundational]** Chaudhuri, Das, Datar, Motwani, Narasayya. *Overcoming Limitations of Sampling for Aggregation Queries.* ICDE 2001. — [DBLP](https://dblp.org/rec/conf/icde/ChaudhuriDMN01.html) — [DOI](https://doi.org/10.1109/icde.2001.914867)
 - **[Foundational]** Charikar, Chaudhuri, Motwani, Narasayya. *Towards Estimation Error Guarantees for Distinct Values.* PODS 2000. — [DOI](https://doi.org/10.1145/335168.335230)
 - **[SOTA]** Ding, Huang, Chaudhuri, Chakrabarti, Wang. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD 2016. — [DOI](https://doi.org/10.1145/2882903.2915249)
 - **[Foundational]** Cormode, Muthukrishnan. *An Improved Data Stream Summary: The Count-Min Sketch and its Applications.* J. Algorithms, 2005. — [DOI](https://doi.org/10.1016/j.jalgor.2003.12.001)

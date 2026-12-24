@@ -4,11 +4,11 @@ title: "Compaction-Triggered Cache Invalidation"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compaction-Triggered Cache Invalidation
@@ -41,8 +41,10 @@ There is no published tight lower bound. Relevant impossibilities: online cachin
 ## 6. The Gap
 **Empirically open.** The mechanisms (row-keyed caching, output prepopulation, learned prefetch) demonstrably reduce the miss storm, but there is **no model** that (a) formalizes the optimal post-compaction cache state, (b) proves a competitive ratio for any online warming policy under realistic compaction+workload distributions, or (c) quantifies the metadata cost needed to identify the valid-cache subset exactly. The gap is between strong empirical engineering results and the absence of an analytical optimality characterization — the status is *empirically open* rather than *open* precisely because good-enough solutions exist but lack proven bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **learned cache admission/prefetch coupled to compaction scheduling** extending Leaper to multi-level and tiered (compaction-style) layouts *(frontier — verify)*; **compaction-aware cache key design** (logical row keys + version stamps enabling surgical invalidation); **disaggregated/remote block caches** (e.g., over RDMA or in cloud-native LSM like Rockset/CloudJump) where re-warming cost is amplified and invalidation precision matters more. Groups/people: Stratos Idreos and the data-systems-design community (RUM/Dostoevsky/Monkey), the RocksDB team at Meta, Alibaba's PolarDB/X-Engine group (Leaper, X-Engine compaction), and Niv Dayan (Pliops / LSM tuning).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Huynh et al. (2024) on *Towards flexibility and robustness of LSM trees* ([DOI](https://doi.org/10.1007/s00778-023-00826-9)); and Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)).
 
 ## 8. Future Work
 - A formal optimal-cache-state definition across a compaction boundary and a competitive-analysis framework for warming policies.
@@ -55,8 +57,10 @@ Directions: **learned cache admission/prefetch coupled to compaction scheduling*
 - **[Foundational]** Sleator, Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
 - **[SOTA]** Dayan, Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores via Adaptive Removal of Superfluous Merging.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[SOTA]** Yang et al. *Leaper: A Learned Prefetcher for Cache Invalidation in LSM-tree based Storage Engines.* PVLDB, 2020. — [DBLP](https://dblp.org/rec/journals/pvldb/YangWZCLZWCWH20.html)
-- **[SOTA]** Dayan, Athanassoulis, Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/DayanAI17.html)
+- **[SOTA]** Dayan, Athanassoulis, Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/DayanAI17.html) — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[Survey]** Luo, Carey. *LSM-based Storage Techniques: A Survey.* The VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00555-y)
+- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, et al.. *Towards flexibility and robustness of LSM trees.* 2024. — [DOI](https://doi.org/10.1007/s00778-023-00826-9)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
 
 ## 10. Worked Example
 

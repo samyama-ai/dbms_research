@@ -4,11 +4,11 @@ title: "Worst-case-optimal RDF/SPARQL evaluation"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal RDF/SPARQL evaluation
@@ -48,8 +48,10 @@ Beyond worst case: **fractional hypertree width** $\mathrm{fhw}$ and **submodula
 ## 6. The Gap
 For pure BGPs the gap is essentially **closed** (matching AGM upper/lower; $\mathrm{subw}$ optimality known). Genuinely open: (a) a **unified cost model and algorithm** that is simultaneously WCO for joins *and* optimal for property-path closures, rather than a two-phase hack; (b) WCO bounds for the **full SPARQL algebra** with OPTIONAL/negation/aggregation; (c) practical $\mathrm{subw}$-optimal evaluation (PANDA is not yet competitive in systems); (d) cardinality estimation good enough to *choose* WCOJ vs binary plans adaptively on real RDF.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Kùzu and MillenniumDB are actively integrating WCOJ with path/recursive queries and the new **GQL/SQL-PGQ** path semantics *(frontier — verify)*. The Waterloo (Salihoglu), Oxford (Reutter, Vrgoč, Cuenca Grau), and Washington (Suciu, Abo Khamis at RelationalAI) groups push factorized + information-theoretic (PANDA/$\\#$SMW) evaluation toward systems readiness. Work on **bounding intermediate results for RPQs via degree constraints** and on combining WCOJ with learned cardinality estimators is an open frontier *(frontier — verify)*. Standardization (SPARQL 1.2, ISO GQL 2024) is sharpening the target semantics.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Khamis et al. (2024) on *Join Size Bounds using l p -Norms on Degree Sequences* ([DOI](https://doi.org/10.1145/3651597)).
 
 ## 8. Future Work
 - A single optimality notion covering joins + Kleene-star path predicates.
@@ -65,6 +67,8 @@ Kùzu and MillenniumDB are actively integrating WCOJ with path/recursive queries
 - **[SOTA]** Jin, Feng, Chen, Liu, Salihoglu. *Kùzu Graph Database Management System (with Graphflow WCOJ lineage).* CIDR 2023. — [CIDR 2023](https://www.cidrdb.org/cidr2023/papers/p48-jin.pdf)
 - **[Foundational]** Mendelzon, Wood. *Finding Regular Simple Paths in Graph Databases.* SIAM J. Comput., 1995. — [DOI](https://doi.org/10.1137/S009753979122370X)
 - **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Mahmoud Abo Khamis, Vasileios Nakos, et al.. *Join Size Bounds using l p -Norms on Degree Sequences.* 2024. — [DOI](https://doi.org/10.1145/3651597)
 
 ## 10. Worked Example
 

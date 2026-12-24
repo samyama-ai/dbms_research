@@ -4,11 +4,11 @@ title: "Top-k ANN joins over two vector sets"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Top-k ANN joins over two vector sets
@@ -48,8 +48,10 @@ LSH similarity join: $\tilde{O}\!\big(n^{1+\rho}+\mathrm{OUT}\big)$ time, $\tild
 ## 6. The Gap
 Partially closed. For *approximate* joins, LSH upper bounds meet LSH lower bounds (gap closed *within the LSH model*); whether a non-LSH method beats $\rho=1/(2c^2-1)$ for joins is open, mirroring single-query ANN. For *exact* dense joins, SETH makes subquadratic impossible — gap closed negatively. The live gap is between *provable* LSH-join exponents and the much faster *empirical* graph-based joins (NN-Descent), which lack guarantees: can one prove NN-Descent-class running times under an intrinsic-dimension model?
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: GPU- and disk-resident batch $k$-NN-graph construction at billion scale (DiskANN/CAGRA build pipelines) *(frontier — verify)*; distributed/streaming similarity joins integrated into vector DBs and lakehouse engines; output-sensitive approximate joins with tighter recall–cost tradeoffs; and analyses aiming to give NN-Descent worst-case or distributional guarantees *(frontier — verify)*. Contributors: theory groups around Andoni/Razenshteyn-lineage LSH joins, the NN-Descent/graph-build community, and FAISS/cuVS engineering teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Pan et al. (2024) on *Survey of vector database management systems* ([DOI](https://doi.org/10.1007/s00778-024-00864-x)).
 
 ## 8. Future Work
 - Provable running-time bounds for graph-based ($k$-NN-graph) joins under realistic data models.
@@ -61,9 +63,10 @@ Active directions: GPU- and disk-resident batch $k$-NN-graph construction at bil
 - **[Foundational]** P. Indyk, R. Motwani. *Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality.* STOC, 1998. — [DOI](https://doi.org/10.1145/276698.276876)
 - **[Foundational]** W. Dong, M. Charikar, K. Li. *Efficient k-Nearest Neighbor Graph Construction for Generic Similarity Measures (NN-Descent).* WWW, 2011. — [DOI](https://doi.org/10.1145/1963405.1963487)
 - **[SOTA]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)
-- **[Foundational]** A. Rubinstein. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904)
+- **[Foundational]** A. Rubinstein. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904) — [DOI](https://doi.org/10.1145/3188745.3188916)
 - **[Foundational]** C. Xiao, W. Wang, X. Lin, J. X. Yu. *Efficient Similarity Joins for Near Duplicate Detection.* WWW, 2008. — [DOI](https://doi.org/10.1145/1367497.1367516)
-- **[SOTA]** J. Johnson, M. Douze, H. Jégou. *Billion-scale Similarity Search with GPUs (FAISS).* IEEE Transactions on Big Data, 2021. — [arXiv](https://arxiv.org/abs/1702.08734)
+- **[SOTA]** J. Johnson, M. Douze, H. Jégou. *Billion-scale Similarity Search with GPUs (FAISS).* IEEE Transactions on Big Data, 2021. — [arXiv](https://arxiv.org/abs/1702.08734) — [DOI](https://doi.org/10.1109/tbdata.2019.2921572)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Survey of vector database management systems.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00864-x)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Practical worst-case-optimal join engines"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Practical worst-case-optimal join engines
@@ -43,9 +43,11 @@ The AGM bound is information-theoretically tight: there exist instances forcing 
 
 Asymptotically, WCOJ is *solved* (matches AGM). The open gap is **practical and per-instance**: textbook WCOJ pays high constant factors (trie construction, pointer-chasing intersection, poor vectorization) that make it lose to binary joins on the 90%+ of queries that are acyclic or low-width. Free Join narrows but does not eliminate this; choosing the optimal trie schedule, index set, and variable order is itself an unsolved optimization (see hybrid-binary-wcoj-optimization). The gap is between "asymptotically optimal" and "robustly never-much-worse on the realistic distribution of queries."
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: (1) **Unifying frameworks** — Free Join and its successors generalizing both paradigms; ongoing work folding column-at-a-time vectorization into WCOJ intersection. (2) **Production graph engines** — Kùzu, RelationalAI, GraphflowDB pushing WCOJ into pipelined, parallel, out-of-core execution. (3) **Hardware-conscious intersection** — SIMD/GPU multi-way set intersection. (4) **Adaptive selection** — runtime switching between WCOJ and binary joins based on observed intermediate sizes. Groups: Suciu/Willsey (UW), Ngo/Abo Khamis (RelationalAI), Salihoglu (Waterloo/Kùzu), Ré (Stanford). *(frontier — verify)* Several 2025–2026 efforts report WCOJ-by-default engines with vectorized intersection reaching parity with DuckDB on TPC-H-like acyclic joins.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Abeysinghe et al. (2024) on *Flan: An Expressive and Efficient Datalog Compiler for Program Analysis* ([DOI](https://doi.org/10.1145/3632928)).
 
 ## 8. Future Work
 
@@ -63,6 +65,8 @@ Active threads: (1) **Unifying frameworks** — Free Join and its successors gen
 - **[SOTA]** Aberger, Lamb, Tu, Nötzli, Olukotun, Ré. *EmptyHeaded: A Relational Engine for Graph Processing.* ACM TODS, 2017. — [DOI](https://doi.org/10.1145/3129246)
 - **[SOTA]** Wang, Willsey, Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD 2023. — [DOI](https://doi.org/10.1145/3589295)
 - **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Supun Abeysinghe, Anxhelo Xhebraj, Tiark Rompf. *Flan: An Expressive and Efficient Datalog Compiler for Program Analysis.* 2024. — [DOI](https://doi.org/10.1145/3632928)
 
 ## 10. Worked Example
 

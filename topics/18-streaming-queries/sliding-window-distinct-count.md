@@ -4,11 +4,11 @@ title: "Sliding-window distinct counting space bounds"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Sliding-window distinct counting space bounds
@@ -82,9 +82,9 @@ for $(1\pm\epsilon)$ relative error with constant success probability (boost to 
 
 - **[Foundational]** Datar, Gionis, Indyk, Motwani. *Maintaining Stream Statistics over Sliding Windows.* SIAM J. Comput., 2002. — [DOI](https://doi.org/10.1137/S0097539701398363)
 - **[Foundational]** Gibbons, Tirthapura. *Distributed Streams Algorithms for Sliding Windows.* SPAA, 2002. — [DOI](https://doi.org/10.1145/564870.564880)
-- **[SOTA]** Braverman, Ostrovsky. *Smooth Histograms for Sliding Windows.* FOCS, 2007. — [DBLP](https://dblp.org/rec/conf/focs/BravermanO07.html)
+- **[SOTA]** Braverman, Ostrovsky. *Smooth Histograms for Sliding Windows.* FOCS, 2007. — [DBLP](https://dblp.org/rec/conf/focs/BravermanO07.html) — [DOI](https://doi.org/10.1109/focs.2007.55)
 - **[SOTA]** Kane, Nelson, Woodruff. *An Optimal Algorithm for the Distinct Elements Problem.* PODS, 2010. — [DOI](https://doi.org/10.1145/1807085.1807094)
-- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166)
+- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[SOTA]** Chabchoub, Hébrail. *Sliding HyperLogLog: Estimating Cardinality in a Data Stream over a Sliding Window.* ICDM Workshops, 2010. — [DOI](https://doi.org/10.1109/ICDMW.2010.18)
 
 ## 10. Worked Example

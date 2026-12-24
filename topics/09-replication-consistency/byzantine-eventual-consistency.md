@@ -4,11 +4,11 @@ title: "Byzantine-tolerant eventual consistency"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Byzantine-tolerant eventual consistency
@@ -53,12 +53,14 @@ With a Merkle-DAG and per-author signatures, integrity and equivocation-detectio
 
 SEC-among-honest is solved for **mergeable** datatypes via hash-DAGs; genuinely open: (1) tight characterization of *which* datatype semantics admit coordination-free BEC vs. require $3f+1$ quorums; (2) bounding **metadata growth** of the tamper-evident DAG (GC of a Byzantine causal history — equivocation makes causal stability harder, linking to the GC problem); (3) **Sybil/membership** — most results assume a known $n$; open membership undermines $f$-bounds. The boundary between coordination-free and consensus-requiring BEC is only partially mapped.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending Kleppmann–Howard limits to richer transactional/relational CRDTs and to **partial replication** *(frontier — verify)*.
 - Accountability-first designs (publishable equivocation proofs, auto-eviction) merging PeerReview with anti-entropy (TU Munich / Cambridge local-first groups).
 - Byzantine-robust **delta** CRDTs with bounded DAG growth and verified merge functions *(frontier — verify)*.
 - Sybil-resistant open-membership BEC using stake/PKI, bridging blockchain and CRDT communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)).
 
 ## 8. Future Work
 
@@ -75,6 +77,7 @@ SEC-among-honest is solved for **mergeable** datatypes via hash-DAGs; genuinely 
 - **[Foundational]** Castro, M., Liskov, B. *Practical Byzantine Fault Tolerance.* OSDI, 1999. — [ACM](https://dl.acm.org/doi/10.5555/296806.296824)
 - **[SOTA]** Haeberlen, A., Kouznetsov, P., Druschel, P. *PeerReview: practical accountability for distributed systems.* SOSP, 2007. — [DOI](https://doi.org/10.1145/1294261.1294279)
 - **[Survey]** Kleppmann, M., Wiggins, A., van Hardenberg, P., McGranaghan, M. *Local-first software.* Onward!, 2019. — [DOI](https://doi.org/10.1145/3359591.3359737)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Conflict resolution beyond last-writer-wins"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Conflict resolution beyond last-writer-wins
@@ -42,11 +42,13 @@ For data types whose operations are **commutative or monotone** (counters, OR-se
 ## 6. The Gap
 **Genuinely open.** The boundary "coordination-free iff monotone/I-confluent" is theoretically *closed*, but (1) **automatically synthesizing low-loss merges** for rich types (nested JSON, ordered lists, graphs with referential integrity) is not solved — text/list MRDTs still suffer interleaving anomalies; (2) there is **no agreed quantitative notion of "semantic loss"** to optimize, so "best correct merge" is ill-defined; (3) verification scalability for real application invariants is open. Closing it needs both a loss metric with optimality theory and scalable verified synthesis.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Verified CRDT/MRDT **synthesis** beyond Katara: lists/trees with anti-interleaving guarantees (Automerge/peritext-style formalization) *(frontier — verify)*.
 - Proof frameworks for invariant-preserving merges (Sivaramakrishnan, Lesani, Gotsman, Jagannathan groups).
 - LLM-assisted merge-function generation with formal post-hoc verification *(frontier — verify)*.
 - Quantifying and minimizing divergence/anomaly under semantic merge (links to anomaly-quantification work).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Haas et al. (2024) on *LoRe: A Programming Model for Verifiably Safe Local-first Software* ([DOI](https://doi.org/10.1145/3633769)).
 
 ## 8. Future Work
 - A principled "semantic loss" metric and optimal-merge theory.
@@ -54,12 +56,13 @@ For data types whose operations are **commutative or monotone** (counters, OR-se
 - Mixed-consistency runtimes that invoke coordination *only* on non-I-confluent operation pairs automatically.
 
 ## 9. Key References
-- **[Foundational]** Shapiro, Preguiça, Baquero, Zawirski. *Conflict-free Replicated Data Types.* SSS, 2011. — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html)
+- **[Foundational]** Shapiro, Preguiça, Baquero, Zawirski. *Conflict-free Replicated Data Types.* SSS, 2011. — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html) — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
 - **[Foundational]** Bailis, Fekete, Franklin, Ghodsi, Hellerstein, Stoica. *Coordination Avoidance in Database Systems* (I-confluence). VLDB, 2015. — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[Foundational]** Hellerstein, Alvaro. *Keeping CALM: When Distributed Consistency is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
 - **[SOTA]** Kaki, Priya, Sivaramakrishnan, Jagannathan. *Mergeable Replicated Data Types.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360580)
 - **[SOTA]** Laddad, Power, Milano, Cheung, Hellerstein. *Katara: Synthesizing CRDTs with Verified Lifting.* OOPSLA, 2022. — [DOI](https://doi.org/10.1145/3563336)
 - **[SOTA]** Houshmand, Lesani. *Hamsaz: Replication Coordination Analysis and Synthesis.* POPL, 2019. — [DOI](https://doi.org/10.1145/3290387)
+- **[SOTA]** Julian Haas, Ragnar Mogk, et al.. *LoRe: A Programming Model for Verifiably Safe Local-first Software.* 2024. — [DOI](https://doi.org/10.1145/3633769)
 
 ## 10. Worked Example
 

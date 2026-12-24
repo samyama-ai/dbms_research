@@ -4,11 +4,11 @@ title: "Certain Answers Over Inconsistent Databases"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Certain Answers Over Inconsistent Databases
@@ -50,9 +50,11 @@ The hard side of the trichotomy is **coNP-complete in data complexity** (reducti
 
 The frontier is **closed** for sjfBCQ + single primary key (decision and counting). It is **open** for: (i) conjunctive queries *with self-joins* — only fragments are classified; (ii) sets mixing keys and **inclusion dependencies**; (iii) **operational/attribute-level** repairs and preference-based repairs; (iv) practical gap — many coNP-hard instances are easy for SAT solvers, so a *parameterized/instance* complexity theory is missing.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active groups: **Wijsen (Mons)**, **Kolaitis (UCSC)**, **Koutris (Wisconsin)**, **Bertossi (Chile)**. Directions: self-join trichotomies *(frontier — verify)*; CQA under **functional + inclusion** dependency interaction; **probabilistic/most-probable-repair** semantics linking CQA to PDBs; and CQA as a benchmark for **Shapley-value attributions** of tuples to inconsistency. CAvSAT-style portfolio solvers continue to be the systems baseline.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Koutris et al. (2024) on *Consistent Query Answering for Primary Keys on Rooted Tree Queries* ([DOI](https://doi.org/10.1145/3651139)); and Khalfioui et al. (2024) on *Computing Range Consistent Answers to Aggregation Queries via Rewriting* ([DOI](https://doi.org/10.1145/3695836)).
 
 ## 8. Future Work
 
@@ -66,6 +68,8 @@ Active groups: **Wijsen (Mons)**, **Kolaitis (UCSC)**, **Koutris (Wisconsin)**, 
 - **[SOTA]** Dixit, Kolaitis. *A SAT-Based System for Consistent Query Answering (CAvSAT).* SAT 2019. — [arXiv](https://arxiv.org/abs/1905.02828)
 - **[Survey]** Bertossi. *Database Repairing and Consistent Query Answering.* Morgan & Claypool, 2011. — [DOI](https://doi.org/10.2200/S00379ED1V01Y201108DTM020)
 - **[Survey]** Wijsen. *Foundations of Query Answering on Inconsistent Databases.* SIGMOD Record, 2019. — [PDF](https://sigmodrecord.org/publications/sigmodRecord/1909/pdfs/03_Principles_Wijsen.pdf)
+- **[SOTA]** Paraschos Koutris, Xiating Ouyang, Jef Wijsen. *Consistent Query Answering for Primary Keys on Rooted Tree Queries.* 2024. — [DOI](https://doi.org/10.1145/3651139)
+- **[SOTA]** Aziz Amezian El Khalfioui, Jef Wijsen. *Computing Range Consistent Answers to Aggregation Queries via Rewriting.* 2024. — [DOI](https://doi.org/10.1145/3695836)
 
 ## 10. Worked Example
 

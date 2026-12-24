@@ -4,11 +4,11 @@ title: "Compaction Write-Stall Theory"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -60,12 +60,14 @@ Lower bounds here are mostly **structural / impossibility**:
 
 The gap is **wide and genuinely open**. We have (a) tight *amortized* amplification bounds and (b) effective *empirical* schedulers, but **no theory connecting them to transient stall dynamics**. Missing: a closed-form or tight characterization of the stall phase boundary in $(\lambda, B, T, L)$ space, and a provably near-optimal online compaction+admission policy with a competitive-ratio or regret guarantee against burst adversaries. Closing it requires importing queueing/metastability/control theory and proving stability (Lyapunov) plus a matching impossibility.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Control-theoretic and learning-based compaction scheduling (Harvard DASlab — Idreos; EPFL — Balmau lineage) *(frontier — verify)*.
 - Formal metastability analysis applied to storage backpressure, extending Bronson et al. *(frontier — verify)*.
 - Disaggregated/tiered LSMs reshaping the bandwidth model and thus the stall boundary (see tiered-storage problem).
 - RocksDB/Speedb production work on smoother, predictive stall avoidance and write throttling curves.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)); and Yu et al. (2024) on *CaaS-LSM: Compaction-as-a-Service for LSM-based Key-Value Stores in Storage Disaggregated Infrastructure* ([DOI](https://doi.org/10.1145/3654927)).
 
 ## 8. Future Work
 
@@ -77,11 +79,13 @@ The gap is **wide and genuinely open**. We have (a) tight *amortized* amplificat
 ## 9. Key References
 
 - **[Foundational]** O'Neil, P., Cheng, E., Gawlick, D., O'Neil, E. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DOI](https://doi.org/10.1007/s002360050048)
-- **[SOTA]** Dayan, N., Athanassoulis, M., Idreos, S. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/DayanAI17.html)
+- **[SOTA]** Dayan, N., Athanassoulis, M., Idreos, S. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/DayanAI17.html) — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** Dayan, N., Idreos, S. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based KV Stores.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[SOTA]** Balmau, O., et al. *SILK: Preventing Latency Spikes in Log-Structured Merge Key-Value Stores.* USENIX ATC, 2019. — [USENIX](https://www.usenix.org/conference/atc19/presentation/balmau)
 - **[SOTA]** Yu, J., et al. *ADOC: Automatically Harmonizing Dataflow for LSM-based KV Stores.* FAST, 2023. — [USENIX](https://www.usenix.org/conference/fast23/presentation/yu)
 - **[Foundational]** Bronson, N., et al. *Metastable Failures in Distributed Systems.* HotOS, 2021. — [DOI](https://doi.org/10.1145/3458336.3465286)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
+- **[SOTA]** Qiaolin Yu, Chang Guo, et al.. *CaaS-LSM: Compaction-as-a-Service for LSM-based Key-Value Stores in Storage Disaggregated Infrastructure.* 2024. — [DOI](https://doi.org/10.1145/3654927)
 
 ## 10. Worked Example
 

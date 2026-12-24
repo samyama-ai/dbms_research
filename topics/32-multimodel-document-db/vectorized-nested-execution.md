@@ -4,11 +4,11 @@ title: "Vectorized execution over nested arrays"
 topic: 32-multimodel-document-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Vectorized execution over nested arrays
@@ -41,8 +41,10 @@ There is no asymptotic hardness here — the operators are linear. The real lowe
 ## 6. The Gap
 "Empirically-open": asymptotics are settled (linear), so the open problem is achieving **flat-relational vectorization efficiency** on nested data in practice. Today, nested operators run several-fold slower per byte than equivalent flat scans because of branch divergence, irregular gathers, and materialization of intermediate unnested forms. No engine consistently hits roofline on lateral joins over deeply nested, length-skewed arrays, and no cost model reliably decides nested-vs-flattened execution. Closing the gap is an engineering-plus-modeling problem: layouts and kernels (and possibly adaptive shredding) that keep SIMD utilization high on ragged data.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Velox and DuckDB teams publish ongoing work on vectorized nested kernels and lazy/just-in-time flattening; research into **morsel-driven** parallelism over nested vectors and SIMD-friendly ragged layouts (e.g., bit-packed validity + offset prefetching) is active. *(frontier — verify: specific claims that Velox/Photon now reach near-flat throughput on deeply nested lateral joins.)* Groups: TUM (Neumann/Leis/Kemper), CWI (DuckDB lineage of MonetDB), Meta (Velox), Databricks (Photon).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Lamb et al. (2024) on *Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine* ([DOI](https://doi.org/10.1145/3626246.3653368)).
 
 ## 8. Future Work
 - SIMD kernels robust to length-skew (segmented/grouped reductions).
@@ -57,6 +59,8 @@ Velox and DuckDB teams publish ongoing work on vectorized nested kernels and laz
 - **[SOTA]** P. Pedreira et al. *Velox: Meta's Unified Execution Engine.* VLDB, 2022. — [DOI](https://doi.org/10.14778/3554821.3554829) · [PDF](https://www.vldb.org/pvldb/vol15/p3372-pedreira.pdf)
 - **[SOTA]** M. Raasveldt, H. Mühleisen. *DuckDB: an Embeddable Analytical Database.* SIGMOD (demo), 2019. — [PDF](https://hannes.muehleisen.org/publications/SIGMOD2019-demo-duckdb.pdf) · [DOI](https://doi.org/10.1145/3299869.3320212)
 - **[Foundational]** V. Leis, P. Boncz, A. Kemper, T. Neumann. *Morsel-Driven Parallelism.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610507) · [PDF](https://db.in.tum.de/~leis/papers/morsels.pdf)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Andrew Lamb, Yijie Shen, et al.. *Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653368)
 
 ## 10. Worked Example
 

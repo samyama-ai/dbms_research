@@ -4,11 +4,11 @@ title: "Compression-aware distance estimation"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compression-aware distance estimation
@@ -42,13 +42,15 @@ The information-theoretic floor is **rate–distortion**: for a source with give
 
 **Partially solved**: RaBitQ closed much of the theory–practice gap by delivering provable, unbiased, recall-tightening ADC, and anisotropic quantization aligned the objective with ranking. Remaining gaps: (i) no quantizer provably meets the rate–distortion bound for real (correlated, heavy-tailed) embedding distributions; (ii) the *optimal asymmetric estimator* under a fixed code is uncharacterized; (iii) data-dependent / learned codebooks lack the clean guarantees of randomized RaBitQ; (iv) tight joint analysis of quantization error and graph-index recall (how estimation error propagates through HNSW traversal) is largely empirical.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extended/higher-bit RaBitQ and its integration into graph indices (IVF-RaBitQ, HNSW-RaBitQ) with end-to-end recall bounds *(frontier — verify)*.
 - Learned, distribution-adaptive quantizers that retain concentration guarantees.
 - Asymmetric estimators for cosine/MIPS with tight confidence intervals enabling *provable* early pruning.
 - Joint quantizer–index co-design analyzing error propagation through traversal.
 - Groups: Gao & Long (RaBitQ, NTU/RMIT lineage), the ScaNN team (Google), Intel SVS team, FAISS (Meta).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)); and Pan et al. (2024) on *Survey of vector database management systems* ([DOI](https://doi.org/10.1007/s00778-024-00864-x)).
 
 ## 8. Future Work
 
@@ -62,8 +64,10 @@ The information-theoretic floor is **rate–distortion**: for a source with give
 - **[Foundational]** Jégou, H., Douze, M., Schmid, C. *Product Quantization for Nearest Neighbor Search.* IEEE TPAMI, 2011. — [DOI](https://doi.org/10.1109/TPAMI.2010.57)
 - **[Foundational]** Ge, T., He, K., Ke, Q., Sun, J. *Optimized Product Quantization (OPQ).* CVPR, 2013. — [DOI](https://doi.org/10.1109/CVPR.2013.379)
 - **[SOTA]** Gao, J., Long, C. *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search.* SIGMOD, 2024. — [arXiv](https://arxiv.org/abs/2405.12497) — [DOI](https://doi.org/10.1145/3654970)
-- **[SOTA]** Guo, R., Sun, P., Lindgren, E., Geng, Q., Simcha, D., Chern, F., Kumar, S. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DBLP](https://dblp.org/rec/conf/icml/GuoSLGSCK20.html)
+- **[SOTA]** Guo, R., Sun, P., Lindgren, E., Geng, Q., Simcha, D., Chern, F., Kumar, S. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DBLP](https://dblp.org/rec/conf/icml/GuoSLGSCK20.html) — [DOI](https://doi.org/10.4230/lipics.esa.2022.54)
 - **[Survey]** Cover, T. M., Thomas, J. A. *Elements of Information Theory* (rate–distortion). Wiley, 2006. — [DOI](https://doi.org/10.1002/047174882X)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Survey of vector database management systems.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00864-x)
 
 ## 10. Worked Example
 

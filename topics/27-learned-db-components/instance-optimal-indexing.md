@@ -4,11 +4,11 @@ title: "Instance-Optimal Indexing Formalization"
 topic: 27-learned-db-components
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Instance-Optimal Indexing Formalization
@@ -93,7 +93,7 @@ definition there, and no matching achievability/impossibility result. Closing it
 needs a robust instance measure (data + workload) and a structure provably competitive
 against the best layout for that measure.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Workload-adaptive multi-dimensional learned layouts with formal competitiveness
   (Flood/Tsunami lineage) *(frontier — verify)*.
@@ -101,6 +101,8 @@ against the best layout for that measure.
   dynamic variants), pushing toward instance optimality under change.
 - Reframing physical design / index selection as instance-optimal online learning with
   bandit feedback *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 
@@ -111,10 +113,12 @@ against the best layout for that measure.
 ## 9. Key References
 
 - **[Foundational]** R. Fagin, A. Lotem, M. Naor. *Optimal Aggregation Algorithms for Middleware.* JCSS, 2003. — [arXiv](https://arxiv.org/abs/cs/0204046) — [DOI](https://doi.org/10.1016/S0022-0000(03)00026-6)
-- **[Foundational]** M. Pătraşcu, M. Thorup. *Time–Space Trade-offs for Predecessor Search.* STOC 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DBLP](https://dblp.org/rec/conf/stoc/PatrascuT06.html)
+- **[Foundational]** M. Pătraşcu, M. Thorup. *Time–Space Trade-offs for Predecessor Search.* STOC 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DBLP](https://dblp.org/rec/conf/stoc/PatrascuT06.html) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-index: a Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds.* VLDB 2020. — [DOI](https://doi.org/10.14778/3389133.3389135) — [DBLP](https://dblp.org/rec/journals/pvldb/FerraginaV20.html)
 - **[SOTA]** T. Kraska et al. *The Case for Learned Index Structures.* SIGMOD 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** J. Ding et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD 2020. — [arXiv](https://arxiv.org/abs/1905.08898) — [DOI](https://doi.org/10.1145/3318464.3389711)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

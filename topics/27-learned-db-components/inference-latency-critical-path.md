@@ -4,11 +4,11 @@ title: "Inference Latency Inside the Critical Path"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Inference Latency Inside the Critical Path
@@ -53,9 +53,11 @@ Any comparison-based ordered lookup needs $\Omega(\log n)$ in the worst case (co
 
 For lookups the asymptotic gap is **closed** (PGM matches the cell-probe-respecting $O(\log n)$); the open question is the *constant-factor and cache-behavior* regime — when do model evaluations win on real hardware? For optimizer/estimator inference the gap is genuinely **open**: there is no tight model relating estimator accuracy to achievable inference latency under a fixed planning budget. Closing it needs hardware-aware cost models (SIMD/branch-prediction/cache) and per-query placement theory.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: branch-free and SIMD-vectorized learned indexes; quantized/distilled tiny estimators; GPU-resident inference for batched cardinality; "consult-once" optimizer hints (Bao-style) to bound per-query overhead. Foundation-model cardinality estimators raise the *opposite* concern — large models with prohibitive critical-path cost, pushing research toward distillation and caching of inferences *(frontier — verify)*. Groups: Kraska/Marcus, Kemper/Neumann (TUM), Idreos (Harvard, hardware-conscious learned structures), Ferragina–Vinciguerra (Pisa).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2024) on *Stage: Query Execution Time Prediction in Amazon Redshift* ([DOI](https://doi.org/10.1145/3626246.3653391)); and Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)).
 
 ## 8. Future Work
 
@@ -70,8 +72,10 @@ Directions: branch-free and SIMD-vectorized learned indexes; quantized/distilled
 - **[SOTA]** Ferragina, Vinciguerra. *The PGM-index.* PVLDB 2020. — [DOI](https://doi.org/10.14778/3389133.3389135) — [DBLP](https://dblp.org/rec/journals/pvldb/FerraginaV20.html)
 - **[SOTA]** Kipf, Marcus, van Renen, et al. *RadixSpline: A Single-Pass Learned Index.* aiDM @ SIGMOD 2020. — [arXiv](https://arxiv.org/abs/2004.14541) — [DOI](https://doi.org/10.1145/3401071.3401659)
 - **[SOTA]** Hilprecht, Schmidt, Kulessa, et al. *DeepDB: Learn from Data, not from Queries!* PVLDB 2020. — [arXiv](https://arxiv.org/abs/1909.00607) — [DOI](https://doi.org/10.14778/3384345.3384349)
-- **[Foundational]** Pătrașcu, Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DBLP](https://dblp.org/rec/conf/stoc/PatrascuT06.html)
+- **[Foundational]** Pătrașcu, Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DBLP](https://dblp.org/rec/conf/stoc/PatrascuT06.html) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[SOTA]** Marcus, Negi, Mao, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
+- **[SOTA]** Ziniu Wu, Ryan C. Marcus, et al.. *Stage: Query Execution Time Prediction in Amazon Redshift.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653391)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
 
 ## 10. Worked Example
 

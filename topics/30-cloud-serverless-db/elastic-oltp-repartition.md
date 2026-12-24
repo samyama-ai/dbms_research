@@ -4,11 +4,11 @@ title: "Elastic transaction processing without downtime"
 topic: 30-cloud-serverless-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Elastic transaction processing without downtime
@@ -64,8 +64,8 @@ Active threads: learned/predictive partitioning that pre-stages migrations from 
 - **[Foundational]** J. Gray, A. Reuter. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)
 - **[SOTA]** A. Elmore et al. *Squall: Fine-Grained Live Reconfiguration for Partitioned Main Memory Databases.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2723726)
 - **[SOTA]** R. Taft et al. *E-Store: Fine-Grained Elastic Partitioning for Distributed Transaction Processing.* VLDB, 2015. — [DOI](https://doi.org/10.14778/2735508.2735514)
-- **[SOTA]** C. Kulkarni et al. *Rocksteady: Fast Migration for Low-Latency In-memory Storage.* SOSP, 2017. — [DBLP](https://dblp.org/rec/conf/sosp/KulkarniKZRS17.html)
-- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** C. Kulkarni et al. *Rocksteady: Fast Migration for Low-Latency In-memory Storage.* SOSP, 2017. — [DBLP](https://dblp.org/rec/conf/sosp/KulkarniKZRS17.html) — [DOI](https://doi.org/10.1145/3132747.3132784)
+- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** M. Fischer, N. Lynch, M. Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[SOTA]** C. Avin, M. Bienkowski, A. Loukas, M. Pacut, S. Schmid. *Dynamic Balanced Graph Partitioning.* SIAM J. Discrete Math / SPAA, 2019. — [DOI](https://doi.org/10.1137/17M1158513)
 

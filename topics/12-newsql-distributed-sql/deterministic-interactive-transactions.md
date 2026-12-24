@@ -4,11 +4,11 @@ title: "One-shot vs interactive deterministic transactions"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # One-shot vs interactive deterministic transactions
@@ -48,11 +48,13 @@ No tight formal lower bound is established, but a structural argument applies: i
 ## 6. The Gap
 The gap is between full native interactivity (available in non-deterministic systems at distributed-commit cost) and efficient determinism (available only for one-shot transactions). Current deterministic techniques *handle* interactivity but reintroduce either lock-holding across client rounds or abort overhead — partially negating determinism's advantage. It is **partially solved**: no protocol offers fully interactive transactions with deterministic-system throughput and no extra coordination cost. Closing it needs a protocol that confines client-driven nondeterminism to a pre-ordering phase with bounded, predictable cost, ideally with a proof of how much coordination interactivity *necessarily* reintroduces.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Daniel Abadi's group (UMD) and the Calvin/Aria/Detock lineage exploring interactive-transaction support in deterministic engines.
 - *(frontier — verify)* "capture-and-replay" optimizations that pipeline client round trips with speculative deterministic execution to hide latency.
 - FaunaDB / deterministic-engine vendors refining compiled-query interfaces as a pragmatic middle ground.
 - *(frontier — verify)* formal results quantifying the minimum coordination interactivity forces in deterministic settings (overlaps with the dynamic-rwset problem).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Nguyen et al. (2025) on *Are Database System Researchers Making Correct Assumptions about Transaction Workloads?* ([DOI](https://doi.org/10.1145/3725268)); and Psarakis et al. (2025) on *Styx: Transactional Stateful Functions on Streaming Dataflows* ([DOI](https://doi.org/10.1145/3725363)).
 
 ## 8. Future Work
 - A deterministic protocol supporting general interactive transactions with bounded extra coordination and no lock-holding across client rounds.
@@ -66,6 +68,8 @@ The gap is between full native interactivity (available in non-deterministic sys
 - **[Survey]** D. Abadi, J. Faleiro. *An Overview of Deterministic Database Systems.* CACM, 2018. — [DOI](https://doi.org/10.1145/3181853)
 - **[SOTA]** Y. Lu, X. Yu, L. Cao, S. Madden. *Aria: A Fast and Practical Deterministic OLTP Database.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407808)
 - **[SOTA]** C. D. T. Nguyen, J. K. Miller, D. Abadi. *Detock: High Performance Multi-region Transactions at Scale.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589293)
+- **[SOTA]** Cuong D. T. Nguyen, Kevin Chen, et al.. *Are Database System Researchers Making Correct Assumptions about Transaction Workloads?.* 2025. — [DOI](https://doi.org/10.1145/3725268)
+- **[SOTA]** Kyriakos Psarakis, George Christodoulou, et al.. *Styx: Transactional Stateful Functions on Streaming Dataflows.* 2025. — [DOI](https://doi.org/10.1145/3725363)
 
 ## 10. Worked Example
 

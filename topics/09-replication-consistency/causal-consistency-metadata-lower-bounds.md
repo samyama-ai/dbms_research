@@ -4,11 +4,11 @@ title: "Tight metadata lower bounds for causal consistency"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tight metadata lower bounds for causal consistency
@@ -48,9 +48,11 @@ Unconditional: any protocol that *exactly* characterizes causality across $N$ pe
 
 The gap is between $O(1)$–$O(\\#DC)$ practical schemes (small metadata bought with false dependencies / delayed visibility) and the $\Omega(N)$ exactness bound. No tight three-way characterization of (metadata bits) × (false-dependency rate) × (visibility latency) exists. Closing it needs either a labeling-scheme lower bound for partial-replication deliverability or a matching protocol.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Work on lattice/interval-based clock compression and *Bloom clocks* (probabilistic causality with bounded false-positive ordering) continues; tight false-positive vs. size analyses are emerging *(frontier — verify)*. Groups around UCL/Lasp (Shapiro, Bieniusa), INESC-TEC/U. Minho (Baquero, Almeida, Bravo), and CMU/MPI-SWS continue partial-replication metadata work. A renewed push frames the question as a *labeling-scheme lower bound* for deliverability *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)); and Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)).
 
 ## 8. Future Work
 
@@ -65,6 +67,8 @@ Work on lattice/interval-based clock compression and *Bloom clocks* (probabilist
 - **[SOTA]** W. Lloyd, M. Freedman, M. Kaminsky, D. Andersen. *Don't settle for eventual: scalable causal consistency for wide-area storage with COPS.* SOSP, 2011. — [DOI](https://doi.org/10.1145/2043556.2043593)
 - **[SOTA]** J. Du, C. Iorgulescu, A. Roy, W. Zwaenepoel. *GentleRain: cheap and scalable causal consistency with physical clocks.* SoCC, 2014. — [DOI](https://doi.org/10.1145/2670979.2670983)
 - **[SOTA]** M. Bravo, L. Rodrigues, P. Van Roy. *Saturn: a distributed metadata service for causal consistency.* EuroSys, 2017. — [DOI](https://doi.org/10.1145/3064176.3064210)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
 
 ## 10. Worked Example
 

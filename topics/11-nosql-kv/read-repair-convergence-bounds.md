@@ -4,11 +4,11 @@ title: "Read-Repair Convergence Bounds"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Read-Repair Convergence Bounds
@@ -51,8 +51,8 @@ Directions: tighter PBS-style models incorporating read-repair feedback and adap
 
 ## 9. Key References
 - **[Foundational]** Demers et al. *Epidemic Algorithms for Replicated Database Maintenance.* PODC, 1987. — [DOI](https://doi.org/10.1145/41840.41841)
-- **[Foundational]** Karp, Schindelhauer, Shenker, Vöcking. *Randomized Rumor Spreading.* FOCS, 2000. — [DBLP](https://dblp.org/rec/conf/focs/KarpSSV00.html)
-- **[SOTA]** Bailis, Venkataraman, Franklin, Hellerstein, Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* PVLDB, 2012 (also CACM, 2014). — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[Foundational]** Karp, Schindelhauer, Shenker, Vöcking. *Randomized Rumor Spreading.* FOCS, 2000. — [DBLP](https://dblp.org/rec/conf/focs/KarpSSV00.html) — [DOI](https://doi.org/10.1109/sfcs.2000.892324)
+- **[SOTA]** Bailis, Venkataraman, Franklin, Hellerstein, Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* PVLDB, 2012 (also CACM, 2014). — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[Foundational]** Gilbert, Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[SOTA]** Giakkoupis. *Tight Bounds for Rumor Spreading in Graphs of a Given Conductance.* STACS, 2011. — [DOI](https://doi.org/10.4230/LIPIcs.STACS.2011.57)
 - **[Survey]** Eppstein, Goodrich, Uyeda, Varghese. *What's the Difference? Efficient Set Reconciliation without Prior Context.* SIGCOMM, 2011. — [DOI](https://doi.org/10.1145/2018436.2018462)

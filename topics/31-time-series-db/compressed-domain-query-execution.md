@@ -4,11 +4,11 @@ title: "Compression-aware query execution"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compression-aware query execution
@@ -57,12 +57,14 @@ For homomorphic (codec, aggregate) pairs, query cost is $O(\text{compressed size
 
 Closed for the "nice" pairs (RLE/dictionary/FOR with SUM/COUNT/MIN/MAX/range). Genuinely open/partial: (1) compressed-domain execution for **XOR/Gorilla and lossy** codecs (currently decode-bound); (2) **joins and complex aggregates** (quantiles, distinct) over compressed keys with output-sensitive guarantees; (3) co-designing codecs *for* queryability (succinct-structure-backed) that hit near-entropy space with sublinear query — the cell-probe tradeoff frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Query-aware / decode-light codec layouts (FastLanes, ALP) enabling SIMD predicate evaluation without scalar decode *(frontier — verify)*.
 - Succinct/wavelet-tree-backed time-series stores for compressed-domain range aggregates.
 - Lossy compressed-domain execution with error propagation (ties to lossy-with-guarantees problem).
 - Groups: CWI (Boncz), TUM (Neumann), DuckDB Labs, Apache IoTDB/Arrow communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Afroozeh et al. (2025) on *The FastLanes File Format* ([DOI](https://doi.org/10.14778/3749646.3749718)).
 
 ## 8. Future Work
 
@@ -77,6 +79,7 @@ Closed for the "nice" pairs (RLE/dictionary/FOR with SUM/COUNT/MIN/MAX/range). G
 - **[SOTA]** P. Boncz, M. Zukowski, N. Nes. *MonetDB/X100: Hyper-Pipelining Query Execution.* CIDR, 2005. — [DBLP](https://dblp.org/rec/conf/cidr/BonczZN05.html)
 - **[SOTA]** A. Afroozeh, P. Boncz. *The FastLanes Compression Layout.* VLDB, 2023. — [DOI](https://doi.org/10.14778/3598581.3598587)
 - **[Foundational]** G. Navarro. *Compact Data Structures: A Practical Approach.* Cambridge University Press, 2016. — [ACM](https://dl.acm.org/doi/book/10.5555/3092586)
+- **[SOTA]** Azim Afroozeh, Peter A. Boncz. *The FastLanes File Format.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749718)
 
 ## 10. Worked Example
 

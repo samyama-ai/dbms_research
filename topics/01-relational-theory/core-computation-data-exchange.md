@@ -4,11 +4,11 @@ title: "Core Computation for Data Exchange"
 topic: 01-relational-theory
 status: solved-but-impractical
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Core Computation for Data Exchange
@@ -46,9 +46,11 @@ Core computation is in **PTIME (data complexity)** for st-tgds + weakly acyclic 
 
 Theoretically the problem is **solved** (PTIME for the standard class). The remaining gap is **practical**: the polynomial-time algorithms are too slow for large targets, and SQL-rewriting systems only *match* the core for restricted mappings. Closing the gap means either a low-degree, constant-friendly core algorithm or a proof that mapping-driven rewriting computes exact cores for a precisely characterized, broad mapping class.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Groups: **Kolaitis (UCSC)**, **ten Cate (ILLC Amsterdam)**, **Mecca / Papotti (Basilicata / EURECOM)**, **Pichler / Sallinger (TU Wien)**. Threads: incremental/streaming core maintenance under source updates; cores for **GLAV mappings with disjunction and richer target constraints**; **provenance-aware** exchange; and using mapping rewriting to push core computation into modern engines / dataframes *(frontier — verify)*. Renewed interest from schema mapping in **knowledge-graph integration** and ELT pipelines.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Glavic et al. (2024) on *Similarity Measures For Incomplete Database Instances* ([DOI](https://doi.org/10.48786/edbt.2024.40)).
 
 ## 8. Future Work
 
@@ -62,6 +64,7 @@ Groups: **Kolaitis (UCSC)**, **ten Cate (ILLC Amsterdam)**, **Mecca / Papotti (B
 - **[SOTA]** Mecca, Papotti, Raunich, et al. *++Spicy / Core Schema Mappings.* SIGMOD 2009 / VLDB. — [DOI](https://doi.org/10.1145/1559845.1559914)
 - **[Foundational]** Chandra, Merlin. *Optimal Implementation of Conjunctive Queries in Relational Data Bases.* STOC 1977. — [DOI](https://doi.org/10.1145/800105.803397)
 - **[Survey]** Arenas, Barceló, Libkin, Murlak. *Foundations of Data Exchange.* Cambridge Univ. Press, 2014. — [DOI](https://doi.org/10.1017/CBO9781139060158)
+- **[SOTA]** Boris Glavic, Giansalvatore Mecca, et al.. *Similarity Measures For Incomplete Database Instances.* 2024. — [DOI](https://doi.org/10.48786/edbt.2024.40)
 
 ## 10. Worked Example
 

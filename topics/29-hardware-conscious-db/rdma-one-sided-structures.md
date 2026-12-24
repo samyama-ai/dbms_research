@@ -4,11 +4,11 @@ title: "One-sided RDMA data structures with consistency"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # One-sided RDMA data structures with consistency
@@ -47,11 +47,13 @@ Any structure of dereference depth $d$ accessed purely one-sided needs $\Omega(d
 
 Practice has working one-sided lock-free hash indexes and write-optimized B-trees with good empirical round-trip counts and contention behavior — but **no formal model** captures non-atomic multi-word remote reads + 8-byte atomics and yields tight upper/lower bounds on round trips and progress under contention. Linearizability proofs for these systems are mostly hand-argued, not derived in a faithful RDMA consensus model. So the status is **empirically-open**: the systems exist and work, but the theory (correctness conditions, optimal round-trip bounds, wait-freedom feasibility) is unsettled.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Memory disaggregation** (CXL + RDMA pooled memory) driving fully one-sided lock-free indexes; integrating CXL's cache-coherent far memory with RDMA's non-coherent model *(frontier — verify)*.
 - Formal/mechanized linearizability proofs for one-sided RDMA structures *(frontier — verify)*.
 - SmartNIC/DPU-assisted designs that reintroduce a *programmable* remote agent, blurring one-sided vs two-sided. Active groups: Tsinghua (Zuo — RACE/FUSEE), CUHK (Sherman lineage), CMU (Kaminsky/Andersen), ETH Zürich (Alonso).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hu et al. (2024) on *Aceso: Achieving Efficient Fault Tolerance in Memory-Disaggregated Key-Value Stores* ([DOI](https://doi.org/10.1145/3694715.3695951)); and Lu et al. (2024) on *DEX: Scalable Range Indexing on Disaggregated Memory* ([DOI](https://doi.org/10.14778/3675034.3675050)).
 
 ## 8. Future Work
 
@@ -63,11 +65,13 @@ Practice has working one-sided lock-free hash indexes and write-optimized B-tree
 ## 9. Key References
 
 - **[Foundational]** Herlihy, Wing. *Linearizability: A Correctness Condition for Concurrent Objects.* TOPLAS, 1990. — [DOI](https://doi.org/10.1145/78969.78972)
-- **[Foundational]** Dragojević, Narayanan, Castro, Hodson. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87)
+- **[Foundational]** Dragojević, Narayanan, Castro, Hodson. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87) — [DOI](https://doi.org/10.5555/2616448.2616486)
 - **[SOTA]** Mitchell, Geng, Li. *Using One-Sided RDMA Reads to Build a Fast, CPU-Efficient Key-Value Store (Pilaf).* USENIX ATC, 2013. — [USENIX](https://www.usenix.org/conference/atc13/technical-sessions/presentation/mitchell)
 - **[SOTA]** Zuo, Sun, Yang, Zhang, Hua. *One-sided RDMA-Conscious Extendible Hashing for Disaggregated Memory (RACE).* USENIX ATC, 2021. — [USENIX](https://www.usenix.org/conference/atc21/presentation/zuo)
-- **[SOTA]** Wang, Qian, et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320)
-- **[SOTA]** Kalia, Kaminsky, Andersen. *FaSST: Fast, Scalable and Simple Distributed Transactions with Two-Sided RDMA Datagram RPCs.* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/kalia)
+- **[SOTA]** Wang, Qian, et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320) — [DOI](https://doi.org/10.1145/3514221.3517824)
+- **[SOTA]** Kalia, Kaminsky, Andersen. *FaSST: Fast, Scalable and Simple Distributed Transactions with Two-Sided RDMA Datagram RPCs.* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/kalia) — [DOI](https://doi.org/10.5555/3026877.3026892)
+- **[SOTA]** Zhisheng Hu, Pengfei Zuo, et al.. *Aceso: Achieving Efficient Fault Tolerance in Memory-Disaggregated Key-Value Stores.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695951)
+- **[SOTA]** Baotong Lu, Kaisong Huang, et al.. *DEX: Scalable Range Indexing on Disaggregated Memory.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675050)
 
 ## 10. Worked Example
 

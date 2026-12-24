@@ -4,11 +4,11 @@ title: "Mapping Repair From Constraint Violations"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Mapping Repair From Constraint Violations
@@ -56,9 +56,11 @@ For **GAV** mappings (no existentials) over fixed target EGDs, checking whether 
 
 This is **genuinely open**. There is no algorithm that, for full GLAV with arbitrary target EGDs, computes a minimal repair with a guarantee — the problem straddles the undecidability frontier of the chase and the hardness of belief revision. The closed islands are narrow (GAV, terminating chase, finite ground examples). Closing the gap means either (i) identifying the largest mapping/constraint fragment with a decidable, ideally tractable, minimal-repair algorithm, or (ii) proving sharp undecidability/inapproximability boundaries and falling back to principled heuristics with quality certificates.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: **interactive, example-and-feedback-driven** mapping refinement (Kolaitis/ten Cate/Tan lineage), and **fitting algorithms for GAV/GLAV** with succinctness guarantees (ten Cate, Funk, Jung, Lutz on *separability* and *fitting*). *(frontier — verify)* 2024–2025 work brings **LLM-proposed mapping edits** validated against constraint violations, and **active-learning loops** that pick maximally informative example tuples to label. *(frontier — verify)* Cross-pollination with **ontology/KG mapping repair** (DL-Lite mapping repair, Bienvenu–Bourgaux) is a notable frontier.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cate et al. (2026) on *Extremal Fitting Problems for Conjunctive Queries* ([DOI](https://doi.org/10.1145/3858670)).
 
 ## 8. Future Work
 
@@ -75,6 +77,7 @@ Active threads: **interactive, example-and-feedback-driven** mapping refinement 
 - **[SOTA]** B. Alexe, B. ten Cate, P. Kolaitis, W.-C. Tan. *Designing and Refining Schema Mappings via Data Examples (Muse / EIRENE).* SIGMOD, 2011. — [DOI](https://doi.org/10.1145/1989323.1989338)
 - **[SOTA]** B. Marnette, G. Mecca, P. Papotti, S. Raunich, D. Santoro. *++Spicy: an Open-Source Tool for Second-Generation Schema Mapping and Data Exchange.* PVLDB, 2011. — [DOI](https://doi.org/10.14778/3402755.3402790)
 - **[Survey]** P. Kolaitis. *Schema Mappings, Data Exchange, and Metadata Management.* PODS keynote/survey, 2005. — [DOI](https://doi.org/10.1145/1065167.1065176)
+- **[SOTA]** Balder ten Cate, Víctor Dalmau, et al.. *Extremal Fitting Problems for Conjunctive Queries.* 2026. — [DOI](https://doi.org/10.1145/3858670)
 
 ## 10. Worked Example
 

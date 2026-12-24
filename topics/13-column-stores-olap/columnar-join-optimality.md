@@ -4,11 +4,11 @@ title: "Columnar Join Algorithm Optimality"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Columnar Join Algorithm Optimality
@@ -62,10 +62,10 @@ The AGM bound is a **matching lower bound** on *output size*, so any join enumer
 
 ## 9. Key References
 
-- **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 / SICOMP, 2013. — [arXiv](https://arxiv.org/abs/1711.03860)
-- **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 / SICOMP, 2013. — [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
+- **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** T. L. Veldhuizen. *Leapfrog Triejoin: A Simple, Worst-Case Optimal Join Algorithm.* ICDT, 2014. — [arXiv](https://arxiv.org/abs/1210.0481)
-- **[SOTA]** D. Abadi, D. Myers, D. DeWitt, S. Madden. *Materialization Strategies in a Column-Oriented DBMS.* ICDE, 2007; and *Column-Stores vs. Row-Stores (invisible join).* SIGMOD, 2008. — [PDF](http://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf)
+- **[SOTA]** D. Abadi, D. Myers, D. DeWitt, S. Madden. *Materialization Strategies in a Column-Oriented DBMS.* ICDE, 2007; and *Column-Stores vs. Row-Stores (invisible join).* SIGMOD, 2008. — [PDF](http://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf) — [DOI](https://doi.org/10.1109/icde.2007.367892)
 - **[SOTA]** C. Balkesen, J. Teubner, G. Alonso, M. T. Özsu. *Main-Memory Hash Joins on Multi-Core CPUs.* ICDE, 2013. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/BalkesenTAO13.html)
 - **[Survey]** M. Abo Khamis, H. Q. Ngo, D. Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA).* PODS, 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 

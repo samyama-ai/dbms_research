@@ -4,11 +4,11 @@ title: "Formal Verification of Live Reconfiguration"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Formal Verification of Live Reconfiguration
@@ -43,11 +43,13 @@ Liveness verification is fundamentally limited: temporal/liveness properties of 
 ## 6. The Gap
 Safety of reconfiguration is largely *solved* for verified models and, in places, verified code — hence "partially-solved." Open: (1) liveness proofs are scarce, labor-intensive, and rarely cover reconfiguration; (2) the verified artifact is usually a *reimplementation*, not the battle-tested production code (etcd-Raft, ZooKeeper, MongoDB), so the deployed system stays unverified; (3) crash-recovery + reconfiguration + storage corruption interactions are only beginning to be verified end-to-end. Closing the gap means liveness-complete proofs over the actual shipping implementation.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Verifying real-world reconfiguration (MongoDB's "reconfig" via TLA⁺/TLAPS; etcd-Raft conformance). *(frontier — verify.)*
 - Push-button liveness via temporal-prophecy / liveness-to-safety reductions in Ivy. *(frontier — verify.)*
 - Extracting verified consensus to Rust/Go and proving the storage/crash layer with Perennial/Grove.
 - Groups: Tel Aviv/MSR (Padon, Shoham, Sagiv — Ivy), MSR (Hawblitzel, Lorch — IronFleet), Washington (Tatlock, Anderson — Verdi), MIT (Chajed, Kaashoek — Perennial), Northeastern/Boston (Tripakis, Schultz — MongoDB TLA⁺).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yao et al. (2024) on *Mostly Automated Verification of Liveness Properties for Distributed Protocols with Ranking Functions* ([DOI](https://doi.org/10.1145/3632877)); and Kumar et al. (2024) on *Formal Model-Driven Analysis of Resilience of GossipSub to Attacks from Misbehaving Peers* ([DOI](https://doi.org/10.1109/sp54263.2024.00017)).
 
 ## 8. Future Work
 - Liveness-complete, mechanized reconfiguration proofs as a reusable library.
@@ -60,6 +62,8 @@ Safety of reconfiguration is largely *solved* for verified models and, in places
 - **[SOTA]** Chris Hawblitzel et al. *IronFleet: Proving Practical Distributed Systems Correct.* SOSP, 2015. — [ACM](https://dl.acm.org/doi/10.1145/2815400.2815428)
 - **[SOTA]** Oded Padon et al. *Paxos Made EPR: Decidable Reasoning about Distributed Protocols.* OOPSLA, 2017. — [ACM](https://dl.acm.org/doi/10.1145/3140568)
 - **[SOTA]** William Schultz, Ian Dardik, Stavros Tripakis. *Formal Verification of a Distributed Dynamic Reconfiguration Protocol (MongoDB).* CPP, 2022. — [ACM](https://dl.acm.org/doi/10.1145/3497775.3503688)
+- **[SOTA]** Jianan Yao, Runzhou Tao, et al.. *Mostly Automated Verification of Liveness Properties for Distributed Protocols with Ranking Functions.* 2024. — [DOI](https://doi.org/10.1145/3632877)
+- **[SOTA]** Ankit Kumar, Max von Hippel, et al.. *Formal Model-Driven Analysis of Resilience of GossipSub to Attacks from Misbehaving Peers.* 2024. — [DOI](https://doi.org/10.1109/sp54263.2024.00017)
 
 ## 10. Worked Example
 

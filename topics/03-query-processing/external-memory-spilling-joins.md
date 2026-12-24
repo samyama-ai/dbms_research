@@ -4,11 +4,11 @@ title: "Optimal external-memory and spilling joins"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal external-memory and spilling joins
@@ -43,9 +43,11 @@ The **sorting lower bound** $\Omega(\text{sort}(N))$ in the EM comparison/indivi
 
 Asymptotic I/O optimality for *single* equi-joins and aggregations is essentially **closed** ($\Theta(\text{sort}(N))$). The open part is (1) **constants and predictability**: real spilling shows non-graceful cliffs from recursive repartitioning fan-out limits, OS page-cache interference, and random vs. sequential I/O the EM model conflates; (2) **adversarial skew**: provably bounded-memory execution when one group dominates, without quadratic fallbacks; (3) **shared-budget multi-operator** spilling, where allocating $M$ across concurrent pipelines to minimize *total* I/O is an unsolved online/scheduling problem. There is no clean theory matching the empirically observed "graceful degradation" desideratum.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: out-of-core query execution in DuckDB and Umbra emphasizing *robust* spilling with bounded memory amplification; **anti-caching** and buffer-managed operators (CMU/Pavlo); memory-management policies that spill the right operator under pressure (morsel-driven, NUMA-aware). Theory side: continued work on cache-oblivious and output-sensitive joins, and on skew-resilient partitioning. *(frontier — verify)* 2025–2026 work reports near-linear-degradation external hash joins and "spill-aware" cost models that the optimizer uses to choose join order under memory limits. Groups/people: Neumann/Leis (TUM, Umbra), Boncz/Raasveldt (CWI/DuckDB), Pavlo (CMU), Idreos (Harvard, self-designing/learned data systems).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)).
 
 ## 8. Future Work
 
@@ -59,10 +61,11 @@ Active directions: out-of-core query execution in DuckDB and Umbra emphasizing *
 
 - **[Foundational]** Aggarwal, Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[Foundational]** DeWitt, Katz, Olken, Shapiro, Stonebraker, Wood. *Implementation Techniques for Main Memory Database Systems* / Grace & hybrid hash join, SIGMOD, 1984. — [DOI](https://doi.org/10.1145/971697.602261)
-- **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
+- **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
 - **[SOTA]** Leis, Boncz, Kemper, Neumann. *Morsel-Driven Parallelism: A NUMA-Aware Query Evaluation Framework.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610507)
 - **[SOTA]** Raasveldt, Mühleisen. *DuckDB: an Embeddable Analytical Database.* SIGMOD (demo), 2019; with out-of-core operator work, 2022–2024. — [DOI](https://doi.org/10.1145/3299869.3320212)
 - **[Survey]** Graefe. *Query Evaluation Techniques for Large Databases.* ACM Computing Surveys, 1993. — [DOI](https://doi.org/10.1145/152610.152611)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
 
 ## 10. Worked Example
 

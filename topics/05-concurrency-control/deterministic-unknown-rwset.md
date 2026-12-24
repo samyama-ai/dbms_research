@@ -4,11 +4,11 @@ title: "Deterministic Execution Without Pre-Declared Reads/Writes"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Deterministic Execution Without Pre-Declared Reads/Writes
@@ -43,9 +43,11 @@ There is an inherent barrier: with truly unknown access sets, any deterministic 
 
 **Genuinely open.** Upper bounds (Aria/Calvin) are *constructions*, not optimal algorithms; lower bounds are *informal barriers*, not tight. What would close it: a formal model and complexity-theoretic characterization of deterministic CC with unknown footprints, a tight bound on minimum re-execution/coordination as a function of contention, and an algorithm provably matching it — ideally interpolating smoothly between Aria-fast (low contention) and ordered-deterministic (high contention).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: deterministic concurrency for cloud-native and geo-distributed OLTP (FaunaDB/Calvin lineage, SLOG for low-latency multi-region), and Aria-style batch determinism extended with better dependency prediction and pipelining *(frontier — verify)*. Learned/ML-predicted access sets to shrink reconnaissance cost are an emerging idea. The Yale (Abadi) and MIT (Madden) lines remain central; coordination-avoidance theory (Berkeley lineage) supplies the impossibility scaffolding.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Psarakis et al. (2025) on *Styx: Transactional Stateful Functions on Streaming Dataflows* ([DOI](https://doi.org/10.1145/3725363)); and Hay et al. (2024) on *Batch-Schedule-Execute: On Optimizing Concurrent Deterministic Scheduling for Blockchains* ([DOI](https://doi.org/10.1109/srds64841.2024.00025)).
 
 ## 8. Future Work
 
@@ -60,8 +62,10 @@ Active directions: deterministic concurrency for cloud-native and geo-distribute
 - **[SOTA]** Lu, Y.; Yu, X.; Cao, L.; Madden, S. *Aria: A Fast and Practical Deterministic OLTP Database.* PVLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407808)
 - **[SOTA]** Faleiro, J. M.; Abadi, D. J. *Rethinking Serializable Multiversion Concurrency Control.* PVLDB, 2015. — [arXiv](https://arxiv.org/abs/1412.2324)
 - **[Foundational]** Abadi, D. J.; Faleiro, J. M. *An Overview of Deterministic Database Systems.* CACM, 2018. — [DOI](https://doi.org/10.1145/3181853)
-- **[Foundational]** Bailis, P.; Fekete, A.; Franklin, M.; Ghodsi, A.; Hellerstein, J.; Stoica, I. *Coordination Avoidance in Database Systems.* PVLDB, 2014. — [arXiv](https://arxiv.org/abs/1402.2237)
+- **[Foundational]** Bailis, P.; Fekete, A.; Franklin, M.; Ghodsi, A.; Hellerstein, J.; Stoica, I. *Coordination Avoidance in Database Systems.* PVLDB, 2014. — [arXiv](https://arxiv.org/abs/1402.2237) — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[Survey]** Hellerstein, J. M.; Alvaro, P. *Keeping CALM: When Distributed Consistency Is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
+- **[SOTA]** Kyriakos Psarakis, George Christodoulou, et al.. *Styx: Transactional Stateful Functions on Streaming Dataflows.* 2025. — [DOI](https://doi.org/10.1145/3725363)
+- **[SOTA]** Yaron Hay, Roy Friedman. *Batch-Schedule-Execute: On Optimizing Concurrent Deterministic Scheduling for Blockchains.* 2024. — [DOI](https://doi.org/10.1109/srds64841.2024.00025)
 
 ## 10. Worked Example
 

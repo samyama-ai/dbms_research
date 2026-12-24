@@ -4,11 +4,11 @@ title: "Consensus Liveness Under Adaptive Attacks"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consensus Liveness Under Adaptive Attacks
@@ -50,9 +50,11 @@ Against a **static** adversary, HotStuff-style protocols commit in $O(1)$ messag
 
 Open in the strong sense. We know how to get adaptive liveness *either* by randomized single-shot leaders (Algorand-style, but high latency / large committees) *or* by asynchronous fallback (no leader, but ≥ extra round-trips and weaker latency). What is **not** known: a protocol that is simultaneously (i) optimally responsive (commit in $O(1)$ delays after GST), (ii) linear communication, and (iii) live against a *fully adaptive* adversary corrupting any post-reveal leader — with a matching lower bound proving the trade-off is inherent. Closing it requires either such a protocol or an impossibility theorem.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Leader-reputation and unpredictable rotation** hybrids that bound the number of adaptively-corruptible leaders per epoch; (2) **graded/asynchronous fallback** that kicks in only when adaptive attacks are detected, preserving fast-path latency *(frontier — verify)*; (3) accountability and *slashing* to deter adaptive leader corruption economically; (4) formal models of "responsive adaptive security" and impossibility boundaries. People/groups: Ittai Abraham (Intel/Decentralized Thoughts), Kartik Nayak (Duke), Ling Ren (UIUC), Alexander Spiegelman, Benjamin Chan & Elaine Shi (adaptive-security cryptography), the Algorand/Chen–Micali lineage.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Giridharan et al. (2024) on *Autobahn: Seamless high speed BFT* ([DOI](https://doi.org/10.1145/3694715.3695942)); and Zhang et al. (2024) on *Reaching Consensus in the Byzantine Empire: A Comprehensive Review of BFT Consensus Algorithms* ([DOI](https://doi.org/10.1145/3636553)).
 
 ## 8. Future Work
 
@@ -67,8 +69,10 @@ Open in the strong sense. We know how to get adaptive liveness *either* by rando
 - **[Foundational]** M. Fischer, N. Lynch, M. Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[SOTA]** M. Yin, D. Malkhi, M. K. Reiter, G. Gueta, I. Abraham. *HotStuff: BFT Consensus with Linearity and Responsiveness.* PODC, 2019. — [DOI](https://doi.org/10.1145/3293611.3331591)
 - **[SOTA]** Y. Gilad, R. Hemo, S. Micali, G. Vlachos, N. Zeldovich. *Algorand: Scaling Byzantine Agreements for Cryptocurrencies.* SOSP, 2017. — [DOI](https://doi.org/10.1145/3132747.3132757)
-- **[SOTA]** R. Gelashvili, L. Kokoris-Kogias, A. Sonnino, A. Spiegelman, Z. Xiang. *Jolteon and Ditto: Network-Adaptive Efficient Consensus with Asynchronous Fallback.* Financial Cryptography, 2022. — [arXiv](https://arxiv.org/abs/2106.10362)
+- **[SOTA]** R. Gelashvili, L. Kokoris-Kogias, A. Sonnino, A. Spiegelman, Z. Xiang. *Jolteon and Ditto: Network-Adaptive Efficient Consensus with Asynchronous Fallback.* Financial Cryptography, 2022. — [arXiv](https://arxiv.org/abs/2106.10362) — [DOI](https://doi.org/10.1007/978-3-031-18283-9_14)
 - **[Survey]** I. Abraham, K. Nayak, et al. *Decentralized Thoughts* (blog series on adaptive adversaries, responsiveness, and BFT lower bounds), 2019–2024. — [site](https://decentralizedthoughts.github.io/)
+- **[SOTA]** Neil Giridharan, Florian Suri-Payer, et al.. *Autobahn: Seamless high speed BFT.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695942)
+- **[SOTA]** Gengrui Zhang, Fei Pan, et al.. *Reaching Consensus in the Byzantine Empire: A Comprehensive Review of BFT Consensus Algorithms.* 2024. — [DOI](https://doi.org/10.1145/3636553)
 
 ## 10. Worked Example
 

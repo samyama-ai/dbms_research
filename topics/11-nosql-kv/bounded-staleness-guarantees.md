@@ -4,11 +4,11 @@ title: "Bounded-Staleness Read Guarantees"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bounded-Staleness Read Guarantees
@@ -62,8 +62,8 @@ Active: tightening clock uncertainty (synchronized clocks in datacenters — Sun
 ## 9. Key References
 
 - **[Foundational]** Douglas B. Terry, Alan J. Demers, Karin Petersen, Mike J. Spreitzer, et al. *Session Guarantees for Weakly Consistent Replicated Data.* PDIS 1994. — [DBLP](https://dblp.org/rec/conf/pdis/TerryDPSTW94.html)
-- **[Foundational]** James C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI 2012 (TrueTime). — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
-- **[SOTA]** Peter Bailis, Shivaram Venkataraman, Michael J. Franklin, Joseph M. Hellerstein, Ion Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[Foundational]** James C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI 2012 (TrueTime). — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
+- **[SOTA]** Peter Bailis, Shivaram Venkataraman, Michael J. Franklin, Joseph M. Hellerstein, Ion Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[SOTA]** Sandeep S. Kulkarni, Murat Demirbas, Deepak Madappa, Bharadwaj Avva, Marcelo Leone. *Logical Physical Clocks (Hybrid Logical Clocks).* OPODIS 2014. — [DOI](https://doi.org/10.1007/978-3-319-14472-6_2)
 - **[Survey]** David Bermbach, Jörn Kuhlenkamp. *Consistency in Distributed Storage Systems: An Overview of Models, Metrics and Measurement Approaches.* NETYS 2013. — [DOI](https://doi.org/10.1007/978-3-642-40148-0_13)
 - **[SOTA]** Microsoft Azure Cosmos DB Team. *Consistency Levels and the Bounded Staleness Guarantee (TLA+ specification).* Microsoft, 2018. — [GitHub](https://github.com/Azure/azure-cosmos-tla)

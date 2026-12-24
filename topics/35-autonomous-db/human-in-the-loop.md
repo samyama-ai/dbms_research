@@ -4,11 +4,11 @@ title: "Human-in-the-Loop & Trust Calibration"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Human-in-the-Loop & Trust Calibration
@@ -63,7 +63,7 @@ With a calibrated benefit estimator and known consultation cost $c_h$, **Chow's 
 ## 9. Key References
 - **[Foundational]** C. K. Chow. *On Optimum Recognition Error and Reject Tradeoff.* IEEE Trans. Information Theory, 1970. — [DOI](https://doi.org/10.1109/TIT.1970.1054406)
 - **[SOTA]** H. Mozannar, D. Sontag. *Consistent Estimators for Learning to Defer to an Expert.* ICML, 2020. — [arXiv](https://arxiv.org/abs/2006.01862)
-- **[Foundational]** S. Wachter, B. Mittelstadt, C. Russell. *Counterfactual Explanations Without Opening the Black Box.* Harvard JOLT, 2018. — [arXiv](https://arxiv.org/abs/1711.00399)
+- **[Foundational]** S. Wachter, B. Mittelstadt, C. Russell. *Counterfactual Explanations Without Opening the Black Box.* Harvard JOLT, 2018. — [arXiv](https://arxiv.org/abs/1711.00399) — [DOI](https://doi.org/10.2139/ssrn.3063289)
 - **[Foundational]** S. Lundberg, S.-I. Lee. *A Unified Approach to Interpreting Model Predictions (SHAP).* NeurIPS, 2017. — [arXiv](https://arxiv.org/abs/1705.07874)
 - **[Foundational]** V. Vovk, A. Gammerman, G. Shafer. *Algorithmic Learning in a Random World (Conformal Prediction).* Springer, 2005. — [DOI](https://doi.org/10.1007/b106715)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)

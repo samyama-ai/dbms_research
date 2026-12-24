@@ -4,11 +4,11 @@ title: "Witness/Flexible Replica Cost Models"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Witness/Flexible Replica Cost Models
@@ -52,9 +52,11 @@ Flexible Paxos shows the **minimum replication-quorum size can be as small as $f
 
 The *safety/durability* side is essentially closed (Flexible Paxos + the durability invariant give necessary and sufficient conditions). The genuinely open part is the **cost-optimization** side: given a concrete cloud pricing model (per-GB storage, per-GB egress, per-AZ/region fees), heterogeneous failure rates, and an SLO, what is the *cost-minimal* full/witness/learner assignment and quorum partition — and is it computable efficiently or NP-hard? No tight characterization or approximation guarantee exists; current systems use hand-tuned heuristics.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work: cost-aware quorum placement integrating real cloud pricing into replica-configuration optimizers (CockroachDB Labs, TiDB/PingCAP) *(frontier — verify)*; witness replicas backed by cheaper storage tiers and the interaction with erasure-coded logs to bound durability without full copies *(frontier — verify)*; formal verification (TLA+/Ivy) of flexible/witness configurations to rule out hidden-durability bugs (Howard and collaborators). The Lamport/Malkhi line on reconfiguration safety remains the theoretical anchor.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *Cabinet: Dynamically Weighted Consensus Made Fast* ([DOI](https://doi.org/10.14778/3718057.3718071)); and Turkkan et al. (2025) on *How to Evaluate Distributed Coordination Systems?–A Survey and Analysis* ([DOI](https://doi.org/10.1109/tpds.2025.3631614)).
 
 ## 8. Future Work
 
@@ -66,10 +68,12 @@ Active work: cost-aware quorum placement integrating real cloud pricing into rep
 ## 9. Key References
 
 - **[Foundational]** Leslie Lamport, Dahlia Malkhi, Lidong Zhou. *Vertical Paxos and Primary-Backup Replication.* PODC, 2009. — [ACM](https://dl.acm.org/doi/10.1145/1582716.1582783)
-- **[Foundational]** Leslie Lamport, Mike Massa. *Cheap Paxos.* DSN, 2004. — [DBLP](https://dblp.org/rec/conf/dsn/LamportM04.html)
+- **[Foundational]** Leslie Lamport, Mike Massa. *Cheap Paxos.* DSN, 2004. — [DBLP](https://dblp.org/rec/conf/dsn/LamportM04.html) — [DOI](https://doi.org/10.1109/dsn.2004.1311900)
 - **[SOTA]** Heidi Howard, Dahlia Malkhi, Alexander Spiegelman. *Flexible Paxos: Quorum Intersection Revisited.* OPODIS, 2016. — [DOI](https://doi.org/10.4230/LIPIcs.OPODIS.2016.25)
 - **[SOTA]** Ailidani Ailijiang, Aleksey Charapko, Murat Demirbas, Tevfik Kosar. *WPaxos: Wide Area Network Flexible Consensus.* IEEE TPDS, 2019. — [DOI](https://doi.org/10.1109/TPDS.2019.2929793)
 - **[Foundational]** David K. Gifford. *Weighted Voting for Replicated Data.* SOSP, 1979. — [ACM](https://dl.acm.org/doi/10.1145/800215.806583)
+- **[SOTA]** Gengrui Zhang, Shiquan Zhang, et al.. *Cabinet: Dynamically Weighted Consensus Made Fast.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718071)
+- **[SOTA]** Bekir Oguzhan Turkkan, Elvis Rodrigues, et al.. *How to Evaluate Distributed Coordination Systems?–A Survey and Analysis.* 2025. — [DOI](https://doi.org/10.1109/tpds.2025.3631614)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Negative and Self-Join Sketch Estimation"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Negative and Self-Join Sketch Estimation
@@ -51,7 +51,7 @@ Directions: degree-aware and *colorful* sampling that adapts to skew for self-jo
 - **[Foundational]** Razborov, A. *On the Distributional Complexity of Disjointness.* Theoretical Computer Science, 1992. — [DOI](https://doi.org/10.1016/0304-3975(92)90260-M)
 - **[SOTA]** Li, F., Wu, B., Yi, K., Zhao, Z. *Wander Join: Online Aggregation via Random Walks.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915235)
 - **[Foundational]** Acharya, S., Gibbons, P., Poosala, V., Ramaswamy, S. *Join Synopses for Approximate Query Answering.* SIGMOD, 1999. — [DOI](https://doi.org/10.1145/304182.304207)
-- **[SOTA]** Jowhari, H., Sağlam, M., Tardos, G. *Tight Bounds for $L_p$ Samplers, Finding Duplicates in Streams, and Related Problems.* PODS, 2011. — [arXiv](https://arxiv.org/abs/1012.4889)
+- **[SOTA]** Jowhari, H., Sağlam, M., Tardos, G. *Tight Bounds for $L_p$ Samplers, Finding Duplicates in Streams, and Related Problems.* PODS, 2011. — [arXiv](https://arxiv.org/abs/1012.4889) — [DOI](https://doi.org/10.1145/1989284.1989289)
 - **[Foundational]** Atserias, A., Grohe, M., Marx, D. *Size Bounds and Query Plans for Relational Joins (AGM bound).* FOCS, 2008. — [DOI](https://doi.org/10.1109/FOCS.2008.43)
 
 ## 10. Worked Example

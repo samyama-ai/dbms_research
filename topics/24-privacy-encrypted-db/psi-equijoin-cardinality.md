@@ -4,11 +4,11 @@ title: "Practical Private Set Intersection Joins"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Practical Private Set Intersection Joins
@@ -47,8 +47,10 @@ VOLE-/OKVS-based PSI achieves $O((|A|+|B|)\lambda)$ communication and $O((|A|+|B
 ## 6. The Gap
 The *semi-honest, single-key, two-party* case is essentially **solved** — near-linear and concretely fast. Genuinely open: (i) **malicious-secure circuit-PSI** for rich aggregates at the same throughput as semi-honest PSI; (ii) **multiparty** PSI-cardinality scaling beyond ~16 parties; (iii) **multi-key / inequality (band) join** predicates, where reductions to equality blow up communication; (iv) composing PSI-Sum with **differential privacy** on the output so even the aggregate is protected. The gap is "constant-factor and feature-completeness," not asymptotic — hence *partially-solved*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active lines: OKVS constructions with smaller expansion (Bienstock–Patel–Seo–Yeo, RB-OKVS) pushing concrete rates; **differentially-private PSI-cardinality** to defeat repeated-query inference; GPU/SIMD VOLE-PSI for billion-scale joins *(frontier — verify)*. Groups: Rosulek/Trieu (Oregon State), Rindal (Visa Research), Pinkas/Schneider (Bar-Ilan/TU Darmstadt), Boneh/Corrigan-Gibbs (Stanford/MIT) on the aggregation side, and Google/Meta production teams. Integration of PSI joins into **encrypted query engines** (as a join operator under a leakage budget) is an emerging systems direction *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Garimella et al. (2024) on *Computation Efficient Structure-Aware PSI from Incremental Function Secret Sharing* ([DOI](https://doi.org/10.1007/978-3-031-68397-8_10)); and Baarsen et al. (2024) on *Fuzzy Private Set Intersection with Large Hyperballs* ([DOI](https://doi.org/10.1007/978-3-031-58740-5_12)).
 
 ## 8. Future Work
 - Malicious circuit-PSI at semi-honest throughput; standardized, auditable PSI-Sum libraries.
@@ -64,6 +66,8 @@ Active lines: OKVS constructions with smaller expansion (Bienstock–Patel–Seo
 - **[SOTA]** Chen, Laine, Rindal. *Fast Private Set Intersection from Homomorphic Encryption.* CCS, 2017. — [DOI](https://doi.org/10.1145/3133956.3134061) — [ePrint](https://eprint.iacr.org/2017/299)
 - **[SOTA]** Ion, Kreuter, et al. *On Deploying Secure Computing: Private Intersection-Sum-with-Cardinality.* IEEE EuroS&P, 2020 (Google Private Join and Compute). — [DOI](https://doi.org/10.1109/EuroSP48549.2020.00031) — [ePrint](https://eprint.iacr.org/2019/723)
 - **[Survey]** Pinkas, Schneider, Zohner. *Scalable Private Set Intersection Based on OT Extension.* ACM TOPS, 2018. — [DOI](https://doi.org/10.1145/3154794) — [ePrint](https://eprint.iacr.org/2016/930)
+- **[SOTA]** Gayathri Garimella, Benjamin Goff, Peihan Miao. *Computation Efficient Structure-Aware PSI from Incremental Function Secret Sharing.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-68397-8_10)
+- **[SOTA]** Aron van Baarsen, Sihang Pu. *Fuzzy Private Set Intersection with Large Hyperballs.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-58740-5_12)
 
 ## 10. Worked Example
 

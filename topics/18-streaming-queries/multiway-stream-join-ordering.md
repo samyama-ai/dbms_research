@@ -4,11 +4,11 @@ title: "Multi-way stream join ordering at runtime"
 topic: 18-streaming-queries
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-way stream join ordering at runtime
@@ -38,8 +38,10 @@ Even the *static* optimal join-order problem is **NP-hard** for general (bushy, 
 ## 6. The Gap
 The static and worst-case-size questions are **closed** (NP-hard offline; AGM/WCOJ tight). The open, *empirical* gap is the dynamic one: there is no policy that provably **tracks** the time-varying optimal order with bounded regret while paying realistic migration costs, and no consensus on when WCOJ vs. binary pipelines win under streaming state pressure. Closing it needs (a) tight regret bounds for online plan switching with state-migration cost, and (b) accurate, cheap online selectivity/rate estimation to drive switches.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Threads: learned and reinforcement-learning query re-optimization adapted to streaming (continuous Bandit/Eddy routing) *(frontier — verify)*; incremental WCOJ and dynamic Yannakakis maintenance for cyclic streaming joins; cardinality/rate estimators feeding runtime re-ordering. Groups: Oxford (Olteanu — factorized/IVM, dynamic Yannakakis), Washington/RelationalAI (WCOJ, IVM), Berkeley (Eddies lineage), TU Munich (adaptive optimization).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Birler et al. (2024) on *Robust Join Processing with Diamond Hardened Joins* ([DOI](https://doi.org/10.14778/3681954.3681995)); and Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 - Provable regret bounds for online join re-ordering with metric migration cost.
@@ -49,10 +51,12 @@ Threads: learned and reinforcement-learning query re-optimization adapted to str
 
 ## 9. Key References
 - **[Foundational]** R. Avnur, J. M. Hellerstein. *Eddies: Continuously Adaptive Query Processing.* SIGMOD, 2000. — [DOI](https://doi.org/10.1145/342009.335420)
-- **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 (JACM, 2018). — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 (JACM, 2018). — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** T. L. Veldhuizen. *Triejoin: A Simple, Worst-Case Optimal Join Algorithm (Leapfrog Triejoin).* ICDT, 2014. — [arXiv](https://arxiv.org/abs/1210.0481)
 - **[SOTA]** M. Idris, M. Ugarte, S. Vansummeren. *The Dynamic Yannakakis Algorithm: Compact and Efficient Query Processing under Updates.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064027)
 - **[Foundational]** S. Babu, P. Bizarro, D. DeWitt. *Proactive Re-optimization.* SIGMOD, 2005. — [DOI](https://doi.org/10.1145/1066157.1066171)
+- **[SOTA]** Altan Birler, Alfons Kemper, Thomas Neumann. *Robust Join Processing with Diamond Hardened Joins.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681995)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

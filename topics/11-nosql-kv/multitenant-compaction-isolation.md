@@ -4,11 +4,11 @@ title: "Multi-Tenant Compaction Isolation"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Tenant Compaction Isolation
@@ -65,7 +65,7 @@ There is no formal model that maps (per-tenant ingest rates, data sizes, compact
 ## 9. Key References
 
 - **[Foundational]** Gulati, A., Merchant, A., Varman, P. *mClock: Handling Throughput Variability for Hypervisor IO Scheduling.* OSDI, 2010. — [USENIX](https://www.usenix.org/conference/osdi10/mclock-handling-throughput-variability-hypervisor-io-scheduling)
-- **[Foundational]** Ghodsi, A. et al. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types)
+- **[Foundational]** Ghodsi, A. et al. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [USENIX](https://www.usenix.org/conference/nsdi11/dominant-resource-fairness-fair-allocation-multiple-resource-types) — [DOI](https://doi.org/10.5555/1972457.1972490)
 - **[SOTA]** Dayan, N., Idreos, S. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[SOTA]** Kakaraparthy, A. et al. / Cao, Z. et al. *Characterizing, Modeling, and Benchmarking RocksDB Key-Value Workloads at Facebook.* FAST, 2020. — [USENIX](https://www.usenix.org/conference/fast20/presentation/cao-zhichao)
 - **[Systems]** Kivity, A. et al. *Seastar / ScyllaDB IO Scheduler.* (design docs / ScyllaDB engineering), 2017–. — [ScyllaDB design doc](https://www.scylladb.com/2016/04/14/io-scheduler-1/)

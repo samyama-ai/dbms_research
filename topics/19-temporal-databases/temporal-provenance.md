@@ -4,11 +4,11 @@ title: "Temporal Provenance & Lineage"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Provenance & Lineage
@@ -45,8 +45,10 @@ Computing the *most informative* (full $\mathbb{N}[X]$) provenance for queries w
 ## 6. The Gap
 Positive sequenced temporal provenance is essentially solved (semiring homomorphism + interval intersection). The open gap is a **single semiring framework that simultaneously and correctly handles (a) difference/negation, (b) aggregation, (c) recursion, and (d) the dual role of time as data and as version** — and that commutes with coalescing and as-of. No accepted complexity classification exists for temporal why-not provenance, nor a canonical minimal temporal-provenance representation analogous to coalescing's normal form. Closing it requires the right algebraic object (likely a timed m-semimodule) plus matching size lower bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: (i) **reenactment-based** transaction-time provenance and "what-if"/"how-to" over versioned data (Glavic, Niu, Arab — GProM); (ii) provenance for **streaming/window** queries and CEP with bounded-memory annotation; (iii) provenance-aware **time-travel** in lakehouses, linking Iceberg/Delta snapshots to derivation. *(frontier — verify)* Emerging work fuses temporal provenance with **differential privacy accounting over time** and with verifiable/cryptographic lineage for auditability of historical query answers. Groups: Tannen/Deutch/Amsterdamer (Penn/Tel Aviv), Glavic (IIT), Senellart (ENS/ProvSQL), Glavic–Arab on reenactment.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)); and Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 - A unified **timed m-semimodule** covering aggregation, difference, recursion, and as-of versioning.
@@ -57,10 +59,12 @@ Active: (i) **reenactment-based** transaction-time provenance and "what-if"/"how
 ## 9. Key References
 - **[Foundational]** Green, T. J., Karvounarakis, G., Tannen, V. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Foundational]** Amsterdamer, Y., Deutch, D., Tannen, V. *Provenance for Aggregate Queries.* PODS, 2011. — [DOI](https://doi.org/10.1145/1989284.1989302)
-- **[SOTA]** Arab, B., Gawlick, D., Krishnaswamy, V., Radhakrishnan, V., Glavic, B. *Reenactment for Read-Committed Snapshot Isolation (Transaction Provenance).* VLDB / TaPP, 2018. — [arXiv](https://arxiv.org/abs/1608.08258)
+- **[SOTA]** Arab, B., Gawlick, D., Krishnaswamy, V., Radhakrishnan, V., Glavic, B. *Reenactment for Read-Committed Snapshot Isolation (Transaction Provenance).* VLDB / TaPP, 2018. — [arXiv](https://arxiv.org/abs/1608.08258) — [DOI](https://doi.org/10.1145/2983323.2983825)
 - **[SOTA]** Senellart, P. et al. *ProvSQL: Provenance and Probability Management in PostgreSQL.* VLDB (demo), 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[Survey]** Cheney, J., Chiticariu, L., Tan, W.-C. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
 - **[Foundational]** Glavic, B., Alonso, G. *Perm: Processing Provenance and Data on the Same Data Model through Query Rewriting.* ICDE, 2009. — [DOI](https://doi.org/10.1109/ICDE.2009.15)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

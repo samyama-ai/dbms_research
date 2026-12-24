@@ -4,11 +4,11 @@ title: "Expressiveness limits of coordination-free computation"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Expressiveness limits of coordination-free computation
@@ -48,9 +48,11 @@ The hard half of CALM: any **non-monotone** query *provably requires coordinatio
 
 CALM gives a *clean* characterization for the relational-transducer model, so the qualitative question (monotone ⇔ coordination-free) is **closed** there. What remains open: (a) the *decidability/complexity* frontier of testing monotonicity for expressive languages (full SQL with aggregation, recursion, user functions) is only partially mapped; (b) extending CALM beyond pure monotonicity to *bounded* coordination and to richer models (transactions, integrity constraints, replicated state with bounded staleness); (c) a tight *quantitative* coordination-complexity theory. These are genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 The Hydro project (Hellerstein, Alvaro, Cheung; UC Berkeley) pushes CALM into a full compiler stack with automatic monotonicity analysis and "coordination insertion" *(frontier — verify)*. Work extends CALM to transactional/causal settings and to *keeping coordination minimal* via lattice typing (Bloom^L, LVars line). Hasselt/Antwerp (Neven, Ketsman) and Washington (Suciu, Koutris) connect CALM to MPC-rounds lower bounds. Quantitative coordination-complexity results for SQL-with-aggregation are emerging *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Baccaert et al. (2026) on *A Generalized CALM Theorem for Non-Deterministic Computation in Asynchronous Distributed Systems* ([DOI](https://doi.org/10.1016/j.is.2026.102691)); and Attiya et al. (2026) on *Arbitration-Free Consistency Is Available (and Vice Versa)* ([DOI](https://doi.org/10.1145/3776683)).
 
 ## 8. Future Work
 
@@ -65,6 +67,8 @@ The Hydro project (Hellerstein, Alvaro, Cheung; UC Berkeley) pushes CALM into a 
 - **[Survey]** J. M. Hellerstein, P. Alvaro. *Keeping CALM: When Distributed Consistency is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
 - **[SOTA]** P. Alvaro, N. Conway, J. M. Hellerstein, W. Marczak. *Consistency Analysis in Bloom: a CALM and Collected Approach.* CIDR, 2011. — [DBLP](https://dblp.org/rec/conf/cidr/AlvaroCHM11.html)
 - **[SOTA]** C. Wu, J. M. Faleiro, Y. Lin, J. M. Hellerstein. *Anna: A KVS for Any Scale.* ICDE, 2018. — [DOI](https://doi.org/10.1109/ICDE.2018.00044)
+- **[SOTA]** Tim Baccaert, Bas Ketsman. *A Generalized CALM Theorem for Non-Deterministic Computation in Asynchronous Distributed Systems.* 2026. — [DOI](https://doi.org/10.1016/j.is.2026.102691)
+- **[SOTA]** Hagit Attiya, Constantin Enea, Enrique Román-Calvo. *Arbitration-Free Consistency Is Available (and Vice Versa).* 2026. — [DOI](https://doi.org/10.1145/3776683)
 
 ## 10. Worked Example
 

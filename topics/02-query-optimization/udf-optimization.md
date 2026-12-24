@@ -4,11 +4,11 @@ title: "Optimizing queries with user-defined functions"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimizing queries with user-defined functions
@@ -74,7 +74,7 @@ Active directions: (i) **extending Froid** to richer control flow, recursion, an
 ## 9. Key References
 
 - **[Foundational]** J. M. Hellerstein, M. Stonebraker. *Predicate Migration: Optimizing Queries with Expensive Predicates.* SIGMOD, 1993. — [ACM](https://dl.acm.org/doi/10.1145/170036.170078)
-- **[Foundational]** J. M. Hellerstein. *Optimization Techniques for Queries with Expensive Methods.* ACM TODS, 1998. — [DBLP](https://dblp.org/rec/journals/tods/Hellerstein98.html)
+- **[Foundational]** J. M. Hellerstein. *Optimization Techniques for Queries with Expensive Methods.* ACM TODS, 1998. — [DBLP](https://dblp.org/rec/journals/tods/Hellerstein98.html) — [DOI](https://doi.org/10.1145/292481.277627)
 - **[SOTA]** K. Ramachandra, K. Park, K. V. Emani, A. Halverson, C. Galindo-Legaria, C. Cunningham. *Froid: Optimization of Imperative Programs in a Relational Database.* PVLDB, 2018. — [arXiv](https://arxiv.org/abs/1712.00498)
 - **[SOTA]** S. Gupta, K. Ramachandra. *Procedural Extensions of SQL: Understanding their usage in the wild.* PVLDB, 2021. — [ACM](https://dl.acm.org/doi/abs/10.14778/3457390.3457402)
 - **[SOTA]** L. F. Spiegelberg, R. Yesantharao, M. Schwarzkopf, T. Kraska. *Tuplex: Data Science in Python at Native Code Speed.* SIGMOD, 2021. — [ACM](https://dl.acm.org/doi/10.1145/3448016.3457244)

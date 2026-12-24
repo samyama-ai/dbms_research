@@ -4,11 +4,11 @@ title: "Lower Bounds for Reconfiguration"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower Bounds for Reconfiguration
@@ -53,9 +53,11 @@ Consensus-free reconfigurable atomic storage (DynaStore / lattice-agreement reco
 
 Genuinely open. We know reconfiguration is *strictly weaker* than consensus (DynaStore) and have wait-free upper bounds, but a **matching tight lower bound** on rounds and messages for safe online reconfiguration — especially under concurrent/competing reconfigurations and in the Byzantine model — is missing. The gap is between "constant rounds, $O(n)$ messages" upper bounds and the absence of a proven optimal constant. Closing it requires either an optimal protocol meeting a proven lower bound, or a separation showing concurrency inherently costs extra rounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Lattice-agreement-based reconfiguration** with improved round complexity and formal optimality arguments *(frontier — verify)*; (2) **Byzantine reconfiguration** lower bounds extending Dolev–Reischuk to dynamic membership; (3) **formally verified** reconfiguration (TLA+/Ivy proofs of Raft joint consensus and Paxos reconfiguration, addressing well-known bugs); (4) reconfiguration in **DAG-BFT / blockchain epoch changes** at scale. Groups/people: Idit Keidar & Alexander Spiegelman (Technion), Marcos Aguilera, Dahlia Malkhi, Alexander Shraer, the lattice-agreement line (Faleiro, Garg), and verification groups (Ivy/TLA+ — Padon, Wilcox/Verdi).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Camaioni et al. (2024) on *Carbon: Scaling Trusted Payments With Untrusted machines* ([DOI](https://doi.org/10.1109/tdsc.2024.3428617)).
 
 ## 8. Future Work
 
@@ -73,6 +75,7 @@ Genuinely open. We know reconfiguration is *strictly weaker* than consensus (Dyn
 - **[SOTA]** D. Ongaro, J. Ousterhout. *In Search of an Understandable Consensus Algorithm (Raft) — Joint Consensus Membership Change.* USENIX ATC, 2014. — [USENIX](https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro)
 - **[Foundational]** D. Dolev, R. Reischuk. *Bounds on Information Exchange for Byzantine Agreement.* JACM, 1985. — [DOI](https://doi.org/10.1145/2455.214112)
 - **[SOTA]** J. M. Faleiro, S. Rajamani, K. Rajan, G. Ramalingam, K. Vaswani / V. K. Garg et al. *Generalized Lattice Agreement* and reconfiguration applications. PODC, 2012 and follow-ups. — [DOI](https://doi.org/10.1145/2332432.2332458)
+- **[SOTA]** Martina Camaioni, Rachid Guerraoui, et al.. *Carbon: Scaling Trusted Payments With Untrusted machines.* 2024. — [DOI](https://doi.org/10.1109/tdsc.2024.3428617)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Adaptive encoding selection per block"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive encoding selection per block
@@ -70,7 +70,7 @@ For **independent blocks** the gap is essentially closed offline (trial encoding
 
 - **[SOTA]** M. Kuschewski, D. Sauerwein, A. Alhomssi, V. Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589263)
 - **[SOTA]** A. Afroozeh, P. Boncz. *The FastLanes Compression Layout.* VLDB, 2023. — [DOI](https://doi.org/10.14778/3598581.3598587)
-- **[Foundational]** N. Cesa-Bianchi, G. Lugosi. *Prediction, Learning, and Games.* Cambridge University Press, 2006. — [ACM](https://dl.acm.org/doi/book/10.5555/1137817)
+- **[Foundational]** N. Cesa-Bianchi, G. Lugosi. *Prediction, Learning, and Games.* Cambridge University Press, 2006. — [ACM](https://dl.acm.org/doi/book/10.5555/1137817) — [DOI](https://doi.org/10.1017/cbo9780511546921)
 - **[Foundational]** A. Borodin, R. El-Yaniv. *Online Computation and Competitive Analysis.* Cambridge University Press, 1998. — [ACM](https://dl.acm.org/doi/book/10.5555/290169)
 - **[Foundational]** M. Herbster, M. Warmuth. *Tracking the Best Expert.* Machine Learning, 1998. — [DOI](https://doi.org/10.1023/A:1007424614876)
 

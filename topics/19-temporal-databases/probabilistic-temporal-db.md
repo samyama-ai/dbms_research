@@ -4,11 +4,11 @@ title: "Probabilistic Temporal Databases"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Probabilistic Temporal Databases
@@ -57,7 +57,7 @@ Active: (i) **weighted model integration** advances (Belle, Suciu, Van den Broec
 
 ## 9. Key References
 - **[Foundational]** Dalvi, N., Suciu, D. *The Dichotomy of Probabilistic Inference for Unions of Conjunctive Queries.* JACM, 2012. — [DOI](https://doi.org/10.1145/2395116.2395119)
-- **[Foundational]** Suciu, D., Olteanu, D., Ré, C., Koch, C. *Probabilistic Databases.* Morgan & Claypool, 2011. — [DBLP](https://dblp.org/rec/series/synthesis/2011Suciu.html)
+- **[Foundational]** Suciu, D., Olteanu, D., Ré, C., Koch, C. *Probabilistic Databases.* Morgan & Claypool, 2011. — [DBLP](https://dblp.org/rec/series/synthesis/2011Suciu.html) — [DOI](https://doi.org/10.1007/978-3-031-01879-4)
 - **[Foundational]** Dyreson, C., Snodgrass, R. *Supporting Valid-Time Indeterminacy.* ACM TODS, 1998. — [DOI](https://doi.org/10.1145/288086.288087)
 - **[Foundational]** Dekhtyar, A., Ross, R., Subrahmanian, V. S. *Probabilistic Temporal Databases, I: Algebra.* (TP-databases) ACM TODS, 26(1):41–95, 2001. — [DBLP search](https://dblp.org/search?q=Probabilistic%20Temporal%20Databases%20Algebra%20Dekhtyar%20Subrahmanian)
 - **[SOTA]** Gatterbauer, W., Suciu, D. *Dissociation and Propagation for Approximate Lifted Inference.* VLDBJ, 2017. — [DOI](https://doi.org/10.1007/s00778-016-0434-5)

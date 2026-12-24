@@ -4,11 +4,11 @@ title: "Watermark/safe-time computation cost"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Watermark/safe-time computation cost
@@ -102,7 +102,7 @@ handling **stragglers/open-intents** that pin the min. There is no clean optimal
 the gap means an optimal adaptive watermark-advancement protocol with proven cost/freshness
 trade-off, and intent-resolution that bounds straggler-induced lag.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Adaptive / hierarchical closed-timestamp** propagation that scales heartbeat cost to range
   activity, reducing per-range overhead for idle ranges (CockroachDB, TiKV resolved-ts work)
@@ -113,6 +113,8 @@ trade-off, and intent-resolution that bounds straggler-induced lag.
   frontier off the row store.
 - Borrowing **Timely Dataflow** frontier progress-tracking for transactional watermark maintenance.
 Groups: Cockroach Labs, PingCAP, Google, Microsoft, and the Timely/Materialize lineage (McSherry).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mei et al. (2025) on *Disaggregated State Management in Apache Flink® 2.0* ([DOI](https://doi.org/10.14778/3750601.3750609)).
 
 ## 8. Future Work
 
@@ -125,10 +127,11 @@ Groups: Cockroach Labs, PingCAP, Google, Microsoft, and the Timely/Materialize l
 
 - **[Foundational]** Chandy, K.M., Lamport, L. *Distributed Snapshots: Determining Global States of Distributed Systems.* ACM TOCS, 1985. — [DOI](https://doi.org/10.1145/214451.214456)
 - **[Foundational]** Jefferson, D. *Virtual Time (Time Warp / GVT).* ACM TOPLAS, 1985. — [DOI](https://doi.org/10.1145/3916.3988)
-- **[SOTA]** Corbett, J., Dean, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett, J., Dean, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Murray, D., McSherry, F., et al. *Naiad: A Timely Dataflow System.* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522738)
 - **[SOTA]** Taft, R., et al. *CockroachDB: The Resilient Geo-Distributed SQL Database.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3386134)
 - **[Foundational]** Akidau, T., et al. *MillWheel: Fault-Tolerant Stream Processing at Internet Scale.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2536222.2536229)
+- **[SOTA]** Yuan Mei, Rui Xia, et al.. *Disaggregated State Management in Apache Flink® 2.0.* 2025. — [DOI](https://doi.org/10.14778/3750601.3750609)
 
 ## 10. Worked Example
 

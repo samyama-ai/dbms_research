@@ -4,11 +4,11 @@ title: "Repair Quality Certification"
 topic: 16-data-cleaning-quality
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Repair Quality Certification
@@ -43,11 +43,13 @@ Certifying $d(R',R^\*)$ over the **full instance** without distributional assump
 ## 6. The Gap
 **Genuinely open.** We have (a) constraint-satisfaction certificates ($R'\models\Sigma$) and (b) sample/conformal certificates for *aggregates or coverage*, but **no method certifying closeness of the whole repaired instance to ground truth** under realistic (non-adversarial, identifiable) noise. The gap between "we satisfied the constraints" and "we are close to truth" is unbridged. Closing it requires formal noise/identifiability models under which a poly-sample, poly-time certificate for $d(R',R^\*)\le\tau$ provably holds—plus matching impossibility for the rest.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Conformal data cleaning:** distribution-free residual-error certificates for repairs and LLM-generated fixes *(frontier — verify)*.
 - **LLM-as-judge verification of repairs**, with the open problem of certifying the judge itself (calibration, adversarial robustness) *(frontier — verify)*.
 - **Data-quality SLAs / observability** (Monte Carlo, Bigeye–style) pushing toward statistical guarantees in production *(frontier — verify)*.
 - Groups: Ihab Ilyas & Theo Rekatsinas (probabilistic repair), Sebastian Schelter (Deequ/data validation), Eugene Wu, Sanjay Krishnan (ActiveClean lineage), Wang-Chiew Tan.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kumar et al. (2024) on *Opportunities and Challenges in Data-Centric AI* ([DOI](https://doi.org/10.1109/access.2024.3369417)).
 
 ## 8. Future Work
 - Noise-model assumptions under which full-instance certification is provably achievable.
@@ -60,8 +62,9 @@ Certifying $d(R',R^\*)$ over the **full instance** without distributional assump
 - **[SOTA]** J. Wang, S. Krishnan, M. J. Franklin, K. Goldberg, T. Kraska, T. Milo. *A Sample-and-Clean Framework for Fast and Accurate Query Processing on Dirty Data.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610505)
 - **[SOTA]** S. Krishnan, J. Wang, E. Wu, M. J. Franklin, K. Goldberg. *ActiveClean: Interactive Data Cleaning for Statistical Modeling.* VLDB, 2016. — [DOI](https://doi.org/10.14778/2994509.2994514)
 - **[SOTA]** S. Schelter, D. Lange, P. Schmidt, M. Celikel, F. Biessmann, A. Grafberger. *Automating Large-Scale Data Quality Verification (Deequ).* VLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3229867)
-- **[SOTA]** T. Rekatsinas, X. Chu, I. F. Ilyas, C. Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
+- **[SOTA]** T. Rekatsinas, X. Chu, I. F. Ilyas, C. Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[Foundational]** V. Vovk, A. Gammerman, G. Shafer. *Algorithmic Learning in a Random World (Conformal Prediction).* Springer, 2005. — [DOI](https://doi.org/10.1007/b106715)
+- **[SOTA]** Sushant Kumar, Sumit Datta, et al.. *Opportunities and Challenges in Data-Centric AI.* 2024. — [DOI](https://doi.org/10.1109/access.2024.3369417)
 
 ## 10. Worked Example
 

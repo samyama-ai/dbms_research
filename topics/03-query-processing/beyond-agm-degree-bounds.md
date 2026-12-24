@@ -4,11 +4,11 @@ title: "Beyond-AGM bounds with functional dependencies"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Beyond-AGM bounds with functional dependencies
@@ -44,9 +44,11 @@ The polymatroid bound is **not always achievable as a true max output**: for $n\
 
 Two gaps. (1) **Polymatroid vs. entropic:** algorithms match the polymatroid bound, but the true worst-case output can be smaller (governed by the entropic cone), and no algorithm is known to match the entropic bound in general — closing this requires either new non-Shannon-aware algorithms or a proof that the gap is irrelevant for "natural" constraint classes. (2) **Practicality:** PANDA's proof-sequence overhead ($2^{\mathrm{poly}(n)}$ and large constants) makes it a theoretical algorithm; no system implements general degree/FD-aware WCOJ at production speed.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (1) characterizing constraint classes (e.g., **acyclic** degree constraints, simple FDs) where polymatroid = entropic and closed forms exist; (2) simplifying PANDA toward an implementable operator (degree-aware Generic Join variants); (3) connections to **conjunctive query containment under constraints** and to **cardinality estimation** (using degree statistics to bound intermediate sizes). Groups: Suciu, Abo Khamis, Ngo (RelationalAI/UW), Rudra (Buffalo), Marx (Bonn), Olteanu (Zurich). *(frontier — verify)* 2025–2026 work reportedly gives improved degree-aware size bounds and partial PANDA implementations integrated with optimizer cardinality estimation.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2025) on *PANDA: Query Evaluation in Submodular Width* ([DOI](https://doi.org/10.46298/theoretics.25.12)); and Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)).
 
 ## 8. Future Work
 
@@ -63,6 +65,8 @@ Directions: (1) characterizing constraint classes (e.g., **acyclic** degree cons
 - **[Foundational]** Marx. *Tractable Hypergraph Properties for Constraint Satisfaction and Conjunctive Queries.* JACM, 2013 (submodular width). — [DOI](https://doi.org/10.1145/2535926)
 - **[Foundational]** Zhang, Yeung. *On Characterization of Entropy Function via Information Inequalities.* IEEE Trans. Information Theory, 1998 (non-Shannon inequalities). — [DOI](https://doi.org/10.1109/18.681320)
 - **[Survey]** Ngo. *Worst-Case Optimal Join Algorithms: Techniques, Results, and Open Problems.* PODS 2018 (tutorial/survey). — [arXiv](https://arxiv.org/abs/1803.09930)
+- **[SOTA]** Mahmoud Abo Khamis, Hung Quoc Ngo, Dan Mircea Suciu. *PANDA: Query Evaluation in Submodular Width.* 2025. — [DOI](https://doi.org/10.46298/theoretics.25.12)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
 
 ## 10. Worked Example
 

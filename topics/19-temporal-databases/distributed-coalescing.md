@@ -4,11 +4,11 @@ title: "Temporal Coalescing in Distributed Engines"
 topic: 19-temporal-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Coalescing in Distributed Engines
@@ -44,11 +44,13 @@ Any single-round MPC algorithm that coalesces by value-key must incur load $L = 
 
 This is **empirically open**: we have a clean single-node optimum, MPC bounds for the group-by skeleton, and good heuristics (interval partitioning, replication of boundary crossings), but *no* algorithm proven to simultaneously achieve minimal shuffle and a worst-case skew bound across the realistic regime (mixed long-lived + short intervals, hot keys, hot time-windows). The constant-round vs. shuffle-volume trade-off for boundary stitching is unquantified in practice, and engines have not converged on a standard operator. Closing it is partly a *systems-measurement* problem (which partitioning wins on which workload) and partly a *theory* problem (a tight skew-vs-shuffle Pareto frontier for interval union).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Skew-aware interval partitioning for distributed temporal joins/aggregation (Bouros, Mamoulis, and the Dignös–Böhlen–Gamper group) being re-cast for coalescing specifically *(frontier — verify)*.
 - Watermark-based streaming coalescing in Flink/Arroyo/RisingWave with bounded state and out-of-order tolerance *(frontier — verify)*.
 - MPC-model analyses of interval/connectivity operators extending Beame–Koutris–Suciu to interval stitching *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bouros et al. (2025) on *Relevance Queries for Interval Data* ([DOI](https://doi.org/10.1145/3725343)); and Amagata et al. (2026) on *FIRAS: A Framework for Interval Range Search and Sampling* ([DOI](https://doi.org/10.1145/3802062)).
 
 ## 8. Future Work
 
@@ -64,6 +66,8 @@ This is **empirically open**: we have a clean single-node optimum, MPC bounds fo
 - **[SOTA]** P. Bouros, N. Mamoulis. *A Forward Scan based Plane Sweep Algorithm for Parallel Interval Joins.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3137628.3137644)
 - **[SOTA]** T. Roughgarden, S. Vassilvitskii, J. R. Wang. *Shuffles and Circuits: On Lower Bounds for Modern Parallel Computation.* Journal of the ACM, 2018 (MPC round lower bounds). — [DOI](https://doi.org/10.1145/3232536)
 - **[Survey]** M. H. Böhlen, A. Dignös, J. Gamper, C. S. Jensen. *Temporal Data Management — An Overview.* eBISS, Springer, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96655-7_3)
+- **[SOTA]** Panagiotis Bouros, Nikos Mamoulis. *Relevance Queries for Interval Data.* 2025. — [DOI](https://doi.org/10.1145/3725343)
+- **[SOTA]** Daichi Amagata, Panagiotis Simatis, et al.. *FIRAS: A Framework for Interval Range Search and Sampling.* 2026. — [DOI](https://doi.org/10.1145/3802062)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Why-Not Provenance Minimality"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Why-Not Provenance Minimality
@@ -70,8 +70,8 @@ Active: **explainability for missing answers in data pipelines and ML**, and **p
 - **[Foundational]** Chapman, Jagadish. *Why Not?* SIGMOD, 2009. — [DOI](https://doi.org/10.1145/1559845.1559901)
 - **[Foundational]** Huang, Chen, Doan, Naughton. *On the Provenance of Non-Answers to Queries over Extracted Data (Artemis).* PVLDB, 2008. — [DBLP](https://dblp.org/rec/journals/pvldb/HuangCDN08.html)
 - **[SOTA]** Tran, Chan. *How to ConQueR Why-Not Questions.* SIGMOD, 2010. — [DOI](https://doi.org/10.1145/1807167.1807172)
-- **[SOTA]** ten Cate, Civili, Sherkhonov, Tan. *High-Level Why-Not Explanations using Ontologies.* PODS/ICDT, 2015. — [arXiv](https://arxiv.org/abs/1412.2332)
-- **[Survey]** Herschel, Diestelkämper, Ben Lahmar. *A Survey on Provenance: What for? What form? What from?* VLDB Journal, 2017. — [DBLP](https://dblp.org/rec/journals/vldb/HerschelDL17.html)
+- **[SOTA]** ten Cate, Civili, Sherkhonov, Tan. *High-Level Why-Not Explanations using Ontologies.* PODS/ICDT, 2015. — [arXiv](https://arxiv.org/abs/1412.2332) — [DOI](https://doi.org/10.1145/2745754.2745765)
+- **[Survey]** Herschel, Diestelkämper, Ben Lahmar. *A Survey on Provenance: What for? What form? What from?* VLDB Journal, 2017. — [DBLP](https://dblp.org/rec/journals/vldb/HerschelDL17.html) — [DOI](https://doi.org/10.1007/s00778-017-0486-1)
 
 ## 10. Worked Example
 

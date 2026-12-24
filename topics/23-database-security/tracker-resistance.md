@@ -4,11 +4,11 @@ title: "Statistical Database Tracker Resistance"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Statistical Database Tracker Resistance
@@ -50,9 +50,11 @@ The **Dinur–Nissim reconstruction bound**: any mechanism answering $\Theta(n)$
 
 For the *worst-case* statistical-disclosure problem the picture is essentially **tight**: the $\sqrt{n}$ reconstruction barrier (lower bound) is matched by DP mechanisms (upper bound) up to $\mathrm{polylog}$ and $\varepsilon$ factors. The genuinely **open** part is *utility-optimal, workload-aware* mechanisms: achieving the best possible error for *realistic* (structured, correlated, high-dimensional) query workloads — and doing so *without* DP's restrictive privacy budget consuming all queries — remains open. Bridging provable guarantees with the *interactive, unbounded* query setting (online tracker resistance) and quantifying utility loss for specific analytic tasks is where the gap lives. Pure non-DP query restriction with provable guarantees and good utility is widely believed impossible at scale.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **workload-aware / instance-optimal** DP mechanisms (extending the matrix mechanism, HDMM, ResidualPlanner); **DP under correlation / continual observation** (streaming aggregates resistant to over-time trackers); reconciling DP with **synthetic data** generation for unlimited downstream querying; the ongoing **US Census DAS** refinements and the broader debate on DP utility for official statistics. *(frontier — verify)* Recent work explores reconstruction attacks against released *machine-learning models and aggregate statistics* (e.g., census reconstruction demonstrations) and tighter accounting via **Rényi / PRV** composition. Groups: Dwork/Nissim/Smith/Vadhan DP theory community, Miklau–McGregor (UMass) on workload mechanisms, and the Census/OpenDP engineering effort.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gadotti et al. (2024) on *Anonymization: The imperfect science of using data while preserving privacy* ([DOI](https://doi.org/10.1126/sciadv.adn7053)).
 
 ## 8. Future Work
 
@@ -70,6 +72,7 @@ Active directions: **workload-aware / instance-optimal** DP mechanisms (extendin
 - **[SOTA]** Hardt, M., Rothblum, G.N. *A Multiplicative Weights Mechanism for Privacy-Preserving Data Analysis.* FOCS, 2010. — [DOI](https://doi.org/10.1109/FOCS.2010.85)
 - **[Survey]** Adam, N.R., Worthmann, J.C. *Security-Control Methods for Statistical Databases: A Comparative Study.* ACM Computing Surveys, 1989. — [DOI](https://doi.org/10.1145/76894.76895)
 - **[Survey]** Dwork, C., Roth, A. *The Algorithmic Foundations of Differential Privacy.* Foundations and Trends in TCS, 2014. — [DOI](https://doi.org/10.1561/0400000042)
+- **[SOTA]** Andrea Gadotti, Luc Rocher, et al.. *Anonymization: The imperfect science of using data while preserving privacy.* 2024. — [DOI](https://doi.org/10.1126/sciadv.adn7053)
 
 ## 10. Worked Example
 

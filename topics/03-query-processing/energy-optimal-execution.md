@@ -4,11 +4,11 @@ title: "Energy-optimal query execution"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Energy-optimal query execution
@@ -113,7 +113,7 @@ by energy. Closing it requires calibrated energy models, bicriteria approximatio
 algorithms instantiated in real engines, and validation that predicted energy matches the
 wall plug.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Carbon-/energy-aware cloud scheduling** (shifting work in time/space to greener energy)
   is a hot 2025–2026 direction, extending query scheduling to a carbon objective
@@ -125,6 +125,8 @@ wall plug.
   jointly with the GPU-execution problem in this topic *(frontier — verify)*.
 - Groups: Patel (UW-Madison/now industry), Harizopoulos/Ailamaki lineage, and
   systems-for-sustainability efforts at several labs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Guo et al. (2024) on *Energy consumption estimation and profiling for queries in distributed database systems based on a bottom-up comprehensive energy model* ([DOI](https://doi.org/10.1016/j.future.2024.04.059)).
 
 ## 8. Future Work
 
@@ -141,6 +143,7 @@ wall plug.
 - **[SOTA]** S. Albers. *Energy-Efficient Algorithms.* Communications of the ACM 53(5), 2010. — [DOI](https://doi.org/10.1145/1735223.1735245)
 - **[SOTA]** W. Lang, R. Kandhan, J. M. Patel. *Rethinking Query Processing for Energy Efficiency: Slowing Down to Win the Race.* IEEE Data Eng. Bulletin, 2011. — [DBLP](https://dblp.org/rec/journals/debu/LangKP11.html)
 - **[Survey]** S. Harizopoulos, M. A. Shah, J. Meza, P. Ranganathan. *Energy Efficiency: The New Holy Grail of Data Management Systems Research.* CIDR, 2009. — [DBLP](https://dblp.org/rec/conf/cidr/HarizopoulosSR09.html) · [arXiv](https://arxiv.org/abs/0909.1784)
+- **[SOTA]** Binglei Guo, Junqi Wu, et al.. *Energy consumption estimation and profiling for queries in distributed database systems based on a bottom-up comprehensive energy model.* 2024. — [DOI](https://doi.org/10.1016/j.future.2024.04.059)
 
 ## 10. Worked Example
 

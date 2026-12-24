@@ -4,11 +4,11 @@ title: "Group Commit vs Latency Tradeoff"
 topic: 14-main-memory-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Group Commit vs Latency Tradeoff
@@ -44,11 +44,13 @@ The tradeoff is **information-theoretically real and unavoidable**: durability r
 ## 6. The Gap
 For **steady / Poisson** loads the problem is essentially *solved*: self-clocking + flush pipelining is throughput-optimal and near latency-optimal, hence "partially-solved." The residual gap is **bursty and SLO-constrained** regimes: an online policy that provably minimizes p99 under adversarial arrivals (the ski-rental-style timeout choice) with the *best possible* competitive ratio is not fully settled, and multi-tenant fairness (one tenant's batch inflating another's tail) lacks tight bounds. Disaggregated/replicated logs (where $c$ is a network round-trip with its own tail) reopen the analysis.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Group commit over **replicated / disaggregated logs** (Raft/quorum or RDMA log shipping) where the flush cost is a tail-prone network RTT — adaptive batching against network jitter *(frontier — verify)*.
 - **Persistent-memory / CXL** logging that shrinks $c$ toward DRAM latency, shifting the optimal batch size toward 1 and changing the whole tradeoff *(frontier — verify)*.
 - Learned / control-theoretic commit schedulers that set $(B,\tau)$ from observed arrival statistics to hit explicit p99 SLOs *(frontier — verify)*.
 - Groups: MIT (Madden/Kohler/Liskov lineage), EPFL DIAS (Ailamaki), CMU DB Group, TUM.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Nguyen et al. (2025) on *Moving on From Group Commit: Autonomous Commit Enables High Throughput and Low Latency on NVMe SSDs* ([DOI](https://doi.org/10.1145/3725328)).
 
 ## 8. Future Work
 - Tight competitive analysis of online batch-timeout selection under adversarial bursts.
@@ -62,6 +64,7 @@ For **steady / Poisson** loads the problem is essentially *solved*: self-clockin
 - **[SOTA]** S. Tu, W. Zheng, E. Kohler, B. Liskov, S. Madden. *Speedy Transactions in Multicore In-Memory Databases (Silo).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522713)
 - **[SOTA]** R. Johnson, I. Pandis, R. Stoica, M. Athanassoulis, A. Ailamaki. *Aether: A Scalable Approach to Logging.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1920928)
 - **[Foundational]** J. Gray, A. Reuter. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993 (group commit, ch. on logging). — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)
+- **[SOTA]** Lam-Duy Nguyen, Adnan Alhomssi, et al.. *Moving on From Group Commit: Autonomous Commit Enables High Throughput and Low Latency on NVMe SSDs.* 2025. — [DOI](https://doi.org/10.1145/3725328)
 
 ## 10. Worked Example
 

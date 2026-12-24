@@ -4,11 +4,11 @@ title: "ORAM Bandwidth Lower Bounds"
 topic: 23-database-security
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # ORAM Bandwidth Lower Bounds
@@ -63,12 +63,14 @@ $$\text{overhead} = \frac{\text{physical blocks transferred}}{\text{logical bloc
 
 The **asymptotic online gap is closed**: OptORAMa's $O(\log n)$ meets Larsen–Nielsen's $\Omega(\log n)$ for $B=\Omega(\log n)$. What remains genuinely open: (1) **tight constants** — OptORAMa's optimal constant is large and impractical; the real-system overhead vs. the theoretical optimum is a wide gap; (2) **parameter regimes** — bounds for very large $B$, small client memory, and the precise $B$-threshold where overhead drops below $\log n$; (3) **relaxed models** — exactly how much **differential obliviousness** or **read-only/offline/batched** access buys, and whether $o(\log n)$ is achievable for database scan/range/join workloads with strong (not differential) security; (4) **database-specific lower bounds** capturing access locality. Closing these means constant-tight and workload-parameterized bounds, not just $\Theta(\log n)$.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Differentially-oblivious** databases and **oblivious query processing** beating $\log n$ for analytic operators (joins, group-by) under relaxed security *(frontier — verify)*.
 - Practical-constant reductions: combining OptORAMa ideas with Ring/Path ORAM engineering toward deployable $O(\log n)$ with small constants *(frontier — verify)*.
 - Hardware-enclave oblivious systems (post-**Obladi**/**ObliDB**) optimizing batched and parallel ORAM for OLAP.
 - Lower bounds for **parallel / multi-client ORAM** and oblivious data structures. Lineage: Shi, Asharov, Komargodski, Larsen, Nielsen, Devadas/Stefanov remain central.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)).
 
 ## 8. Future Work
 
@@ -85,6 +87,7 @@ The **asymptotic online gap is closed**: OptORAMa's $O(\log n)$ meets Larsen–N
 - **[SOTA]** Gilad Asharov, Ilan Komargodski, Wei-Kai Lin, Kartik Nayak, Enoch Peserico, Elaine Shi. *OptORAMa: Optimal Oblivious RAM.* EUROCRYPT, 2020. — [DOI](https://doi.org/10.1007/978-3-030-45724-2_14)
 - **[SOTA]** Natacha Crooks, Matthew Burke, Ethan Cecchetti, Sitar Harel, Rachit Agarwal, Lorenzo Alvisi. *Obladi: Oblivious Serializable Transactions in the Cloud.* OSDI, 2018. — [arXiv](https://arxiv.org/abs/1809.10559)
 - **[Survey]** Elaine Shi. *Path Oblivious Heap and Oblivious Data Structures* / tutorials on ORAM. (Survey material, 2020.) — [DBLP search](https://dblp.org/search?q=Path+Oblivious+Heap+Elaine+Shi)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Minimum-Cost Repair Under Denial Constraints"
 topic: 16-data-cleaning-quality
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Minimum-Cost Repair Under Denial Constraints
@@ -59,11 +59,13 @@ LP relaxation and the primal-dual schema give the standard $2$-approximation for
 
 For bounded-arity DCs the approximation gap is essentially closed up to the UGC-conditional vertex-cover barrier (factor $k$ vs. hardness of $k-\varepsilon$). The genuinely open frontier is **update-based** minimum-cost repair with *value choice*: because updates propagate non-monotonically across heterogeneous DCs, no constant-factor approximation with a fixed cost model is known, and even membership in APX for the general cell-update version is open. Tightening the FPT dependence (treewidth vs. budget) and obtaining instance-optimal exact solvers remain open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **ILP / MaxSAT-based exact repair** at moderate scale, exploiting modern solvers and conflict-hypergraph decomposition *(frontier — verify)*.
 - **Learning cost models** (and DC weights) from user feedback and LLM priors to make the "minimum-cost" objective semantically meaningful (groups around Ihab Ilyas, Theodoros Rekatsinas, Paolo Papotti). *(frontier — verify)*
 - **Differentiable / probabilistic repair** extending HoloClean with foundation-model value suggestions. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yan et al. (2024) on *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models* ([DOI](https://doi.org/10.1145/3698811)); and Hofer et al. (2024) on *Construction of Knowledge Graphs: Current State and Challenges* ([DOI](https://doi.org/10.3390/info15080509)).
 
 ## 8. Future Work
 
@@ -77,9 +79,11 @@ For bounded-arity DCs the approximation gap is essentially closed up to the UGC-
 - **[Foundational]** Arenas, Bertossi, Chomicki. *Consistent Query Answers in Inconsistent Databases.* PODS, 1999. — [DOI](https://doi.org/10.1145/303976.303983)
 - **[Foundational]** Lopatenko, Bertossi. *Complexity of Consistent Query Answering in Databases under Cardinality-Based and Incremental Repair Semantics.* ICDT, 2007. — [DOI](https://doi.org/10.1007/11965893_13)
 - **[SOTA]** Chu, Ilyas, Papotti. *Holistic Data Cleaning: Putting Violations into Context.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544847)
-- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
+- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[SOTA]** Geerts, Mecca, Papotti, Santoro. *The LLUNATIC Data-Cleaning Framework.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2536360.2536363)
 - **[Survey]** Ilyas, Chu. *Data Cleaning.* ACM Books / Morgan & Claypool, 2019. — [DOI](https://doi.org/10.1145/3310205)
+- **[SOTA]** Mengyi Yan, Yaoshu Wang, et al.. *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models.* 2024. — [DOI](https://doi.org/10.1145/3698811)
+- **[SOTA]** Marvin Hofer, Daniel Obraczka, et al.. *Construction of Knowledge Graphs: Current State and Challenges.* 2024. — [DOI](https://doi.org/10.3390/info15080509)
 
 ## 10. Worked Example
 

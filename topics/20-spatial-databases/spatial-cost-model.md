@@ -4,11 +4,11 @@ title: "Spatial query optimization cost models"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Spatial query optimization cost models
@@ -58,7 +58,7 @@ Active threads: instance-adaptive coresets exploiting **intrinsic/fractal** rath
 - **[Foundational]** Theodoridis, Sellis. *A Model for the Prediction of R-tree Performance.* PODS, 1996. — [ACM](https://dl.acm.org/doi/10.1145/237661.237705)
 - **[Foundational]** Faloutsos, Kamel. *Beyond Uniformity and Independence: Analysis of R-trees Using the Concept of Fractal Dimension.* PODS, 1994. — [ACM](https://dl.acm.org/doi/10.1145/182591.182593)
 - **[Foundational]** Acharya, Poosala, Ramaswamy. *Selectivity Estimation in Spatial Databases.* SIGMOD, 1999. — [ACM](https://dl.acm.org/doi/10.1145/304182.304184)
-- **[SOTA]** Phillips. *Coresets and Sketches.* In *Handbook of Discrete and Computational Geometry*, 3rd ed., 2017. — [arXiv](https://arxiv.org/abs/1601.00617)
+- **[SOTA]** Phillips. *Coresets and Sketches.* In *Handbook of Discrete and Computational Geometry*, 3rd ed., 2017. — [arXiv](https://arxiv.org/abs/1601.00617) — [DOI](https://doi.org/10.1201/9781315119601-48)
 - **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1905.04278) · [DOI](https://doi.org/10.14778/3368289.3368294)
 - **[Survey]** Eldawy, Mokbel. *Spatial Join Techniques: A Tutorial / The Era of Big Spatial Data.* (Spatial query processing surveys), PVLDB, 2017. — [DOI](https://doi.org/10.14778/3137765.3137828)
 

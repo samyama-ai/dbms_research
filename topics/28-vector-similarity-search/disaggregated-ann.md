@@ -4,11 +4,11 @@ title: "ANN over disaggregated storage"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # ANN over disaggregated storage
@@ -53,13 +53,15 @@ No round-optimal lower bound is established for *approximate* NN over object sto
 
 Practitioners hit a layout/round-trip wall that theory does not characterize: we lack (a) a lower bound on remote rounds for $R@k$ recall, and (b) a layout that provably bounds page-faults-per-hop for navigable graphs. The gap is **genuinely open and empirical** — current wins come from engineering (block packing, PQ navigation, async prefetch) rather than from a matched bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Graph layout co-optimization (Starling, block-aware Vamana) and learned page-packing.
 - Tiered designs: in-memory compressed graph + remote re-rank; CXL-attached far memory for the cold tier *(frontier — verify)*.
 - Columnar/object-store-native formats (Lance, Vortex) with predicate pushdown and ANN fused with analytical scans.
 - Serverless / "zero-disk" vector search on S3 (Turbopuffer, MyScale, Pinecone serverless) trading latency for elastic cost *(frontier — verify)*.
 - Groups: Microsoft Research (DiskANN/SPANN), Zilliz/Milvus, LanceDB, and cloud-warehouse vendors.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2025) on *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3725413)); and Yang et al. (2025) on *Revisiting the Index Construction of Proximity Graph-Based Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.14778/3725688.3725709)).
 
 ## 8. Future Work
 
@@ -74,7 +76,9 @@ Practitioners hit a layout/round-trip wall that theory does not characterize: we
 - **[SOTA]** Qi Chen et al. *SPANN: Highly-efficient Billion-scale Approximate Nearest Neighbor Search.* NeurIPS, 2021. — [arXiv](https://arxiv.org/abs/2111.08566)
 - **[SOTA]** Mengzhao Wang et al. *Starling: An I/O-Efficient Disk-Resident Graph Index Framework for High-Dimensional Vector Similarity Search on Data Segment.* SIGMOD, 2024. — [arXiv](https://arxiv.org/abs/2401.02116) · [DOI](https://doi.org/10.1145/3639269)
 - **[Foundational]** Alok Aggarwal, Jeffrey Scott Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** Alexandr Andoni, Piotr Indyk, Mihai Pătraşcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [PDF](https://www.mit.edu/~andoni/papers/eps2n.pdf) · [DBLP search](https://dblp.org/search?q=On+the+Optimality+of+the+Dimensionality+Reduction+Method)
+- **[Foundational]** Alexandr Andoni, Piotr Indyk, Mihai Pătraşcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [PDF](https://www.mit.edu/~andoni/papers/eps2n.pdf) · [DBLP search](https://dblp.org/search?q=On+the+Optimality+of+the+Dimensionality+Reduction+Method) — [DOI](https://doi.org/10.1109/focs.2006.56)
+- **[SOTA]** Jianyang Gao, Yutong Gou, et al.. *Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.1145/3725413)
+- **[SOTA]** Shuo Yang, Jiadong Xie, et al.. *Revisiting the Index Construction of Proximity Graph-Based Approximate Nearest Neighbor Search.* 2025. — [DOI](https://doi.org/10.14778/3725688.3725709)
 
 ## 10. Worked Example
 

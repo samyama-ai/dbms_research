@@ -4,11 +4,11 @@ title: "Online Hot-Shard Splitting"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Online Hot-Shard Splitting
@@ -65,9 +65,9 @@ Active in production-systems venues: CockroachDB and TiKV teams iterate on load-
 
 ## 9. Key References
 
-- **[Foundational]** James C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** James C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Michael Greenwald, Sanjeev Khanna. *Space-Efficient Online Computation of Quantile Summaries.* SIGMOD 2001. — [DOI](https://doi.org/10.1145/375663.375670)
-- **[SOTA]** Charles Masson, Jee E. Rim, Homin K. Lee. *DDSketch: A Fast and Fully-Mergeable Quantile Sketch with Relative-Error Guarantees.* VLDB 2019. — [arXiv](https://arxiv.org/abs/1908.10693)
+- **[SOTA]** Charles Masson, Jee E. Rim, Homin K. Lee. *DDSketch: A Fast and Fully-Mergeable Quantile Sketch with Relative-Error Guarantees.* VLDB 2019. — [arXiv](https://arxiv.org/abs/1908.10693) — [DOI](https://doi.org/10.14778/3352063.3352135)
 - **[SOTA]** Ahmed Metwally, Divyakant Agrawal, Amr El Abbadi. *Efficient Computation of Frequent and Top-k Elements in Data Streams (Space-Saving).* ICDT 2005. — [DOI](https://doi.org/10.1007/978-3-540-30570-5_27)
 - **[SOTA]** Rebecca Taft et al. *CockroachDB: The Resilient Geo-Distributed SQL Database.* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3386134)
 - **[Foundational]** Gary Lorden. *Procedures for Reacting to a Change in Distribution.* Annals of Mathematical Statistics, 1971. — [DOI](https://doi.org/10.1214/aoms/1177693055)

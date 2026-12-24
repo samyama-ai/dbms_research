@@ -4,11 +4,11 @@ title: "Long-Lived Interval Index Maintenance"
 topic: 19-temporal-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Long-Lived Interval Index Maintenance
@@ -44,11 +44,13 @@ In the **pointer-machine model**, any data structure answering interval stabbing
 
 The **static and amortized I/O-optimal** picture is closed (interval tree, external interval tree, MVBT). What remains **partially open / unsolved in practice**: (1) **worst-case** (non-amortized) update bounds under simultaneous high insert *and* high expire rates, where MVBT's amortization can spike during version consolidation; (2) graceful handling of **long-lived intervals**, which break charging arguments and bloat multiversion structures — no deployed index has a clean, provable separation; (3) **moving-`NOW`** right endpoints, where "expiry" is implicit (the interval is open until closed), so the index must reason about the now-diagonal. The gap is the distance between LSM-style practical throughput (no worst-case query/space guarantee) and the theory-optimal trees (poor under bursty churn).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned** and **LSM-interval** hybrid indexes adapting learned-index ideas to interval/stabbing queries and to time-series chunk pruning *(frontier — verify)*.
 - Long-lived-interval separation ("hot/cold" or "fat/thin" interval lanes) and update-optimized variants of the external interval tree in column stores *(frontier — verify)*.
 - Timescale/Influx-style chunked time partitioning gaining true interval-stabbing secondary indexes; research on bitemporal indexing for system-versioned tables in MariaDB/DB2 *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Simatis et al. (2026) on *Scalable lighting-fast temporal indexing* ([DOI](https://doi.org/10.1007/s00778-026-00968-6)).
 
 ## 8. Future Work
 
@@ -61,9 +63,10 @@ The **static and amortized I/O-optimal** picture is closed (interval tree, exter
 - **[Foundational]** L. Arge, J. S. Vitter. *Optimal External Memory Interval Management.* SIAM Journal on Computing, 32(6), 2003. — [DOI](https://doi.org/10.1137/S009753970240481X)
 - **[Foundational]** B. Becker, S. Gschwind, T. Ohler, B. Seeger, P. Widmayer. *An Asymptotically Optimal Multiversion B-Tree.* VLDB Journal, 5(4), 1996. — [DOI](https://doi.org/10.1007/s007780050028)
 - **[Foundational]** D. Lomet, B. Salzberg. *The Performance of a Multiversion Access Method (Time-Split B-tree).* ACM SIGMOD, 1990. — [DOI](https://doi.org/10.1145/93605.98744)
-- **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* ACM STOC, 2006 (cell-probe lower bounds). — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* ACM STOC, 2006 (cell-probe lower bounds). — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Survey]** B. Salzberg, V. J. Tsotras. *Comparison of Access Methods for Time-Evolving Data.* ACM Computing Surveys, 31(2), 1999. — [DOI](https://doi.org/10.1145/319806.319816)
 - **[Foundational]** H. Edelsbrunner. *Dynamic Data Structures for Orthogonal Intersection Queries.* TR, TU Graz, 1980 (interval tree). — [PDF](https://pub.ista.ac.at/~edels/Papers/1980-01-R-OrthogonalIntersectionQueries.pdf)
+- **[SOTA]** Panagiotis Simatis, George Christodoulou, et al.. *Scalable lighting-fast temporal indexing.* 2026. — [DOI](https://doi.org/10.1007/s00778-026-00968-6)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Worst-case-optimal join order vs. binary plans"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal join order vs. binary plans
@@ -79,13 +79,15 @@ planning. Current systems make the WCOJ-vs-binary choice heuristically or per-co
 with sound cost-based pruning over mixed eliminations, plus its complexity, is not settled. Hence
 "partially-solved."
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Cost-based hybrid planners that treat variable orderings and join orderings in one DP (TUM,
   RelationalAI, Kùzu). *(frontier — verify)*
 - Beyond-worst-case / instance-optimal joins (Minesweeper, Tetris) reconciled with cost-based
   enumeration. *(frontier — verify)*
 - Cardinality estimation specialized for WCOJ subplans (degree/heavy-light statistics).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Arroyuelo et al. (2024) on *The Ring: Worst-case Optimal Joins in Graph Databases using (Almost) No Extra Space* ([DOI](https://doi.org/10.1145/3644824)).
 
 ## 8. Future Work
 
@@ -101,6 +103,8 @@ with sound cost-based pruning over mixed eliminations, plus its complexity, is n
 - **[SOTA]** Aberger et al. *EmptyHeaded: A Relational Engine for Graph Processing.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3129246) — [arXiv](https://arxiv.org/abs/1503.02368)
 - **[SOTA]** Freitag, Bandle, Schmidt, Kemper, Neumann. *Adopting Worst-Case Optimal Joins in Relational Database Systems.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407797) — [DBLP](https://dblp.org/rec/journals/pvldb/FreitagBSKN20.html)
 - **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [DOI](https://doi.org/10.1145/2590989.2590991) — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Diego Arroyuelo, Adrián Gómez‐Brandón, et al.. *The Ring: Worst-case Optimal Joins in Graph Databases using (Almost) No Extra Space.* 2024. — [DOI](https://doi.org/10.1145/3644824)
 
 ## 10. Worked Example
 

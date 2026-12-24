@@ -4,11 +4,11 @@ title: "Learned Buffer Eviction with Worst-Case Guarantees"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned Buffer Eviction with Worst-Case Guarantees
@@ -51,22 +51,26 @@ Robustness inherits the randomized paging lower bound $\Omega(\log k)$ (Fiat et 
 ## 6. The Gap
 For unit-cost paging the consistency–robustness Pareto frontier is essentially **closed**. It remains **open** to (a) obtain the tight error function for *general/weighted caching with variable size* (ties to `weighted-caching-variable-size`), (b) handle *noisy probabilistic* predictions with matching bounds, and (c) close the gap between theory and the deployed learned systems (LRB, Hawkeye) which lack any robustness fallback. A practical, low-overhead policy that provably interpolates with the *measured* error of a real reuse predictor is missing.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Algorithms-with-predictions** for caching: tighter error models, multiple/portfolio predictors, and *distributionally robust* variants (Antoniadis, Coester, Lindermayr, Megow; ICML/NeurIPS 2023–2025) *(frontier — verify)*.
 - Marrying learned reuse predictors (LRB-style) with marking/primal-dual fallbacks for deployable guarantees *(frontier — verify)*.
 - Predictions for **write-back and multi-tier** eviction, connecting to cost-aware caching.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Eliáš et al. (2024) on *Learning-Augmented Algorithms with Explicit Predictors* ([DOI](https://doi.org/10.52202/079017-3109)); and Cohen-Addad et al. (2024) on *Learning-Augmented Approximation Algorithms for Maximum Cut and Related Problems* ([DOI](https://doi.org/10.52202/079017-0816)).
 
 ## 8. Future Work
 Guarantees under realistic (probabilistic, drifting) predictors; sample-complexity/learning-theoretic bounds for *learning* the predictor itself; integration with online drift tracking; weighted/variable-size tight bounds; hardware-cache vs. DB-buffer-pool transfer of these results.
 
 ## 9. Key References
-- **[Foundational]** T. Lykouris, S. Vassilvitskii. *Competitive Caching with Machine Learned Advice.* ICML 2018 / JACM 2021. — [arXiv](https://arxiv.org/abs/1802.05399)
-- **[SOTA]** D. Rohatgi. *Near-Optimal Bounds for Online Caching with Machine Learned Advice.* SODA 2020. — [arXiv](https://arxiv.org/abs/1910.12172)
-- **[SOTA]** A. Wei. *Better and Simpler Learning-Augmented Online Caching.* APPROX 2020. — [arXiv](https://arxiv.org/abs/2005.13716)
+- **[Foundational]** T. Lykouris, S. Vassilvitskii. *Competitive Caching with Machine Learned Advice.* ICML 2018 / JACM 2021. — [arXiv](https://arxiv.org/abs/1802.05399) — [DOI](https://doi.org/10.1145/3447579)
+- **[SOTA]** D. Rohatgi. *Near-Optimal Bounds for Online Caching with Machine Learned Advice.* SODA 2020. — [arXiv](https://arxiv.org/abs/1910.12172) — [DOI](https://doi.org/10.1137/1.9781611975994.112)
+- **[SOTA]** A. Wei. *Better and Simpler Learning-Augmented Online Caching.* APPROX 2020. — [arXiv](https://arxiv.org/abs/2005.13716) — [DOI](https://doi.org/10.4230/lipics.approx/random.2020.60)
 - **[SOTA]** A. Antoniadis, C. Coester, M. Elias, et al. *Online Metric Algorithms with Untrusted Predictions.* ICML 2020. — [PMLR](https://proceedings.mlr.press/v119/antoniadis20a.html)
 - **[SOTA]** Z. Song, D. Berger, K. Li, et al. *Learning Relaxed Belady for Content Distribution Network Caching (LRB).* USENIX NSDI 2020. — [USENIX](https://www.usenix.org/conference/nsdi20/presentation/song)
 - **[Foundational]** A. Jain, C. Lin. *Back to the Future: Leveraging Belady's Algorithm for Improved Cache Replacement (Hawkeye).* ISCA 2016. — [DOI](https://doi.org/10.1109/ISCA.2016.17)
 - **[Survey]** M. Mitzenmacher, S. Vassilvitskii. *Algorithms with Predictions.* CACM 2022. — [DOI](https://doi.org/10.1145/3528087)
+- **[SOTA]** Marek Eliáš, Haim Y. Kaplan, et al.. *Learning-Augmented Algorithms with Explicit Predictors.* 2024. — [DOI](https://doi.org/10.52202/079017-3109)
+- **[SOTA]** Vincent Cohen-Addad, Tommaso d'Orsi, et al.. *Learning-Augmented Approximation Algorithms for Maximum Cut and Related Problems.* 2024. — [DOI](https://doi.org/10.52202/079017-0816)
 
 ## 10. Worked Example
 

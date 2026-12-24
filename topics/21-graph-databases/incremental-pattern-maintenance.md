@@ -4,11 +4,11 @@ title: "Incremental maintenance of graph pattern views"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Incremental maintenance of graph pattern views
@@ -35,8 +35,10 @@ For non-q-hierarchical CQs (e.g., triangle $Q_\triangle$), maintaining the count
 ## 6. The Gap
 For **CQ counting/enumeration** the boundary is essentially *closed* (q-hierarchical dichotomy under OMv). The genuinely **open** territory: (1) tight bounds for **general cyclic patterns** beyond OMv-conditional — is there an unconditional separation? (2) maintenance of **UCRPQ / recursive path** answers with bounded per-update work (DynFO membership is known for reachability but *enumeration delay* and *space* trade-offs are open); (3) maintenance under **batch** updates with amortization better than replaying deltas; (4) closing the gap between DBSP's incremental cost and information-theoretic minimum work.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 **Schweikardt, Berkholz, Keppeler** (HU Berlin) on dynamic query classes; **Schwentick, Zeume, Datta** on DynFO for recursive queries; **Budiu, McSherry, Tannen** on DBSP/Feldera; subgraph-IVM systems work (**Özsu, Salihoglu** at Waterloo with Kùzu/Graphflow). *(frontier — verify)* 2025–2026 work pushes **constant-delay maintenance for unions of acyclic CQs**, DynFO maintainability of **conjunctive regular path queries**, and GPU/streaming delta-join engines with skew-aware repartitioning. Feldera and Materialize commercialize incremental graph/recursive views.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Olteanu (2024) on *Recent Increments in Incremental View Maintenance* ([DOI](https://doi.org/10.1145/3635138.3654763)); and Khamis et al. (2024) on *Insert-Only versus Insert-Delete in Dynamic Query Evaluation* ([DOI](https://doi.org/10.1145/3695837)).
 
 ## 8. Future Work
 - Dichotomies for **path and recursive** query maintenance (DynFO + enumeration delay).
@@ -50,6 +52,8 @@ For **CQ counting/enumeration** the boundary is essentially *closed* (q-hierarch
 - **[SOTA]** Berkholz, Keppeler, Schweikardt. *Answering Conjunctive Queries under Updates.* PODS 2017. — [DOI](https://doi.org/10.1145/3034786.3034789)
 - **[SOTA]** Budiu, McSherry, Ryzhyk, Tannen. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* VLDB 2023. — [DOI](https://doi.org/10.14778/3587136.3587137)
 - **[Foundational]** McSherry, Murray, Isaacs, Isard. *Differential Dataflow.* CIDR 2013. — [PDF](https://www.cidrdb.org/cidr2013/Papers/CIDR13_Paper111.pdf)
+- **[SOTA]** Dan Olteanu. *Recent Increments in Incremental View Maintenance.* 2024. — [DOI](https://doi.org/10.1145/3635138.3654763)
+- **[SOTA]** Mahmoud Abo Khamis, Ahmet Kara, et al.. *Insert-Only versus Insert-Delete in Dynamic Query Evaluation.* 2024. — [DOI](https://doi.org/10.1145/3695837)
 
 ## 10. Worked Example
 

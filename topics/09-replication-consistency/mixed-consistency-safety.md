@@ -4,11 +4,11 @@ title: "Mixing strong and weak consistency safely"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Mixing strong and weak consistency safely
@@ -48,9 +48,11 @@ Invariant preservation under arbitrary concurrent updates is **undecidable** in 
 
 Sound, automated analyses exist; the gap is **completeness and expressiveness**. Current tools are conservative (may force unnecessary coordination), handle limited invariant logics (mostly numeric/relational first-order, struggling with quantifier alternation, aggregation, recursion), and verify *objects/transactions* rather than whole applications with derived/joined invariants. Synthesizing *provably minimal* coordination for rich invariants is open. Closing it needs: decidable-but-expressive invariant fragments, completeness results (when does the analysis reject only genuinely-unsafe programs?), and integration with the *partial-replication / causal+* setting where visibility is itself partial.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: extending CISE-style reasoning to richer invariants and to transactions with mixed isolation *(frontier — verify)*; automatic, *optimal* coordination synthesis beyond Hamsaz (handling aggregates and referential integrity) *(frontier — verify)*; mechanized (Coq/Iris) proofs of mixed-consistency soundness; and LLM-assisted invariant/annotation inference to reduce programmer burden *(frontier — verify)*. Key groups: Shapiro/Gotsman/Najafzadeh lineage (IMDEA, Sorbonne), Lesani (UC Riverside), Myers/Milano (Cornell), Sivaramakrishnan (IIT Madras).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Haas et al. (2024) on *LoRe: A Programming Model for Verifiably Safe Local-first Software* ([DOI](https://doi.org/10.1145/3633769)); and Ma et al. (2024) on *Noctua: Towards Automated and Practical Fine-grained Consistency Analysis* ([DOI](https://doi.org/10.1145/3627703.3629570)).
 
 ## 8. Future Work
 
@@ -67,6 +69,8 @@ Active: extending CISE-style reasoning to richer invariants and to transactions 
 - **[SOTA]** Milano, M., Myers, A. *MixT: A Language for Mixing Consistency in Geodistributed Transactions.* PLDI, 2018. — [DOI](https://doi.org/10.1145/3192366.3192375)
 - **[SOTA]** Houshmand, F., Lesani, M. *Hamsaz: Replication Coordination Analysis and Synthesis.* POPL, 2019. — [DOI](https://doi.org/10.1145/3290387)
 - **[Foundational]** Ameloot, T., Neven, F., Van den Bussche, J. *Relational Transducers for Declarative Networking (CALM).* PODS, 2011. — [DBLP](https://dblp.org/rec/conf/pods/AmelootNB11.html)
+- **[SOTA]** Julian Haas, Ragnar Mogk, et al.. *LoRe: A Programming Model for Verifiably Safe Local-first Software.* 2024. — [DOI](https://doi.org/10.1145/3633769)
+- **[SOTA]** Kai Ma, Cheng Li, et al.. *Noctua: Towards Automated and Practical Fine-grained Consistency Analysis.* 2024. — [DOI](https://doi.org/10.1145/3627703.3629570)
 
 ## 10. Worked Example
 

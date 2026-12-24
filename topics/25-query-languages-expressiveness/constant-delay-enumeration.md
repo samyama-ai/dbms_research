@@ -4,11 +4,11 @@ title: "Constant-Delay Enumeration for Expressive Queries"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Constant-Delay Enumeration for Expressive Queries
@@ -40,8 +40,10 @@ The dichotomies are **conditionally tight**. A self-join-free acyclic-but-not-fr
 ## 6. The Gap
 For **CQs/UCQs the dichotomy is essentially closed** (modulo the standard BMM/3SUM hypotheses): free-connex acyclic ⇔ CD$\circ$lin. Genuine open gaps: (1) **CQs with negation/comparisons/disjunction** and full FO over *dense but structured* classes (twin-width, monadic NIP) — only partial enumeration results; (2) enumeration for **aggregate/group-by** answers and for ranked/top-$k$ order; (3) **dynamic** constant-delay beyond the q-hierarchical fragment — characterizing exactly which queries keep constant delay *and* constant update time under deletions; (4) unconditional (non-fine-grained) lower bounds, which remain out of reach.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Segoufin, Schweikardt, Vigny continue the FO-on-sparse-classes program; Amarilli–Bourhis–Mengel–Niewerth push **circuit-based** enumeration (d-DNNF / OBDD) unifying CQ and MSO results, including for probabilistic and provenance settings. Carmeli, Kröll, Tziavelis, Gatterbauer, Riedewald work on **ranked enumeration** (any-$k$ shortest-path-style output order) for joins *(frontier — verify the latest any-$k$ optimality bounds)*. Active: enumeration over **twin-width / structurally-sparse** classes extending the locality frontier *(frontier — verify)*; dynamic enumeration under updates for broader CQ classes; and tight integration with worst-case-optimal-join engines in modern columnar systems (DuckDB, Umbra) *(frontier — verify which CD$\circ$lin guarantees ship in 2025–2026 engines)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)); and Muñoz et al. (2024) on *Streaming Enumeration on Nested Documents* ([DOI](https://doi.org/10.1145/3701557)).
 
 ## 8. Future Work
 A complete enumeration dichotomy for FO/CQ with negation and arithmetic; constant-delay ranked and aggregate enumeration with optimality proofs; dynamic constant-delay maintenance for the largest possible query class; enumeration meta-theorems for dense-but-tame classes (twin-width, NIP); and unconditional lower bounds to remove reliance on fine-grained hypotheses.
@@ -53,6 +55,8 @@ A complete enumeration dichotomy for FO/CQ with negation and arithmetic; constan
 - **[SOTA]** C. Berkholz, J. Keppeler, N. Schweikardt. *Answering Conjunctive Queries under Updates.* PODS 2017. — [arXiv](https://arxiv.org/abs/1702.06370) · [DOI](https://doi.org/10.1145/3034786.3034789)
 - **[SOTA]** A. Amarilli, P. Bourhis, S. Mengel, M. Niewerth. *Constant-Delay Enumeration for Nondeterministic Document Spanners / Circuits.* ICDT 2019; ACM TODS. — [arXiv](https://arxiv.org/abs/1807.09320) · [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2019.22)
 - **[SOTA]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-Case Optimal Join Algorithms.* Journal of the ACM 65(3), 2018 (PODS 2012). — [arXiv](https://arxiv.org/abs/1203.1952) · [DOI](https://doi.org/10.1145/3180143)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
+- **[SOTA]** Martín Muñoz, Cristian Riveros. *Streaming Enumeration on Nested Documents.* 2024. — [DOI](https://doi.org/10.1145/3701557)
 
 ## 10. Worked Example
 

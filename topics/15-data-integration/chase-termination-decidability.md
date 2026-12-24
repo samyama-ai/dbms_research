@@ -4,11 +4,11 @@ title: "Chase Termination Decidability Gap"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Chase Termination Decidability Gap
@@ -58,9 +58,11 @@ These rely on encoding Turing-machine computations in null-propagation, making t
 
 The gap is **genuinely open and partly provably unbridgeable**: a *complete* decidable characterization of restricted-chase termination cannot exist (undecidability). The real research question is therefore **where exactly** the decidable/undecidable boundary lies for **structured fragments** (guarded, sticky, single-head, linear) and **which chase variant** is easiest. Notably, restricted vs. semi-oblivious termination differ (one may halt while the other diverges), and the precise relationship — and the exact arithmetical-hierarchy level of each CT problem per fragment — is incompletely mapped.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: **fairness and order-dependence** of the restricted chase (does a *fair* strategy terminating imply *all* strategies terminate?) — partial answers by Grahne–Onet and by Gogacz–Marcinkowski–Pieris. *(frontier — verify)* Recent ICDT/PODS 2025 work refines **bounded-derivation-depth** and **"chase-step counting"** semi-decision procedures, and explores **restricted-chase termination for guarded and frontier-guarded TGDs** as a decidable island. *(frontier — verify)* The VLog/Rulewerk and RDFox teams pursue *runtime* termination guards and incremental rematerialization.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hanisch et al. (2024) on *Chase Termination Beyond Polynomial Time* ([DOI](https://doi.org/10.1145/3651594)); and Gerlach et al. (2025) on *About the Multi-Head Linear Restricted Chase Termination* ([DOI](https://doi.org/10.24963/kr.2025/34)).
 
 ## 8. Future Work
 
@@ -74,9 +76,11 @@ Active threads: **fairness and order-dependence** of the restricted chase (does 
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data exchange: semantics and query answering.* TCS, 2005. (Weak acyclicity.) — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
 - **[Foundational]** B. Marnette. *Generalized schema-mappings: from termination to tractability.* PODS, 2009. (Super-weak acyclicity, Skolem chase.) — [DOI](https://doi.org/10.1145/1559795.1559799)
 - **[SOTA]** T. Gogacz, J. Marcinkowski. *All-Instances Termination of Chase is Undecidable.* ICALP/LICS, 2014. — [DOI](https://doi.org/10.1007/978-3-662-43951-7_25)
-- **[SOTA]** B. C. Grau, I. Horrocks, M. Krötzsch, C. Kupke, D. Magka, B. Motik, Z. Wang. *Acyclicity Notions for Existential Rules and Their Application to Query Answering in Ontologies.* JAIR, 2013. (MFA/MSA.) — [arXiv](https://arxiv.org/abs/1406.4110)
+- **[SOTA]** B. C. Grau, I. Horrocks, M. Krötzsch, C. Kupke, D. Magka, B. Motik, Z. Wang. *Acyclicity Notions for Existential Rules and Their Application to Query Answering in Ontologies.* JAIR, 2013. (MFA/MSA.) — [arXiv](https://arxiv.org/abs/1406.4110) — [DOI](https://doi.org/10.1613/jair.3949)
 - **[SOTA]** F. Geerts, G. Mecca, P. Papotti, D. Santoro. *That's All Folks! LLUNATIC Goes Open Source.* VLDB, 2014. (Chase engine.) — [DOI](https://doi.org/10.14778/2733004.2733031)
 - **[Survey]** M. Calautti, G. Gottlob, A. Pieris. *Chase Termination for Guarded Existential Rules.* PODS, 2015. — [DOI](https://doi.org/10.1145/2745754.2745773)
+- **[SOTA]** Philipp T. Hanisch, Markus Krötzsch. *Chase Termination Beyond Polynomial Time.* 2024. — [DOI](https://doi.org/10.1145/3651594)
+- **[SOTA]** Lukas Gerlach, Lucas Larroque, et al.. *About the Multi-Head Linear Restricted Chase Termination.* 2025. — [DOI](https://doi.org/10.24963/kr.2025/34)
 
 ## 10. Worked Example
 

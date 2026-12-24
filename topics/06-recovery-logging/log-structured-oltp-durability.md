@@ -4,11 +4,11 @@ title: "Log-structured durability for OLTP"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Log-structured durability for OLTP
@@ -42,19 +42,22 @@ The **RUM conjecture / external-memory tradeoffs** lower-bound the simultaneous 
 ## 6. The Gap
 For the read/write/memory sub-triangle, upper bounds nearly meet the RUM/external-memory lower bounds (Monkey-style results are near-optimal). The genuinely open gap is **incorporating recovery time as a fourth, co-optimized dimension** with matching lower bounds: no tight theorem states the achievable (read-amp, write-amp, space-amp, recovery-window) region for OLTP. Whether log-structured durability can match in-place engines on point-query *tail* latency under crash recovery while keeping write amplification low remains empirically contested and theoretically uncharacterized.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: separating durability log from index (FASTER/Bw-tree lineage), key–value separation, learned and adaptive compaction (RocksDB compaction policies driven by RL/learned cost models) *(frontier — verify)*; LSM on persistent memory and on disaggregated/cloud storage; HTAP designs where the log feeds both row and column stores. Groups: Harvard DASlab (Stratos Idreos — Monkey/Dostoevsky/RUM), Microsoft Research (FASTER/Bw-tree — Badrish Chandramouli, Phil Bernstein lineage), and cloud-database teams (AWS Aurora, Meta/RocksDB). LLM/learned-policy compaction tuning is nascent *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *LeaderKV: Improving Read Performance of KV Stores via Learned Index and Decoupled KV Table* ([DOI](https://doi.org/10.1109/icde60146.2024.00010)).
 
 ## 8. Future Work
 (i) A four-way RUM+Recovery lower bound and matching design. (ii) Bounded *tail*-latency point queries under ongoing compaction. (iii) Recovery-window-aware compaction scheduling. (iv) Co-design with persistent memory / CXL to shrink the unindexed tail. (v) Unifying deterministic log-replication (Calvin) durability with single-node LSM recovery.
 
 ## 9. Key References
-- **[Foundational]** O'Neil, P., Cheng, E., Gawlick, D., O'Neil, E. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DBLP](https://dblp.org/rec/journals/acta/ONeilCGO96.html)
+- **[Foundational]** O'Neil, P., Cheng, E., Gawlick, D., O'Neil, E. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DBLP](https://dblp.org/rec/journals/acta/ONeilCGO96.html) — [DOI](https://doi.org/10.1007/s002360050048)
 - **[Foundational]** Rosenblum, M., Ousterhout, J. *The Design and Implementation of a Log-Structured File System.* ACM TOCS, 1992. — [DOI](https://dl.acm.org/doi/10.1145/146941.146943)
 - **[SOTA]** Dayan, N., Athanassoulis, M., Idreos, S. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DOI](https://dl.acm.org/doi/10.1145/3035918.3064054)
 - **[SOTA]** Chandramouli, B., Prasaad, G., Kossmann, D., Levandoski, J., Hunter, J., Barnett, M. *FASTER: A Concurrent Key-Value Store with In-Place Updates.* SIGMOD, 2018. — [DOI](https://dl.acm.org/doi/10.1145/3183713.3196898)
 - **[SOTA]** Lu, L., Pillai, T., Gopalakrishnan, H., Arpaci-Dusseau, A., Arpaci-Dusseau, R. *WiscKey: Separating Keys from Values in SSD-Conscious Storage.* FAST, 2016. — [DBLP](https://dblp.org/rec/conf/fast/LuPAA16.html)
-- **[Survey]** Athanassoulis, M., Kester, M., Maas, L., Stoica, R., Idreos, S., Ailamaki, A., Callaghan, M. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
+- **[Survey]** Athanassoulis, M., Kester, M., Maas, L., Stoica, R., Idreos, S., Ailamaki, A., Callaghan, M. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
+- **[SOTA]** Yi Wang, Jianan Yuan, et al.. *LeaderKV: Improving Read Performance of KV Stores via Learned Index and Decoupled KV Table.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00010)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Latch-Free B-tree With Range Locks"
 topic: 14-main-memory-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Latch-Free B-tree With Range Locks
@@ -44,11 +44,13 @@ There is no general lock-free B-tree lower bound, but two hard facts constrain d
 ## 6. The Gap
 Read-mostly, low-contention serializable range indexing is effectively *solved* (OLC/Bw-tree + OCC validation, hence "partially-solved"). The genuine remaining gap: **high-contention overlapping range predicates**, where both fully lock-free updates and optimistic validation degrade (livelock / abort storms), and there is no design that is simultaneously wait-free *and* phantom-serializable without falling back to pessimistic gap locks that re-serialize the hot range. Whether a structure can give bounded-step progress under range contention while staying serializable is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Hybrid pessimistic/optimistic range locks that escalate to gap locks only on detected contention *(frontier — verify)*.
 - Learned indexes (RMI/ALEX/PGM) gaining concurrent, range-lockable variants — combining model-based lookup with phantom-safe inserts *(frontier — verify)*.
 - Range locks tailored to persistent-memory and disaggregated indexes, where remote CAS cost reshapes the tradeoff *(frontier — verify)*.
 - Groups: TUM (Leis, Neumann), MIT (Kohler/Morris lineage), Microsoft Research (Lomet/Levandoski), CMU DB Group.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *CUBIT: Concurrent Updatable Bitmap Indexing* ([DOI](https://doi.org/10.14778/3705829.3705854)).
 
 ## 8. Future Work
 - A provably wait-free, phantom-serializable ordered index, or a proof of impossibility.
@@ -62,6 +64,7 @@ Read-mostly, low-contention serializable range indexing is effectively *solved* 
 - **[Foundational]** K. P. Eswaran, J. Gray, R. Lorie, I. Traiger. *The Notions of Consistency and Predicate Locks in a Database System.* CACM, 1976. — [DOI](https://doi.org/10.1145/360363.360369)
 - **[Foundational]** M. Herlihy. *Wait-Free Synchronization.* ACM TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
 - **[Foundational]** C. Mohan. *ARIES/KVL: A Key-Value Locking Method for Concurrency Control of Multiaction Transactions.* VLDB, 1990. — [DBLP](https://dblp.org/rec/conf/vldb/Mohan90.html)
+- **[SOTA]** Junchang Wang, Manos Athanassoulis. *CUBIT: Concurrent Updatable Bitmap Indexing.* 2024. — [DOI](https://doi.org/10.14778/3705829.3705854)
 
 ## 10. Worked Example
 

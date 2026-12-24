@@ -4,11 +4,11 @@ title: "Trajectory similarity join at scale"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Trajectory similarity join at scale
@@ -45,8 +45,10 @@ Exact threshold join: $O(n^2 \cdot C(m))$ where $C(m)=O(m^2\log m)$ (Fréchet) o
 ## 6. The Gap
 For **exact** joins the per-pair barrier is essentially tight (SETH); the open question is whether the *join*, amortized over $n^2$ pairs, admits genuine subquadratic-in-$n$ exact pruning beyond worst-case-pathological inputs — currently only heuristic. For **approximate** joins under non-metric DTW/EDR there is a real gap: no algorithm matches the Fréchet LSH guarantees, because triangle-inequality-free distances lack a clean ANN theory. Closing it needs either a provable sketch/embedding for DTW-class distances or a fine-grained lower bound ruling one out.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: learned trajectory embeddings (t2vec, TrajCL, contrastive/self-supervised encoders) mapping curves to $\mathbb{R}^k$ so that Euclidean ANN approximates DTW/Fréchet — strong empirically, **no error bound** *(frontier — verify)*; GPU/FPGA warping kernels and distributed in-memory joins (DITA-lineage systems) pushing to billion-point scale; and tighter cascaded lower-bound filters. Groups: Driemel, Bringmann, Künnemann (theory of Fréchet/DTW); Aref, Mokbel, Zheng/Shang, Jensen (trajectory systems); Indyk/Andoni lineage (curve LSH). Learned-embedding joins with conformal recall guarantees are an emerging thread *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Chang et al. (2024) on *Trajectory Similarity Measurement: An Efficiency Perspective* ([DOI](https://doi.org/10.14778/3665844.3665858)).
 
 ## 8. Future Work
 - Provable sketches/embeddings for DTW/EDR/LCSS despite non-metricity.
@@ -56,11 +58,12 @@ Active directions: learned trajectory embeddings (t2vec, TrajCL, contrastive/sel
 
 ## 9. Key References
 - **[Foundational]** Alt, Godau. *Computing the Fréchet Distance Between Two Polygonal Curves.* IJCG, 1995. — [DOI](https://doi.org/10.1142/S0218195995000064)
-- **[Foundational]** Bringmann. *Why Walking the Dog Takes Time: Fréchet Distance Has No Strongly Subquadratic Algorithms Unless SETH Fails.* FOCS, 2014. — [arXiv](https://arxiv.org/abs/1404.1448)
-- **[Foundational]** Abboud, Backurs, Williams. *Tight Hardness Results for LCS and Other Sequence Similarity Measures.* FOCS, 2015. — [DBLP](https://dblp.org/rec/conf/focs/AbboudBW15.html)
-- **[SOTA]** Driemel, Silvestri. *Locality-Sensitive Hashing of Curves.* SoCG, 2017. — [arXiv](https://arxiv.org/abs/1703.04040)
+- **[Foundational]** Bringmann. *Why Walking the Dog Takes Time: Fréchet Distance Has No Strongly Subquadratic Algorithms Unless SETH Fails.* FOCS, 2014. — [arXiv](https://arxiv.org/abs/1404.1448) — [DOI](https://doi.org/10.1109/focs.2014.76)
+- **[Foundational]** Abboud, Backurs, Williams. *Tight Hardness Results for LCS and Other Sequence Similarity Measures.* FOCS, 2015. — [DBLP](https://dblp.org/rec/conf/focs/AbboudBW15.html) — [DOI](https://doi.org/10.1109/focs.2015.14)
+- **[SOTA]** Driemel, Silvestri. *Locality-Sensitive Hashing of Curves.* SoCG, 2017. — [arXiv](https://arxiv.org/abs/1703.04040) — [DOI](https://doi.org/10.4230/lipics.socg.2017.37)
 - **[SOTA]** Shang, Li, Bao. *DITA: Distributed In-Memory Trajectory Analytics.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3183743)
 - **[Survey]** Su, Liu, Zheng, et al. *A Survey of Trajectory Distance Measures and Performance Evaluation.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00574-9)
+- **[SOTA]** Yanchuan Chang, Egemen Tanin, et al.. *Trajectory Similarity Measurement: An Efficiency Perspective.* 2024. — [DOI](https://doi.org/10.14778/3665844.3665858)
 
 ## 10. Worked Example
 

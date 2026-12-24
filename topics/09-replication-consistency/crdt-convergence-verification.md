@@ -4,11 +4,11 @@ title: "Verifying convergence of arbitrary CRDT designs"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifying convergence of arbitrary CRDT designs
@@ -48,9 +48,11 @@ Convergence verification for *arbitrary* operations over unbounded state is **un
 
 The frontier "solved" region is: decidable-fragment data types get automatic, sound, complete verification (VeriFx) or mechanized proofs (Isabelle). The open region is everything outside those fragments — rich data types (trees, ordered sequences with intention preservation, nested CRDTs), liveness/GC interactions, and full automation of the inductive invariant. The gap is between *bounded/fragment-complete* automation and *general* (undecidable) verification; closing it means richer decidable abstractions and invariant inference, not a single decision procedure.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Push toward end-to-end verified CRDT compilers and toward verifying *security/integrity* and *GC* alongside convergence *(frontier — verify)*. VeriFx and Katara lines (VUB, UC Berkeley/Hydro — Hellerstein, Laddad), Kleppmann's group (TU Munich/Cambridge), and Nagar/Jagannathan (Purdue) on bounded reductions remain active. LLM-assisted invariant synthesis for replicated-object proofs is an emerging, unverified direction *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Haas et al. (2024) on *LoRe: A Programming Model for Verifiably Safe Local-first Software* ([DOI](https://doi.org/10.1145/3633769)).
 
 ## 8. Future Work
 
@@ -65,6 +67,7 @@ Push toward end-to-end verified CRDT compilers and toward verifying *security/in
 - **[SOTA]** K. De Porre, C. Ferreira, E. Gonzalez Boix. *VeriFx: Correct Replicated Data Types for the Masses.* ECOOP, 2023. — [DOI](https://doi.org/10.4230/LIPIcs.ECOOP.2023.9)
 - **[SOTA]** S. Laddad, C. Power, M. Milano, A. Cheung, J. M. Hellerstein. *Katara: Synthesizing CRDTs with verified lifting.* OOPSLA, 2022. — [DOI](https://doi.org/10.1145/3563336)
 - **[SOTA]** K. Nagar, S. Jagannathan. *Automated parameterized verification of CRDTs.* CAV, 2019. — [DOI](https://doi.org/10.1007/978-3-030-25543-5_26)
+- **[SOTA]** Julian Haas, Ragnar Mogk, et al.. *LoRe: A Programming Model for Verifiably Safe Local-first Software.* 2024. — [DOI](https://doi.org/10.1145/3633769)
 
 ## 10. Worked Example
 

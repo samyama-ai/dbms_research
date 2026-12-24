@@ -4,11 +4,11 @@ title: "Updatable graph indexes under churn"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Updatable graph indexes under churn
@@ -44,8 +44,10 @@ Variants: insert-only (append), delete-heavy (tombstoning vs. true removal), and
 ## 6. The Gap
 Systems demonstrate that churn *can* be absorbed with acceptable recall (FreshDiskANN, segment merges), but there is **no guarantee** on long-run recall drift, no proven amortized cost for the repair invariant on HNSW/Vamana, and no characterization of when rebuilds become unavoidable. The gap: between provably-dynamic-but-impractical structures (cover trees) and practical-but-unproven graph indexes. Closing it needs a potential-function analysis of $\alpha$-RNG repair under churn, plus a lower bound on the recall–repair-cost tradeoff.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: streaming/fresh graph indexes (FreshDiskANN line, Microsoft Research; StreamingDiskANN), out-of-distribution and drift-robust ANN (the big-ann-benchmarks "streaming" and "OOD" tracks, NeurIPS 2023+) *(frontier — verify)*. Work on **filtered + streaming** combined (label-aware updates) and on disk/SSD-resident dynamic graphs with bounded write amplification *(frontier — verify)*. Interest in formal analysis of $\alpha$-RNG repair and in incremental reconstruction to avoid full rebuilds is emerging at SIGMOD/VLDB *(frontier — verify)*. A pre-registered test of *when* to repair returned a **negative result**: triggering local edge repair on a measured navigability-degradation signal, rather than on a fixed clock, does **not** spend a fixed repair budget better. Against a fixed-cadence baseline run at the triggered policy's *realized* consolidation count, the tail-recall advantage is indistinguishable from zero at every operating point, graph degree and index scale on SIFT-128 and Fashion-MNIST-784 under bursty churn; at several points the clock is better. The earlier positive claim (≈2 pts SIFT, ≈5 pts Fashion-MNIST) traced to an **interpolated baseline**: recall is sharply concave in repair budget — one consolidation captures over half of all achievable gain — so reading the baseline off a straight line between zero and four consolidations manufactures a gap that matched-budget measurement removes. The methodological warning is the transferable part (Samyama, arXiv:2607.00728).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Douze et al. (2025) on *The Faiss Library* ([DOI](https://doi.org/10.1109/tbdata.2025.3618474)); and Patel et al. (2024) on *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data* ([DOI](https://doi.org/10.1145/3654923)).
 
 ## 8. Future Work
 - Provable amortized cost + recall-drift bounds for HNSW/Vamana under churn.
@@ -59,8 +61,10 @@ Active: streaming/fresh graph indexes (FreshDiskANN line, Microsoft Research; St
 - **[Foundational]** S. J. Subramanya, et al. *DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node.* NeurIPS, 2019. — [NeurIPS](https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)
 - **[Foundational]** A. Beygelzimer, S. Kakade, J. Langford. *Cover Trees for Nearest Neighbor.* ICML, 2006. — [DOI](https://doi.org/10.1145/1143844.1143857)
 - **[Systems]** J. Wang, et al. *Milvus: A Purpose-Built Vector Data Management System.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3457550)
-- **[Survey]** H. V. Simhadri, et al. *Results of the NeurIPS Big-ANN Benchmarks (Streaming/OOD tracks).* NeurIPS Competition Track, 2023. — [arXiv](https://arxiv.org/abs/2409.17424)
+- **[Survey]** H. V. Simhadri, et al. *Results of the NeurIPS Big-ANN Benchmarks (Streaming/OOD tracks).* NeurIPS Competition Track, 2023. — [arXiv](https://arxiv.org/abs/2409.17424) — [DOI](https://doi.org/10.52202/085713-2303)
 - **[SOTA]** Samyama Research. *When to Repair a Graph ANN Index: A Matched-Budget Negative Result, and the Interpolated-Baseline Trap That Hid It.* arXiv:2607.00728 (cs.IR), 2026. — [arXiv](https://arxiv.org/abs/2607.00728) · [code](https://github.com/samyama-ai/updatable-graph-index)
+- **[SOTA]** Matthijs Douze, Alexandr Guzhva, et al.. *The Faiss Library.* 2025. — [DOI](https://doi.org/10.1109/tbdata.2025.3618474)
+- **[SOTA]** Liana Patel, Peter Kraft, et al.. *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data.* 2024. — [DOI](https://doi.org/10.1145/3654923)
 
 ## 10. Worked Example
 

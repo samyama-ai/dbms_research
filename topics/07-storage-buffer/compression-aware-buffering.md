@@ -4,11 +4,11 @@ title: "Compression-Aware Buffer Accounting"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compression-Aware Buffer Accounting
@@ -74,7 +74,7 @@ For *static* sizes the picture is essentially tight ($\Theta(\log k)$ randomized
 - **[Foundational]** Young. *On-Line File Caching (LANDLORD).* Algorithmica, 2002. — [DOI](https://doi.org/10.1007/s00453-001-0124-5)
 - **[SOTA]** Bansal, Buchbinder, Naor. *A Primal-Dual Randomized Algorithm for Weighted Paging.* JACM, 2012. — [DOI](https://doi.org/10.1145/2339123.2339126)
 - **[Foundational]** Albers, Arora, Khanna. *Page Replacement for General Caching Problems.* SODA, 1999. — [ACM](https://dl.acm.org/doi/10.5555/314500.314528)
-- **[SOTA]** Leis, Haubenschild, Alhomssi, Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/LeisHK018.html)
+- **[SOTA]** Leis, Haubenschild, Alhomssi, Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/LeisHK018.html) — [DOI](https://doi.org/10.1109/icde.2018.00026)
 - **[Survey]** Lykouris, Vassilvitskii. *Competitive Caching with Machine Learned Advice.* JACM, 2021. — [DOI](https://doi.org/10.1145/3447579)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Materialized View and Index Co-Selection"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Materialized View and Index Co-Selection
@@ -41,11 +41,13 @@ The selection problem is **NP-hard** (it generalizes the index-selection problem
 ## 6. The Gap
 For the **submodular** regime the gap is essentially **closed**: $1-1/e$ achievable and $1-1/e$ inapproximability matches. The genuinely open part is the **interaction-aware** regime — complementarities (index-on-view), update/maintenance costs, and optimizer plan-flip non-monotonicities break submodularity, and no tight approximation is known there. Closing it requires either structural conditions under which the real benefit stays (approximately) submodular, or new algorithms with guarantees for the complementary case.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Learned cost models replacing what-if calls to make co-selection cheaper and interaction-aware *(frontier — verify)*.
 - RL / contextual-bandit tuners that co-select indexes and views online with safety constraints *(frontier — verify)*.
 - Interaction-aware (non-submodular) optimization with curvature/submodularity-ratio guarantees applied to MV+index design *(frontier — verify)*.
 - Groups: Chaudhuri & Narasayya (Microsoft Research), Pavlo (CMU, self-driving), Kraska (MIT, learned components), Binnig (TU Darmstadt).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Buchbinder et al. (2024) on *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions* ([DOI](https://doi.org/10.1145/3618260.3649630)).
 
 ## 8. Future Work
 - Tight approximations for complementary (non-submodular) structure selection.
@@ -60,6 +62,7 @@ For the **submodular** regime the gap is essentially **closed**: $1-1/e$ achieva
 - **[Foundational]** M. Sviridenko. *A Note on Maximizing a Submodular Set Function Subject to a Knapsack Constraint.* Operations Research Letters, 2004. — [DOI](https://doi.org/10.1016/S0167-6377(03)00062-2)
 - **[Foundational]** U. Feige. *A Threshold of ln n for Approximating Set Cover.* JACM, 1998. — [DOI](https://doi.org/10.1145/285055.285059)
 - **[SOTA]** S. Agrawal, S. Chaudhuri, V. Narasayya. *Automated Selection of Materialized Views and Indexes for SQL Databases.* VLDB, 2000. — [DBLP](https://dblp.org/rec/conf/vldb/AgrawalCN00.html)
+- **[SOTA]** Niv Buchbinder, Moran Feldman. *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649630)
 
 ## 10. Worked Example
 

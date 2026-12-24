@@ -4,11 +4,11 @@ title: "Scalable Conditional FD Discovery"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Scalable Conditional FD Discovery
@@ -56,12 +56,14 @@ The CFD search space is the product of the **FD lattice** over attribute subsets
 
 **Partially solved**: exact discovery is well-understood (CTANE/FastCFD) but does not scale to wide schemas or large domains; sampling and hybrid pruning scale rows but the **column/pattern blow-up** remains. The open gap is a discovery method that is simultaneously (i) **scalable in attributes and domain size**, (ii) **statistically reliable** (controls false-discovery rate under multiple testing), and (iii) yields a **minimal, semantically useful** rule set for repair — no single algorithm achieves all three with guarantees. Bridging requires output-sensitive enumeration with built-in significance control and principled approximate-confidence semantics.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Reliable / FDR-controlled** CFD and DC discovery that filters spurious rules via statistical testing and MDL (Naumann/Papenbrock, Abedjan groups). *(frontier — verify)*
 - **Sampling- and sketch-based** scalable miners; GPU/distributed discovery. *(frontier — verify)*
 - **LLM-assisted / learned** discovery proposing semantically meaningful CFDs validated against data. *(frontier — verify)*
 - **Discovery-to-repair pipelines** that mine CFDs and feed holistic repair end-to-end. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bleifuß et al. (2024) on *Discovering Functional Dependencies through Hitting Set Enumeration* ([DOI](https://doi.org/10.1145/3639298)); and Han et al. (2026) on *Fast Diversified Top-k Rule Discovery via User-Guided Embeddings* ([DOI](https://doi.org/10.1109/tkde.2026.3650879)).
 
 ## 8. Future Work
 
@@ -78,6 +80,8 @@ The CFD search space is the product of the **FD lattice** over attribute subsets
 - **[SOTA]** Papenbrock, Naumann. *A Hybrid Approach to Functional Dependency Discovery (HyFD).* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915203)
 - **[SOTA]** Papenbrock et al. *Functional Dependency Discovery: An Experimental Evaluation of Seven Algorithms.* VLDB, 2015 (and Metanome platform). — [DOI](https://doi.org/10.14778/2794367.2794377)
 - **[Survey]** Abedjan, Golab, Naumann. *Profiling Relational Data: A Survey.* VLDB Journal, 2015. — [DOI](https://doi.org/10.1007/s00778-015-0389-y)
+- **[SOTA]** Tobias Bleifuß, Thorsten Papenbrock, et al.. *Discovering Functional Dependencies through Hitting Set Enumeration.* 2024. — [DOI](https://doi.org/10.1145/3639298)
+- **[SOTA]** Ziyan Han, Wanjia Chen, et al.. *Fast Diversified Top-k Rule Discovery via User-Guided Embeddings.* 2026. — [DOI](https://doi.org/10.1109/tkde.2026.3650879)
 
 ## 10. Worked Example
 

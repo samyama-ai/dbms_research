@@ -4,11 +4,11 @@ title: "Worst-Case Error Guarantees for Learned CE"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-Case Error Guarantees for Learned CE
@@ -98,7 +98,7 @@ joins. Closing it requires either a learned model whose hypothesis class is
 constrained to a certifiable family (e.g., monotone, AGM-consistent) or a tight
 characterization of when two-sided guarantees are impossible below linear space.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Combining learned point estimates with pessimistic envelopes to get *bounded
   optimism* (learned interpolation between true and AGM bound) *(frontier — verify)*.
@@ -106,6 +106,8 @@ characterization of when two-sided guarantees are impossible below linear space.
   *(frontier — verify)*.
 - Entropic/degree-aware tighter upper bounds (Khamis, Ngo, Suciu lineage) feeding
   robust plan selection.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kim et al. (2024) on *ASM: Harmonizing Autoregressive Model, Sampling, and Multi-dimensional Statistics Merging for Cardinality Estimation* ([DOI](https://doi.org/10.1145/3639300)); and Khamis et al. (2024) on *Join Size Bounds using l p -Norms on Degree Sequences* ([DOI](https://doi.org/10.1145/3651597)).
 
 ## 8. Future Work
 
@@ -121,6 +123,8 @@ characterization of when two-sided guarantees are impossible below linear space.
 - **[SOTA]** W. Cai, M. Balazinska, D. Suciu. *Pessimistic Cardinality Estimation.* SIGMOD 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
 - **[SOTA]** K. Deeds, D. Suciu, M. Balazinska. *SafeBound: A Practical System for Generating Cardinality Bounds.* SIGMOD 2023. — [arXiv](https://arxiv.org/abs/2211.09864) — [DOI](https://doi.org/10.1145/3588907)
 - **[Survey]** X. Wang et al. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
+- **[SOTA]** Kyoungmin Kim, Sangoh Lee, et al.. *ASM: Harmonizing Autoregressive Model, Sampling, and Multi-dimensional Statistics Merging for Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.1145/3639300)
+- **[SOTA]** Mahmoud Abo Khamis, Vasileios Nakos, et al.. *Join Size Bounds using l p -Norms on Degree Sequences.* 2024. — [DOI](https://doi.org/10.1145/3651597)
 
 ## 10. Worked Example
 

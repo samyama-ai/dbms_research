@@ -4,11 +4,11 @@ title: "Coordination Avoidance Boundaries"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Coordination Avoidance Boundaries
@@ -47,9 +47,11 @@ Many useful invariants are provably **not** I-confluent — uniqueness (primary 
 
 **Partially solved.** The conceptual boundary is settled — monotonicity / I-confluence is the right characterization, and the two extremes (purely monotone vs. uniqueness/bounded constraints) are classified. What remains open: (i) **decision procedures** for rich, practically common invariant languages (SQL CHECK constraints, aggregates, foreign keys under inserts *and* deletes) — much is undecidable or unmapped; (ii) **automatic, minimum-cost** coordination placement with optimality guarantees; (iii) tight characterization for invariants over CRDT merge semantics beyond join-semilattices.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: automated **verification tools** that check I-confluence / monotonicity of application code and synthesize minimal coordination (the CISE-style proof rule, Gotsman, Yang, Ferreira, Najafzadeh, Shapiro, POPL 2016, remains the workhorse, with newer SMT-backed checkers) *(frontier — verify)*; mixed consistency programming models; coordination avoidance for serverless and geo-replicated transactional stores. Groups: Hellerstein/Alvaro (Berkeley — Hydro/Anna lineage), Shapiro/Preguiça/Gotsman (Sorbonne/IMDEA — CRDTs, CISE), Bailis-lineage practical systems.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ignat et al. (2024) on *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints* ([DOI](https://doi.org/10.1007/978-3-031-62638-8_2)).
 
 ## 8. Future Work
 
@@ -62,11 +64,12 @@ Directions: automated **verification tools** that check I-confluence / monotonic
 
 - **[Foundational]** Gilbert, S.; Lynch, N. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (CAP).* ACM SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[Foundational]** Ameloot, T.; Neven, F.; Van den Bussche, J. *Relational Transducers for Declarative Networking (CALM).* PODS, 2011 / JACM. — [DOI](https://doi.org/10.1145/2450142.2450151)
-- **[SOTA]** Bailis, P.; Fekete, A.; Franklin, M.; Ghodsi, A.; Hellerstein, J.; Stoica, I. *Coordination Avoidance in Database Systems.* PVLDB, 2014. — [arXiv](https://arxiv.org/abs/1402.2237)
+- **[SOTA]** Bailis, P.; Fekete, A.; Franklin, M.; Ghodsi, A.; Hellerstein, J.; Stoica, I. *Coordination Avoidance in Database Systems.* PVLDB, 2014. — [arXiv](https://arxiv.org/abs/1402.2237) — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[SOTA]** Li, C.; Porto, D.; Clement, A.; Gehrke, J.; Preguiça, N.; Rodrigues, R. *Making Geo-Replicated Systems Fast as Possible, Consistent when Necessary (RedBlue).* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/li)
 - **[SOTA]** Gotsman, A.; Yang, H.; Ferreira, C.; Najafzadeh, M.; Shapiro, M. *'Cause I'm Strong Enough: Reasoning about Consistency Choices in Distributed Systems (CISE).* POPL, 2016. — [PDF](https://software.imdea.org/~gotsman/papers/logic-popl16.pdf)
 - **[Survey]** Hellerstein, J.; Alvaro, P. *Keeping CALM: When Distributed Consistency Is Easy.* Communications of the ACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
-- **[Foundational]** Shapiro, M.; Preguiça, N.; Baquero, C.; Zawirski, M. *Conflict-Free Replicated Data Types.* SSS, 2011. — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html)
+- **[Foundational]** Shapiro, M.; Preguiça, N.; Baquero, C.; Zawirski, M. *Conflict-Free Replicated Data Types.* SSS, 2011. — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html) — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
+- **[SOTA]** Claudia‐Lavinia Ignat, Victorien Elvinger, Habibatou Ba. *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-62638-8_2)
 
 ## 10. Worked Example
 

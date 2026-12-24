@@ -4,11 +4,11 @@ title: "Relational Algebra Equivalence with Aggregation"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Relational Algebra Equivalence with Aggregation
@@ -56,12 +56,14 @@ Aggregation is formalized by mapping grouped results into a **semiring/semimodul
 
 This is **genuinely open**. While *equivalence* of the standard aggregate CQ classes is decided (Cohen–Nutt–Sagiv), the surrounding territory is not: **bag-containment** of plain CQs — a prerequisite for full $\mathrm{COUNT}/\mathrm{SUM}$ containment — has unknown decidability after 30+ years; equivalence with **arithmetic on aggregates**, **`HAVING`**, **outer joins**, and **three-valued NULL** semantics has no decision procedure and is suspected undecidable in full generality. The gap is therefore at the **decidability frontier**, not merely complexity tightness. Closing it requires either a decision procedure for bag-containment or an undecidability proof, plus a faithful treatment of SQL NULLs/bags.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Suciu, Chu, Wang, Cheung**: the **U-semiring / SQLSolver / SQLSolver+** line — algebraic, SMT-backed equivalence checkers extending to more aggregation and recursion. *(frontier — verify)*
 - **WeTune / verified-rewrite** efforts (Tsinghua, MIT): mining and certifying equivalence-preserving rewrites for optimizers.
 - **Hannula, Kontinen, Geerts** and others: information-theoretic / counting characterizations of bag equivalence; renewed attacks on bag-containment decidability.
 - Coq/Lean-formalized relational algebra equivalence kernels.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hu et al. (2024) on *Qr-Hint: Actionable Hints Towards Correcting Wrong SQL Queries* ([DOI](https://doi.org/10.1145/3654995)); and Zhao et al. (2025) on *LLM-SQL-Solver: Can LLMs Determine SQL Equivalence?* ([DOI](https://doi.org/10.1109/bigdata66926.2025.11401595)).
 
 ## 8. Future Work
 
@@ -75,9 +77,11 @@ This is **genuinely open**. While *equivalence* of the standard aggregate CQ cla
 - **[Foundational]** Chandra, A.K., Merlin, P.M. *Optimal Implementation of Conjunctive Queries in Relational Databases.* STOC, 1977. — [DOI](https://doi.org/10.1145/800105.803397)
 - **[Foundational]** Chaudhuri, S., Vardi, M.Y. *Optimization of Real Conjunctive Queries (Bag Semantics).* PODS, 1993. — [DOI](https://doi.org/10.1145/153850.153856)
 - **[Foundational]** Cohen, S., Nutt, W., Sagiv, Y. *Deciding Equivalences Among Conjunctive Aggregate Queries.* JACM / PODS, 1999–2007. — [DOI](https://doi.org/10.1145/1219092.1219093)
-- **[SOTA]** Chu, S., Weitz, K., Cheung, A., Suciu, D. *HoTTSQL / Cosette: Proving Query Rewrites with Univalent SQL Semantics.* PLDI / CIDR, 2017. — [arXiv](https://arxiv.org/abs/1607.04822)
+- **[SOTA]** Chu, S., Weitz, K., Cheung, A., Suciu, D. *HoTTSQL / Cosette: Proving Query Rewrites with Univalent SQL Semantics.* PLDI / CIDR, 2017. — [arXiv](https://arxiv.org/abs/1607.04822) — [DOI](https://doi.org/10.1145/3140587.3062348)
 - **[SOTA]** Wang, Z., Zhou, Z., Yang, Y., et al. *WeTune: Automatic Discovery and Verification of Query Rewrite Rules.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3526125)
 - **[Survey]** Sagiv, Y., Yannakakis, M. *Equivalences Among Relational Expressions with the Union and Difference Operators.* JACM, 1980. — [DOI](https://doi.org/10.1145/322217.322221)
+- **[SOTA]** Yihao Hu, Amir Gilad, et al.. *Qr-Hint: Actionable Hints Towards Correcting Wrong SQL Queries.* 2024. — [DOI](https://doi.org/10.1145/3654995)
+- **[SOTA]** Fuheng Zhao, Jiayue Chen, et al.. *LLM-SQL-Solver: Can LLMs Determine SQL Equivalence?.* 2025. — [DOI](https://doi.org/10.1109/bigdata66926.2025.11401595)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Adaptive indexing convergence guarantees"
 topic: 04-indexing-access-methods
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive indexing convergence guarantees
@@ -58,7 +58,7 @@ Active threads: learned/adaptive partitioning that uses workload models to choos
 
 ## 9. Key References
 - **[Foundational]** Idreos, Kersten, Manegold. *Database Cracking.* CIDR, 2007. — [PDF](https://www.cidrdb.org/cidr2007/papers/cidr07p07.pdf)
-- **[SOTA]** Halim, Idreos, Karras, Yap. *Stochastic Database Cracking: Towards Robust Adaptive Indexing in Main-Memory Column-Stores.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1203.0055)
+- **[SOTA]** Halim, Idreos, Karras, Yap. *Stochastic Database Cracking: Towards Robust Adaptive Indexing in Main-Memory Column-Stores.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1203.0055) — [DOI](https://doi.org/10.14778/2168651.2168652)
 - **[Foundational]** Graefe, Kuno. *Self-selecting, self-tuning, incrementally optimized indexes (Adaptive Merging).* EDBT, 2010. — [PDF](https://openproceedings.org/2010/conf/edbt/GraefeK10.pdf)
 - **[Survey]** Idreos et al. *The Data Calculator / Self-designing data structures.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3199671)
 

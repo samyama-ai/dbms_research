@@ -4,11 +4,11 @@ title: "Optimal Cache-Conscious In-Memory Index"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Cache-Conscious In-Memory Index
@@ -53,12 +53,12 @@ Active threads: (i) **learned + classical hybrids** with worst-case guarantees (
 
 ## 9. Key References
 - **[Foundational]** Aggarwal, A., Vitter, J. S. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** Frigo, M., Leiserson, C., Prokop, H., Ramachandran, S. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
+- **[Foundational]** Frigo, M., Leiserson, C., Prokop, H., Ramachandran, S. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
 - **[Foundational]** Bender, M., Demaine, E., Farach-Colton, M. *Cache-Oblivious B-Trees.* FOCS, 2000. — [PDF](https://erikdemaine.org/papers/FOCS2000b/paper.pdf)
-- **[SOTA]** Brodal, G., Fagerberg, R. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html)
+- **[SOTA]** Brodal, G., Fagerberg, R. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html) — [DOI](https://doi.org/10.5555/644108.644201)
 - **[SOTA]** Leis, V., Kemper, A., Neumann, T. *The Adaptive Radix Tree (ART).* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544812)
 - **[SOTA]** Binna, R., et al. *HOT: A Height Optimized Trie Index.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196896)
-- **[Survey]** Pătraşcu, M., Thorup, M. *Time-Space Trade-offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Survey]** Pătraşcu, M., Thorup, M. *Time-Space Trade-offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 
 ## 10. Worked Example
 

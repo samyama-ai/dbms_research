@@ -4,11 +4,11 @@ title: "Side-Channel-Free Query Execution"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Side-Channel-Free Query Execution
@@ -48,9 +48,11 @@ Closing **access-pattern** leakage inherits the ORAM lower bound: Larsen–Niels
 
 For the **digital** channels (data-dependent branches, memory addresses, instruction latency at cache-line granularity), the problem is **largely closed**: verified constant-time + oblivious operators give provable guarantees at known (if large) cost. The **open** gap is twofold: (1) **micro-architectural/contention and transient-execution channels** under genuine co-tenancy are not closed by software alone — the lower bound is architectural and the remedy needs co-designed hardware (partitioned caches, oblivious ISAs, constant-time guarantees from the CPU); (2) the **performance gap** — minimizing overhead, especially the join result-size padding blowup and the ORAM $\log$ factor — remains wide. Closing it requires either hardware that provably eliminates contention channels, or operators with provably minimal padding/oblivious overhead.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **data-oblivious ISAs and hardware** (OISA-style, cache partitioning, constant-time hardware contracts), **scalable oblivious query engines** that reduce padding via differentially-oblivious relaxations (Chan–Chung–Maggs–Shi), and **formally verified constant-time** compilation extended to whole query plans. TEE-focused work targets SGX/TDX/SEV controlled-channel and cache attacks; the *speculative/transient* channel problem (Spectre-class) intersects with DB enclaves. *(frontier — verify)* Recent preprints report oblivious operators approaching near-linear overhead under *differential* obliviousness and hardware-software contracts that certify constant-time execution end-to-end. Groups: Berkeley (Opaque/ObliDB lineage), MSR/EPFL enclave-DB teams, the constant-time verification community (IMDEA, Inria), and computer-architecture security groups.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mosier et al. (2024) on *Serberus: Protecting Cryptographic Code from Spectres at Compile-Time* ([DOI](https://doi.org/10.1109/sp54263.2024.00048)); and Zhang et al. (2024) on *FedKNN: Secure Federated k-Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3639266)).
 
 ## 8. Future Work
 
@@ -68,6 +70,8 @@ Active directions: **data-oblivious ISAs and hardware** (OISA-style, cache parti
 - **[SOTA]** Eskandarian, S., Zaharia, M. *ObliDB: Oblivious Query Processing for Secure Databases.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3364324.3364331) · [arXiv](https://arxiv.org/abs/1710.00458)
 - **[SOTA]** Almeida, J.B., Barbosa, M., Barthe, G., Dupressoir, F., Emmi, M. *Verifying Constant-Time Implementations.* USENIX Security, 2016. — [USENIX](https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/almeida)
 - **[SOTA]** Larsen, K.G., Nielsen, J.B. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18) · [ePrint](https://eprint.iacr.org/2018/423)
+- **[SOTA]** Nicholas Mosier, Hamed Nemati, et al.. *Serberus: Protecting Cryptographic Code from Spectres at Compile-Time.* 2024. — [DOI](https://doi.org/10.1109/sp54263.2024.00048)
+- **[SOTA]** Xinyi Zhang, Qichen Wang, et al.. *FedKNN: Secure Federated k-Nearest Neighbor Search.* 2024. — [DOI](https://doi.org/10.1145/3639266)
 
 ## 10. Worked Example
 

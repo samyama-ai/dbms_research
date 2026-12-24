@@ -4,11 +4,11 @@ title: "Accelerator-aware cardinality and cost estimation"
 topic: 29-hardware-conscious-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Accelerator-aware cardinality and cost estimation
@@ -69,10 +69,10 @@ There is no tight analytical upper bound on prediction error. Best practical res
 ## 9. Key References
 
 - **[Foundational]** Selinger, P. G. et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
-- **[Foundational]** Atserias, A., Grohe, M., Marx, D. *Size Bounds and Query Plans for Relational Joins (AGM bound).* FOCS, 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) · [arXiv](https://arxiv.org/abs/1711.03860)
+- **[Foundational]** Atserias, A., Grohe, M., Marx, D. *Size Bounds and Query Plans for Relational Joins (AGM bound).* FOCS, 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) · [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
 - **[Foundational]** Williams, S., Waterman, A., Patterson, D. *Roofline: An Insightful Visual Performance Model for Multicore Architectures.* CACM, 2009. — [DOI](https://doi.org/10.1145/1498765.1498785)
-- **[SOTA]** Shanbhag, A., Madden, S., Yu, X. *A Study of the Fundamental Performance Characteristics of GPUs and CPUs for Database Analytics (Crystal).* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2003.01178) · [DBLP](https://dblp.org/rec/conf/sigmod/ShanbhagMY20.html)
-- **[SOTA]** Marcus, R. et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html)
+- **[SOTA]** Shanbhag, A., Madden, S., Yu, X. *A Study of the Fundamental Performance Characteristics of GPUs and CPUs for Database Analytics (Crystal).* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2003.01178) · [DBLP](https://dblp.org/rec/conf/sigmod/ShanbhagMY20.html) — [DOI](https://doi.org/10.1145/3318464.3380595)
+- **[SOTA]** Marcus, R. et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html) — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** Kipf, A. et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677) · [DBLP](https://dblp.org/rec/conf/cidr/KipfKRLBK19.html)
 - **[SOTA]** Chrysogelos, P. et al. *HetExchange: Encapsulating Heterogeneous CPU-GPU Parallelism in JIT Compiled Engines.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3303753.3303760) · [DBLP](https://dblp.org/rec/journals/pvldb/ChrysogelosKAA19.html)
 

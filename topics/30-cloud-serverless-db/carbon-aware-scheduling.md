@@ -4,11 +4,11 @@ title: "Energy- and carbon-aware cloud query scheduling"
 topic: 30-cloud-serverless-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Energy- and carbon-aware cloud query scheduling
@@ -51,12 +51,14 @@ Without deadlines/regions this is **speed scaling for energy** (Yao–Demers–S
 ## 6. The Gap
 Theory cleanly bounds the *stylized* pieces (energy speed-scaling, one-way trading) but the **integrated** database problem — time + region + DVFS + data-gravity + tail-latency SLOs + forecast uncertainty — has **no algorithm with end-to-end provable carbon-competitive guarantees**. Empirically, schedulers report 10–40% carbon savings, but results are workload/region/signal-dependent and lack worst-case bounds or agreed benchmarks; marginal-vs-average CI accounting is contested. Hence **empirically-open**: practical wins are real, but the optimization is not characterized and the measurement methodology is unsettled.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learning-augmented carbon scheduling**: forecast-driven deferral with robustness fallback (consistency/robustness trade-off) *(frontier — verify)*.
 - **Spatiotemporal shifting for stateful DB work** accounting for data egress/residency (groups at UMass, MIT, Microsoft Research, Google).
 - **Carbon-aware autoscaling/compaction** in LSM and lakehouse engines.
 - Standardization of **marginal carbon accounting** and reproducible carbon benchmarks; debate on average vs. consequential/marginal CI.
 - Joint **carbon + cost + SLO** Pareto schedulers; embodied vs. operational carbon trade-offs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sukprasert et al. (2024) on *On the Limitations of Carbon-Aware Temporal and Spatial Workload Shifting in the Cloud* ([DOI](https://doi.org/10.1145/3627703.3650079)); and Hanafy et al. (2024) on *Going Green for Less Green: Optimizing the Cost of Reducing Cloud Carbon Emissions* ([DOI](https://doi.org/10.1145/3620666.3651374)).
 
 ## 8. Future Work
 - A unified model with provable carbon-competitive bounds under forecast error and SLO constraints.
@@ -67,10 +69,12 @@ Theory cleanly bounds the *stylized* pieces (energy speed-scaling, one-way tradi
 ## 9. Key References
 - **[Foundational]** Frances Yao, Alan Demers, Scott Shenker. *A Scheduling Model for Reduced CPU Energy.* FOCS, 1995. — [ACM](https://dl.acm.org/doi/10.5555/795662.796264)
 - **[Foundational]** Nikhil Bansal, Tracy Kimbrel, Kirk Pruhs. *Speed Scaling to Manage Energy and Temperature.* JACM, 2007. — [DOI](https://doi.org/10.1145/1206035.1206038)
-- **[SOTA]** Ana Radovanović, et al. *Carbon-Aware Computing for Datacenters.* IEEE Transactions on Power Systems, 2023 (Google carbon-intelligent computing). — [arXiv](https://arxiv.org/abs/2106.11750)
-- **[SOTA]** Philipp Wiesner, et al. *Let's Wait Awhile: How Temporal Workload Shifting Can Reduce Carbon Emissions in the Cloud.* Middleware, 2021. — [arXiv](https://arxiv.org/abs/2110.13234)
-- **[SOTA]** Walid Hanafy, et al. *CarbonScaler: Leveraging Cloud Workload Elasticity for Optimizing Carbon-Efficiency.* SIGMETRICS, 2024. — [arXiv](https://arxiv.org/abs/2302.08681)
+- **[SOTA]** Ana Radovanović, et al. *Carbon-Aware Computing for Datacenters.* IEEE Transactions on Power Systems, 2023 (Google carbon-intelligent computing). — [arXiv](https://arxiv.org/abs/2106.11750) — [DOI](https://doi.org/10.1109/tpwrs.2022.3173250)
+- **[SOTA]** Philipp Wiesner, et al. *Let's Wait Awhile: How Temporal Workload Shifting Can Reduce Carbon Emissions in the Cloud.* Middleware, 2021. — [arXiv](https://arxiv.org/abs/2110.13234) — [DOI](https://doi.org/10.1145/3464298.3493399)
+- **[SOTA]** Walid Hanafy, et al. *CarbonScaler: Leveraging Cloud Workload Elasticity for Optimizing Carbon-Efficiency.* SIGMETRICS, 2024. — [arXiv](https://arxiv.org/abs/2302.08681) — [DOI](https://doi.org/10.1145/3626788)
 - **[Survey]** Susanne Albers. *Energy-Efficient Algorithms.* Communications of the ACM, 2010. — [DOI](https://doi.org/10.1145/1735223.1735245)
+- **[SOTA]** Thanathorn Sukprasert, Abel Souza, et al.. *On the Limitations of Carbon-Aware Temporal and Spatial Workload Shifting in the Cloud.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650079)
+- **[SOTA]** Walid Abdelrahman Hanafy, Qianlin Liang, et al.. *Going Green for Less Green: Optimizing the Cost of Reducing Cloud Carbon Emissions.* 2024. — [DOI](https://doi.org/10.1145/3620666.3651374)
 
 ## 10. Worked Example
 

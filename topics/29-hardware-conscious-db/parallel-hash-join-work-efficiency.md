@@ -4,11 +4,11 @@ title: "Provably work-efficient parallel hash joins"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provably work-efficient parallel hash joins
@@ -46,7 +46,7 @@ A single algorithm provably hitting work, depth, and communication optima for cy
 - **[Foundational]** H. Karloff, S. Suri, S. Vassilvitskii. *A Model of Computation for MapReduce.* SODA, 2010 (MPC model). — [DOI](https://doi.org/10.1137/1.9781611973075.76) — [DBLP](https://dblp.org/rec/conf/soda/KarloffSV10.html)
 - **[SOTA]** X. Hu, Y. Tao, K. Yi. *Output-Optimal Parallel Algorithms for Similarity Joins.* PODS, 2017. — [DOI](https://doi.org/10.1145/3034786.3056110) — [DBLP](https://dblp.org/rec/conf/pods/HuTY17.html)
 - **[SOTA]** P. Koutris, P. Beame, D. Suciu. *Worst-Case Optimal Algorithms for Parallel Query Processing.* ICDT, 2016. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2016.8) — [arXiv](https://arxiv.org/abs/1604.01848)
-- **[SOTA]** C. Balkesen, J. Teubner, G. Alonso, M. T. Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DBLP](https://dblp.org/rec/conf/icde/BalkesenTAO13.html)
+- **[SOTA]** C. Balkesen, J. Teubner, G. Alonso, M. T. Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DBLP](https://dblp.org/rec/conf/icde/BalkesenTAO13.html) — [DOI](https://doi.org/10.1109/icde.2013.6544839)
 - **[SOTA]** P. Sioulas et al. *Hardware-Conscious Hash-Joins on GPUs.* ICDE, 2019. — [DOI](https://doi.org/10.1109/ICDE.2019.00068) — [DBLP](https://dblp.org/rec/conf/icde/SioulasCKAA19.html)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Non-volatile WAL buffer semantics"
 topic: 06-recovery-logging
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Non-volatile WAL buffer semantics
@@ -41,11 +41,13 @@ Two floors. (1) **Durability vs. device loss:** NVRAM survives power loss but a 
 ## 6. The Gap
 The latency win is real and repeatedly measured; the **empirically-open** gap is whether it generalizes: (i) a *durability semantics* that cleanly states what survives power vs. media vs. node loss and matches it to where commits are acknowledged; (ii) the interaction with **replication** (a single NVRAM tail is not fault-tolerant, so cloud systems need a replicated low-latency log tier — does the `fsync`-elimination still hold across a quorum?); (iii) back-pressure/drain behavior under bursty, skewed load; (iv) recovery correctness for torn records in the NVRAM tail. No consensus design closes all four simultaneously with verified semantics.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **CXL-attached persistent memory and disaggregated persistence domains** revive NV-log-tail designs after Optane's discontinuation; semantics under fabric-attached persistence are unsettled *(frontier — verify)*.
 - **eADR / whole-system persistence** simplifies the flush story (no `CLWB` needed) and is prompting re-derivation of commit-path protocols *(frontier — verify)*.
 - Replicated low-latency log tiers (cloud) as the practical substitute for local NVRAM, with quorum-acknowledged durability replacing `fsync` *(frontier — verify)*.
 - Formal crash-consistency proofs of NV log-tail recovery under Px86/epoch persistency.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)); and Nguyen et al. (2025) on *Moving on From Group Commit: Autonomous Commit Enables High Throughput and Low Latency on NVMe SSDs* ([DOI](https://doi.org/10.1145/3725328)).
 
 ## 8. Future Work
 - A failure-model-parametric durability contract (power/media/node) for NVRAM log tails, formally verified.
@@ -59,7 +61,9 @@ The latency win is real and repeatedly measured; the **empirically-open** gap is
 - **[SOTA]** Huang, J., Schwan, K. & Qureshi, M. K. *NVRAM-aware Logging in Transaction Systems.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2735496.2735502)
 - **[SOTA]** Kimura, H. *FOEDUS: OLTP Engine for a Thousand Cores and NVRAM.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2746480)
 - **[SOTA]** Raad, A., Wickerson, J., Neiger, G. & Vafeiadis, V. *Persistency Semantics of the Intel-x86 Architecture (Px86).* POPL, 2020. — [DBLP](https://dblp.org/rec/journals/pacmpl/RaadWNV20.html)
-- **[Survey]** Arulraj, J. & Pavlo, A. *Non-Volatile Memory Database Management Systems.* Morgan & Claypool Synthesis Lectures, 2019. — [DBLP](https://dblp.org/rec/series/synthesis/2019Arulraj.html)
+- **[Survey]** Arulraj, J. & Pavlo, A. *Non-Volatile Memory Database Management Systems.* Morgan & Claypool Synthesis Lectures, 2019. — [DBLP](https://dblp.org/rec/series/synthesis/2019Arulraj.html) — [DOI](https://doi.org/10.1007/978-3-031-01868-8)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
+- **[SOTA]** Lam-Duy Nguyen, Adnan Alhomssi, et al.. *Moving on From Group Commit: Autonomous Commit Enables High Throughput and Low Latency on NVMe SSDs.* 2025. — [DOI](https://doi.org/10.1145/3725328)
 
 ## 10. Worked Example
 

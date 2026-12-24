@@ -4,11 +4,11 @@ title: "Shuffle Scheduling Lower Bounds"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Shuffle Scheduling Lower Bounds
@@ -52,11 +52,13 @@ The **max-load** bound is unconditional. Beyond it: scheduling a shuffle on a ge
 
 **Genuinely open.** For uniform/big-switch models the gap is closed (max-load is tight). For *heterogeneous, capacitated, topology-aware* shuffles, there is a real gap between the $O(1)$/$O(\log n)$ approximations and the APX-hardness floor — the precise approximability constant for makespan, and whether a PTAS is impossible, are unresolved. The deepest open question: a *tight makespan formula* (or matching approx-ratio) for shuffles under realistic oversubscribed fat-tree / Clos topologies with link heterogeneity. Closing it likely needs progress on concurrent-open-shop approximability and flow-over-time, both long-standing open problems.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Topology-aware and *reconfigurable* (optical-circuit / RotorNet, Sirius) datacenter networks change the model — shuffle scheduling over reconfigurable fabrics is an active frontier with new lower bounds being formulated *(frontier — verify)*.
 - ML-driven coflow scheduling and learned demand prediction (MIT, Berkeley) *(frontier — verify)*.
 - Renewed theory interest in concurrent-open-shop and flow-over-time approximability (algorithms + scheduling theory communities).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cao et al. (2024) on *Crux: GPU-Efficient Communication Scheduling for Deep Learning Training* ([DOI](https://doi.org/10.1145/3651890.3672239)); and Brun et al. (2024) on *Weighted Scheduling of Time-Sensitive Coflows* ([DOI](https://doi.org/10.1109/tcc.2024.3384514)).
 
 ## 8. Future Work
 
@@ -73,6 +75,8 @@ The **max-load** bound is unconditional. Beyond it: scheduling a shuffle on a ge
 - **[SOTA]** Saksham Agarwal, Shijin Rajakrishnan, Akshay Narayan, Rachit Agarwal, David Shmoys, Amin Vahdat. *Sincronia: Near-Optimal Network Design for Coflows.* SIGCOMM, 2018. — [DOI](https://doi.org/10.1145/3230543.3230569)
 - **[Foundational]** Zhi-Li Zhang et al. / Sungjin Im, Maxim Sviridenko. *Concurrent Open Shop and its Approximability.* (concurrent open shop scheduling), ~2010s. *(unverified)* — [DBLP search](https://dblp.org/search?q=concurrent%20open%20shop%20approximability)
 - **[Survey]** Mosharaf Chowdhury, Ion Stoica. *Coflow: A Networking Abstraction for Cluster Applications.* HotNets, 2012. — [DOI](https://doi.org/10.1145/2390231.2390237)
+- **[SOTA]** Jiamin Cao, Yu Guan, et al.. *Crux: GPU-Efficient Communication Scheduling for Deep Learning Training.* 2024. — [DOI](https://doi.org/10.1145/3651890.3672239)
+- **[SOTA]** Olivier Brun, Rachid El-Azouzi, et al.. *Weighted Scheduling of Time-Sensitive Coflows.* 2024. — [DOI](https://doi.org/10.1109/tcc.2024.3384514)
 
 ## 10. Worked Example
 

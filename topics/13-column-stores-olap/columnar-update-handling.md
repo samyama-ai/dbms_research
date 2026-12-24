@@ -4,11 +4,11 @@ title: "Updates and Deletes in Column Stores"
 topic: 13-column-stores-olap
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Updates and Deletes in Column Stores
@@ -62,7 +62,7 @@ This is **partially solved**: LSM/delta/PDT architectures give practical, tunabl
 - **[Foundational]** Héman, Zukowski, Nes, Boncz et al. *Positional Update Handling in Column Stores.* SIGMOD, 2010. — [DOI](https://doi.org/10.1145/1807167.1807227)
 - **[SOTA]** Dayan, Athanassoulis, Idreos. *Monkey / Dostoevsky: Optimal Navigable Key-Value Store / LSM Tuning.* SIGMOD, 2017 / 2018. — [DBLP search](https://dblp.org/search?q=Monkey%20Optimal%20Navigable%20Key-Value%20Store)
 - **[SOTA]** Lipcon et al. *Kudu: Storage for Fast Analytics on Fast Data.* 2015. — [DBLP search](https://dblp.org/search?q=Kudu%20Storage%20for%20Fast%20Analytics%20on%20Fast%20Data)
-- **[Foundational]** Athanassoulis, Idreos et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/edbt/AthanassoulisKM16.html)
+- **[Foundational]** Athanassoulis, Idreos et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[Survey]** Abadi, Boncz, Harizopoulos et al. *The Design and Implementation of Modern Column-Oriented Database Systems.* Foundations and Trends in Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
 
 ## 10. Worked Example

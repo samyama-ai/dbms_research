@@ -4,11 +4,11 @@ title: "Spot-instance-resilient query execution"
 topic: 30-cloud-serverless-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Spot-instance-resilient query execution
@@ -57,9 +57,11 @@ No deterministic online policy can beat the **2-competitive** ski-rental bound f
 
 For the idealized single-task / known-hazard slice, upper and lower bounds essentially meet (Young–Daly optimality; ski-rental competitiveness). The gap is in the **realistic regime**: (a) heavy-tailed, non-stationary, correlated reclamations across a node *fleet*; (b) DAG coupling where re-execution cost depends on what intermediates survived; (c) joint optimization with *time-varying spot prices and on-demand fallback*. No policy is known to be provably near-optimal here, and no conditional lower bound rules one out. Closing it requires either a competitive online algorithm against an adversarial/heavy-tailed reclamation model or a hardness result tying it to MTS/POMDP lower bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) learning-augmented scheduling that feeds spot-lifetime/price predictions into checkpoint policies with worst-case fallback (Mitzenmacher–Vassilvitskii "algorithms with predictions" lens) *(frontier — verify)*; (ii) serverless analytics over functions (Lambda/Cloud Run) where workers vanish even more aggressively, studied by groups around UC Berkeley RISELab/Sky Computing and CMU; (iii) cost-aware checkpoint placement to disaggregated storage in lakehouse engines. Industrial work in Snowflake/Databricks/Google focuses on transparent recovery and adaptive on-demand fallback *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bautista-Gomez et al. (2024) on *A survey on checkpointing strategies: Should we always checkpoint à la Young/Daly?* ([DOI](https://doi.org/10.1016/j.future.2024.07.022)); and Benoît et al. (2024) on *Checkpointing Strategies to Tolerate Non-Memoryless Failures on HPC Platforms* ([DOI](https://doi.org/10.1145/3624560)).
 
 ## 8. Future Work
 
@@ -76,6 +78,8 @@ Active directions: (i) learning-augmented scheduling that feeds spot-lifetime/pr
 - **[SOTA]** A. Harlap et al. *Tributary: spot instances for predictable response.* USENIX ATC, 2018. — [USENIX](https://www.usenix.org/conference/atc18/presentation/harlap)
 - **[SOTA]** Y. Yan et al. *TR-Spark: Transient Computing for Big Data Analytics.* ACM SoCC, 2016. — [DOI](https://doi.org/10.1145/2987550.2987576)
 - **[Survey]** T. Herault, Y. Robert (eds.). *Fault-Tolerance Techniques for High-Performance Computing.* Springer, 2015. — [DOI](https://doi.org/10.1007/978-3-319-20943-2)
+- **[SOTA]** Leonardo Bautista-Gomez, Anne Benoît, et al.. *A survey on checkpointing strategies: Should we always checkpoint à la Young/Daly?.* 2024. — [DOI](https://doi.org/10.1016/j.future.2024.07.022)
+- **[SOTA]** Anne Benoît, Lucas Perotin, et al.. *Checkpointing Strategies to Tolerate Non-Memoryless Failures on HPC Platforms.* 2024. — [DOI](https://doi.org/10.1145/3624560)
 
 ## 10. Worked Example
 

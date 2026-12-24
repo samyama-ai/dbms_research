@@ -4,11 +4,11 @@ title: "Blocking With Recall Guarantees at Scale"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Blocking With Recall Guarantees at Scale
@@ -60,7 +60,7 @@ Distribution-free recall certificates (conformal) that hold under deployment dri
 - **[SOTA]** Malkov, Yashunin. *Efficient and Robust Approximate Nearest Neighbor Search Using HNSW.* IEEE TPAMI, 2020. — [arXiv](https://arxiv.org/abs/1603.09320)
 - **[SOTA]** Thirumuruganathan, Li, Tang, et al. *Deep Learning for Blocking in Entity Matching (DeepBlocker).* VLDB 2021. — [DOI](https://doi.org/10.14778/3476249.3476294)
 - **[Survey]** Papadakis, Skoutas, Thanos, Palpanas. *Blocking and Filtering Techniques for Entity Resolution: A Survey.* ACM Computing Surveys, 2020. — [DOI](https://doi.org/10.1145/3377455)
-- **[Foundational]** Rubinstein. *Hardness of Approximate Nearest Neighbor Search (under SETH).* STOC 2018. — [arXiv](https://arxiv.org/abs/1803.00904)
+- **[Foundational]** Rubinstein. *Hardness of Approximate Nearest Neighbor Search (under SETH).* STOC 2018. — [arXiv](https://arxiv.org/abs/1803.00904) — [DOI](https://doi.org/10.1145/3188745.3188916)
 
 ## 10. Worked Example
 

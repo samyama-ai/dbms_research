@@ -4,11 +4,11 @@ title: "Scan-Resistant Replacement with Optimality Bounds"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Scan-Resistant Replacement with Optimality Bounds
@@ -63,7 +63,7 @@ This is **partially solved**: the worst-case competitive theory is closed ($\The
 - **[SOTA]** Jiang, Zhang. *LIRS: An Efficient Low Inter-Reference Recency Set Replacement Policy.* SIGMETRICS, 2002. — [DOI](https://doi.org/10.1145/511334.511340)
 - **[SOTA]** Rodriguez, Vietri, et al. *Learning Cache Replacement with CACHEUS.* FAST, 2021. — [USENIX](https://www.usenix.org/conference/fast21/presentation/rodriguez)
 - **[SOTA]** Yang, Zhang, et al. *FIFO Queues Are All You Need for Cache Eviction (SIEVE).* SOSP/NSDI, 2024. — [USENIX](https://www.usenix.org/conference/nsdi24/presentation/zhang-yazhuo)
-- **[Foundational]** Fiat, Karp, Luby, McGeoch, Sleator, Young. *Competitive Paging Algorithms.* J. Algorithms, 1991. — [arXiv](https://arxiv.org/abs/cs/0205038)
+- **[Foundational]** Fiat, Karp, Luby, McGeoch, Sleator, Young. *Competitive Paging Algorithms.* J. Algorithms, 1991. — [arXiv](https://arxiv.org/abs/cs/0205038) — [DOI](https://doi.org/10.1016/0196-6774(91)90041-v)
 - **[Survey]** Lykouris, Vassilvitskii. *Competitive Caching with Machine Learned Advice.* ICML/JACM, 2018/2021. — [DOI](https://doi.org/10.1145/3447579)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Reward / Objective Specification"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Reward / Objective Specification
@@ -44,11 +44,13 @@ Reward ambiguity is fundamental: infinitely many rewards (the full potential-sha
 ## 6. The Gap
 The gap is conceptual, not just quantitative. We can *test* and *bound* reward consistency, but we lack a principled, system-grounded specification language that (a) provably excludes perverse optima (e.g., index-thrash, knob-flapping) and (b) certifies absence of reward hacking under bounded model error. No tight characterization links operator SLAs to potential-shaping-invariant rewards. The problem is genuinely open: closing it requires either a canonical-form reward (a chosen representative of the equivalence class with operational guarantees) or verified constrained-MDP encodings.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Constrained and preference-based RL for tuning, replacing hand-weighted scalar rewards *(frontier — verify)*.
 - "Specification-by-SLA" compilers translating latency/cost SLOs into constrained-MDP objectives with feasibility checks.
 - Reward-hacking detection via shielding and conservative/pessimistic value estimates carried over from offline RL.
 - Groups: CMU (Pavlo, self-driving DB line), the OtterTune lineage, Tsinghua/MSRA (Li, Zhou) on RL tuning, and AI-safety reward-design work (Hadfield-Menell, Krueger) increasingly cited in DB venues.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lao et al. (2024) on *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization* ([DOI](https://doi.org/10.14778/3659437.3659449)).
 
 ## 8. Future Work
 - A formal taxonomy of perverse optima specific to storage/indexing/knob actions and reward terms that provably exclude them.
@@ -58,11 +60,12 @@ The gap is conceptual, not just quantitative. We can *test* and *bound* reward c
 
 ## 9. Key References
 - **[Foundational]** A. Ng, S. Russell. *Algorithms for Inverse Reinforcement Learning.* ICML, 2000. — [DBLP](https://dblp.org/rec/conf/icml/NgR00.html)
-- **[Foundational]** B. Ziebart, A. Maas, J. A. Bagnell, A. Dey. *Maximum Entropy Inverse Reinforcement Learning.* AAAI, 2008. — [DBLP](https://dblp.org/rec/conf/aaai/ZiebartMBD08.html)
+- **[Foundational]** B. Ziebart, A. Maas, J. A. Bagnell, A. Dey. *Maximum Entropy Inverse Reinforcement Learning.* AAAI, 2008. — [DBLP](https://dblp.org/rec/conf/aaai/ZiebartMBD08.html) — [DOI](https://doi.org/10.1184/r1/6555512)
 - **[SOTA]** D. Van Aken, A. Pavlo, G. Gordon, B. Zhang. *Automatic Database Management System Tuning Through Large-scale Machine Learning.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
 - **[SOTA]** J. Zhang et al. *An End-to-End Automatic Cloud Database Tuning System Using Deep Reinforcement Learning (CDBTune).* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3300085)
 - **[SOTA]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 - **[Survey]** W. Wiesemann, D. Kuhn, B. Rustem. *Robust Markov Decision Processes.* Mathematics of Operations Research, 2013. — [DOI](https://doi.org/10.1287/moor.1120.0566)
+- **[SOTA]** Jiale Lao, Yibo Wang, et al.. *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659449)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Optimal Round Complexity for Distributed Joins"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Round Complexity for Distributed Joins
@@ -47,8 +47,10 @@ One-round lower bound: any algorithm computing $Q$ with $p$ machines needs load 
 ## 6. The Gap
 The **one-round** picture is essentially closed for skew-free data (matching $\tau^*$ bounds). The **multi-round** picture is wide open: we lack tight lower bounds proving that a given query *needs* $\geq r$ rounds at load $L$, except in artificially restricted (tuple-based, no-intermediate-computation) models. Closing it requires either a multi-round MPC lower-bound technique (likely tied to circuit/communication-complexity breakthroughs) or new algorithms reducing rounds for cyclic queries.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active groups: Suciu/Koutris (UW/Wisconsin), Yufei Hu and Ke Yi (HKUST) on output-optimal MPC joins, Pagh/Assadi on MPC lower bounds. Connections to the **1-vs-2-cycle conjecture** in MPC are being explored as a route to unconditional multi-round lower bounds *(frontier — verify)*. Recent work on **adaptive/learned partitioning** to mitigate skew in practice is converging with the theory line *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2025) on *HoneyComb: A Parallel Worst-Case Optimal Join on Multicores* ([DOI](https://doi.org/10.1145/3725307)); and Keppeler et al. (2026) on *Work-Efficient Query Evaluation in Constant Time with PRAMs* ([DOI](https://doi.org/10.46298/lmcs-22(2:27)2026)).
 
 ## 8. Future Work
 - Prove super-constant round lower bounds for a concrete cyclic query (e.g., the triangle) under the general MPC model.
@@ -58,9 +60,11 @@ Active groups: Suciu/Koutris (UW/Wisconsin), Yufei Hu and Ke Yi (HKUST) on outpu
 ## 9. Key References
 - **[Foundational]** Beame, Koutris, Suciu. *Communication Steps for Parallel Query Processing.* JACM, 2017 (PODS 2013). — [DOI](https://doi.org/10.1145/3125644), [arXiv](https://arxiv.org/abs/1306.5972)
 - **[Foundational]** Afrati, Ullman. *Optimizing Joins in a Map-Reduce Environment.* EDBT, 2010. — [DOI](https://doi.org/10.1145/1739041.1739056)
-- **[SOTA]** Hu, Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS, 2019. — [arXiv](https://arxiv.org/abs/1903.09717)
+- **[SOTA]** Hu, Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS, 2019. — [arXiv](https://arxiv.org/abs/1903.09717) — [DOI](https://doi.org/10.1145/3294052.3319698)
 - **[SOTA]** Koutris, Suciu. *A Guide to Formal Analysis of Join Processing in Massively Parallel Systems.* SIGMOD Record, 2016. — [DOI](https://doi.org/10.1145/3092931.3092934)
 - **[Survey]** Koutris, Beame, Suciu. *Worst-Case Optimal Algorithms for Parallel Query Processing.* ICDT, 2016. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2016.8), [arXiv](https://arxiv.org/abs/1604.01848)
+- **[SOTA]** Jiacheng Wu, Dan Mircea Suciu. *HoneyComb: A Parallel Worst-Case Optimal Join on Multicores.* 2025. — [DOI](https://doi.org/10.1145/3725307)
+- **[SOTA]** Jens Keppeler, Thomas Schwentick, Christopher Spinrath. *Work-Efficient Query Evaluation in Constant Time with PRAMs.* 2026. — [DOI](https://doi.org/10.46298/lmcs-22(2:27)2026)
 
 ## 10. Worked Example
 

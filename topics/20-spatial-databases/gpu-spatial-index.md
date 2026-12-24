@@ -4,11 +4,11 @@ title: "GPU-accelerated spatial indexing"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # GPU-accelerated spatial indexing
@@ -57,7 +57,7 @@ Directions: ray-tracing-core (RT-core) repurposing — encoding spatial range/$k
 - **[Foundational]** Karras. *Maximizing Parallelism in the Construction of BVHs, Octrees, and k-d Trees.* High-Performance Graphics, 2012. — [DBLP](https://dblp.org/rec/conf/egh/Karras12.html)
 - **[SOTA]** Doraiswamy, Freire. *A GPU-Friendly Geometric Data Model and Algebra for Spatial Queries.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2004.03630), [DOI](https://doi.org/10.1145/3318464.3389774)
 - **[SOTA]** RAPIDS cuSpatial. *GPU-Accelerated Spatial and Trajectory Data Management.* NVIDIA, 2019–2024. — [docs](https://docs.rapids.ai/api/cuspatial/stable/)
-- **[Survey]** Blelloch, Maggs. *Parallel Algorithms.* (work–depth model), ACM Computing Surveys lineage. — [DBLP search](https://dblp.org/search?q=Blelloch+Maggs+Parallel+Algorithms)
+- **[Survey]** Blelloch, Maggs. *Parallel Algorithms.* (work–depth model), ACM Computing Surveys lineage. — [DBLP search](https://dblp.org/search?q=Blelloch+Maggs+Parallel+Algorithms) — [DOI](https://doi.org/10.1201/9781584889465)
 
 ## 10. Worked Example
 

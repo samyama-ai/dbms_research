@@ -4,11 +4,11 @@ title: "Finite vs. Unrestricted Implication"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Finite vs. Unrestricted Implication
@@ -85,9 +85,9 @@ For **full dependencies, INDs, and guarded fragments**, the question is *closed*
 
 - **[Foundational]** M. A. Casanova, R. Fagin, C. H. Papadimitriou. *Inclusion dependencies and their interaction with functional dependencies.* JCSS, 1984. — [DOI](https://doi.org/10.1016/0022-0000(84)90075-8)
 - **[Foundational]** A. K. Chandra, M. Y. Vardi. *The implication problem for functional and inclusion dependencies is undecidable.* SIAM J. Computing, 1985. — [DOI](https://doi.org/10.1137/0214049)
-- **[SOTA]** V. Bárány, G. Gottlob, M. Otto. *Querying the guarded fragment.* LICS, 2010 / Logical Methods in Computer Science, 2014. — [arXiv](https://arxiv.org/abs/1309.5822)
+- **[SOTA]** V. Bárány, G. Gottlob, M. Otto. *Querying the guarded fragment.* LICS, 2010 / Logical Methods in Computer Science, 2014. — [arXiv](https://arxiv.org/abs/1309.5822) — [DOI](https://doi.org/10.2168/lmcs-10(2:3)2014)
 - **[SOTA]** R. Rosati. *On the finite controllability of conjunctive query answering in databases under open-world assumption.* JCSS, 2011. — [DOI](https://doi.org/10.1016/j.jcss.2010.04.011)
-- **[Foundational]** A. Calì, G. Gottlob, M. Kifer. *Taming the infinite chase (Datalog±).* JAIR, 2013. — [arXiv](https://arxiv.org/abs/1212.3357)
+- **[Foundational]** A. Calì, G. Gottlob, M. Kifer. *Taming the infinite chase (Datalog±).* JAIR, 2013. — [arXiv](https://arxiv.org/abs/1212.3357) — [DOI](https://doi.org/10.1613/jair.3873)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [book site](http://webdam.inria.fr/Alice/)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Bounded-staleness reads with tight bounds"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bounded-staleness reads with tight bounds
@@ -45,9 +45,11 @@ Any read that remains *available* during a partition cannot guarantee staleness 
 
 Under **partial synchrony with bounded $\epsilon$**, bounds are essentially tight and the problem is *solved* (closed timestamps, $O(1)$ metadata). The open residue: (1) when clock uncertainty is large or adversarial (no TrueTime hardware), the advertised bound has slack proportional to $\epsilon$ that is not minimized; (2) **during reconfiguration/failures**, safe-time computation can stall, violating advertised $\tau$ — provably-tight behavior across membership change is not fully solved; (3) minimal-metadata causal staleness trades exactness for false positives, and the Pareto frontier of (metadata size, false-staleness rate) is not characterized.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: tightening follower/closed-timestamp reads under weak clocks (HLC refinements, software clock-uncertainty estimation) *(frontier — verify)*; staleness guarantees that survive reconfiguration (safe-time hand-off across membership changes) *(frontier — verify)*; compact causality (Bloom clocks, ITC) with proven false-staleness bounds. Work appears from CockroachDB/YugabyteDB engineering, Microsoft (Cosmos DB), and academic groups on HLC (Demirbas/SUNY Buffalo lineage).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Misra et al. (2025) on *Byzantine-tolerant detection of causality: There is no holy grail* ([DOI](https://doi.org/10.1016/j.parco.2025.103136)); and Misra et al. (2024) on *Detecting causality in the presence of Byzantine processes: The case of synchronous systems* ([DOI](https://doi.org/10.1016/j.ic.2024.105212)).
 
 ## 8. Future Work
 
@@ -64,6 +66,8 @@ Active: tightening follower/closed-timestamp reads under weak clocks (HLC refine
 - **[SOTA]** Kulkarni, S., Demirbas, M. et al. *Logical Physical Clocks and Consistent Snapshots in Globally Distributed Databases (HLC).* OPODIS, 2014. — [DOI](https://doi.org/10.1007/978-3-319-14472-6_2)
 - **[Foundational]** Charron-Bost, B. *Concerning the Size of Logical Clocks in Distributed Systems.* Information Processing Letters, 1991. — [DOI](https://doi.org/10.1016/0020-0190(91)90055-M)
 - **[SOTA]** Almeida, P., Baquero, C., Fonte, V. *Interval Tree Clocks.* OPODIS, 2008. — [DOI](https://doi.org/10.1007/978-3-540-92221-6_18)
+- **[SOTA]** Anshuman Misra, Ajay D. Kshemkalyani. *Byzantine-tolerant detection of causality: There is no holy grail.* 2025. — [DOI](https://doi.org/10.1016/j.parco.2025.103136)
+- **[SOTA]** Anshuman Misra, Ajay D. Kshemkalyani. *Detecting causality in the presence of Byzantine processes: The case of synchronous systems.* 2024. — [DOI](https://doi.org/10.1016/j.ic.2024.105212)
 
 ## 10. Worked Example
 

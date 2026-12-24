@@ -4,11 +4,11 @@ title: "Optimal Semijoin Reduction Programs"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Semijoin Reduction Programs
@@ -39,8 +39,10 @@ Minimizing the cost of a semijoin program (full reducer for reducible queries) i
 ## 6. The Gap
 For **acyclic** queries the *reduction* is optimally solved (Yannakakis), but choosing the **cheapest schedule** under real cost models (network heterogeneity, statistics uncertainty) is **NP-hard and open** in approximability. For **cyclic** queries there is no clean notion of an "optimal" semijoin program at all — the gap is between heuristic SIP and a principled cost-minimal reducer. This is **open**: we lack both tight approximation algorithms and matching hardness for the cost-minimization variant.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Work on **Yannakakis-style optimization inside modern engines** (e.g., "free join" and predicate transfer / Bloom-reducer scheduling) is active *(frontier — verify)*. Groups: Suciu/Wang (UW) on predicate transfer optimality; Gottlob/Pichler on decomposition-driven reduction; industry teams adding cost-based dynamic-filter ordering. Learned cardinality estimates to order semijoins are being studied *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)); and Hu (2025) on *Output-Optimal Algorithms for Join-Aggregate Queries* ([DOI](https://doi.org/10.1145/3725241)).
 
 ## 8. Future Work
 - Approximation algorithms (with guarantees) for cost-minimal semijoin schedules under realistic network/cardinality models.
@@ -51,8 +53,10 @@ Work on **Yannakakis-style optimization inside modern engines** (e.g., "free joi
 - **[Foundational]** Yannakakis. *Algorithms for Acyclic Database Schemes.* VLDB, 1981. — [DBLP](https://dblp.org/rec/conf/vldb/Yannakakis81.html)
 - **[Foundational]** Bernstein, Goodman. *Power of Natural Semijoins.* SIAM J. Computing, 1981. — [DOI](https://doi.org/10.1137/0210059)
 - **[Foundational]** Beeri, Fagin, Maier, Yannakakis. *On the Desirability of Acyclic Database Schemes.* JACM, 1983. — [DOI](https://doi.org/10.1145/2402.322389)
-- **[SOTA]** Gottlob, Greco, Scarcello. *Treewidth and Hypertree Width* (in *Tractability*, Cambridge), 2014. — [Cambridge](https://www.cambridge.org/core/books/abs/tractability/treewidth-and-hypertree-width/F8ECF2227A2453C619F535CCBCE26198)
+- **[SOTA]** Gottlob, Greco, Scarcello. *Treewidth and Hypertree Width* (in *Tractability*, Cambridge), 2014. — [Cambridge](https://www.cambridge.org/core/books/abs/tractability/treewidth-and-hypertree-width/F8ECF2227A2453C619F535CCBCE26198) — [DOI](https://doi.org/10.1017/cbo9781139177801.002)
 - **[SOTA]** Yang, Zhao, Yu, Koutris. *Predicate Transfer: Efficient Pre-Filtering on Multi-Join Queries.* CIDR, 2024. — [arXiv](https://arxiv.org/abs/2307.15255)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
+- **[SOTA]** Xiao Hu. *Output-Optimal Algorithms for Join-Aggregate Queries.* 2025. — [DOI](https://doi.org/10.1145/3725241)
 
 ## 10. Worked Example
 

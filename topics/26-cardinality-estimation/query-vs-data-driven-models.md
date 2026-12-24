@@ -4,11 +4,11 @@ title: "Query-Driven vs Data-Driven Estimator Synthesis"
 topic: 26-cardinality-estimation
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Query-Driven vs Data-Driven Estimator Synthesis
@@ -57,12 +57,14 @@ The key information-theoretic distinction: data-driven learning is **distributio
 
 The decision problem is **empirically characterized but theoretically open**: benchmarks show *which* wins on known datasets, but there is no predictive, computable criterion $\Phi(D,W,\text{budget})\to\{\text{data},\text{query},\text{hybrid}\}$ with guarantees, nor a hybrid with proven dominance. Closing it needs (a) a complexity measure capturing how "workload-aligned" $P_D$ is, and (b) a synthesis algorithm whose error provably matches the better paradigm up to constants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Residual/control-variate hybrids: data model as prior, query log as correction signal *(frontier — verify)*.
 - Workload-aware density learning: importance-weighting autoregressive/SPN losses toward $P_W$ to spend capacity where queries are.
 - AutoML-style estimator selection / portfolio CE that picks per-query among several models.
 - Active groups: Berkeley (Stoica, Yang/NeuroCard line), TUM (Kemper/Neumann), UW (Suciu/Balazinska), Microsoft Research (Chaudhuri/Narasayya, Dutt), and the CEB/STATS-CEB benchmark authors (Han et al.).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)); and Liang et al. (2024) on *DACE: A Database-Agnostic Cost Estimator* ([DOI](https://doi.org/10.1109/icde60146.2024.00374)).
 
 ## 8. Future Work
 
@@ -79,6 +81,8 @@ The decision problem is **empirically characterized but theoretically open**: be
 - **[SOTA]** Dutt, Wang, Nazi, Kandula, Narasayya, Chaudhuri. *Selectivity Estimation for Range Predicates using Lightweight Models.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3329772.3329780) — [PDF](https://www.vldb.org/pvldb/vol12/p1044-dutt.pdf)
 - **[Survey/SOTA]** Wang, Qu, Li, Cui, et al. *Are We Ready for Learned Cardinality Estimation?* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
 - **[Survey/SOTA]** Han, Wu, Wang, et al. *Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation (STATS-CEB).* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2109.05877) — [DOI](https://doi.org/10.14778/3503585.3503586)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
+- **[SOTA]** Zibo Liang, Xu Chen, et al.. *DACE: A Database-Agnostic Cost Estimator.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00374)
 
 ## 10. Worked Example
 

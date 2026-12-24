@@ -4,11 +4,11 @@ title: "Counting and Enumeration Complexity of CQs"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Counting and Enumeration Complexity of CQs
@@ -58,13 +58,15 @@ For counting, the dichotomy (**Pichler–Skritek 2011; Durand–Mengel 2013; Che
 
 For **self-join-free CQs** the picture is essentially **closed and tight**: free-connex acyclicity is the exact frontier for both linear enumeration and counting, conditional on widely accepted fine-grained conjectures. The **open** parts: (i) **self-joins** blur the dichotomy — equality patterns can make a structurally hard query easy or vice versa, and a full classification is incomplete; (ii) **approximate counting** (FPRAS frontier) and **direct-access / ranked** enumeration have only partial dichotomies; (iii) **dynamic** enumeration beyond q-hierarchical queries; (iv) **bag-semantics** counting subtleties. Hence *partially-solved*: the canonical case is sharp, several natural extensions remain genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Carmeli, Kröll, Kimelfeld, Segoufin, Schweikardt**: enumeration with **projection, ordering, and direct access** (the $k$-th answer in logarithmic time); UCQ and aggregate enumeration. *(frontier — verify)*
 - **Focke, Roth, Dell, Wellnitz**: completing **fine-grained counting** dichotomies, including with self-joins and induced-subgraph variants.
 - **Olteanu, Schleich, Kara, Nikolic**: **F-IVM / factorized** incremental maintenance of counts and aggregates under updates.
 - **Tziavelis, Gatterbauer, Riedewald**: *any-k* ranked enumeration meeting optimal bounds; integration with WCOJ engines.
 - Approximate counting / FPRAS frontier for CQs (Arenas, Croquevielle, Jayaram, Riveros).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)); and Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -78,10 +80,12 @@ For **self-join-free CQs** the picture is essentially **closed and tight**: free
 - **[Foundational]** Yannakakis, M. *Algorithms for Acyclic Database Schemes.* VLDB, 1981. — [DBLP](https://dblp.org/rec/conf/vldb/Yannakakis81.html)
 - **[Foundational]** Bagan, G., Durand, A., Grandjean, E. *On Acyclic Conjunctive Queries and Constant Delay Enumeration.* CSL, 2007. — [DOI](https://doi.org/10.1007/978-3-540-74915-8_18)
 - **[Foundational]** Atserias, A., Grohe, M., Marx, D. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Computing / FOCS, 2008. — [DOI](https://doi.org/10.1137/110859440)
-- **[SOTA]** Ngo, H.Q., Ré, C., Rudra, A. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2014. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Ngo, H.Q., Ré, C., Rudra, A. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2014. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[SOTA]** Berkholz, C., Keppeler, J., Schweikardt, N. *Answering Conjunctive Queries under Updates.* PODS, 2017. — [DOI](https://doi.org/10.1145/3034786.3034789)
-- **[SOTA]** Carmeli, N., Kröll, M. *On the Enumeration Complexity of Unions of Conjunctive Queries.* PODS, 2019. — [arXiv](https://arxiv.org/abs/1812.03831)
+- **[SOTA]** Carmeli, N., Kröll, M. *On the Enumeration Complexity of Unions of Conjunctive Queries.* PODS, 2019. — [arXiv](https://arxiv.org/abs/1812.03831) — [DOI](https://doi.org/10.1145/3294052.3319700)
 - **[Survey]** N. Schweikardt, L. Segoufin, A. Vigny. *Enumeration for FO Queries over Nowhere Dense Graphs.* JACM, 2022. — [DOI](https://doi.org/10.1145/3517035)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

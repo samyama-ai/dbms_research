@@ -4,11 +4,11 @@ title: "Tunable consistency with provable SLA guarantees"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tunable consistency with provable SLA guarantees
@@ -65,7 +65,7 @@ Threads: formal consistency-model algebras and mechanized soundness proofs (buil
 
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[Foundational]** Abadi, D. *Consistency Tradeoffs in Modern Distributed Database System Design (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)
-- **[SOTA]** Bailis, P. et al. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[SOTA]** Bailis, P. et al. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[SOTA]** Terry, D. et al. *Consistency-Based Service Level Agreements for Cloud Storage (Pileus).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522731)
 - **[Foundational]** Yu, H., Vahdat, A. *Design and Evaluation of a Conit-Based Continuous Consistency Model (TACT).* ACM TOCS, 2002. — [DOI](https://doi.org/10.1145/566340.566342)
 - **[Survey]** Viotti, P., Vukolić, M. *Consistency in Non-Transactional Distributed Storage Systems.* ACM Computing Surveys, 2016. — [DOI](https://doi.org/10.1145/2926965)

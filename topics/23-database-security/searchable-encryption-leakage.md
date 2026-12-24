@@ -4,11 +4,11 @@ title: "Searchable Encryption Leakage Abuse"
 topic: 23-database-security
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -49,9 +49,11 @@ Reconstruction is information-theoretically *forced* under pure access/volume le
 
 "Partially solved": the **attack/defense frontier is well-mapped for keyword and range** queries — we know which leakage profiles are catastrophic and have forward/backward-private and volume-hiding countermeasures. Open gaps: (i) leakage and reconstruction theory for **rich queries** (joins, aggregates, substring/wildcard) is immature; (ii) the precise *Pareto frontier* between leakage budget and overhead is not tight; (iii) most attack analyses assume strong auxiliary distributions — robustness of defenses under *realistic, correlated* workloads is unsettled.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: composable **leakage hierarchies** and "what-you-leak-is-what-you-get" frameworks; **DP-SSE** quantifying reconstruction advantage under an $\varepsilon$ budget; leakage-abuse attacks on **encrypted databases supporting joins/SQL** (e.g. attacks on PPE/CryptDB-style and on emerging EMM-join schemes) *(frontier — verify)*; ML-driven query-recovery attacks (LEAP, IHOP successors) *(frontier — verify)*. Groups/people: Seny Kamara & Tarik Moataz (Brown/MongoDB), Marie-Sarah Lacharité, Kenny Paterson (ETH Zürich), Florian Kerschbaum (Waterloo), Paul Grubbs (Michigan), Charalampos Papamanthou (Yale).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Ji et al. (2025) on *Verifiable Searchable Symmetric Encryption Over Additive Homomorphism* ([DOI](https://doi.org/10.1109/tifs.2025.3526062)).
 
 ## 8. Future Work
 
@@ -69,7 +71,9 @@ Directions: composable **leakage hierarchies** and "what-you-leak-is-what-you-ge
 - **[SOTA]** Bost, R. *Σοφος: Forward Secure Searchable Encryption.* CCS, 2016. — [DOI](https://doi.org/10.1145/2976749.2978303) · [ePrint](https://eprint.iacr.org/2016/728)
 - **[SOTA]** Kamara, S., Moataz, T. *Computationally Volume-Hiding Structured Encryption.* EUROCRYPT, 2019. — [DOI](https://doi.org/10.1007/978-3-030-17656-3_7)
 - **[Survey]** Fuller, B., Varia, M., Yerukhimovich, A., et al. *SoK: Cryptographically Protected Database Search.* IEEE S&P, 2017. — [DOI](https://doi.org/10.1109/SP.2017.10) · [arXiv](https://arxiv.org/abs/1703.02014)
-- **[SOTA]** Oya, S., Kerschbaum, F. *Hiding the Access Pattern is Not Enough: Exploiting Search Pattern Leakage in Searchable Encryption.* USENIX Security, 2021. — [USENIX](https://www.usenix.org/conference/usenixsecurity21/presentation/oya)
+- **[SOTA]** Oya, S., Kerschbaum, F. *Hiding the Access Pattern is Not Enough: Exploiting Search Pattern Leakage in Searchable Encryption.* USENIX Security, 2021. — [USENIX](https://www.usenix.org/conference/usenixsecurity21/presentation/oya) — [arXiv:2010.03465](https://arxiv.org/abs/2010.03465)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Licheng Ji, J. R. Li, et al.. *Verifiable Searchable Symmetric Encryption Over Additive Homomorphism.* 2025. — [DOI](https://doi.org/10.1109/tifs.2025.3526062)
 
 ## 10. Worked Example
 

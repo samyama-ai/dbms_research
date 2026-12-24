@@ -4,11 +4,11 @@ title: "Robust plans minimizing worst-case suboptimality"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Robust plans minimizing worst-case suboptimality
@@ -51,9 +51,11 @@ Within the estimation-free model, Dutt–Haritsa prove a matching $\Omega(\rho)$
 
 For the **runtime-switching** formulation the gap is essentially *closed*: SpillBound's $\Theta(D^2)$ matches the lower bound up to constants within the estimation-free model. For the **single static plan** min-max problem the gap is wide open: no polynomial approximation algorithm with a guaranteed ratio on the achievable worst-case sub-optimality is known, and there is no tight characterization of which uncertainty regions $R$ admit a low-regret static plan. Closing it requires either a hardness-of-approximation result or a structure-exploiting approximation for multilinear cost functions over polytope $R$.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work: (i) **learned + robust hybrids** that shrink $R$ using calibrated ML estimators, then optimize within the smaller region (TUM, Microsoft, CMU); (ii) extensions of the bouquet/SpillBound line to higher dimensions and to compiled engines (Haritsa group, IISc); (iii) **distributionally-robust** formulations replacing the box $R$ with an ambiguity set (Wasserstein balls) and minimizing expected-worst-case cost *(frontier — verify)*; (iv) robustness as a learning objective in Bao-style steering, penalizing tail regressions. Connections to conformal prediction for selectivity intervals are emerging *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Justen et al. (2024) on *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance* ([DOI](https://doi.org/10.14778/3648160.3648175)).
 
 ## 8. Future Work
 
@@ -71,6 +73,8 @@ Active work: (i) **learned + robust hybrids** that shrink $R$ using calibrated M
 - **[Foundational]** Harish D., P. N. Darera, J. R. Haritsa. *On the Production of Anorexic Plan Diagrams.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/DDH07.html)
 - **[Foundational]** T. Ibaraki, T. Kameda. *On the Optimal Nesting Order for Computing N-Relational Joins.* ACM TODS, 1984. — [DOI](https://doi.org/10.1145/1270.1498)
 - **[Survey]** J. R. Haritsa. *The Picasso Database Query Optimizer Visualizer.* PVLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1921027)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** David Justen, Daniel Ritter, et al.. *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance.* 2024. — [DOI](https://doi.org/10.14778/3648160.3648175)
 
 ## 10. Worked Example
 

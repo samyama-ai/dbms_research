@@ -4,11 +4,11 @@ title: "Cross-modal and metric-learning ANN"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-modal and metric-learning ANN
@@ -58,10 +58,10 @@ Active directions: anisotropic / score-aware quantization beyond ScaNN; learning
 ## 9. Key References
 - **[Foundational]** A. Shrivastava, P. Li. *Asymmetric LSH (ALSH) for Sublinear Time Maximum Inner Product Search.* NeurIPS, 2014. — [arXiv](https://arxiv.org/abs/1405.5869)
 - **[Foundational]** B. Neyshabur, N. Srebro. *On Symmetric and Asymmetric LSHs for Inner Product Search.* ICML, 2015. — [arXiv](https://arxiv.org/abs/1410.5518)
-- **[SOTA]** R. Guo, P. Sun, E. Lindgren, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396)
+- **[SOTA]** R. Guo, P. Sun, E. Lindgren, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DOI](https://doi.org/10.4230/lipics.esa.2022.54)
 - **[Foundational]** L. Cayton. *Fast Nearest Neighbor Retrieval for Bregman Divergences.* ICML, 2008. — [DOI](https://doi.org/10.1145/1390156.1390171)
 - **[SOTA]** O. Khattab, M. Zaharia. *ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.* SIGIR, 2020. — [arXiv](https://arxiv.org/abs/2004.12832) · [DBLP](https://dblp.org/rec/conf/sigir/KhattabZ20.html)
-- **[Foundational]** A. Andoni, P. Indyk, M. Pătrașcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [PDF](https://www.mit.edu/~andoni/papers/eps2n.pdf) · [DBLP search](https://dblp.org/search?q=On+the+Optimality+of+the+Dimensionality+Reduction+Method)
+- **[Foundational]** A. Andoni, P. Indyk, M. Pătrașcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [PDF](https://www.mit.edu/~andoni/papers/eps2n.pdf) · [DBLP search](https://dblp.org/search?q=On+the+Optimality+of+the+Dimensionality+Reduction+Method) — [DOI](https://doi.org/10.1109/focs.2006.56)
 
 ## 10. Worked Example
 

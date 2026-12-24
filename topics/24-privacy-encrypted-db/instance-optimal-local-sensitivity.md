@@ -4,11 +4,11 @@ title: "Instance-Optimal Local Sensitivity Release"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Instance-Optimal Local Sensitivity Release
@@ -39,8 +39,10 @@ Per-instance lower bounds come from **local minimax**: no $\varepsilon$-DP mecha
 ## 6. The Gap
 For univariate, monotone, and quantile queries the gap is essentially **closed** (constant-factor instance optimality). The genuinely **open** territory: (i) high-dimensional / multi-query release where smooth sensitivity is loose and inverse-sensitivity is computationally intractable; (ii) **relational join queries**, where elastic sensitivity is provably loose versus true local sensitivity and no instance-optimal, polynomial-time mechanism is known; (iii) reconciling instance optimality with **composition** across an optimizer's many sub-queries. Closing it requires either tractable approximations of $\mathrm{LS}^{(k)}$ for joins or a new benchmark that is both achievable and meaningful.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: tighter **per-instance optimality for SQL** beyond elastic sensitivity, including residual-sensitivity and **sensitivity via the "boxed" / fractional-cover** view of joins (Dong, Yi, et al.) *(frontier — verify)*; instance-optimal **mean estimation** and the broader Asi–Duchi program (Stanford); **friendly-core / propose-test-release** advances (Tsfadia, Cohen, Nissim) for robust private statistics; and unifying instance optimality with the **shifted-inverse** mechanism for set-function/relational aggregates (Fang, Dong, Yi, SIGMOD 2022–2024 line). Groups: Duchi (Stanford), Smith/Steinke (BU/Google), Yi & Dong (HKUST), Near/Johnson (Vermont). A 2025–2026 frontier claim is near-instance-optimal private join-size estimation with polynomial-time sensitivity bounds for acyclic queries *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gadotti et al. (2024) on *Anonymization: The imperfect science of using data while preserving privacy* ([DOI](https://doi.org/10.1126/sciadv.adn7053)); and Cummings et al. (2024) on *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment* ([DOI](https://doi.org/10.1162/99608f92.d3197524)).
 
 ## 8. Future Work
 - Polynomial-time, provably instance-optimal mechanisms for cyclic/relational join queries.
@@ -56,6 +58,8 @@ Active threads: tighter **per-instance optimality for SQL** beyond elastic sensi
 - **[SOTA]** Johnson, Near, Song. *Towards Practical Differential Privacy for SQL Queries (Elastic Sensitivity / Flex).* PVLDB, 2018. — [DOI](https://doi.org/10.1145/3187009.3177733) · [arXiv](https://arxiv.org/abs/1706.09479)
 - **[SOTA]** Fang, Dong, Yi. *Shifted Inverse: A General Mechanism for Monotonic Functions under User Differential Privacy.* SIGMOD/CCS line, 2022–2023. — [DBLP search](https://dblp.org/search?q=Shifted+Inverse+A+General+Mechanism+for+Monotonic+Functions+under+User+Differential+Privacy)
 - **[Survey]** Vadhan. *The Complexity of Differential Privacy.* In *Tutorials on the Foundations of Cryptography*, 2017. — [DOI](https://doi.org/10.1007/978-3-319-57048-8_7)
+- **[SOTA]** Andrea Gadotti, Luc Rocher, et al.. *Anonymization: The imperfect science of using data while preserving privacy.* 2024. — [DOI](https://doi.org/10.1126/sciadv.adn7053)
+- **[SOTA]** Rachel Cummings, Damien Desfontaines, et al.. *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment.* 2024. — [DOI](https://doi.org/10.1162/99608f92.d3197524)
 
 ## 10. Worked Example
 

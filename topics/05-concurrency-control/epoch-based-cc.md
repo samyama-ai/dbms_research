@@ -4,11 +4,11 @@ title: "Epoch-Based Concurrency Control Tradeoffs"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Epoch-Based Concurrency Control Tradeoffs
@@ -56,9 +56,11 @@ There is a hard **latency floor**: any epoch scheme that defers durability/commi
 
 The gap is **empirical, not complexity-theoretic**: we lack (1) a validated analytical model predicting the throughput/tail-latency Pareto frontier as a function of $E$ across realistic skewed, bursty workloads, and (2) provable guarantees for adaptive epoch controllers (no regret bound vs. clairvoyant optimum is established). The qualitative tradeoff is understood; the *quantitative, workload-conditioned optimal policy* and its robustness to bursts remain open. Closing it requires either a tight queueing/control-theoretic characterization or a learned controller with proven competitive ratio.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (i) **adaptive epoch sizing** reacting to load/tail-latency SLOs, including RL/control-theoretic tuners *(frontier — verify)*; (ii) **deterministic batch execution** (Aria/Calvin lineage; Abadi, Thomson) where epochs double as deterministic scheduling units; (iii) epoch-based reclamation generalized to NVM/RDMA and disaggregated memory; (iv) hardware-clock-assisted epochs reducing $d$. Active groups: MIT (Madden, Kaashoek/Morris OS lineage), CMU-DB (Pavlo), MIT-CSAIL/Harvard (Kohler), and deterministic-DB researchers (Yale/UMD — Abadi, Thomson). Tail-latency-aware commit batching is an open systems frontier in HTAP and serverless OLTP.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cheng et al. (2024) on *Towards Optimal Transaction Scheduling* ([DOI](https://doi.org/10.14778/3681954.3681956)).
 
 ## 8. Future Work
 
@@ -75,6 +77,7 @@ Directions: (i) **adaptive epoch sizing** reacting to load/tail-latency SLOs, in
 - **[SOTA]** H. Lim, M. Kaminsky, D. G. Andersen. *Cicada: Dependably Fast Multi-Core In-Memory Transactions.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064015)
 - **[Foundational]** M. J. Fischer, N. A. Lynch, M. S. Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* Journal of the ACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[Foundational]** P. A. Bernstein, V. Hadzilacos, N. Goodman. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/db/books/dbtext/bernstein87.html)
+- **[SOTA]** Audrey Cheng, Aaron Kabcenell, et al.. *Towards Optimal Transaction Scheduling.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681956)
 
 ## 10. Worked Example
 

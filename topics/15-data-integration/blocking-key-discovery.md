@@ -4,11 +4,11 @@ title: "Blocking Key Discovery Automation"
 topic: 15-data-integration
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Blocking Key Discovery Automation
@@ -62,7 +62,7 @@ Active: **self-supervised and LLM/embedding blocking** with ANN backends, and **
 
 ## 9. Key References
 
-- **[Foundational]** M. Bilenko, B. Kamath, R. Mooney. *Adaptive Blocking: Learning to Scale Up Record Linkage.* ICDM, 2006. — [PDF](https://www.cs.utexas.edu/~ml/papers/blocking-icdm-06.pdf)
+- **[Foundational]** M. Bilenko, B. Kamath, R. Mooney. *Adaptive Blocking: Learning to Scale Up Record Linkage.* ICDM, 2006. — [PDF](https://www.cs.utexas.edu/~ml/papers/blocking-icdm-06.pdf) — [DOI](https://doi.org/10.1109/icdm.2006.13)
 - **[Foundational]** M. Michelson, C. Knoblock. *Learning Blocking Schemes for Record Linkage.* AAAI, 2006. — [AAAI](https://aaai.org/papers/00440-aaai06-070-learning-blocking-schemes-for-record-linkage/)
 - **[SOTA]** S. Thirumuruganathan, et al. *Deep Learning for Blocking in Entity Matching: A Design Space Exploration (DeepBlocker).* PVLDB, 2021. — [DOI](https://doi.org/10.14778/3476249.3476294)
 - **[SOTA]** Y. Malkov, D. Yashunin. *Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs (HNSW).* IEEE TPAMI, 2020. — [arXiv](https://arxiv.org/abs/1603.09320)

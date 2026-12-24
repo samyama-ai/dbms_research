@@ -4,11 +4,11 @@ title: "Definability and Loss in LAV Rewriting"
 topic: 15-data-integration
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -59,7 +59,7 @@ Decidability and tight complexity of CQ/CQ determinacy; syntactic characterizati
 - **[Foundational]** Pottinger, Halevy. *MiniCon: A Scalable Algorithm for Answering Queries Using Views.* VLDB 2000 / VLDBJ 2001. — [DOI](https://doi.org/10.1007/s007780100048)
 - **[SOTA]** Nash, Segoufin, Vianu. *Views and Queries: Determinacy and Rewriting.* PODS 2007 / TODS 2010. — [DOI](https://doi.org/10.1145/1806907.1806913)
 - **[Survey]** Halevy. *Answering Queries Using Views: A Survey.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100054)
-- **[Foundational]** Abiteboul, Duschka. *Complexity of Answering Queries Using Materialized Views.* PODS 1998. — [DBLP search](https://dblp.org/search?q=Complexity+of+Answering+Queries+Using+Materialized+Views)
+- **[Foundational]** Abiteboul, Duschka. *Complexity of Answering Queries Using Materialized Views.* PODS 1998. — [DBLP search](https://dblp.org/search?q=Complexity+of+Answering+Queries+Using+Materialized+Views) — [DOI](https://doi.org/10.1145/275487.275516)
 - **[Survey]** Calvanese, De Giacomo, Lembo, Lenzerini, Rosati. *Ontology-Based Data Access.* (DL-Lite / OBDA), 2007–2018. — [DOI](https://doi.org/10.1007/s10817-007-9078-x)
 
 ## 10. Worked Example

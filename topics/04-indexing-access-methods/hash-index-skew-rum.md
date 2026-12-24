@@ -4,11 +4,11 @@ title: "Hashing with optimal RUM under skew"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hashing with optimal RUM under skew
@@ -61,9 +61,9 @@ Threads: adversarially-robust / "resizable" learned hashing with worst-case fall
 
 ## 9. Key References
 - **[Foundational]** Pagh, Rodler. *Cuckoo Hashing.* ESA, 2001 / J. Algorithms 2004. — [DOI](https://doi.org/10.1007/3-540-44676-1_10)
-- **[Foundational]** Pătraşcu, Thorup. *The Power of Simple Tabulation Hashing.* STOC, 2011. — [arXiv](https://arxiv.org/abs/1011.5200)
+- **[Foundational]** Pătraşcu, Thorup. *The Power of Simple Tabulation Hashing.* STOC, 2011. — [arXiv](https://arxiv.org/abs/1011.5200) — [DOI](https://doi.org/10.1145/2220357.2220361)
 - **[SOTA]** Athanassoulis, Kester, Maas, Stoica, Idreos, et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
-- **[SOTA]** Kraska, Beutel, Chi, Dean, Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[SOTA]** Kraska, Beutel, Chi, Dean, Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[Survey]** Raman, Raman, Rao. *Succinct Indexable Dictionaries.* ACM TALG, 2007. — [DOI](https://doi.org/10.1145/1290672.1290680)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Updatable learned indexes under writes"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Updatable learned indexes under writes
@@ -47,11 +47,13 @@ Dynamic predecessor lower bounds (Pătrașcu–Demaine, cell-probe) impose $t_q 
 ## 6. The Gap
 Open. Practical systems exceed B-trees on real write workloads, but there is **no theorem** bounding maintained error $\varepsilon$ as a function of update throughput and skew without resorting to the generic logarithmic-method overhead. The gap: distribution-dependent empirical wins vs. distribution-robust provable guarantees. Closing it needs either (i) an adversarial update model with matching upper/lower bounds, or (ii) proof that gap-based methods retain bounds under bounded distribution drift.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Concurrent + updatable** learned indexes scaling to many cores (FINEdex, XIndex lineage); contention-aware model maintenance *(frontier — verify)*.
 - **Drift-aware** retraining triggered by measured error, with bounded re-fit cost *(frontier — verify)*.
 - Learned indexes on **persistent memory / NVMe** and inside LSM compaction (Bourbon lineage).
 - Groups: MIT DSAIL, Pisa (Ferragina/Vinciguerra), CUHK/HKUST (LIPP, GRE), Microsoft Research.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Zhang et al. (2024) on *Making In-Memory Learned Indexes Efficient on Disk* ([DOI](https://doi.org/10.1145/3654954)).
 
 ## 8. Future Work
 - Formal accuracy-vs-throughput tradeoff under adversarial and drifting writes.
@@ -59,12 +61,14 @@ Open. Practical systems exceed B-trees on real write workloads, but there is **n
 - Range/string-key and multi-dimensional updatable learned indexes with guarantees.
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389711)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-Index (fully-dynamic, provable worst-case bounds).* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
 - **[SOTA]** J. Wu, et al. *LIPP: Updatable Learned Index with Precise Positions.* VLDB, 2021. — [DOI](https://doi.org/10.14778/3457390.3457393)
 - **[SOTA]** C. Wongkham, et al. *GRE: Are Updatable Learned Indexes Ready? (benchmark).* VLDB, 2022. — [DOI](https://doi.org/10.14778/3551793.3551848)
 - **[SOTA]** Y. Dai, et al. *Bourbon: From WiscKey to Bourbon — Learned Index for Log-Structured Merge Trees.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/dai)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Jiaoyi Zhang, Kai Su, Huanchen Zhang. *Making In-Memory Learned Indexes Efficient on Disk.* 2024. — [DOI](https://doi.org/10.1145/3654954)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Provenance Storage Overhead Bounds"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance Storage Overhead Bounds
@@ -40,21 +40,25 @@ Information-theoretic: there exist instances where flat provenance has size $\Th
 ## 6. The Gap
 For bounded-width queries the worst-case gap between factorized upper bound and circuit lower bound is **closed up to constants**. The **open** core is *instance-optimality*: no PTIME algorithm is known to produce a provenance encoding within an $o(\log n)$ factor of the smallest possible for a given $D$, and there is no dichotomy classifying which $(Q,D)$ admit polynomial-size recomputation-complete provenance. The trade-off between deduplication-savings and the cost of *querying* the compressed form is not characterized as a tight Pareto curve.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Tight space–time trade-offs for **provenance circuits under updates** (incremental maintenance of the factorization) — Olteanu, Amarilli, Senellart circles.
 - **Semiring provisioning / approximate provenance**: storing a lossy summary sufficient for top-$k$ or probability estimates within $\epsilon$ *(frontier — verify)*.
 - Learned / instance-adaptive compression of lineage columns in column stores; sketch-based provenance for high-multiplicity aggregates *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Birler et al. (2024) on *Robust Join Processing with Diamond Hardened Joins* ([DOI](https://doi.org/10.14778/3681954.3681995)); and Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)).
 
 ## 8. Future Work
 A dichotomy theorem: which CQ/UCQ classes admit polynomial-size recomputation-complete provenance. Instance-optimal factorization with approximation guarantees. Unified accounting that charges both storage *and* recomputation cost. Provenance compression bounds under bag semantics and aggregation, where the semiring is $\mathbb{N}$-weighted and current circuit bounds are loose.
 
 ## 9. Key References
 - **[Foundational]** Todd Green, Grigoris Karvounarakis, Val Tannen. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
-- **[Foundational]** Albert Atserias, Martin Grohe, Dániel Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 (AGM bound). — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html)
+- **[Foundational]** Albert Atserias, Martin Grohe, Dániel Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 (AGM bound). — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) — [DOI](https://doi.org/10.1109/focs.2008.43)
 - **[SOTA]** Dan Olteanu, Jakub Závodný. *Size Bounds for Factorised Representations of Query Results.* ACM TODS, 2015. — [DOI](https://doi.org/10.1145/2656335)
-- **[SOTA]** Antoine Amarilli, Pierre Bourhis, Pierre Senellart. *Provenance Circuits for Trees and Treelike Instances.* ICALP, 2015. — [arXiv](https://arxiv.org/abs/1511.08723)
+- **[SOTA]** Antoine Amarilli, Pierre Bourhis, Pierre Senellart. *Provenance Circuits for Trees and Treelike Instances.* ICALP, 2015. — [arXiv](https://arxiv.org/abs/1511.08723) — [DOI](https://doi.org/10.1007/978-3-662-47666-6_5)
 - **[SOTA]** Fotis Psallidas, Eugene Wu. *Smoke: Fine-grained Lineage at Interactive Speed.* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3199517.3199522)
 - **[Survey]** Hung Q. Ngo, Christopher Ré, Atri Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Altan Birler, Alfons Kemper, Thomas Neumann. *Robust Join Processing with Diamond Hardened Joins.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681995)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
 
 ## 10. Worked Example
 

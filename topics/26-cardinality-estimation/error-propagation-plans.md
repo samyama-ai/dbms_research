@@ -4,11 +4,11 @@ title: "Error Propagation Through Query Plans"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Error Propagation Through Query Plans
@@ -36,8 +36,10 @@ Worst-case multiplicative error of $\prod_i q_i$ is achievable: adversarial inst
 ## 6. The Gap
 Open. Bottom-up estimation has matching exponential upper/lower worst-case bounds, so the interesting gap is *avoiding* the regime: robust/parametric methods bound sub-optimality but at runtime cost and limited dimensionality; adaptive methods react but cannot prevent an already-launched bad plan. No framework offers tight, low-overhead, dimension-scalable guarantees on end-to-end plan quality under realistic correlated errors. Closing it needs error models that capture *correlation between operator errors* (they are not independent) and optimizers that propagate uncertainty, not point estimates.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) **uncertainty-propagating optimization** — carrying distributions or intervals instead of point cardinalities and choosing risk-aware plans *(frontier — verify)*; (ii) **learned optimizers with safety nets** (Bao-style steering, Balsa) that bound regret against a trusted baseline; (iii) revisiting **Plan Bouquets** and parametric optimization for higher dimensions and with learned estimates; (iv) formal study of how *correlated* per-operator errors compose, beyond the worst-case product bound. Groups: IISc (Haritsa), TUM (Neumann), MIT/Berkeley (learned optimizers).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)); and Tan et al. (2025) on *Can Large Language Models Be Query Optimizer for Relational Databases?* ([DOI](https://doi.org/10.1145/3769771)).
 
 ## 8. Future Work
 Models of correlated operator-error propagation; optimizers that consume calibrated uncertainty from learned estimators; scalable robust optimization beyond low selectivity-dimension; theory linking per-operator q-error guarantees to plan-regret bounds; and standardized benchmarks measuring *end-to-end* robustness rather than estimator accuracy in isolation.
@@ -46,9 +48,11 @@ Models of correlated operator-error propagation; optimizers that consume calibra
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Ioannidis, Christodoulakis. *On the Propagation of Errors in the Size of Join Results.* SIGMOD, 1991. — [DOI](https://doi.org/10.1145/115790.115835)
 - **[SOTA]** Leis et al. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594)
-- **[SOTA]** Dutt, Haritsa. *Plan Bouquets: Query Processing without Selectivity Estimation.* SIGMOD, 2014. — [DBLP](https://dblp.org/rec/conf/sigmod/DuttH14.html)
+- **[SOTA]** Dutt, Haritsa. *Plan Bouquets: Query Processing without Selectivity Estimation.* SIGMOD, 2014. — [DBLP](https://dblp.org/rec/conf/sigmod/DuttH14.html) — [DOI](https://doi.org/10.1145/2588555.2588566)
 - **[SOTA]** Stillger, Lohman, Markl, Kandil. *LEO – DB2's LEarning Optimizer.* VLDB, 2001. — [DBLP](https://dblp.org/rec/conf/vldb/StillgerLMK01.html)
 - **[SOTA]** Marcus et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
+- **[SOTA]** Jie Tan, Kangfei Zhao, et al.. *Can Large Language Models Be Query Optimizer for Relational Databases?.* 2025. — [DOI](https://doi.org/10.1145/3769771)
 
 ## 10. Worked Example
 

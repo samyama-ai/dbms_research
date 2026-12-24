@@ -1,6 +1,6 @@
 # DBMS Research — 1000+ Open & Hard Problems
 
-![Problems](https://img.shields.io/badge/problems-1053-blue) ![Topics](https://img.shields.io/badge/topics-35-green) ![References](https://img.shields.io/badge/linked%20references-6700%2B-orange) ![License](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
+![Problems](https://img.shields.io/badge/problems-1053-blue) ![Topics](https://img.shields.io/badge/topics-35-green) ![References](https://img.shields.io/badge/linked%20references-8300%2B-orange) ![License](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey)
 
 A structured, research-grade catalog of **1,053 open and hard problems across the database management systems (DBMS) space** — from relational theory and query optimization to vector search, learned components, and self-driving databases. Each problem is a standalone Markdown page with a formal statement, the mathematical foundations it rests on, the current state of the art, the best-known **upper and lower bounds** (and the gap between them), active research directions as of mid-2026, and **linked references**.
 
@@ -16,7 +16,7 @@ It is meant as a **map of where the hard questions are** — for graduate studen
 |---|---|
 | **Problems** | 1,053 across 35 topics (~30 each) |
 | **Every problem documents** | statement · math foundations · SOTA · upper bound · lower bound · the gap · current research (June 2026) · future work · references · worked example |
-| **Linked references** | 6,700+ links to arXiv / DOI / ACM DL / DBLP, each verified or flagged `*(unverified)*` |
+| **Linked references** | 8,300+ links to arXiv / DOI / ACM DL / DBLP, verified against OpenAlex V4 (`2026-12`) or flagged `*(unverified)*` |
 | **Worked examples** | 1,053 — every page has a small concrete instance |
 | **Content** | ~1.16M words |
 
@@ -96,6 +96,10 @@ calls central. Treat any automated claim that a problem is settled, including ou
 Every number above is at [`open-problems-as-data`](https://github.com/samyama-ai/open-problems-as-data)
 (tag `v1.0-paper29`), with the queries, the per-question results and the full hand check. The
 state of this catalog that those numbers describe is tagged here as **`v1.0-paper29`**.
+
+#### Iteration `2026-12` — Problem-centric OpenAlex V4 refresh
+
+In [`iterations/2026-12.md`](./iterations/2026-12.md) ([`data/openalex_v4_summary.json`](./data/openalex_v4_summary.json)), we replaced the 40-author snowball with a problem-centric OpenAlex V4 pipeline across all 1,053 pages: **1,053 / 1,053 (100.0%)** problems now bridge to verified OpenAlex anchor works and OpenAlex's 4,516-Topic hierarchy (up from 579); **1,050 / 1,053 (99.7%)** link to `2024–2026` co-citing frontier papers (923 at co-citation multiplicity $c \ge 2$; 515 at $c \ge 3$); **827** publisher DOIs and **816** high-co-citation (`c >= 3`) `2024–2026` works were back-filled; and **0** problem statuses were changed automatically (`R4` GROBID XML full-text review queue).
 
 ## Topics
 

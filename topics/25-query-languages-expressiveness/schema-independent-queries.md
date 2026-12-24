@@ -4,11 +4,11 @@ title: "Polymorphic and Schema-Independent Query Languages"
 topic: 25-query-languages-expressiveness
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -61,9 +61,9 @@ We have (a) a clean genericity theory for *domain* permutations and (b) a constr
 ## 9. Key References
 - **[Foundational]** A. Chandra, D. Harel. *Computable Queries for Relational Data Bases.* JCSS, 1980. — [DOI](https://doi.org/10.1016/0022-0000(80)90032-X)
 - **[Foundational]** F. Bancilhon. *On the Completeness of Query Languages for Relational Data Bases.* MFCS, 1978; J. Paredaens, *On the Expressive Power of the Relational Algebra*, IPL, 1978. — [DOI](https://doi.org/10.1016/0020-0190(78)90055-8)
-- **[Foundational]** R. Fagin, P. Kolaitis, L. Popa, W.-C. Tan. *Quasi-Inverses of Schema Mappings.* ACM TODS, 2008. — [DBLP](https://dblp.org/rec/journals/tods/FaginKPT08.html)
-- **[SOTA]** P. Schultz, R. Wisnesky. *Algebraic Data Integration.* J. Functional Programming, 2017 (Categorical Query Language / CQL). — [arXiv](https://arxiv.org/abs/1503.03571)
-- **[SOTA]** D. Spivak, R. Wisnesky. *Relational Foundations for Functorial Data Migration.* DBPL, 2015. — [arXiv](https://arxiv.org/abs/1212.5303)
+- **[Foundational]** R. Fagin, P. Kolaitis, L. Popa, W.-C. Tan. *Quasi-Inverses of Schema Mappings.* ACM TODS, 2008. — [DBLP](https://dblp.org/rec/journals/tods/FaginKPT08.html) — [DOI](https://doi.org/10.1145/1366102.1366108)
+- **[SOTA]** P. Schultz, R. Wisnesky. *Algebraic Data Integration.* J. Functional Programming, 2017 (Categorical Query Language / CQL). — [arXiv](https://arxiv.org/abs/1503.03571) — [DOI](https://doi.org/10.1017/s0956796817000168)
+- **[SOTA]** D. Spivak, R. Wisnesky. *Relational Foundations for Functorial Data Migration.* DBPL, 2015. — [arXiv](https://arxiv.org/abs/1212.5303) — [DOI](https://doi.org/10.1145/2815072.2815075)
 - **[Foundational]** J. N. Foster et al. *Combinators for Bidirectional Tree Transformations: A Linguistic Approach to the View-Update Problem.* ACM TOPLAS, 2007. — [DOI](https://doi.org/10.1145/1232420.1232424)
 
 ## 10. Worked Example

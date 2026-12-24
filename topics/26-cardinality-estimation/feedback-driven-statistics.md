@@ -4,11 +4,11 @@ title: "Self-Tuning / Feedback-Driven Statistics"
 topic: 26-cardinality-estimation
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Self-Tuning / Feedback-Driven Statistics
@@ -53,12 +53,14 @@ Hardness is fundamentally about **generalization and non-stationarity**, not sin
 
 The problem is **partially solved**: correcting *seen* queries and reconciling feedback consistently (max-entropy/ISOMER) is well understood and deployed. The **open** part is principled **generalization to unseen queries** and **robustness under drift**: when to trust stale feedback, how to forget, how to avoid feedback-loop instability (estimates affecting plans affecting which feedback is gathered). Closing it needs regret/generalization guarantees for the *query-prediction* problem under realistic distribution shift, plus exploration strategies that gather the most informative feedback.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Robust and uncertainty-aware learned estimators** that incorporate execution feedback online and quantify confidence *(frontier — verify)*.
 - **Bandit / active-learning** views of which sub-plans to materialize feedback for.
 - **Drift detection and forgetting** policies for streaming workloads; reinforcement-learning optimizers (Neo, Bao, Balsa lineage) that consume execution feedback.
 - Stability analysis of optimizer–statistics feedback loops to prevent oscillation.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)); and Leis et al. (2025) on *Still Asking: How Good Are Query Optimizers, Really?* ([DOI](https://doi.org/10.14778/3750601.3760521)).
 
 ## 8. Future Work
 
@@ -72,9 +74,11 @@ The problem is **partially solved**: correcting *seen* queries and reconciling f
 - **[Foundational]** Stillger, Lohman, Markl, Kandil. *LEO – DB2's LEarning Optimizer.* VLDB, 2001. — [DBLP](https://dblp.org/rec/conf/vldb/StillgerLMK01.html)
 - **[Foundational]** Bruno, Chaudhuri, Gravano. *STHoles: A Multidimensional Workload-Aware Histogram.* SIGMOD, 2001. — [DOI](https://doi.org/10.1145/375663.375686)
 - **[SOTA]** Markl, Megiddo, Kutsch, Tran, Haas, Srivastava. *Consistently Estimating the Selectivity of Conjuncts of Predicates (max-entropy).* VLDB, 2005. — [VLDB Journal version (DOI)](https://doi.org/10.1007/s00778-006-0030-1)
-- **[SOTA]** Srivastava, Haas, Markl, Kutsch, Tran. *ISOMER: Consistent Histogram Construction Using Query Feedback.* ICDE, 2006. — [DBLP](https://dblp.org/rec/conf/icde/SrivastavaHMKT06.html)
+- **[SOTA]** Srivastava, Haas, Markl, Kutsch, Tran. *ISOMER: Consistent Histogram Construction Using Query Feedback.* ICDE, 2006. — [DBLP](https://dblp.org/rec/conf/icde/SrivastavaHMKT06.html) — [DOI](https://doi.org/10.1109/icde.2006.84)
 - **[SOTA]** Kipf, Kipf, Radke, Leis, Boncz, Kemper. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[Survey]** Chaudhuri, Narasayya. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
+- **[SOTA]** Viktor Leis, Andrey Gubichev, et al.. *Still Asking: How Good Are Query Optimizers, Really?.* 2025. — [DOI](https://doi.org/10.14778/3750601.3760521)
 
 ## 10. Worked Example
 

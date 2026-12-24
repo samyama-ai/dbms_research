@@ -4,11 +4,11 @@ title: "Probabilistic Schema Mappings Semantics"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Probabilistic Schema Mappings Semantics
@@ -45,9 +45,11 @@ By-tuple probable-answer evaluation is **#P-hard** even for simple conjunctive q
 
 A complete **dichotomy** (PTIME vs #P-hard) for by-tuple probable answers across (mapping language × query language) is **not known** — Dalvi–Suciu solves the PDB layer, but the *composition with the chase* over existential rules (target nulls, correlations from shared candidate mappings) is open. There is also no agreed-upon, fully compositional semantics that simultaneously handles by-tuple uncertainty, open-world target incompleteness, and target constraints. The gap is genuinely open on both the semantic-foundations axis and the fine-grained-complexity axis; closing it needs a chase-aware lifting of the safe-plan dichotomy.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (1) provenance-semiring treatments unifying p-mappings, PDBs, and data exchange (Green–Tannen lineage; Kimelfeld, Kolaitis); (2) **probabilistic data exchange** complexity census and approximate certain-answer computation; (3) calibrating and *propagating* the confidence scores emitted by learned/LLM matchers into formal p-mapping distributions, then querying them — largely empirical and unverified *(frontier — verify)*; (4) connections to **probabilistic OBDA** and to consistency under uncertain constraints. Approximate query processing with anytime probability bounds is an active practical thread.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)); and Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)).
 
 ## 8. Future Work
 
@@ -60,6 +62,8 @@ A full PTIME/#P-hard dichotomy for by-tuple answering under existential-rule map
 - **[Foundational]** Dalvi, Suciu. *Efficient Query Evaluation on Probabilistic Databases.* VLDB 2004 / VLDBJ 2007; *The Dichotomy of Conjunctive Queries on Probabilistic Structures.* PODS 2007. — [DOI](https://doi.org/10.1007/s00778-006-0004-3)
 - **[Survey]** Suciu, Olteanu, Ré, Koch. *Probabilistic Databases.* Morgan & Claypool, 2011. — [DOI](https://doi.org/10.2200/S00362ED1V01Y201105DTM016)
 - **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
 
 ## 10. Worked Example
 

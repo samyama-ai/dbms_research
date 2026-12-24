@@ -4,11 +4,11 @@ title: "Gap-filling and interpolation semantics"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Gap-filling and interpolation semantics
@@ -74,9 +74,9 @@ The gap is **conceptual, not algorithmic**: we can compute any interpolation che
 - **[Foundational]** E. F. Codd. *Extending the Database Relational Model to Capture More Meaning (NULLs / missing information).* ACM TODS, 1979. — [DOI](https://doi.org/10.1145/320107.320109)
 - **[Foundational]** R. T. Snodgrass. *Developing Time-Oriented Database Applications in SQL.* Morgan Kaufmann, 2000. — [DBLP search](https://dblp.org/search?q=Developing%20Time-Oriented%20Database%20Applications%20in%20SQL)
 - **[Foundational]** J. F. Allen. *Maintaining Knowledge about Temporal Intervals.* CACM, 1983. — [DOI](https://doi.org/10.1145/182.358434)
-- **[Foundational]** C. E. Rasmussen, C. K. I. Williams. *Gaussian Processes for Machine Learning.* MIT Press, 2006. — [book site](https://gaussianprocess.org/gpml/)
+- **[Foundational]** C. E. Rasmussen, C. K. I. Williams. *Gaussian Processes for Machine Learning.* MIT Press, 2006. — [book site](https://gaussianprocess.org/gpml/) — [DOI](https://doi.org/10.7551/mitpress/3206.001.0001)
 - **[SOTA]** W. Cao et al. *BRITS: Bidirectional Recurrent Imputation for Time Series.* NeurIPS, 2018. — [arXiv](https://arxiv.org/abs/1805.10572)
-- **[Survey]** R. T. Snodgrass et al. *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP search](https://dblp.org/search?q=The%20TSQL2%20Temporal%20Query%20Language)
+- **[Survey]** R. T. Snodgrass et al. *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP search](https://dblp.org/search?q=The%20TSQL2%20Temporal%20Query%20Language) — [DOI](https://doi.org/10.1007/978-1-4615-2289-8)
 
 ## 10. Worked Example
 

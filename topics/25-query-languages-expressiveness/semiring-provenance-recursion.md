@@ -4,11 +4,11 @@ title: "Provenance Semirings for Recursive and Aggregate Queries"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance Semirings for Recursive and Aggregate Queries
@@ -39,8 +39,10 @@ Over a **non-absorptive** $\omega$-continuous semiring (e.g., $\mathbb{N}$, coun
 ## 6. The Gap
 Largely **characterized**: we know recursion is finite exactly for absorptive/star-continuous semirings and infinite otherwise, and that aggregation needs semimodules. The *remaining* gaps: (1) a unified theory for **recursion + aggregation together** (e.g., Datalog with `MIN`/`SUM` aggregates and confidences), where fixpoint, lattice convergence, and semimodule aggregation must coexist — only partial results; (2) tight **size/complexity** bounds for provenance circuits under aggregation; (3) provenance for **non-monotone** recursion (negation/stratified Datalog), where least-fixpoint semantics is unavailable.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Senellart's group (ProvSQL, m-semirings, probabilistic provenance) and Tannen/Deutch continue the algebraic program. Active: **provenance for Datalog with aggregation** unifying the semimodule and lattice-Datalog views *(frontier — verify the latest recursion+aggregation soundness results)*; provenance over the **tropical/absorptive** semirings for graph and routing queries; **differential/incremental provenance** linking to recursive view maintenance; provenance for **probabilistic and approximate** answers and its #P-hardness boundaries. Ramusat–Maniu–Senellart's algebraic-path characterization is being extended to richer aggregate algebras *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)).
 
 ## 8. Future Work
 A single algebraic structure (semiring + semimodule + lattice) with proven convergence and finiteness for stratified Datalog with aggregation; tight circuit-size lower bounds; soundness for negation via provenance for well-founded/stable semantics; and systems support that keeps provenance overhead sublinear for recursive workloads.
@@ -51,6 +53,7 @@ A single algebraic structure (semiring + semimodule + lattice) with proven conve
 - **[SOTA]** Y. Ramusat, S. Maniu, P. Senellart. *Provenance-Based Algorithms for Rich Queries over Graph Databases.* / *Semiring Provenance over Graph Databases.* TaPP 2018 / EDBT 2021. — [EDBT 2021](https://inria.hal.science/hal-03140067) · [TaPP 2018](https://hal.science/hal-01850510)
 - **[SOTA]** P. Senellart, L. Jachiet, S. Maniu, Y. Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* PVLDB 11(12), 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[Survey]** P. Senellart. *Provenance and Probabilities in Relational Databases.* SIGMOD Record 46(4), 2017. — [DOI](https://doi.org/10.1145/3186549.3186551)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
 
 ## 10. Worked Example
 

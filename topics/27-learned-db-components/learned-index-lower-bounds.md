@@ -4,11 +4,11 @@ title: "Learned Index Lower Bounds"
 topic: 27-learned-db-components
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned Index Lower Bounds
@@ -42,10 +42,12 @@ The adversary picks a CDF where any $s$-segment PLA has error $\varepsilon = \Om
 ## 6. The Gap
 Partly closed for the worst case (predecessor bounds are tight and apply directly) and for benign distributions (PGM matches up to constants). The genuine gap is the **intermediate regime**: a clean parameter $\kappa$ measuring "learnability" with a two-sided bound $\Theta(f(\kappa))$ on query time. Closing it needs a lower bound that an adversary, *restricted to distributions of complexity $\kappa$*, can still force a matching cost.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Lower bounds parameterized by **CDF smoothness / segment entropy**, unifying PGM analysis with cell-probe machinery *(frontier — verify)*.
 - Dynamic / update-aware lower bounds bridging to amortized learned-index maintenance *(frontier — verify)*.
 - Groups: Ferragina–Vinciguerra (Pisa) on learned-structure theory; Kraska/DSAIL (MIT); cell-probe lineage (Pătrașcu's successors, Larsen at Aarhus).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)).
 
 ## 8. Future Work
 - Define a canonical learnability complexity measure and prove matching two-sided bounds.
@@ -54,10 +56,11 @@ Partly closed for the worst case (predecessor bounds are tight and apply directl
 
 ## 9. Key References
 - **[Foundational]** A. Yao. *Should Tables Be Sorted?* JACM, 1981. — [DOI](https://doi.org/10.1145/322261.322274)
-- **[Foundational]** M. Pătrașcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC/FOCS, 2006–2007. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Foundational]** M. Pătrașcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC/FOCS, 2006–2007. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[SOTA]** P. Ferragina, F. Lillo, G. Vinciguerra. *Why Are Learned Indexes So Effective?* ICML, 2020. — [PMLR](https://proceedings.mlr.press/v119/ferragina20a.html)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-Index.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
 - **[Survey]** R. Marcus, et al. *Benchmarking Learned Indexes (SOSD).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1911.13014)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Deterministic FLP Circumvention"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Deterministic FLP Circumvention
@@ -42,8 +42,10 @@ FLP: deterministic consensus is **impossible** in pure asynchrony with $t\ge 1$ 
 ## 6. The Gap
 The *qualitative* gap is closed: $\Omega$ / partial synchrony / one-timely-source are known-minimal deterministic circumventions, and randomization gives a distinct probabilistic escape. What stays **open**: (a) a clean, *practical* characterization of the minimal synchrony **actual datacenter/WAN networks satisfy**, so protocols can be provisioned to exactly that assumption rather than the conservative DLS model; (b) tight bounds on **stabilization latency** as a function of how much synchrony is present (graceful degradation as the network gets flakier); (c) whether deterministic and randomized circumventions can be *combined* to dominate both — e.g. deterministic in good periods, randomized fallback — with a unified optimality statement.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: **responsiveness vs. synchrony** in BFT (optimistic responsiveness in HotStuff-2 and successors); **asynchronous DAG-BFT** (Narwhal–Tusk, Bullshark, Mysticeti) pushing randomization to bandwidth limits; "**network-adaptive**" consensus that detects the prevailing synchrony level and switches modes. Groups: Lynch/L-lineage (MIT), Malkhi (formerly VMware/Chainlink), Abraham (Intel/lineage of Spectrum), Aguilera (MSR), Danezis/Mysten Labs. A 2025–2026 frontier asks for protocols with *provably tight* stabilization time matching the measured minimal synchrony of clouds *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Spiegelman et al. (2025) on *Shoal: Improving DAG-BFT Latency and Robustness* ([DOI](https://doi.org/10.1007/978-3-031-78676-1_6)); and Zhang et al. (2024) on *Reaching Consensus in the Byzantine Empire: A Comprehensive Review of BFT Consensus Algorithms* ([DOI](https://doi.org/10.1145/3636553)).
 
 ## 8. Future Work
 - Empirically grounded minimal-synchrony models calibrated to real WAN/datacenter traces.
@@ -58,6 +60,8 @@ Active threads: **responsiveness vs. synchrony** in BFT (optimistic responsivene
 - **[SOTA]** Aguilera, M., Delporte-Gallet, C., Fauconnier, H., Toueg, S. *Communication-Efficient Leader Election and Consensus with Limited Link Synchrony.* PODC, 2004. — [DOI](https://doi.org/10.1145/1011767.1011816)
 - **[Foundational]** Ben-Or, M. *Another Advantage of Free Choice: Completely Asynchronous Agreement Protocols.* PODC, 1983. — [DOI](https://doi.org/10.1145/800221.806707)
 - **[SOTA]** Miller, A., Xia, Y., Croman, K., Shi, E., Song, D. *The Honey Badger of BFT Protocols.* CCS, 2016. — [DOI](https://doi.org/10.1145/2976749.2978399)
+- **[SOTA]** Alexander Spiegelman, Balaji Arun, et al.. *Shoal: Improving DAG-BFT Latency and Robustness.* 2025. — [DOI](https://doi.org/10.1007/978-3-031-78676-1_6)
+- **[SOTA]** Gengrui Zhang, Fei Pan, et al.. *Reaching Consensus in the Byzantine Empire: A Comprehensive Review of BFT Consensus Algorithms.* 2024. — [DOI](https://doi.org/10.1145/3636553)
 
 ## 10. Worked Example
 

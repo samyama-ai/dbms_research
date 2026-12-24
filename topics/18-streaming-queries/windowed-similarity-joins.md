@@ -4,11 +4,11 @@ title: "Approximate sliding-window correlation/similarity joins"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate sliding-window correlation/similarity joins
@@ -52,12 +52,14 @@ Items are vectors in $\mathbb{R}^d$ (or sets over a universe). Similarity join a
 
 **Genuinely open.** The static near-neighbor problem has tight LSH bounds, but the *sliding-window, deletion-supporting, sublinear-state* version does not. The gap is between (a) upper bounds that achieve sublinear *query* time but $\Omega(N)$-ish *state*, and (b) the desire for truly sublinear state with recall guarantees under adversarial expiry. SETH closes the door on exact fast joins, so the open question is: what is the optimal *approximation–state–update-time* trade-off for windowed similarity joins, and can graph-ANN-quality recall be retained under deletions with provable bounds? No accepted answer exists.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Deletion-robust graph ANN** (filtered/updatable HNSW, FreshDiskANN — Singh et al.) extended toward sliding-window semantics *(frontier — verify)*.
 - **Streaming LSH with windowed buckets** and decayed counts for correlation discovery; sketch-based top-$k$ correlation under drift.
 - **Fine-grained complexity of approximate similarity join** (Rubinstein lineage) sharpening what approximation buys past the SETH barrier.
 - Hardware-accelerated (GPU) windowed all-pairs for moderate $N$ as a pragmatic baseline *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Pan et al. (2024) on *Survey of vector database management systems* ([DOI](https://doi.org/10.1007/s00778-024-00864-x)).
 
 ## 8. Future Work
 
@@ -73,7 +75,8 @@ Items are vectors in $\mathbb{R}^d$ (or sets over a universe). Similarity join a
 - **[SOTA]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)
 - **[SOTA]** Y. Malkov, D. Yashunin. *Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs (HNSW).* IEEE TPAMI, 2018. — [arXiv](https://arxiv.org/abs/1603.09320)
 - **[Foundational]** Y. Zhu, D. Shasha. *StatStream: Statistical Monitoring of Thousands of Data Streams in Real Time.* VLDB, 2002. — [DBLP](https://dblp.org/rec/conf/vldb/ZhuS02.html)
-- **[SOTA]** A. Rubinstein. *Hardness of Approximate Nearest Neighbor Search (SETH-based).* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904)
+- **[SOTA]** A. Rubinstein. *Hardness of Approximate Nearest Neighbor Search (SETH-based).* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904) — [DOI](https://doi.org/10.1145/3188745.3188916)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Survey of vector database management systems.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00864-x)
 
 ## 10. Worked Example
 

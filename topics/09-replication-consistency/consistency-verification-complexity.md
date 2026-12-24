@@ -4,11 +4,11 @@ title: "Complexity of verifying consistency from histories"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Complexity of verifying consistency from histories
@@ -48,8 +48,10 @@ Without version info, but with bounded sessions $s$: SER is in $\mathsf{P}$ with
 ## 6. The Gap
 The **coarse** map (P vs. NP-complete) is largely **closed** across the major models. The open frontier is *fine-grained*: for the polynomial cases (versioned SER/SI, CC), are the current $\tilde{O}(n+m)$ or $n^{O(s)}$ bounds optimal, or do SETH/APSP-conditional lower bounds forbid improvement? Also open: tight complexity of the **counting** and **minimum-repair (distance)** variants, where even membership in NP vs. #P-hardness is not fully settled for SI.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active groups: Enea & Bouajjani (IRIF), Constantin Enea (École Polytechnique) on parametric complexity and efficient checkers; Burckhardt (MSR) on the unifying axiomatic framework; the PolySI/Viper line (NUS, Lei et al.) pushing practical polynomial checkers. Recent threads: fine-grained conditional lower bounds for dependency-graph cycle detection *(frontier — verify)*; complexity of consistency checking for **CRDT/RDT-specific** semantics beyond registers *(frontier — verify)*; complexity of *quantitative* distance-to-serializability.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bouajjani et al. (2025) on *On the Complexity of Checking Mixed Isolation Levels for SQL Transactions* ([DOI](https://doi.org/10.1007/978-3-031-98685-7_15)); and Wei et al. (2025) on *Boosting End-to-End Database Isolation Checking via Mini-Transactions* ([DOI](https://doi.org/10.1109/icde65448.2025.00298)).
 
 ## 8. Future Work
 - Establish SETH/3SUM-conditional lower bounds (or improved algorithms) for the polynomial regimes.
@@ -63,6 +65,8 @@ Active groups: Enea & Bouajjani (IRIF), Constantin Enea (École Polytechnique) o
 - **[SOTA]** Biswas, Enea. *On the Complexity of Checking Transactional Consistency.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360591)
 - **[SOTA]** Adya. *Weak Consistency: A Generalized Theory and Optimistic Implementations for Distributed Transactions.* PhD thesis, MIT, 1999. — [MIT DSpace](https://dspace.mit.edu/handle/1721.1/149899)
 - **[Survey]** Burckhardt. *Principles of Eventual Consistency.* Foundations and Trends in PL, 2014. — [DOI](https://doi.org/10.1561/2500000011)
+- **[SOTA]** Ahmed Bouajjani, Constantin Enea, Enrique Román-Calvo. *On the Complexity of Checking Mixed Isolation Levels for SQL Transactions.* 2025. — [DOI](https://doi.org/10.1007/978-3-031-98685-7_15)
+- **[SOTA]** Hengfeng Wei, Jiang Xiao, et al.. *Boosting End-to-End Database Isolation Checking via Mini-Transactions.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00298)
 
 ## 10. Worked Example
 

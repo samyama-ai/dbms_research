@@ -4,11 +4,11 @@ title: "Closing the RUM tradeoff lower bound"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Closing the RUM tradeoff lower bound
@@ -56,11 +56,11 @@ Genuinely **open**. The gap is the missing memory axis: existing dynamic lower b
 - Establish whether range queries (vs. point) strictly enlarge the unrealizable region.
 
 ## 9. Key References
-- **[Foundational]** M. Athanassoulis, M. S. Kester, L. M. Maas, R. Stoica, S. Idreos, A. Ailamaki, M. Callaghan. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/edbt/AthanassoulisKM16.html)
-- **[Foundational]** M. Pătrașcu, E. Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Computing, 2006. — [arXiv](https://arxiv.org/abs/cs/0502041)
+- **[Foundational]** M. Athanassoulis, M. S. Kester, L. M. Maas, R. Stoica, S. Idreos, A. Ailamaki, M. Callaghan. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
+- **[Foundational]** M. Pătrașcu, E. Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Computing, 2006. — [arXiv](https://arxiv.org/abs/cs/0502041) — [DOI](https://doi.org/10.1137/s0097539705447256)
 - **[Foundational]** A. Aggarwal, J. S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[SOTA]** S. Idreos et al. *The Periodic Table of Data Structures.* IEEE Data Eng. Bull., 2018. — [PDF](https://stratos.seas.harvard.edu/publications/periodic-table-data-structures)
-- **[SOTA]** G. Brodal, R. Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html)
+- **[SOTA]** G. Brodal, R. Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html) — [DOI](https://doi.org/10.5555/644108.644201)
 - **[Survey]** K. G. Larsen. *Lower Bounds for Data Structures (cell-probe).* Lecture notes/surveys, 2012–. — [DBLP search](https://dblp.org/search?q=Kasper+Green+Larsen+cell+probe+lower+bounds)
 
 ## 10. Worked Example

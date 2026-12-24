@@ -4,11 +4,11 @@ title: "Privacy-Preserving Benchmark Data Synthesis"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Privacy-Preserving Benchmark Data Synthesis
@@ -45,8 +45,10 @@ Releasing all $d$-way marginals accurately is information-theoretically hard: by
 ## 6. The Gap
 For *low-order* marginals the upper and lower bounds nearly match (up to $\mathrm{polylog}$ factors) — that subproblem is essentially solved. The genuine open gap is **plan-fidelity vs. privacy for multi-relation join correlations and heavy-hitter/tail structure**: there is no tight characterization of how much optimizer-relevant distortion is *forced* by $\varepsilon$-DP across joins. Closing it needs a fidelity metric defined directly in terms of plan/cost divergence rather than marginal error, plus matching mechanisms and lower bounds in that metric.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (1) workload-conditioned synthesis that takes the *query benchmark* as input and optimizes plan-cost fidelity rather than generic marginals; (2) DP synthesis over foreign-key/multi-relational schemas beyond PrivLava, including approximate-DP relaxations for correlated tables *(frontier — verify)*; (3) DP-finetuned generative/diffusion models for tabular fidelity with tracing-attack auditing. Groups: Miklau/McKenna/Sheldon (UMass, marginal-based DP synthesis), Kifer (Penn State), the Berkeley/CMU DP communities, and NIST's ongoing DP synthetic-data program. An emerging *(frontier — verify)* thread evaluates whether learned cardinality estimators trained on DP-synthetic data transfer to real workloads.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cummings et al. (2024) on *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment* ([DOI](https://doi.org/10.1162/99608f92.d3197524)).
 
 ## 8. Future Work
 - A plan-divergence fidelity metric with matching mechanism + lower bound.
@@ -62,6 +64,7 @@ Active directions: (1) workload-conditioned synthesis that takes the *query benc
 - **[SOTA]** Cai, Lei, Xiao, et al. *PrivLava: Synthesizing Relational Data under Differential Privacy.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589287)
 - **[Foundational]** Zhang, Cormode, Procopiuc, Srivastava, Xiao. *PrivBayes: Private Data Release via Bayesian Networks.* SIGMOD 2014 / TODS 2017. — [DOI](https://doi.org/10.1145/2588555.2588573)
 - **[Survey]** Bun, Ullman, Vadhan. *Fingerprinting Codes and the Price of Approximate Differential Privacy.* STOC, 2014. — [DOI](https://doi.org/10.1145/2591796.2591877)
+- **[SOTA]** Rachel Cummings, Damien Desfontaines, et al.. *Advancing Differential Privacy: Where We Are Now and Future Directions for Real-World Deployment.* 2024. — [DOI](https://doi.org/10.1162/99608f92.d3197524)
 
 ## 10. Worked Example
 

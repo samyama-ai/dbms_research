@@ -4,11 +4,11 @@ title: "Optimal Block-Granularity for Random vs Sequential I/O"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Block-Granularity for Random vs Sequential I/O
@@ -69,7 +69,7 @@ For *static, known* workloads in the EM model the bounds are closed (tight $\The
 ## 9. Key References
 
 - **[Foundational]** Alok Aggarwal, Jeffrey Scott Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** Matteo Frigo, Charles E. Leiserson, Harald Prokop, Sridhar Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
+- **[Foundational]** Matteo Frigo, Charles E. Leiserson, Harald Prokop, Sridhar Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
 - **[SOTA]** Michael A. Bender, Erik D. Demaine, Martin Farach-Colton. *Cache-Oblivious B-Trees.* SIAM Journal on Computing, 2005. — [DOI](https://doi.org/10.1137/S0097539701389956)
 - **[SOTA]** Thomas Neumann, Michael Freitag. *Umbra: A Disk-Based System with In-Memory Performance.* CIDR, 2020. — [DBLP](https://dblp.org/rec/conf/cidr/NeumannF20.html)
 - **[Foundational]** Jeffrey Scott Vitter. *Algorithms and Data Structures for External Memory.* Foundations and Trends in Theoretical Computer Science, 2008. — [DOI](https://doi.org/10.1561/0400000014)

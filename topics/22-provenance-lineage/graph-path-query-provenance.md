@@ -4,11 +4,11 @@ title: "How-Provenance for Graph/Path Queries"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # How-Provenance for Graph/Path Queries
@@ -68,9 +68,9 @@ The picture splits cleanly. For **absorptive/closed** semirings, the algebraic-p
 
 ## 9. Key References
 
-- **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html)
+- **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html) — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Foundational]** Lehmann. *Algebraic Structures for Transitive Closure.* Theoretical Computer Science, 1977 (algebraic path problem / closed semirings). — [DOI](https://doi.org/10.1016/0304-3975(77)90056-1)
-- **[Foundational]** Deutch, Milo, Roy, Tannen. *Circuits for Datalog Provenance.* ICDT 2014. — [DBLP](https://dblp.org/rec/conf/icdt/DeutchMRT14.html)
+- **[Foundational]** Deutch, Milo, Roy, Tannen. *Circuits for Datalog Provenance.* ICDT 2014. — [DBLP](https://dblp.org/rec/conf/icdt/DeutchMRT14.html) — [DOI](https://doi.org/10.5441/002/icdt.2014.22)
 - **[SOTA]** Ramusat, Maniu, Senellart. *Semiring Provenance over Graph Databases.* TaPP 2018 / *Provenance-Based Algorithms for Rich Queries over Graph Databases.* EDBT 2021. — [TaPP](https://www.usenix.org/conference/tapp2018/presentation/ramusat) · [EDBT](https://inria.hal.science/hal-03140067)
 - **[Foundational]** Schützenberger. *On the Definition of a Family of Automata.* Information and Control, 1961 (rational power series / weighted automata). — [DOI](https://doi.org/10.1016/S0019-9958(61)80020-X)
 - **[Survey]** Barceló. *Querying Graph Databases.* PODS 2013 (regular path queries, complexity). — [DOI](https://doi.org/10.1145/2463664.2465216)

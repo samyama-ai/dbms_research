@@ -4,11 +4,11 @@ title: "Instant Recovery for IMDBs"
 topic: 14-main-memory-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Instant Recovery for IMDBs
@@ -54,7 +54,7 @@ Directions: (i) **persistent-memory / CXL** IMDBs where recovery is near-zero be
 - **[Foundational]** Gray, J., Reuter, A. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)
 - **[SOTA]** Diaconu, C., et al. *Hekaton: SQL Server's Memory-Optimized OLTP Engine.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2463710)
 - **[SOTA]** Zheng, W., Tu, S., Kohler, E., Liskov, B. *Fast Databases with Fast Durability and Recovery Through Multicore Parallelism (SiloR).* OSDI, 2014. — [DBLP](https://dblp.org/rec/conf/osdi/ZhengTKL14.html)
-- **[SOTA]** Sauer, C., Graefe, G., Härder, T. *Instant Restore After a Media Failure.* ADBIS / TODS, 2017–2018. — [arXiv](https://arxiv.org/abs/1702.08042)
+- **[SOTA]** Sauer, C., Graefe, G., Härder, T. *Instant Restore After a Media Failure.* ADBIS / TODS, 2017–2018. — [arXiv](https://arxiv.org/abs/1702.08042) — [DOI](https://doi.org/10.1007/978-3-319-66917-5_21)
 - **[Survey]** Graefe, G., Guy, W., Sauer, C. *Instant Recovery with Write-Ahead Logging.* Synthesis Lectures on Data Management, 2016. — [DOI](https://doi.org/10.1007/978-3-031-01857-2)
 
 ## 10. Worked Example

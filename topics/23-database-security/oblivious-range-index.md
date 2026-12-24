@@ -4,11 +4,11 @@ title: "Oblivious Range and Index Queries"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Oblivious Range and Index Queries
@@ -48,9 +48,11 @@ Larsen–Nielsen (CRYPTO 2018): any online ORAM (hence any oblivious index reduc
 
 The point-query gap is essentially **closed** at $\Theta(\log N)$ (Larsen–Nielsen lower bound matched by OptORAMa-based structures, modulo block size). The genuinely **open** gap is for **range** queries: lower bound $\Omega(\log N + r)$ vs. upper bound $O(r\log N)$ (hardware) / $O(r\log^2 N)$ (bandwidth). Closing it means either (a) an oblivious B-tree whose $r$ returned leaves share traversal work so total cost is $O(\log N + r \cdot \text{polyloglog})$, or (b) a lower bound proving the per-leaf logarithmic factor is unavoidable for range output.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **locality-preserving oblivious structures** that batch the $r$ leaves into a single ORAM-eviction pass; **differentially-oblivious** range indexes (Chan–Chung–Maggs–Shi) that trade a small access-pattern $\epsilon$-leakage for near-linear-in-$r$ cost — a relaxation gaining traction as a principled middle ground. Enclave teams (Berkeley RISELab descendants, EPFL DEDIS) push doubly-oblivious B+-trees with vectorized oblivious comparators. *(frontier — verify)* Several 2025 preprints claim oblivious range scans approaching $O(\log N + r)$ under differential obliviousness rather than full indistinguishability.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)).
 
 ## 8. Future Work
 
@@ -67,6 +69,7 @@ Active directions: **locality-preserving oblivious structures** that batch the $
 - **[SOTA]** Larsen, K.G., Nielsen, J.B. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18)
 - **[SOTA]** Asharov, G., Komargodski, I., Lin, W.-K., Nayak, K., Peserico, E., Shi, E. *OptORAMa: Optimal Oblivious RAM.* EUROCRYPT, 2020. — [DOI](https://doi.org/10.1007/978-3-030-45724-2_14)
 - **[SOTA]** Eskandarian, S., Zaharia, M. *ObliDB: Oblivious Query Processing for Secure Databases.* PVLDB, 2019. — [DOI](https://doi.org/10.14778/3364324.3364331)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
 
 ## 10. Worked Example
 

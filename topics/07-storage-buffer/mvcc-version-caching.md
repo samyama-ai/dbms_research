@@ -4,11 +4,11 @@ title: "Snapshot/MVCC Version Page Caching"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Snapshot/MVCC Version Page Caching
@@ -58,12 +58,14 @@ Variants:
 
 **Open.** No replacement policy with provable guarantees exploits MVCC visibility structure; production systems use version-agnostic LRU/CLOCK, leaving an unquantified gap to the visibility-aware offline optimum. The theory side offers only generic weighted-caching bounds that (i) do not use the *predictable* component of future visibility (active-snapshot set) and (ii) do not model the cache/GC coupling. Closing the gap needs: a formal competitive model for snapshot-aware caching, an algorithm beating generic weighted caching by using the live-snapshot set as a prediction, and a matching lower bound that pins down how much visibility information helps.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Visibility-aware buffer management** in HTAP engines where long analytic readers pin old versions while OLTP churns new ones. *(frontier — verify)*
 - **Learning-augmented caching with transaction-lifetime predictors** for version retention. *(frontier — verify)*
 - **Unified version GC + buffer eviction** controllers (Umbra/CedarDB, TUM lineage; CMU). *(frontier — verify)*
 - Time-travel / historical-snapshot caching in lakehouse and versioned stores (Iceberg/Delta time travel).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Blelloch et al. (2024) on *VERLIB: Concurrent Versioned Pointers* ([DOI](https://doi.org/10.1145/3627535.3638501)); and Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)).
 
 ## 8. Future Work
 
@@ -80,6 +82,8 @@ Variants:
 - **[Foundational]** Bansal, Buchbinder, Naor. *Randomized Competitive Algorithms for Generalized Caching.* SIAM J. Computing, 2012. — [DOI](https://doi.org/10.1137/090779000)
 - **[SOTA]** Lykouris, Vassilvitskii. *Competitive Caching with Machine Learned Advice.* ICML, 2018. — [PMLR](http://proceedings.mlr.press/v80/lykouris18a.html)
 - **[Survey]** Wu, Arulraj, Lin, Xian, Pavlo. *An Empirical Evaluation of In-Memory MVCC.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3067421.3067427)
+- **[SOTA]** Guy E. Blelloch, Yuanhao Wei. *VERLIB: Concurrent Versioned Pointers.* 2024. — [DOI](https://doi.org/10.1145/3627535.3638501)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
 
 ## 10. Worked Example
 

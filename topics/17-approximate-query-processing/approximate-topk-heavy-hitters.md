@@ -4,11 +4,11 @@ title: "Approximate Top-K and Heavy Hitters"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate Top-K and Heavy Hitters
@@ -57,9 +57,11 @@ The **$\ell_2$ heavy-hitter** problem (find $i$ with $f_i \ge \varepsilon\|f\|_2
 
 For the canonical $\ell_1$ and $\ell_2$ heavy-hitter problems the gap is **closed** up to constants/log factors (matching upper and lower bounds). The *partially-solved* status reflects the remaining frontier: (i) **simultaneous** tight bounds on false-positive/negative **and** rank error in a single one-pass structure (most methods bound frequency error, then *infer* rank, losing tightness); (ii) **distributed / sliding-window / duplicate-resilient** settings where constants and log factors are not pinned down; (iii) heavy hitters under **adversarial robustness** (an adaptive querier), where recent work shows extra cost is sometimes necessary.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: **adversarially robust** streaming HH and the price of robustness (Ben-Eliezer, Jayaram, Woodruff, Yogev and successors); **learning-augmented** sketches that use a predictor of which items are heavy to cut error/space (Hsu–Indyk–Katabi–Vakilian, ICLR 2019, and 2024-25 refinements) *(frontier — verify)*; differentially private heavy hitters at scale (Apple/Google deployments, local-DP). Systems side: SmartNIC/programmable-switch sketches for line-rate telemetry (ElasticSketch lineage) and GPU sketch kernels. Groups: Woodruff (CMU), Nelson (Berkeley), Cormode (Warwick/Meta), Yang's sketch group (Peking U), Indyk (MIT).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Shi et al. (2024) on *BitMatcher: Bit-level Counter Adjustment for Sketches* ([DOI](https://doi.org/10.1109/icde60146.2024.00366)).
 
 ## 8. Future Work
 
@@ -73,10 +75,11 @@ Active: **adversarially robust** streaming HH and the price of robustness (Ben-E
 - **[Foundational]** J. Misra, D. Gries. *Finding Repeated Elements.* Science of Computer Programming, 1982. — [DOI](https://doi.org/10.1016/0167-6423(82)90012-0)
 - **[Foundational]** G. Cormode, S. Muthukrishnan. *An Improved Data Stream Summary: The Count-Min Sketch and its Applications.* J. Algorithms, 2005. — [DOI](https://doi.org/10.1016/j.jalgor.2003.12.001)
 - **[Foundational]** M. Charikar, K. Chen, M. Farach-Colton. *Finding Frequent Items in Data Streams (CountSketch).* ICALP, 2002. — [DBLP](https://dblp.org/rec/conf/icalp/CharikarCF02.html)
-- **[SOTA]** V. Braverman, S. R. Chestnut, N. Ivkin, J. Nelson, Z. Wang, D. P. Woodruff. *BPTree: An $\ell_2$ Heavy Hitters Algorithm Using Constant Memory.* COLT/PODS, 2017. — [arXiv](https://arxiv.org/abs/1603.00759)
-- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[SOTA]** V. Braverman, S. R. Chestnut, N. Ivkin, J. Nelson, Z. Wang, D. P. Woodruff. *BPTree: An $\ell_2$ Heavy Hitters Algorithm Using Constant Memory.* COLT/PODS, 2017. — [arXiv](https://arxiv.org/abs/1603.00759) — [DOI](https://doi.org/10.1145/3034786.3034798)
+- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[SOTA]** T. Yang et al. *Elastic Sketch: Adaptive and Fast Network-wide Measurements.* SIGCOMM, 2018. — [DOI](https://doi.org/10.1145/3230543.3230544)
 - **[Survey]** G. Cormode, M. Hadjieleftheriou. *Finding Frequent Items in Data Streams.* VLDB, 2008. — [DOI](https://doi.org/10.14778/1454159.1454225)
+- **[SOTA]** Qilong Shi, Chengjun Jia, et al.. *BitMatcher: Bit-level Counter Adjustment for Sketches.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00366)
 
 ## 10. Worked Example
 

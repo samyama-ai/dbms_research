@@ -4,11 +4,11 @@ title: "Access-Pattern Leakage Quantification"
 topic: 23-database-security
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Access-Pattern Leakage Quantification
@@ -55,9 +55,11 @@ Lower bounds here are **information-theoretic indistinguishability floors**: the
 
 **Partially solved:** for specific leakage profiles (access pattern + dense ranges, volume-only) we have near-matching attack/impossibility bounds. The gap is the **absence of a unifying measure**: today each (scheme, query distribution, auxiliary-knowledge) triple needs a bespoke attack to know its security. What is open is a single $\mathcal{L}$ that (i) composes across query operators, (ii) is parameterized by $\mathcal{D}$, and (iii) tightly predicts $q^\*(\epsilon)$. Closing it requires connecting QIF/$g$-leakage to the combinatorial reconstruction complexity in a distribution-aware, composable way.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: **distribution-aware leakage measures** unifying $g$-leakage with reconstruction sample complexity; **leakage under updates/dynamism** (forward/backward privacy interacting with abuse attacks); **ML-based reconstruction** that learns priors from query co-occurrence. Groups: Brown/Kornaropoulos, RHUL (Paterson/Minaud), Maryland (Papamanthou), Brown (Kamara/Moataz). *(frontier — verify)* 2025 work explores **differential-privacy-style $(\epsilon,\delta)$ accounting for access-pattern leakage** to get a composable budget, and LLM-assisted attackers that exploit auxiliary text corpora as priors.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Ngai et al. (2024) on *Distributed & Scalable Oblivious Sorting and Shuffling* ([DOI](https://doi.org/10.1109/sp54263.2024.00153)).
 
 ## 8. Future Work
 
@@ -74,6 +76,8 @@ Active: **distribution-aware leakage measures** unifying $g$-leakage with recons
 - **[SOTA]** Lacharité, M.-S., Minaud, B., Paterson, K.G. *Improved Reconstruction Attacks on Encrypted Data Using Range Query Leakage.* IEEE S&P, 2018. — [DOI](https://doi.org/10.1109/SP.2018.00002)
 - **[SOTA]** Kornaropoulos, E.M., Papamanthou, C., Tamassia, R. *Data Recovery on Encrypted Databases with k-Nearest Neighbor Query Leakage.* IEEE S&P, 2019. — [DOI](https://doi.org/10.1109/SP.2019.00015)
 - **[Survey]** Kamara, S., Moataz, T., et al. *LEAKER: Evaluating Leakage-Abuse Attacks Against Searchable Encryption.* EuroS&P, 2022. — [DBLP](https://dblp.org/rec/conf/eurosp/KamaraKMSTY22) (published as "SoK: Cryptanalysis of Encrypted Search with LEAKER")
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Nicholas Ngai, Ioannis Demertzis, et al.. *Distributed & Scalable Oblivious Sorting and Shuffling.* 2024. — [DOI](https://doi.org/10.1109/sp54263.2024.00153)
 
 ## 10. Worked Example
 

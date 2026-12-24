@@ -4,11 +4,11 @@ title: "What-If Cost Model Fidelity"
 topic: 35-autonomous-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # What-If Cost Model Fidelity
@@ -56,7 +56,7 @@ Active directions: *uncertainty-aware* cardinality estimators producing calibrat
 ## 9. Key References
 - **[Foundational]** Chaudhuri, S., Narasayya, V. *An Efficient Cost-Driven Index Selection Tool for Microsoft SQL Server.* VLDB, 1997. — [MSR](https://www.microsoft.com/en-us/research/publication/an-efficient-cost-driven-index-selection-tool-for-microsoft-sql-server/)
 - **[Foundational]** Moerkotte, G., Neumann, T., Steidl, G. *Preventing Bad Plans by Bounding the Impact of Cardinality Estimation Errors.* PVLDB, 2009. — [PDF](http://www.vldb.org/pvldb/vol2/vldb09-657.pdf), [DOI](https://doi.org/10.14778/1687627.1687738)
-- **[SOTA]** Kossmann, J., Halfpap, S., Jankrift, M., Schlosser, R. *Magic mirror in my hand, which is the best in the land? An Experimental Evaluation of Index Selection Algorithms.* PVLDB, 2020. — [PDF](https://www.vldb.org/pvldb/vol13/p2382-kossmann.pdf)
+- **[SOTA]** Kossmann, J., Halfpap, S., Jankrift, M., Schlosser, R. *Magic mirror in my hand, which is the best in the land? An Experimental Evaluation of Index Selection Algorithms.* PVLDB, 2020. — [PDF](https://www.vldb.org/pvldb/vol13/p2382-kossmann.pdf) — [DOI](https://doi.org/10.14778/3407790.3407832)
 - **[SOTA]** Kipf, A., et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[Survey]** Marcus, R., et al. *Neo / Bao: Learned Query Optimization.* PVLDB, 2019–2021. — [Neo PDF](https://www.vldb.org/pvldb/vol12/p1705-marcus.pdf)
 

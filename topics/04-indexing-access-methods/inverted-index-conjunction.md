@@ -4,11 +4,11 @@ title: "Inverted-index compression for conjunctions"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Inverted-index compression for conjunctions
@@ -47,8 +47,10 @@ Two-list galloping over skippable (Elias–Fano) layouts achieves $O(m\log(n/m))
 ## 6. The Gap
 The asymptotic two-list bound is essentially **closed** (galloping is instance-optimal). What is **empirically open**: (i) whether *compressed*, cache- and SIMD-friendly layouts can consistently beat galloping/​SIMD constants across $k$-way and skewed-length regimes; (ii) the right model that captures memory bandwidth + branch prediction where real speedups live; (iii) provable guarantees for *learned*/​reordered layouts that exploit document-ID assignment. No proof says current SIMD intersection is constant-optimal under the RAM-with-SIMD cost model.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: GPU/​AVX-512 intersection; clustering/​recursive-graph-bisection document reordering to minimize gaps and maximize skip; learned posting-list partitioning; integrating compression with dense/​learned retrieval (hybrid sparse-dense), and PISA-based reproducible benchmarking. *(Frontier — verify)* recent claims of SIMD/​GPU conjunction kernels beating Block-Max WAND on multi-term queries via succinct skip structures + learned reordering. People: Suel (NYU), Ottaviano/​Venturini/​Vigna (Pisa/​Meta), Lemire (Québec), Mallia/​PISA team, Dhulipala (graph reordering).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *Improved Learned Sparse Retrieval with Corpus-Specific Vocabularies* ([DOI](https://doi.org/10.1007/978-3-031-56063-7_12)).
 
 ## 8. Future Work
 - A realistic SIMD/​memory-hierarchy cost model with matching lower bounds for compressed conjunction.
@@ -62,6 +64,7 @@ Directions: GPU/​AVX-512 intersection; clustering/​recursive-graph-bisection
 - **[SOTA]** Ding, Suel. *Faster Top-k Document Retrieval Using Block-Max Indexes (BMW).* SIGIR, 2011. — [DOI](https://doi.org/10.1145/2009916.2010048)
 - **[SOTA]** Lemire, Boytsov, Kurz. *SIMD Compression and the Intersection of Sorted Integers.* Software: Practice & Experience, 2016. — [DOI](https://doi.org/10.1002/spe.2326)
 - **[Foundational]** Dhulipala, Kabiljo, Karrer, Ottaviano, Pupyrev, Shalita. *Compressing Graphs and Indexes with Recursive Graph Bisection.* KDD, 2016. — [DOI](https://doi.org/10.1145/2939672.2939862)
+- **[SOTA]** Puxuan Yu, Antonio Mallia, Matthias Petri. *Improved Learned Sparse Retrieval with Corpus-Specific Vocabularies.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-56063-7_12)
 
 ## 10. Worked Example
 

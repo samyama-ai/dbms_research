@@ -4,11 +4,11 @@ title: "Instance-optimal learned indexes"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Instance-optimal learned indexes
@@ -44,10 +44,12 @@ Comparison-based search lower bound $\Omega(\log n)$ holds for adversarial input
 ## 6. The Gap
 Open. The gap is between (a) **worst-case-optimal-within-a-model-class** results (PGM) and (b) **true instance-optimality across all structures with a worst-case safety net**. We lack (i) a clean formal definition of the competitor class and instance measure, and (ii) either a construction meeting it or a separation proving impossibility. Empirically the gap manifests as datasets where simple structures still beat learned ones.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Tighter **distribution-sensitive** analyses linking CDF smoothness to provable per-instance cost *(frontier — verify)*.
 - **Hybrid** learned+classical indexes that fall back to B-tree on adversarial regions, aiming for worst-case safety + instance gains *(frontier — verify)*.
 - Theory of *learned data structures* (Ferragina, Vinciguerra, and collaborators); MIT (Kraska/DSAIL) on benchmarking and theory bridges.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Zhang et al. (2024) on *Making In-Memory Learned Indexes Efficient on Disk* ([DOI](https://doi.org/10.1145/3654954)).
 
 ## 8. Future Work
 - Define the right instance-optimality competitor class and prove a matching lower bound or construction.
@@ -55,11 +57,13 @@ Open. The gap is between (a) **worst-case-optimal-within-a-model-class** results
 - Robustness against adversarial / shifting distributions while preserving gains.
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, A. Beutel, E. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** T. Kraska, A. Beutel, E. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-Index: A Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
-- **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898)
-- **[SOTA]** A. Galakatos, M. Markovitch, C. Binnig, R. Fonseca, T. Kraska. *FITing-Tree.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1801.10207)
-- **[Survey]** R. Marcus, et al. *Benchmarking Learned Indexes (SOSD).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.12804)
+- **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898) — [DOI](https://doi.org/10.1145/3318464.3389711)
+- **[SOTA]** A. Galakatos, M. Markovitch, C. Binnig, R. Fonseca, T. Kraska. *FITing-Tree.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1801.10207) — [DOI](https://doi.org/10.1145/3299869.3319860)
+- **[Survey]** R. Marcus, et al. *Benchmarking Learned Indexes (SOSD).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.12804) — [DOI](https://doi.org/10.14778/3421424.3421425)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Jiaoyi Zhang, Kai Su, Huanchen Zhang. *Making In-Memory Learned Indexes Efficient on Disk.* 2024. — [DOI](https://doi.org/10.1145/3654954)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Tuple Reconstruction Cost Lower Bounds"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tuple Reconstruction Cost Lower Bounds
@@ -69,10 +69,10 @@ This connects to **AGM-style output-sensitive bounds** when reconstruction is a 
 
 ## 9. Key References
 
-- **[Foundational]** Abadi, Myers, DeWitt, Madden. *Materialization Strategies in a Column-Oriented DBMS.* ICDE, 2007. — [PDF](http://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf)
+- **[Foundational]** Abadi, Myers, DeWitt, Madden. *Materialization Strategies in a Column-Oriented DBMS.* ICDE, 2007. — [PDF](http://www.cs.umd.edu/~abadi/papers/abadiicde2007.pdf) — [DOI](https://doi.org/10.1109/icde.2007.367892)
 - **[Foundational]** Aggarwal, Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** Demaine, López-Ortiz, Munro. *Adaptive Set Intersections, Unions, and Differences.* SODA, 2000. — [DBLP](https://dblp.uni-trier.de/rec/conf/soda/DemaineLM00.xml)
-- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* JACM, 2018 (PODS 2012). — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** Demaine, López-Ortiz, Munro. *Adaptive Set Intersections, Unions, and Differences.* SODA, 2000. — [DBLP](https://dblp.uni-trier.de/rec/conf/soda/DemaineLM00.xml) — [DOI](https://doi.org/10.5555/338219.338634)
+- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* JACM, 2018 (PODS 2012). — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** Stonebraker et al. *C-Store: A Column-oriented DBMS.* VLDB, 2005. — [DBLP](https://dblp.uni-trier.de/rec/conf/vldb/StonebrakerABCCFLLMOORTZ05.html)
 
 ## 10. Worked Example

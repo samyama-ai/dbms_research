@@ -4,11 +4,11 @@ title: "Provable cold-start lower bounds"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -63,7 +63,7 @@ Active work on snapshot/restore (Firecracker, gVisor checkpoint), "keep-warm" pr
 - **[Foundational]** Karlin, Manasse, Rudolph, Sleator. *Competitive Snoopy Caching* / ski-rental analysis. Algorithmica, 1988. — [DOI](https://doi.org/10.1007/BF01762111)
 - **[SOTA]** Agache, Brooker, et al. *Firecracker: Lightweight Virtualization for Serverless Applications.* NSDI, 2020. — [USENIX](https://www.usenix.org/conference/nsdi20/presentation/agache)
 - **[SOTA]** Brooker, et al. *Aurora Serverless* / *On-demand Container Loading in AWS Lambda.* USENIX ATC, 2023. — [arXiv](https://arxiv.org/abs/2305.13162)
-- **[Survey]** Jonas, Schleier-Smith, et al. *Cloud Programming Simplified: A Berkeley View on Serverless Computing.* Tech report, 2019. — [arXiv](https://arxiv.org/abs/1902.03383)
+- **[Survey]** Jonas, Schleier-Smith, et al. *Cloud Programming Simplified: A Berkeley View on Serverless Computing.* Tech report, 2019. — [arXiv](https://arxiv.org/abs/1902.03383) — [DOI](https://doi.org/10.4230/oasics.microservices.2020-2022.5)
 - **[SOTA]** Neon. *Neon: Serverless Postgres — Separation of Storage and Compute.* (project documentation), 2022–2024. — [docs](https://neon.tech/docs/introduction)
 
 ## 10. Worked Example

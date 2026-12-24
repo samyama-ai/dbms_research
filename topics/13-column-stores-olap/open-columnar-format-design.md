@@ -4,11 +4,11 @@ title: "Cloud-Native Open Columnar Formats"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cloud-Native Open Columnar Formats
@@ -42,8 +42,10 @@ Data skipping cannot beat the data: $\Omega(\text{selectivity}\cdot n)$ bytes mu
 ## 6. The Gap
 This is genuinely **open**: incumbents (Parquet/ORC) were designed for HDFS row-groups, not S3 latency, $10^4$-column schemas, or SIMD decode; the 2023–2026 contenders each optimize a subset (random access, encoding speed, wide schemas) but no standardized format jointly wins, and ecosystem inertia is large. Closing the gap requires a format that is simultaneously (i) object-store-native (few, coalesced GETs; lazy metadata), (ii) wide/nested-schema scalable, (iii) SIMD-decode-fast, (iv) richly skippable — and adopted as an open standard.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: BtrBlocks/FastLanes encoding cascades (Boncz/CWI, Neumann/TUM lineage); **Vortex** and **Nimble** as modular, extensible encoding frameworks; Parquet v3 / "Parquet++" discussions on bloom filters, page indexes, and variant/semi-structured types; integration with **lakehouse table formats** (Iceberg, Delta) that layer file-skipping metadata above the format. Open questions on adaptive per-column encoding selection (learned), and on a metadata layer that scales to very wide schemas without footer blowup *(frontier — verify)*. Groups: CWI (Boncz, Afroozeh), TUM, MIT DSAIL (Madden, Zeng), Meta/Spiral/LanceDB engineering.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2025) on *Data formats in analytical DBMSs: performance trade-offs and future directions* ([DOI](https://doi.org/10.1007/s00778-025-00911-1)); and Zeng et al. (2025) on *F3: The Open-Source Data File Format for the Future* ([DOI](https://doi.org/10.1145/3749163)).
 
 ## 8. Future Work
 - A standardized, object-store-native open format with lazy columnar metadata for wide schemas.
@@ -55,8 +57,10 @@ Active: BtrBlocks/FastLanes encoding cascades (Boncz/CWI, Neumann/TUM lineage); 
 - **[Foundational]** Melnik, Gubarev, Long, Romer, et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB 2010. — [DOI](https://doi.org/10.14778/1920841.1920886)
 - **[SOTA]** Kuschewski, Sauerwein, Alhomssi, Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD 2023. — [DOI](https://doi.org/10.1145/3589263)
 - **[SOTA]** Afroozeh, Boncz. *The FastLanes Compression Layout: Decoding >100 Billion Integers per Second with Scalar Code.* VLDB 2023. — [DOI](https://doi.org/10.14778/3598581.3598587)
-- **[SOTA]** Zeng, Hui, Shen, Pavlo, McKinney, Zhang. *An Empirical Evaluation of Columnar Storage Formats.* VLDB 2023. — [arXiv](https://arxiv.org/abs/2304.05028)
+- **[SOTA]** Zeng, Hui, Shen, Pavlo, McKinney, Zhang. *An Empirical Evaluation of Columnar Storage Formats.* VLDB 2023. — [arXiv](https://arxiv.org/abs/2304.05028) — [DOI](https://doi.org/10.14778/3626292.3626298)
 - **[Foundational]** Abadi, Boncz, Harizopoulos, et al. *The Design and Implementation of Modern Column-Oriented Database Systems.* Foundations and Trends in Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
+- **[SOTA]** Chunwei Liu, Anna Pavlenko, et al.. *Data formats in analytical DBMSs: performance trade-offs and future directions.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00911-1)
+- **[SOTA]** Xinyu Zeng, Ruijun Meng, et al.. *F3: The Open-Source Data File Format for the Future.* 2025. — [DOI](https://doi.org/10.1145/3749163)
 
 ## 10. Worked Example
 

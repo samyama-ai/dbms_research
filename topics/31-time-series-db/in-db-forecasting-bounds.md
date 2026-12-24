@@ -4,11 +4,11 @@ title: "In-database forecasting with error bounds"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # In-database forecasting with error bounds
@@ -37,8 +37,10 @@ with $C_\alpha$ the $\lceil(1-\alpha)(n+1)\rceil$-th quantile of calibration sco
 ## 6. The Gap
 The gap here is **semantic, not a numeric upper-vs-lower spread**: we *can* get long-run marginal coverage online, but TSDB users want *conditional* (per-series, per-horizon) guarantees, which are provably impossible distribution-free. The open problem is to (a) define a coverage notion that is both *achievable* and *meaningful inside SQL composition*, and (b) make adaptive conformal *scale to millions of series* with shared/global calibration. This is **genuinely open**: no system today offers composable, scalable, drift-robust calibrated forecasts.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: conformal foundation-model forecasting (wrapping TimesFM/Chronos with adaptive conformal) and *multi-series / hierarchical* conformal that shares calibration across correlated series for tighter intervals *(frontier — verify)*; Candès/Stanford and Ramdas/CMU groups on online conformal under drift; Berkeley (Angelopoulos, Jordan, Malik) on conformal control. Database-side integration — pushing conformal calibration into the query engine so intervals compose through `GROUP BY`/joins — is appearing in research prototypes but not mainstream engines *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhou et al. (2025) on *Conformal Prediction: A Data Perspective* ([DOI](https://doi.org/10.1145/3736575)); and Campos et al. (2024) on *Conformal Prediction for Natural Language Processing: A Survey* ([DOI](https://doi.org/10.1162/tacl_a_00715)).
 
 ## 8. Future Work
 - A relational algebra of prediction intervals: rules for how coverage propagates through selection, aggregation, join, and thresholding.
@@ -50,9 +52,11 @@ Active: conformal foundation-model forecasting (wrapping TimesFM/Chronos with ad
 - **[Foundational]** V. Vovk, A. Gammerman, G. Shafer. *Algorithmic Learning in a Random World.* Springer, 2005. — [DOI](https://doi.org/10.1007/b106715)
 - **[Foundational]** R. F. Barber, E. J. Candès, A. Ramdas, R. J. Tibshirani. *The limits of distribution-free conditional predictive inference.* Information and Inference, 2021. — [DOI](https://doi.org/10.1093/imaiai/iaaa017)
 - **[SOTA]** I. Gibbs, E. Candès. *Adaptive Conformal Inference Under Distribution Shift.* NeurIPS, 2021. — [arXiv](https://arxiv.org/abs/2106.00170)
-- **[SOTA]** A. Angelopoulos, E. Candès, R. Tibshirani. *Conformal PID Control for Time Series Prediction.* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2307.16895)
+- **[SOTA]** A. Angelopoulos, E. Candès, R. Tibshirani. *Conformal PID Control for Time Series Prediction.* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2307.16895) — [DOI](https://doi.org/10.52202/075280-1000)
 - **[SOTA]** C. Xu, Y. Xie. *Conformal Prediction Interval for Dynamic Time-Series (EnbPI).* ICML, 2021. — [PMLR](https://proceedings.mlr.press/v139/xu21h.html)
 - **[Survey]** A. Angelopoulos, S. Bates. *A Gentle Introduction to Conformal Prediction and Distribution-Free Uncertainty Quantification.* Foundations and Trends in ML, 2023. — [arXiv](https://arxiv.org/abs/2107.07511)
+- **[SOTA]** Xiaofan Zhou, Baiting Chen, et al.. *Conformal Prediction: A Data Perspective.* 2025. — [DOI](https://doi.org/10.1145/3736575)
+- **[SOTA]** Margarida M. Campos, António Farinhas, et al.. *Conformal Prediction for Natural Language Processing: A Survey.* 2024. — [DOI](https://doi.org/10.1162/tacl_a_00715)
 
 ## 10. Worked Example
 

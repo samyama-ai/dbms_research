@@ -4,11 +4,11 @@ title: "Compression for In-Memory Indexes"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compression for In-Memory Indexes
@@ -46,11 +46,13 @@ For $n$ keys from a universe $[u]$, the information-theoretic lower bound on sto
 ## 6. The Gap
 Static and approximate cases are essentially *closed* (filters and PGM/SuRF hit the bounds up to constants). The **open** core is the **dynamic, exact, ordered** index: there is a real gap between the cell-probe/dynamic lower bounds and any practical structure that is simultaneously near-succinct, updatable in-place, and fast on real (non-smooth, skewed, string) keys. Learned indexes shrink space dramatically on smooth data but lack worst-case guarantees on adversarial distributions; reconciling distribution-adaptive compression with worst-case predecessor bounds is the unresolved question. Closing it needs either a dynamic succinct predecessor structure matching the cell-probe bound in practice, or a proof that the constant-factor overhead is inherent for updatable indexes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Updatable learned indexes** with worst-case guarantees and string-key support; hybridizing PGM bounds with ALEX-style gapped arrays *(frontier — verify)*.
 - **Compressed indexes for vectors/embeddings** and for tiered DRAM–CXL memory, where compression trades against remote-access latency *(frontier — verify)*.
 - **Ribbon/quotient filter** refinements approaching the $n\log(1/\varepsilon)$ floor with SIMD probing *(frontier — verify)*.
 - Groups: CMU DB Group (Pavlo), MIT (Kraska/Madden), Univ. of Pisa (Ferragina/Vinciguerra), TUM (Leis/Neumann).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2024) on *LeCo: Lightweight Compression via Learning Serial Correlations* ([DOI](https://doi.org/10.1145/3639320)).
 
 ## 8. Future Work
 - A dynamic, near-succinct, distribution-robust ordered index closing the cell-probe gap in practice.
@@ -59,12 +61,14 @@ Static and approximate cases are essentially *closed* (filters and PGM/SuRF hit 
 - Co-design with hardware (SIMD/decompression accelerators, CXL).
 
 ## 9. Key References
-- **[SOTA]** H. Zhang, H. Lim, D. Andersen, M. Kaminsky, K. Keeton, A. Pavlo. *SuRF: Practical Range Query Filtering with Fast Succinct Tries.* SIGMOD, 2018. — [DBLP](https://dblp.org/rec/conf/sigmod/ZhangLLAKKP18.html)
+- **[SOTA]** H. Zhang, H. Lim, D. Andersen, M. Kaminsky, K. Keeton, A. Pavlo. *SuRF: Practical Range Query Filtering with Fast Succinct Tries.* SIGMOD, 2018. — [DBLP](https://dblp.org/rec/conf/sigmod/ZhangLLAKKP18.html) — [DOI](https://doi.org/10.1145/3183713.3196931)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-index: a fully-dynamic compressed learned index with provable worst-case bounds.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
-- **[Foundational]** T. Kraska, A. Beutel, E. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
-- **[Foundational]** M. Pătrașcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Foundational]** T. Kraska, A. Beutel, E. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
+- **[Foundational]** M. Pătrașcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Foundational]** V. Leis, A. Kemper, T. Neumann. *The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544812)
 - **[Survey]** G. Navarro. *Compact Data Structures: A Practical Approach.* Cambridge University Press, 2016. — [DOI](https://doi.org/10.1017/CBO9781316588284)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Yihao Liu, Xinyu Zeng, Huanchen Zhang. *LeCo: Lightweight Compression via Learning Serial Correlations.* 2024. — [DOI](https://doi.org/10.1145/3639320)
 
 ## 10. Worked Example
 

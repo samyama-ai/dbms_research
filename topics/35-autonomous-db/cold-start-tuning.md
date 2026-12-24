@@ -4,11 +4,11 @@ title: "Cold-Start & Few-Shot Tuning"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cold-Start & Few-Shot Tuning
@@ -42,11 +42,13 @@ Black-box optimization of a function in a $d$-dimensional RKHS ball has a regret
 ## 6. The Gap
 Upper and lower bounds match (up to logs) for a *fixed* task in a known RKHS, but the cold-start question is about **transfer**: there is no tight bound quantifying how workload-similarity (a divergence between $g_{w}$ and the source mixture) converts into trial savings, nor a guarantee against negative transfer for DB-specific feature embeddings. The hard, open part is a usable similarity measure between workloads with provable transfer-regret consequences. The problem is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Workload embeddings (plan/cost-model/LLM-derived query features) for zero-shot warm starts *(frontier — verify)*.
 - Foundation-model / pretrained tuners that generalize across DBMS instances with in-context few-shot adaptation *(frontier — verify)*.
 - Safe BO for cold-start that never violates SLAs during early exploration (OnlineTune lineage).
 - Groups: OtterTune/CMU lineage, Wisconsin (Venkataraman, LlamaTune authors), Alibaba/MSRA tuning groups (ResTune, OnlineTune), and the BO-theory community (Krause, Cevher, Bogunovic).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lao et al. (2024) on *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization* ([DOI](https://doi.org/10.14778/3659437.3659449)).
 
 ## 8. Future Work
 - A workload-divergence metric with formal transfer-regret bounds and negative-transfer guards.
@@ -55,12 +57,13 @@ Upper and lower bounds match (up to logs) for a *fixed* task in a known RKHS, bu
 - Reusable pretrained "tuning foundation models" with calibrated uncertainty.
 
 ## 9. Key References
-- **[Foundational]** N. Srinivas, A. Krause, S. Kakade, M. Seeger. *Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design.* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995)
+- **[Foundational]** N. Srinivas, A. Krause, S. Kakade, M. Seeger. *Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design.* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995) — [DOI](https://doi.org/10.1109/tit.2011.2182033)
 - **[Foundational]** J. Scarlett, I. Bogunovic, V. Cevher. *Lower Bounds on Regret for Noisy Gaussian Process Bandit Optimization.* COLT, 2017. — [arXiv](https://arxiv.org/abs/1706.00090)
 - **[SOTA]** D. Van Aken et al. *Automatic Database Management System Tuning Through Large-scale Machine Learning.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
 - **[SOTA]** X. Zhang et al. *ResTune: Resource Oriented Tuning Boosted by Meta-Learning for Cloud Databases.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3457291)
-- **[SOTA]** K. Kanellis et al. *LlamaTune: Sample-Efficient DBMS Configuration Tuning.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2203.05128)
+- **[SOTA]** K. Kanellis et al. *LlamaTune: Sample-Efficient DBMS Configuration Tuning.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2203.05128) — [DOI](https://doi.org/10.14778/3551793.3551844)
 - **[Survey]** D. Golovin et al. *Google Vizier: A Service for Black-Box Optimization.* KDD, 2017. — [DOI](https://doi.org/10.1145/3097983.3098043)
+- **[SOTA]** Jiale Lao, Yibo Wang, et al.. *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659449)
 
 ## 10. Worked Example
 

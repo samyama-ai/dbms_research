@@ -4,11 +4,11 @@ title: "Skew-Resilient Key Distribution"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Skew-Resilient Key Distribution
@@ -70,8 +70,8 @@ The pieces exist but the *combined* problem is open: there is no single scheme t
 - **[Foundational]** Karger, D. et al. *Consistent Hashing and Random Trees.* STOC, 1997. — [DOI](https://doi.org/10.1145/258533.258660)
 - **[Foundational]** Azar, Y., Broder, A., Karlin, A., Upfal, E. *Balanced Allocations (Power of Two Choices).* SIAM J. Computing, 1999. — [DOI](https://doi.org/10.1137/S0097539795288490)
 - **[SOTA]** Mirrokni, V., Thorup, M., Zadimoghaddam, M. *Consistent Hashing with Bounded Loads.* SODA, 2018. — [arXiv](https://arxiv.org/abs/1608.01350)
-- **[SOTA]** Fan, B., Lim, H., Andersen, D., Kaminsky, M. *Small Cache, Big Effect: Provable Load Balancing for Randomly Partitioned Cluster Services.* SOCC, 2011. — [DBLP](https://dblp.org/rec/conf/cloud/FanLAK11.html)
-- **[Systems]** Adya, A. et al. *Slicer: Auto-Sharding for Datacenter Applications.* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/adya)
+- **[SOTA]** Fan, B., Lim, H., Andersen, D., Kaminsky, M. *Small Cache, Big Effect: Provable Load Balancing for Randomly Partitioned Cluster Services.* SOCC, 2011. — [DBLP](https://dblp.org/rec/conf/cloud/FanLAK11.html) — [DOI](https://doi.org/10.1145/2038916.2038939)
+- **[Systems]** Adya, A. et al. *Slicer: Auto-Sharding for Datacenter Applications.* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/adya) — [DOI](https://doi.org/10.5555/3026877.3026934)
 - **[Systems]** Jin, X. et al. *NetCache: Balancing Key-Value Stores with Fast In-Network Caching.* SOSP, 2017. — [DOI](https://doi.org/10.1145/3132747.3132764)
 
 ## 10. Worked Example

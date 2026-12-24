@@ -4,11 +4,11 @@ title: "LLM-Based Mapping Reliability"
 topic: 15-data-integration
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # LLM-Based Mapping Reliability
@@ -63,8 +63,8 @@ Active directions: **verifier-in-the-loop / generate-then-check** pipelines that
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data exchange: semantics and query answering.* Theoretical Computer Science, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
 - **[Foundational]** R. Fagin, P. Kolaitis, A. Nash, L. Popa. *Towards a theory of schema-mapping optimization.* PODS, 2008. — [DOI](https://doi.org/10.1145/1376916.1376922)
 - **[Foundational]** B. ten Cate, V. Dalmau, P. Kolaitis. *Learning schema mappings.* ICDT / ACM TODS, 2013. — [DOI](https://doi.org/10.1145/2539032.2539035)
-- **[SOTA]** A. Narayan, I. Chami, L. Orr, C. Ré. *Can foundation models wrangle your data?* PVLDB, 2022. — [arXiv](https://arxiv.org/abs/2205.09911)
-- **[SOTA]** Y. Li, J. Li, Y. Suhara, A. Doan, W.-C. Tan. *Deep entity matching with pre-trained language models (Ditto).* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2004.00584)
+- **[SOTA]** A. Narayan, I. Chami, L. Orr, C. Ré. *Can foundation models wrangle your data?* PVLDB, 2022. — [arXiv](https://arxiv.org/abs/2205.09911) — [DOI](https://doi.org/10.14778/3574245.3574258)
+- **[SOTA]** Y. Li, J. Li, Y. Suhara, A. Doan, W.-C. Tan. *Deep entity matching with pre-trained language models (Ditto).* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2004.00584) — [DOI](https://doi.org/10.14778/3421424.3421431)
 - **[SOTA]** H. Zhang et al. *Jellyfish: A large language model for data preprocessing.* 2023. — [arXiv](https://arxiv.org/abs/2312.01678)
 - **[Survey]** V. Vovk, A. Gammerman, G. Shafer. *Algorithmic Learning in a Random World* (conformal prediction). Springer, 2005. — [DOI](https://doi.org/10.1007/b106715)
 

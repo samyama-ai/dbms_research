@@ -4,11 +4,11 @@ title: "Hardware Transactional Memory for Indexes"
 topic: 14-main-memory-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hardware Transactional Memory for Indexes
@@ -55,8 +55,8 @@ Because the lower bound is "no guarantee" and the upper bound is "great when it 
 
 ## 9. Key References
 - **[Foundational]** M. Herlihy, J. E. B. Moss. *Transactional Memory: Architectural Support for Lock-Free Data Structures.* ISCA, 1993. — [DOI](https://doi.org/10.1145/165123.165164)
-- **[SOTA]** D. Makreshanski, J. Levandoski, R. Stutsman. *To Lock, Swap, or Elide: On the Interplay of Hardware Transactional Memory and Lock-Free Indexing.* VLDB, 2015. — [PVLDB](http://www.vldb.org/pvldb/vol8/p1298-makreshanski.pdf)
-- **[SOTA]** V. Leis, A. Kemper, T. Neumann. *Exploiting Hardware Transactional Memory in Main-Memory Databases.* ICDE, 2014. — [DBLP](https://dblp.org/rec/conf/icde/LeisK014.html)
+- **[SOTA]** D. Makreshanski, J. Levandoski, R. Stutsman. *To Lock, Swap, or Elide: On the Interplay of Hardware Transactional Memory and Lock-Free Indexing.* VLDB, 2015. — [PVLDB](http://www.vldb.org/pvldb/vol8/p1298-makreshanski.pdf) — [DOI](https://doi.org/10.14778/2809974.2809990)
+- **[SOTA]** V. Leis, A. Kemper, T. Neumann. *Exploiting Hardware Transactional Memory in Main-Memory Databases.* ICDE, 2014. — [DBLP](https://dblp.org/rec/conf/icde/LeisK014.html) — [DOI](https://doi.org/10.1109/icde.2014.6816683)
 - **[SOTA]** Z. Wang, H. Qian, J. Li, H. Chen. *Using Restricted Transactional Memory to Build a Scalable In-Memory Database (DBX).* EuroSys, 2014. — [DBLP](https://dblp.org/rec/conf/eurosys/WangQLC14.html)
 - **[Survey]** T. Harris, J. Larus, R. Rajwar. *Transactional Memory (2nd ed.).* Morgan & Claypool, 2010. — [DOI](https://doi.org/10.1007/978-3-031-01728-5)
 

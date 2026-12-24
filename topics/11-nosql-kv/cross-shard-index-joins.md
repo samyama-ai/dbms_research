@@ -4,11 +4,11 @@ title: "Cross-Shard Secondary Index Joins"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-Shard Secondary Index Joins
@@ -43,8 +43,10 @@ For the index→base semijoin (acyclic, $\rho^*=1$): the **semijoin-reduce + bat
 ## 6. The Gap
 **Open in the practically relevant regime.** The balanced, no-skew, acyclic case is essentially *closed* (Yannakakis / 2-round MPC optimal). The genuine gaps: (1) **skew** — when an indexed value is hot or a shard is hot, no algorithm matches the balanced optimum; the tradeoff between extra rounds, replication, and load under skew is not tightly characterized for the scattered-fetch setting; (2) **cardinality-driven pruning** to avoid scatter-gather depends on accurate, cheap, distributed fan-out estimation, which is itself open under updates; (3) **multi-shard joins with additional predicates/aggregation** (top-$k$, group-by) layered on the index join lack output-optimal distributed plans; (4) co-partitioning helps but is a *schema* decision that cannot serve all query shapes simultaneously. A unified, skew-robust, round-optimal distributed index-join with matching lower bounds is missing.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: worst-case-optimal *distributed* join algorithms and their integration into NewSQL planners (CockroachDB/YugabyteDB lookup-join improvements, locality-aware batching); skew-resilient MPC joins (heavy-hitter-aware HyperCube); learned cardinality/fan-out estimation feeding shard pruning; adaptive query execution that switches broadcast↔repartition at runtime (Spark AQE lineage). Groups: Suciu/Koutris/Beame (MPC join theory, UW), Ngo/Ré (worst-case-optimal joins), and NewSQL engineering teams (Cockroach Labs, Yugabyte, Google F1). Frontier: round-optimal scattered semijoins under adversarial skew with matching lower bounds *(frontier — verify)*; pushing top-$k$/aggregation into the distributed index join with output-sensitive guarantees *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Birler et al. (2024) on *Robust Join Processing with Diamond Hardened Joins* ([DOI](https://doi.org/10.14778/3681954.3681995)); and Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)).
 
 ## 8. Future Work
 - Skew-robust distributed index joins matching MPC lower bounds across rounds.
@@ -54,11 +56,13 @@ Active: worst-case-optimal *distributed* join algorithms and their integration i
 
 ## 9. Key References
 - **[Foundational]** M. Yannakakis. *Algorithms for Acyclic Database Schemes.* VLDB, 1981. — [DBLP](https://dblp.org/rec/conf/vldb/Yannakakis81.html)
-- **[Foundational]** H. Q. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[Foundational]** H. Q. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[SOTA]** P. Beame, P. Koutris, D. Suciu. *Communication Steps for Parallel Query Processing (MPC model).* JACM / PODS, 2017. — [DOI](https://doi.org/10.1145/3125644)
 - **[SOTA]** F. N. Afrati, J. D. Ullman. *Optimizing Joins in a Map-Reduce Environment.* EDBT, 2010. — [DOI](https://doi.org/10.1145/1739041.1739056)
-- **[Foundational]** A. K. Chandra, P. M. Merlin. (AGM-line) — see A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html)
-- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** A. K. Chandra, P. M. Merlin. (AGM-line) — see A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) — [DOI](https://doi.org/10.1109/focs.2008.43)
+- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
+- **[SOTA]** Altan Birler, Alfons Kemper, Thomas Neumann. *Robust Join Processing with Diamond Hardened Joins.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681995)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
 
 ## 10. Worked Example
 

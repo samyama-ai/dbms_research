@@ -4,11 +4,11 @@ title: "Composable cross-database distributed transactions"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Composable cross-database distributed transactions
@@ -125,7 +125,7 @@ Groups: Yale (Abadi), UW-Madison, MPI-SWS, and database-vendor consortia.
 - **[Foundational]** Fischer, M., Lynch, N., Paterson, M. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[Foundational]** Garcia-Molina, H., Salem, K. *Sagas.* SIGMOD, 1987. — [DOI](https://doi.org/10.1145/38713.38742)
 - **[Foundational]** Georgakopoulos, D., Rusinkiewicz, M., Sheth, A. *On Serializability of Multidatabase Transactions Through Forced Local Conflicts.* ICDE, 1991. — [DBLP](https://dblp.org/rec/conf/icde/GeorgakopoulosRS91.html)
-- **[SOTA]** Corbett, J., Dean, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett, J., Dean, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Gray, J., Lamport, L. *Consensus on Transaction Commit.* ACM TODS, 2006. — [DOI](https://doi.org/10.1145/1132863.1132867)
 
 ## 10. Worked Example

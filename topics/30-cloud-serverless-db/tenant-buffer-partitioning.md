@@ -4,11 +4,11 @@ title: "Tenant-aware buffer-pool partitioning theory"
 topic: 30-cloud-serverless-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tenant-aware buffer-pool partitioning theory
@@ -53,9 +53,11 @@ The general (non-convex, arbitrary-cost) tenant allocation is **NP-hard** by red
 
 For the **convex** regime the problem is essentially **solved** — upper and lower bounds meet at the equimarginal optimum, hence "partially-solved". The genuine open gaps: (1) **non-convex MRCs** — no clean characterization of when greedy is near-optimal vs. when NP-hardness bites; (2) the **online** setting with non-stationary, correlated tenant behavior and reallocation/thrashing cost has no tight competitive ratio; (3) jointly optimizing cache partition *and* SLA-weighted **remote-storage miss penalties** (coupling to disaggregated I/O pricing) is unstudied formally.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: learned MRC predictors feeding allocators; ML-for-systems cache admission (LRB, **GL-Cache**) extended to multi-tenant fairness *(frontier — verify)*; serverless/function caches where tenants appear and vanish, needing online allocation under churn; fairness-aware variants (proportional / max-min weighted utility) studied at CMU (Mor Harchol-Balter's group, RobinHood lineage) and VMware/Broadcom research (SHARDS lineage) *(frontier — verify)*. Cloud DBaaS vendors (Aurora, AlloyDB) explore SLA-weighted buffer sharing across tenants on shared hosts.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sultan et al. (2024) on *TTLs Matter: Efficient Cache Sizing with TTL-Aware Miss Ratio Curves and Working Set Sizes* ([DOI](https://doi.org/10.1145/3627703.3650066)); and Estro et al. (2024) on *Accelerating multi-tier storage cache simulations using knee detection* ([DOI](https://doi.org/10.1016/j.peva.2024.102410)).
 
 ## 8. Future Work
 
@@ -68,10 +70,12 @@ Directions: learned MRC predictors feeding allocators; ML-for-systems cache admi
 ## 9. Key References
 
 - **[Foundational]** R. L. Mattson, J. Gecsei, D. R. Slutz, I. L. Traiger. *Evaluation techniques for storage hierarchies.* IBM Systems Journal, 1970. — [DOI](https://doi.org/10.1147/sj.92.0078)
-- **[SOTA]** C. Waldspurger et al. *Efficient MRC construction with SHARDS.* USENIX FAST, 2015. — [USENIX](https://www.usenix.org/conference/fast15/technical-sessions/presentation/waldspurger)
+- **[SOTA]** C. Waldspurger et al. *Efficient MRC construction with SHARDS.* USENIX FAST, 2015. — [USENIX](https://www.usenix.org/conference/fast15/technical-sessions/presentation/waldspurger) — [DOI](https://doi.org/10.5555/2750482.2750490)
 - **[SOTA]** A. Cidon et al. *Cliffhanger: Scaling Performance Cliffs in Web Memory Caches.* USENIX NSDI, 2016. — [USENIX](https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/cidon)
 - **[SOTA]** D. Berger, B. Berg, et al. *RobinHood: Tail Latency Aware Caching.* USENIX OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/berger)
-- **[Foundational]** T. Ibaraki, N. Katoh. *Resource Allocation Problems: Algorithmic Approaches.* MIT Press, 1988. — [DBLP search](https://dblp.org/search?q=Resource+Allocation+Problems+Algorithmic+Approaches+Ibaraki+Katoh)
+- **[Foundational]** T. Ibaraki, N. Katoh. *Resource Allocation Problems: Algorithmic Approaches.* MIT Press, 1988. — [DBLP search](https://dblp.org/search?q=Resource+Allocation+Problems+Algorithmic+Approaches+Ibaraki+Katoh) — [DOI](https://doi.org/10.1057/jors.1989.116)
+- **[SOTA]** Sari Sultan, Kia Shakiba, et al.. *TTLs Matter: Efficient Cache Sizing with TTL-Aware Miss Ratio Curves and Working Set Sizes.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650066)
+- **[SOTA]** Tyler Estro, Mário Antunes, et al.. *Accelerating multi-tier storage cache simulations using knee detection.* 2024. — [DOI](https://doi.org/10.1016/j.peva.2024.102410)
 
 ## 10. Worked Example
 

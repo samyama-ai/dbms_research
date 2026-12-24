@@ -4,11 +4,11 @@ title: "Energy-Proportional In-Memory Storage"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Energy-Proportional In-Memory Storage
@@ -53,7 +53,7 @@ Directions: CXL memory pooling and tiered DRAM/NVM to make cold capacity cheap i
 - CXL/NVM tiering that eliminates the warm-up cliff entirely.
 
 ## 9. Key References
-- **[Foundational]** Liu, Jaiyen, Veras, Mutlu. *RAIDR: Retention-Aware Intelligent DRAM Refresh.* ISCA, 2012. — [DBLP](https://dblp.org/rec/conf/isca/LiuJVM12.html)
+- **[Foundational]** Liu, Jaiyen, Veras, Mutlu. *RAIDR: Retention-Aware Intelligent DRAM Refresh.* ISCA, 2012. — [DBLP](https://dblp.org/rec/conf/isca/LiuJVM12.html) — [DOI](https://doi.org/10.1109/isca.2012.6237001)
 - **[SOTA]** DeBrabant, Pavlo, Tu, Stonebraker, Zdonik. *Anti-Caching: A New Approach to Database Management System Architecture.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2556549.2556575)
 - **[SOTA]** Eldawy, Levandoski, Larson. *Trekking Through Siberia: Managing Cold Data in a Memory-Optimized Database.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732967.2732968)
 - **[Foundational]** Irani, Shukla, Gupta. *Online Strategies for Dynamic Power Management in Systems with Multiple Power-Saving States.* ACM TECS, 2003. — [DOI](https://dl.acm.org/doi/10.1145/860176.860180)

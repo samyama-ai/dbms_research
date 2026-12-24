@@ -4,11 +4,11 @@ title: "End-to-End Learned Storage-Layout Co-Design"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # End-to-End Learned Storage-Layout Co-Design
@@ -78,9 +78,9 @@ Variants:
 
 ## 9. Key References
 
-- **[SOTA]** Yang, Chandramouli, Wang, Gehrke, Li, Minhas, Larson, Kossmann, Acharya. *Qd-tree: Learning Data Layouts for Big Data Analytics.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2004.10898)
+- **[SOTA]** Yang, Chandramouli, Wang, Gehrke, Li, Minhas, Larson, Kossmann, Acharya. *Qd-tree: Learning Data Layouts for Big Data Analytics.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2004.10898) — [DOI](https://doi.org/10.1145/3318464.3389770)
 - **[Foundational]** Chaudhuri, Narasayya. *AutoAdmin "What-If" Index Analysis and Automated Physical Design.* SIGMOD/VLDB, 1997–1998. — [DOI](https://doi.org/10.1145/276305.276337)
-- **[SOTA]** Marcus, Negi, Mao, et al. *Bao: Learned Query Optimization with Steering.* SIGMOD, 2021. — [arXiv](https://arxiv.org/abs/2004.03814)
+- **[SOTA]** Marcus, Negi, Mao, et al. *Bao: Learned Query Optimization with Steering.* SIGMOD, 2021. — [arXiv](https://arxiv.org/abs/2004.03814) — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** Kuschewski, Sauerwein, Alhomssi, Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589263)
 - **[SOTA]** Pavlo, Angulo, Arulraj, et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 - **[Foundational]** Shannon. *A Mathematical Theory of Communication.* Bell System Technical Journal, 1948. — [DOI](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)

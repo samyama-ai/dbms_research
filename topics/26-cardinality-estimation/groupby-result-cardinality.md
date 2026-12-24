@@ -4,11 +4,11 @@ title: "Group-By / Aggregation Result Cardinality"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Group-By / Aggregation Result Cardinality
@@ -61,11 +61,11 @@ For *unconditioned* distinct counting the gap is essentially **closed** (sketche
 - Incremental maintenance of composite-NDV synopses under updates.
 
 ## 9. Key References
-- **[Foundational]** P. Flajolet, É. Fusy, O. Gandouet, F. Meunier. *HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166v1)
-- **[Foundational]** P. G. Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html)
+- **[Foundational]** P. Flajolet, É. Fusy, O. Gandouet, F. Meunier. *HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166v1) — [DOI](https://doi.org/10.46298/dmtcs.3545)
+- **[Foundational]** P. G. Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html) — [DOI](https://doi.org/10.1145/582095.582099)
 - **[SOTA]** G. Valiant, P. Valiant. *Estimating the Unseen: Improved Estimators for Entropy and Other Properties.* STOC 2011 / JACM 2017. — [STOC 2011 (DOI)](https://doi.org/10.1145/1993636.1993727) · [JACM (DOI)](https://doi.org/10.1145/3125643)
 - **[SOTA]** D. Kane, J. Nelson, D. Woodruff. *An Optimal Algorithm for the Distinct Elements Problem.* PODS, 2010. — [DBLP](https://dblp.org/rec/conf/pods/KaneNW10.html) · [DOI](https://doi.org/10.1145/1807085.1807094)
-- **[SOTA]** Z. Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* PVLDB, 2019; *NeuroCard.* PVLDB, 2020. — [Naru (arXiv)](https://arxiv.org/abs/1905.04278) · [NeuroCard (arXiv)](https://arxiv.org/abs/2006.08109)
+- **[SOTA]** Z. Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* PVLDB, 2019; *NeuroCard.* PVLDB, 2020. — [Naru (arXiv)](https://arxiv.org/abs/1905.04278) · [NeuroCard (arXiv)](https://arxiv.org/abs/2006.08109) — [DOI](https://doi.org/10.14778/3368289.3368294)
 - **[Survey]** P. J. Haas, J. F. Naughton, S. Seshadri, L. Stokes. *Sampling-Based Estimation of the Number of Distinct Values of an Attribute.* VLDB, 1995. — [PDF](https://www.vldb.org/conf/1995/P311.PDF)
 
 ## 10. Worked Example

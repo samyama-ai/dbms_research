@@ -4,11 +4,11 @@ title: "Optimal SIMD Operator Kernels"
 topic: 13-column-stores-olap
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal SIMD Operator Kernels
@@ -54,8 +54,10 @@ These are **instance-dependent** lower bounds; no operator has a clean unconditi
 ## 6. The Gap
 The gap is between **per-operator, per-ISA hand-tuned optimality** (achieved empirically) and a **general theory** that, given an operator and input distribution, derives the optimal kernel and certifies whether it saturates the vector unit. For branch-free kernels the gap is essentially closed (roofline reached). For **conflict- and divergence-heavy** kernels (aggregation with skew, chained-hash probe), the achievable fraction of peak is governed by data, and no kernel provably dominates across all inputs — adaptivity (skew detection, fallback) is required but lacks guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **AVX-512 conflict-detection-driven** aggregation and dedup; **SVE/RVV (RISC-V Vector) length-agnostic** kernels portable across widths; auto-vectorization via MLIR vector dialect and ISPC; learned/adaptive dispatch picking a kernel by observed skew and selectivity; GPU SIMT counterparts (Crystal, Proteus). Groups: Columbia (Ross), ETH/TUM (Teubner, Leis, Neumann), CWI/DuckDB, Meta Velox. Frontier: **portable length-agnostic kernels (SVE/RVV) matching hand-tuned AVX-512** *(frontier — verify)*, and FPGA/CXL near-data kernels *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Kuschewski et al. (2024) on *High-Performance Query Processing with NVMe Arrays: Spilling without Killing Performance* ([DOI](https://doi.org/10.1145/3698813)).
 
 ## 8. Future Work
 - A cost-model/theory predicting per-operator saturable fraction of peak as a function of data skew and ISA.
@@ -69,6 +71,8 @@ Directions: **AVX-512 conflict-detection-driven** aggregation and dedup; **SVE/R
 - **[SOTA]** Balkesen, Teubner, Alonso, Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544839)
 - **[SOTA]** Schuh, Chen, Dittrich. *An Experimental Comparison of Thirteen Relational Equi-Joins in Main Memory.* SIGMOD 2016. — [DOI](https://doi.org/10.1145/2882903.2882917)
 - **[Survey]** Leis, Boncz, Kemper, Neumann. *Morsel-Driven Parallelism.* SIGMOD 2014. — [DOI](https://doi.org/10.1145/2588555.2610507)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Maximilian Kuschewski, Jana Giceva, et al.. *High-Performance Query Processing with NVMe Arrays: Spilling without Killing Performance.* 2024. — [DOI](https://doi.org/10.1145/3698813)
 
 ## 10. Worked Example
 

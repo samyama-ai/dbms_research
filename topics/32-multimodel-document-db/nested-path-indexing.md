@@ -4,11 +4,11 @@ title: "Path indexing for deeply nested documents"
 topic: 32-multimodel-document-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Path indexing for deeply nested documents
@@ -54,10 +54,10 @@ Learned and adaptive indexes over JSON paths; *(frontier — verify)* learned mu
 Unified index with provable combined space–time bounds; entropy-aware path indexes for heavy-tailed schemas; updatable succinct nested indexes; cost models letting the optimizer pick partial path indexes automatically; tight cell-probe lower bounds for path-with-predicate matching.
 
 ## 9. Key References
-- **[Foundational]** Al-Khalifa, Jagadish, Koudas, Patel, Srivastava, Wu. *Structural Joins: A Primitive for Efficient XML Query Pattern Matching.* ICDE, 2002. — [DBLP](https://dblp.org/rec/conf/icde/Al-KhalifaJPWKS02.html)
+- **[Foundational]** Al-Khalifa, Jagadish, Koudas, Patel, Srivastava, Wu. *Structural Joins: A Primitive for Efficient XML Query Pattern Matching.* ICDE, 2002. — [DBLP](https://dblp.org/rec/conf/icde/Al-KhalifaJPWKS02.html) — [DOI](https://doi.org/10.1109/icde.2002.994704)
 - **[Foundational]** Milo, Suciu. *Index Structures for Path Expressions (1-index).* ICDT, 1999. — [DOI](https://doi.org/10.1007/3-540-49257-7_18)
 - **[SOTA]** Kaushik, Shenoy, Bohannon, Gudes. *Exploiting Local Similarity for Indexing Paths in Graph-Structured Data (A(k)-index).* ICDE, 2002. — [DOI](https://doi.org/10.1109/ICDE.2002.994703)
-- **[SOTA]** Navarro, Sadakane. *Fully Functional Static and Dynamic Succinct Trees.* ACM TALG, 2014. — [arXiv](https://arxiv.org/abs/0905.0768)
+- **[SOTA]** Navarro, Sadakane. *Fully Functional Static and Dynamic Succinct Trees.* ACM TALG, 2014. — [arXiv](https://arxiv.org/abs/0905.0768) — [DOI](https://doi.org/10.1145/2601073)
 - **[Survey]** Gou, Chirkova. *Efficiently Querying Large XML Data Repositories: A Survey.* IEEE TKDE, 2007. — [DOI](https://doi.org/10.1109/TKDE.2007.1060)
 
 ## 10. Worked Example

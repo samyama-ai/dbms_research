@@ -4,11 +4,11 @@ title: "Distinct-Value (NDV) Estimation Across Joins"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distinct-Value (NDV) Estimation Across Joins
@@ -74,7 +74,7 @@ For a *single column* in streaming, the gap is **closed** ($\Theta(\varepsilon^{
 - **[Foundational]** Charikar, Chaudhuri, Motwani, Narasayya. *Towards Estimating the Number of Distinct Values of an Attribute.* PODS / VLDB, 2000. — [DBLP](https://dblp.org/rec/conf/pods/CharikarCMN00.html)
 - **[Foundational]** Alon, Matias, Szegedy. *The Space Complexity of Approximating the Frequency Moments.* STOC, 1996. — [DOI](https://doi.org/10.1145/237814.237823)
 - **[SOTA]** Kane, Nelson, Woodruff. *An Optimal Algorithm for the Distinct Elements Problem.* PODS, 2010. — [DOI](https://doi.org/10.1145/1807085.1807094)
-- **[SOTA]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166)
+- **[SOTA]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[SOTA]** Gibbons. *Distinct Sampling for Highly-Accurate Answers to Distinct Values Queries and Event Reports.* VLDB, 2001. — [DBLP](https://dblp.org/rec/conf/vldb/Gibbons01.html)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
 

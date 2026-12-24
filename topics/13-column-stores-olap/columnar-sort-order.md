@@ -4,11 +4,11 @@ title: "Optimal Sort Order for Columnar Storage"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Sort Order for Columnar Storage
@@ -43,8 +43,10 @@ Choosing the row permutation minimizing total RLE/compressed size is **NP-hard**
 ## 6. The Gap
 The problem is **genuinely open**. We have NP-hardness for the exact objective and good heuristics, but **no tight approximation algorithm** with a proven ratio for the joint compression-plus-skipping objective, and no clean characterization of the compression/skipping Pareto frontier. The gap between greedy/space-filling heuristics and the (unknown) optimum is uncharacterized; whether a constant-factor approximation exists for realistic objectives is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active work: **learned and workload-aware clustering** (choosing sort/cluster keys from query logs), Liquid Clustering theory for lakehouses, and **encoding-aware ordering** that co-optimizes the sort key with the compression scheme (BtrBlocks, FSST string compression). *(frontier — verify)* Recent efforts explore approximation algorithms for interleaved/Z-order key selection and reinforcement-learning clustering advisors, plus joint optimization of sort order with zone-map/Bloom-filter sidecar structures.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Afroozeh et al. (2025) on *The FastLanes File Format* ([DOI](https://doi.org/10.14778/3749646.3749718)); and Liu et al. (2025) on *Data formats in analytical DBMSs: performance trade-offs and future directions* ([DOI](https://doi.org/10.1007/s00778-025-00911-1)).
 
 ## 8. Future Work
 - Provable approximation algorithms for the joint compression + skipping objective.
@@ -56,9 +58,11 @@ Active work: **learned and workload-aware clustering** (choosing sort/cluster ke
 - **[Foundational]** Stonebraker, Abadi, Batkin, Chen, Cherniack, et al. *C-Store: A Column-Oriented DBMS.* VLDB, 2005. — [DBLP](https://dblp.uni-trier.de/rec/conf/vldb/StonebrakerABCCFLLMOORTZ05.html)
 - **[Foundational]** Abadi, Madden, Ferreira. *Integrating Compression and Execution in Column-Oriented Database Systems.* SIGMOD, 2006. — [DOI](https://doi.org/10.1145/1142473.1142548)
 - **[SOTA]** Kuschewski, Sauerwein, Alhomssi, Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589263)
-- **[SOTA]** Lemire, Boytsov. *Decoding Billions of Integers per Second through Vectorization.* Software: Practice and Experience, 2015. — [arXiv](https://arxiv.org/abs/1209.2137)
+- **[SOTA]** Lemire, Boytsov. *Decoding Billions of Integers per Second through Vectorization.* Software: Practice and Experience, 2015. — [arXiv](https://arxiv.org/abs/1209.2137) — [DOI](https://doi.org/10.1002/spe.2203)
 - **[Foundational]** Gaede, Günther. *Multidimensional Access Methods* (space-filling curves / Z-order, Hilbert). ACM Computing Surveys, 1998. — [DOI](https://doi.org/10.1145/280277.280279)
 - **[SOTA]** Boncz, Neumann, Leis. *FSST: Fast Random Access String Compression.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407851)
+- **[SOTA]** Azim Afroozeh, Peter A. Boncz. *The FastLanes File Format.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749718)
+- **[SOTA]** Chunwei Liu, Anna Pavlenko, et al.. *Data formats in analytical DBMSs: performance trade-offs and future directions.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00911-1)
 
 ## 10. Worked Example
 

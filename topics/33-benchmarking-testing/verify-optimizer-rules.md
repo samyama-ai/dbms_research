@@ -4,11 +4,11 @@ title: "Verifying Query Optimizer Transformation Rules"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifying Query Optimizer Transformation Rules
@@ -61,8 +61,8 @@ Directions: (1) extending U-semiring/SMT verifiers to window functions, recursio
 - **[Foundational]** Chandra, Merlin. *Optimal Implementation of Conjunctive Queries in Relational Databases.* STOC, 1977. — [DOI](https://doi.org/10.1145/800105.803397)
 - **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings (K-relations).* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Foundational]** Jayram, Kolaitis, Vee. *The Containment Problem for Real Conjunctive Queries with Inequalities / bag semantics.* PODS, 2006. — [DOI](https://doi.org/10.1145/1142351.1142363)
-- **[SOTA]** Chu, Weitz, Cheung, Suciu. *HoTTSQL: Proving Query Rewrites with Univalent SQL Semantics.* PLDI/SIGMOD, 2017. — [arXiv](https://arxiv.org/abs/1607.04822)
-- **[SOTA]** Zhou, Arch, et al. *SPES: A Symbolic Approach to Proving Query Equivalence Under Bag Semantics.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2004.00481)
+- **[SOTA]** Chu, Weitz, Cheung, Suciu. *HoTTSQL: Proving Query Rewrites with Univalent SQL Semantics.* PLDI/SIGMOD, 2017. — [arXiv](https://arxiv.org/abs/1607.04822) — [DOI](https://doi.org/10.1145/3140587.3062348)
+- **[SOTA]** Zhou, Arch, et al. *SPES: A Symbolic Approach to Proving Query Equivalence Under Bag Semantics.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2004.00481) — [DOI](https://doi.org/10.1109/icde53745.2022.00250)
 - **[SOTA]** Wang, Zhou, Cheung, et al. *WeTune: Automatic Discovery and Verification of Query Rewrite Rules.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3526125)
 
 ## 10. Worked Example
