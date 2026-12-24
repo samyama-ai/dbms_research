@@ -4,11 +4,11 @@ title: "Acyclic Join Dependency Recognition"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Acyclic Join Dependency Recognition
@@ -60,9 +60,11 @@ Theory-SOTA is classical and tight: **Beeri–Fagin–Maier–Yannakakis (1983)*
 
 For α-acyclic JDs the theory is **closed**: linear recognition, optimal Yannakakis evaluation, tight width-based dichotomy (Grohe; Marx) for the unbounded-arity CQ tractability boundary. The remaining gaps are: (1) **fine-grained constants/exponents** for near-acyclic queries — exact fhw is NP-hard to compute and the $|\mathrm{IN}|^{\mathrm{fhw}}$ exponent may not be optimal under fine-grained assumptions; (2) bridging acyclicity with **degree/cardinality constraints** (the PANDA / submodular-width refinement); (3) practical recognition + planning that picks the best decomposition online. These are open in the optimization (constant-factor / exact-exponent) sense, not the decidability sense.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Free-join** and adaptive plans unifying binary-join and worst-case-optimal join with Yannakakis-style acyclic reduction (Wang, Willsey, Suciu) *(frontier — verify)*. (2) **Factorized / FAQ / PANDA** algorithms exploiting acyclicity + degree constraints for aggregation and ML over joins (Olteanu, Schleich, Khamis, Ngo, Rudra). (3) Yannakakis-style optimization in production engines (DuckDB, Umbra, graph-DBs) and for **conjunctive regular-path queries**. (4) Submodular-width-optimal evaluation and its fine-grained optimality (Marx; Fan–Koutris).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)); and Hu et al. (2026) on *Finding Smallest Witnesses for Conjunctive Queries* ([DOI](https://doi.org/10.1145/3786785)).
 
 ## 8. Future Work
 
@@ -79,6 +81,8 @@ For α-acyclic JDs the theory is **closed**: linear recognition, optimal Yannaka
 - **[SOTA]** M. Grohe, D. Marx. *Constraint Solving via Fractional Edge Covers.* SODA / ACM TALG, 2006/2014. — [DOI](https://doi.org/10.1145/2636918)
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, A. Rudra. *FAQ: Questions Asked Frequently / PANDA.* PODS, 2016–2017. — [arXiv](https://arxiv.org/abs/1504.04044)
 - **[Survey]** D. Olteanu, M. Schleich. *Factorized Databases.* SIGMOD Record, 2016. — [DOI](https://doi.org/10.1145/3003665.3003667)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
+- **[SOTA]** Xiao Hu, Stavros Sintos. *Finding Smallest Witnesses for Conjunctive Queries.* 2026. — [DOI](https://doi.org/10.1145/3786785)
 
 ## 10. Worked Example
 

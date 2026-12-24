@@ -4,11 +4,11 @@ title: "Truth Discovery From Conflicting Sources"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Truth Discovery From Conflicting Sources
@@ -46,10 +46,12 @@ Joint MLE over discrete truths with general source-correlation structure subsume
 ## 6. The Gap
 For the symmetric Dawid–Skene model the gap is essentially **closed** (spectral methods meet the minimax bound). It remains **open** for **realistic models**: correlated/copying sources, structured values (rankings, sets), long-tailed source coverage, and adversarial sources. No polynomial algorithm provably attains optimal accuracy when copying and correlation are present; closing it needs identifiable correlated-source models with recovery guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **LLM-assisted truth discovery:** using LLM priors as an additional (calibrated) "source," and fusing model+web claims *(frontier — verify)*.
 - **Knowledge-graph / temporal truth discovery:** truths that change over time, with change-point models *(frontier — verify)*.
 - Groups: Xin Luna Dong (now in industry), Jiawei Han (UIUC), Bo Zhao / Qi Li / Jing Gao (truth-discovery optimization lineage), Laure Berti-Équille.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *A Survey on Truth Discovery: Concepts, Methods, Applications, and Opportunities* ([DOI](https://doi.org/10.1109/tbdata.2024.3423677)); and Jarnac et al. (2024) on *Uncertainty Management in the Construction of Knowledge Graphs: A Survey* ([DOI](https://doi.org/10.4230/tgdk.3.1.3)).
 
 ## 8. Future Work
 - Provable algorithms for copy-aware, correlated-source models (bridge to copy-detection-fusion).
@@ -62,6 +64,8 @@ For the symmetric Dawid–Skene model the gap is essentially **closed** (spectra
 - **[SOTA]** Q. Li, Y. Li, J. Gao, B. Zhao, W. Fan, J. Han. *Resolving Conflicts in Heterogeneous Data by Truth Discovery and Source Reliability Estimation (CRH).* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610509)
 - **[SOTA]** Y. Zhang, X. Chen, D. Zhou, M. I. Jordan. *Spectral Methods Meet EM: A Provably Optimal Algorithm for Crowdsourcing.* NeurIPS, 2014. — [arXiv](https://arxiv.org/abs/1406.3824)
 - **[Survey]** Y. Li, J. Gao, C. Meng, Q. Li, L. Su, B. Zhao, W. Fan, J. Han. *A Survey on Truth Discovery.* SIGKDD Explorations, 2016. — [DOI](https://doi.org/10.1145/2897350.2897352)
+- **[SOTA]** Shuang Wang, He Zhang, et al.. *A Survey on Truth Discovery: Concepts, Methods, Applications, and Opportunities.* 2024. — [DOI](https://doi.org/10.1109/tbdata.2024.3423677)
+- **[SOTA]** Lucas Jarnac, Yoan Chabot, Miguel Couceiro. *Uncertainty Management in the Construction of Knowledge Graphs: A Survey.* 2024. — [DOI](https://doi.org/10.4230/tgdk.3.1.3)
 
 ## 10. Worked Example
 

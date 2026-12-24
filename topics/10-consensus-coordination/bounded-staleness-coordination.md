@@ -4,11 +4,11 @@ title: "Bounded Staleness Coordination"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bounded Staleness Coordination
@@ -48,9 +48,11 @@ For $t$-bounded staleness under no partition, a read can be served locally with 
 
 The qualitative picture is settled: version-bounded staleness is cheap and always-available; real-time bounded staleness collides with CAP. The genuinely open part is *optimization under realistic, adversarial delay distributions* — tight bounds on the **minimum coordination frequency** to hold a hard $\Delta$ given a stochastic workload and network are not known, and PBS-style predictions assume independence that real tail-latency violates. Closing it needs distributional lower bounds linking message-delay tails to achievable $(\Delta, \text{availability})$ pairs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: (1) *learned/self-tuning staleness controllers* that adjust quorum and routing online to hold an SLA under shifting tail latency *(frontier — verify)*; (2) integrating bounded staleness with serverless/edge replication where round-trip cost dominates; (3) formal verification of bounded-staleness CRDT compositions in tools descending from Burckhardt's framework. Groups: Bailis/Stanford lineage, Preguiça/Shapiro (CRDTs, Lisbon/Paris), Microsoft Research (Cosmos DB consistency team), Alvisi/Cornell.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ignat et al. (2024) on *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints* ([DOI](https://doi.org/10.1007/978-3-031-62638-8_2)).
 
 ## 8. Future Work
 
@@ -67,6 +69,7 @@ Active threads: (1) *learned/self-tuning staleness controllers* that adjust quor
 - **[Foundational]** P. Bailis, A. Fekete, M. Franklin, A. Ghodsi, J. Hellerstein, I. Stoica. *Coordination Avoidance in Database Systems (I-Confluence).* VLDB, 2015. — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[Foundational]** S. Burckhardt. *Principles of Eventual Consistency.* Foundations and Trends in Programming Languages, 2014. — [DOI](https://doi.org/10.1561/2500000011)
 - **[SOTA]** V. Balegas et al. *Putting Consistency Back into Eventual Consistency (Indigo / Explicit Consistency).* EuroSys, 2015. — [DOI](https://doi.org/10.1145/2741948.2741972)
+- **[SOTA]** Claudia‐Lavinia Ignat, Victorien Elvinger, Habibatou Ba. *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-62638-8_2)
 
 ## 10. Worked Example
 

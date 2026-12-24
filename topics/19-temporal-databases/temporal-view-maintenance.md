@@ -4,11 +4,11 @@ title: "Incremental Maintenance of Temporal Views"
 topic: 19-temporal-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Incremental Maintenance of Temporal Views
@@ -44,11 +44,13 @@ Incremental maintenance is provably hard for the hardest views: maintaining the 
 
 For **SPJ and coalesced bitemporal views** the gap is essentially closed: lifted delta rules match the OMv-conditional lower bound. The genuinely **open** region is (a) **temporal aggregation with retraction** (back-dated corrections that shrink groups), where current methods often degrade toward recomputation and the optimal per-update bound is unknown; and (b) the interaction with a **moving `NOW`**, where the view changes even with *no* base update (time advances), and bounded-state continuous maintenance is not fully characterized. Closing it needs either a stronger self-maintainability characterization for temporal aggregates or matching fine-grained lower bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Differential-dataflow / **Materialize** and **Feldera (DBSP)** pushing recursive incremental computation with explicit time semantics; DBSP's circuit calculus (Budiu et al.) is being applied to interval/temporal operators *(frontier — verify)*.
 - Alignment-based temporal IVM integrated into research forks of PostgreSQL and Spark (Dignös–Böhlen–Gamper group, U. Bozen-Bolzano) *(frontier — verify)*.
 - Fine-grained complexity of *temporal* IVM (extending Berkholz–Keppeler–Schweikardt to interval predicates) as an active PODS/ICDT thread *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Olteanu (2024) on *Recent Increments in Incremental View Maintenance* ([DOI](https://doi.org/10.1145/3635138.3654763)); and Khamis et al. (2024) on *Insert-Only versus Insert-Delete in Dynamic Query Evaluation* ([DOI](https://doi.org/10.1145/3695837)).
 
 ## 8. Future Work
 
@@ -64,6 +66,8 @@ For **SPJ and coalesced bitemporal views** the gap is essentially closed: lifted
 - **[SOTA]** C. Berkholz, J. Keppeler, N. Schweikardt. *Answering Conjunctive Queries under Updates.* ACM PODS, 2017. — [arXiv](https://arxiv.org/abs/1702.06370) · [DOI](https://doi.org/10.1145/3034786.3034789)
 - **[SOTA]** F. McSherry, D. Murray, R. Isaacs, M. Isard. *Differential Dataflow.* CIDR, 2013. — [PDF](https://www.cidrdb.org/cidr2013/Papers/CIDR13_Paper111.pdf)
 - **[SOTA]** M. Budiu et al. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* VLDB, 2023. — [arXiv](https://arxiv.org/abs/2203.16684) · [DOI](https://doi.org/10.14778/3587136.3587137)
+- **[SOTA]** Dan Olteanu. *Recent Increments in Incremental View Maintenance.* 2024. — [DOI](https://doi.org/10.1145/3635138.3654763)
+- **[SOTA]** Mahmoud Abo Khamis, Ahmet Kara, et al.. *Insert-Only versus Insert-Delete in Dynamic Query Evaluation.* 2024. — [DOI](https://doi.org/10.1145/3695837)
 
 ## 10. Worked Example
 

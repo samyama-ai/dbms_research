@@ -4,11 +4,11 @@ title: "Where-Provenance Formal Characterization"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Where-Provenance Formal Characterization
@@ -55,9 +55,11 @@ Where-provenance equivalence inherits **NP-hardness** from CQ-equivalence (3-col
 
 The gap is largely **definitional**, not just complexity-theoretic: there is no agreed invariant semantics, so "equivalence" is under-specified for the full language. For CQs the gap between the PTIME computation of syntactic provenance and the NP-to-$\Pi_2^p$ equivalence test is understood, but the *invariant* characterization remains open. Closing it requires (a) an axiomatic definition robust to rewrite, and (b) a decidability frontier mapping each algebra fragment to decidable/undecidable.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: integrating where-provenance into **provenance for SQL with bag semantics and nulls** (Glavic's GProM group), and *categorical/lens-based* treatments where where-provenance arises from bidirectional transformations (Cheney, McKinna). There is renewed interest in where-provenance for **ML feature lineage** and **data debugging**, pushing for invariant semantics so explanations survive query optimization. *(frontier — verify)* Work on linking where-provenance to **provenance semirings with location-annotated generators** (a "located semiring") is being explored to unify the hierarchy.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Chapman et al. (2024) on *Supporting Better Insights of Data Science Pipelines with Fine-grained Provenance* ([DOI](https://doi.org/10.1145/3644385)); and Fan et al. (2025) on *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations* ([DOI](https://doi.org/10.1109/icde65448.2025.00010)).
 
 ## 8. Future Work
 
@@ -68,11 +70,13 @@ Active threads: integrating where-provenance into **provenance for SQL with bag 
 
 ## 9. Key References
 
-- **[Foundational]** Buneman, Khanna, Tan. *Why and Where: A Characterization of Data Provenance.* ICDT, 2001. — [DBLP](https://dblp.org/rec/conf/icdt/BunemanKT01.html)
-- **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS, 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html)
+- **[Foundational]** Buneman, Khanna, Tan. *Why and Where: A Characterization of Data Provenance.* ICDT, 2001. — [DBLP](https://dblp.org/rec/conf/icdt/BunemanKT01.html) — [DOI](https://doi.org/10.1007/3-540-44503-x_20)
+- **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS, 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html) — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Survey]** Cheney, Chiticariu, Tan. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
 - **[SOTA]** Bhagwat, Chiticariu, Tan, Vijayvargiya. *An Annotation Management System for Relational Databases (DBNotes).* VLDB Journal, 2005. — [DOI](https://doi.org/10.1007/s00778-005-0156-6)
 - **[SOTA]** Arab, Glavic, et al. *GProM: A Swiss Army Knife for Your Provenance Needs.* IEEE Data Eng. Bulletin, 2018. — [PDF](http://sites.computer.org/debull/A18mar/p51.pdf)
+- **[SOTA]** Adriane P. Chapman, Luca Lauro, et al.. *Supporting Better Insights of Data Science Pipelines with Fine-grained Provenance.* 2024. — [DOI](https://doi.org/10.1145/3644385)
+- **[SOTA]** Yuankai Fan, Tonghui Ren, et al.. *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00010)
 
 ## 10. Worked Example
 

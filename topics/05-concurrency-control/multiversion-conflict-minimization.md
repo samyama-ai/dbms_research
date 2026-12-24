@@ -4,11 +4,11 @@ title: "Multi-Version Conflict Minimization"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Version Conflict Minimization
@@ -52,9 +52,11 @@ MVSR membership is **NP-complete** (Papadimitriou, *J. ACM* 1979 for VSR; multiv
 
 The decision problem is *closed* in complexity (NP-complete) but **open in exploitable structure**: real workloads are not adversarial, and the gap is between the worst-case NP-hardness and the absence of a characterization of *which* practical multi-version histories admit fast optimal version selection. Concretely: (1) no parameterization (treewidth of $MVSG$, number of antidependency cycles, write-skew density) is proven to yield FPT algorithms; (2) no approximation lower/upper bounds match for the optimization variant. Closing the gap means either an FPT/structural-tractability result for realistic transaction graphs, or APX-hardness ruling it out.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) *learned and contention-aware version-pointer selection* in HTAP engines, choosing read snapshots to reduce abort rates *(frontier — verify)*; (ii) fine-grained complexity of serializability variants extending the SETH-conditional lower bounds for transaction scheduling; (iii) deterministic databases (Calvin lineage, Abadi/Thomson) that eliminate the search by pre-ordering. Groups at MIT (Madden), CMU (Pavlo), TU Munich (Neumann/Leis on Umbra/HyPer MVCC), and Sydney/Fekete-lineage isolation theory remain central. Recent MVCC GC and version-pruning work (Böttcher et al., *Scalable Garbage Collection for In-Memory MVCC*, VLDB 2019) intersects this problem by bounding the version space the selector searches.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hong et al. (2025) on *A Hybrid Approach to Integrating Deterministic and Non-Deterministic Concurrency Control in Database Systems* ([DOI](https://doi.org/10.14778/3718057.3718066)); and Clark et al. (2024) on *Validating Database System Isolation Level Implementations with Version Certificate Recovery* ([DOI](https://doi.org/10.1145/3627703.3650080)).
 
 ## 8. Future Work
 
@@ -71,6 +73,8 @@ Active directions: (i) *learned and contention-aware version-pointer selection* 
 - **[SOTA]** H. Lim, M. Kaminsky, D. G. Andersen. *Cicada: Dependably Fast Multi-Core In-Memory Transactions.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064015)
 - **[SOTA]** P.-Å. Larson et al. *High-Performance Concurrency Control Mechanisms for Main-Memory Databases.* VLDB, 2011. — [DOI](https://doi.org/10.14778/2095686.2095689)
 - **[Survey]** Y. Wu, J. Arulraj, J. Lin, R. Xian, A. Pavlo. *An Empirical Evaluation of In-Memory Multi-Version Concurrency Control.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3067421.3067427)
+- **[SOTA]** Yinhao Hong, Hongyao Zhao, et al.. *A Hybrid Approach to Integrating Deterministic and Non-Deterministic Concurrency Control in Database Systems.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718066)
+- **[SOTA]** Jack Clark, Alastair F. Donaldson, et al.. *Validating Database System Isolation Level Implementations with Version Certificate Recovery.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650080)
 
 ## 10. Worked Example
 

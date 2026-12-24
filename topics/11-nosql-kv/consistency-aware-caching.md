@@ -4,11 +4,11 @@ title: "Consistency-Aware Caching"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consistency-Aware Caching
@@ -69,7 +69,7 @@ The gap is **stratified by level**. Session and bounded-staleness levels are ess
 - **[Foundational]** Burckhardt, S. *Principles of Eventual Consistency.* Foundations and Trends in Programming Languages, 2014. — [DOI](https://doi.org/10.1561/2500000011)
 - **[Foundational]** Terry, D. et al. *Session Guarantees for Weakly Consistent Replicated Data.* PDIS, 1994. — [DBLP search](https://dblp.org/search?q=Session%20Guarantees%20for%20Weakly%20Consistent%20Replicated%20Data)
 - **[SOTA]** Bailis, P. et al. *Bolt-on Causal Consistency.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2465279)
-- **[SOTA]** Bailis, P. et al. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[SOTA]** Bailis, P. et al. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[Foundational]** Attiya, H., Welch, J. *Sequential Consistency versus Linearizability.* ACM TOCS, 1994. — [DOI](https://doi.org/10.1145/176575.176576)
 - **[Systems]** Nishtala, R. et al. *Scaling Memcache at Facebook.* NSDI, 2013. — [USENIX](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala)
 

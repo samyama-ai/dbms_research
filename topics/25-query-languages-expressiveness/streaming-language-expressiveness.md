@@ -4,11 +4,11 @@ title: "Expressiveness of Window and Streaming Query Languages"
 topic: 25-query-languages-expressiveness
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Expressiveness of Window and Streaming Query Languages
@@ -46,10 +46,12 @@ Many natural continuous queries are **not bounded-memory**: any query requiring 
 ## 6. The Gap
 There is **no agreed canonical expressiveness hierarchy** placing sliding/session windows, punctuation, and Istream/Dstream relative to FO, FO+counting, and MSO over data words. Whether session windows add power over tumbling+sliding, and a tight separation between continuous (monotone) and snapshot semantics, are open. The gap is genuinely open: we lack both a unifying logic capturing industrial stream SQL (windows + triggers + retractions) and matching separation theorems.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Logical foundations of *retractions/diffs* in incremental view maintenance and differential dataflow (Z-sets), connecting to the **DBSP** calculus (Budiu et al.) and its completeness for incremental relational computation *(frontier — verify the exact expressiveness completeness claims for DBSP)*.
 - Expressiveness of **MATCH_RECOGNIZE** vs. $\omega$-regular and data-word automata; complex-event-processing logic (Grez–Riveros, "CORE" / a formal CEP language, PODS/ICDT 2020s).
 - Coordination-freeness and CALM extended to streaming dataflows; consistency-aware windowing.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bonifati et al. (2024) on *An Overview of Continuous Querying in (Modern) Data Systems* ([DOI](https://doi.org/10.1145/3626246.3654679)).
 
 ## 8. Future Work
 - A robust *Codd-style theorem* for streams: a logic provably equivalent to bounded-memory continuous queries.
@@ -63,6 +65,7 @@ There is **no agreed canonical expressiveness hierarchy** placing sliding/sessio
 - **[SOTA]** I. Botan et al. *SECRET: A Model for Analysis of the Execution Semantics of Stream Processing Systems.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1920874)
 - **[SOTA]** A. Grez, C. Riveros, M. Ugarte. *A Formal Framework for Complex Event Processing.* ICDT, 2019. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2019.5)
 - **[SOTA]** M. Budiu, F. McSherry, L. Ryzhyk, V. Tannen. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* VLDB, 2023. — [arXiv](https://arxiv.org/abs/2203.16684) · [DOI](https://doi.org/10.14778/3587136.3587137)
+- **[SOTA]** Angela Bonifati, Riccardo Tommasini. *An Overview of Continuous Querying in (Modern) Data Systems.* 2024. — [DOI](https://doi.org/10.1145/3626246.3654679)
 
 ## 10. Worked Example
 

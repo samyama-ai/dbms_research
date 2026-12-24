@@ -4,11 +4,11 @@ title: "Range filters with provable guarantees"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Range filters with provable guarantees
@@ -51,10 +51,10 @@ Active threads: learned + worst-case hybrid range filters that fall back to a gu
 - Workload-adaptive auto-tuning with regret guarantees; integration with the global LSM filter-memory budget.
 
 ## 9. Key References
-- **[SOTA]** Huanchen Zhang, Hyeontaek Lim, et al. *SuRF: Practical Range Query Filtering with Fast Succinct Tries.* SIGMOD, 2018. — [DBLP](https://dblp.org/rec/conf/sigmod/ZhangLLAKKP18.html)
+- **[SOTA]** Huanchen Zhang, Hyeontaek Lim, et al. *SuRF: Practical Range Query Filtering with Fast Succinct Tries.* SIGMOD, 2018. — [DBLP](https://dblp.org/rec/conf/sigmod/ZhangLLAKKP18.html) — [DOI](https://doi.org/10.1145/3183713.3196931)
 - **[SOTA]** Siqiang Luo, Subarna Chatterjee, Niv Dayan, et al. *Rosetta: A Robust Space-Time Optimized Range Filter for Key-Value Stores.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389731)
 - **[SOTA]** Kapil Vaidya et al. *SNARF: A Learning-Enhanced Range Filter.* SIGMOD/VLDB, 2022. — [DOI](https://doi.org/10.14778/3529337.3529347)
-- **[SOTA]** Eric R. Knorr, Manos Athanassoulis, et al. *Proteus: A Self-Designing Range Filter.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2207.01503)
+- **[SOTA]** Eric R. Knorr, Manos Athanassoulis, et al. *Proteus: A Self-Designing Range Filter.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2207.01503) — [DOI](https://doi.org/10.1145/3514221.3526167)
 - **[Foundational]** Burton H. Bloom. *Space/Time Trade-offs in Hash Coding with Allowable Errors.* CACM, 1970. — [DOI](https://doi.org/10.1145/362686.362692)
 
 ## 10. Worked Example

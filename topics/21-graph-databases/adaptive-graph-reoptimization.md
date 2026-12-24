@@ -4,11 +4,11 @@ title: "Adaptive runtime reoptimization for graph queries"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive runtime reoptimization for graph queries
@@ -46,8 +46,10 @@ For graph-specific structure, WCOJ's guarantee ($\tilde O(\mathrm{AGM})$ regardl
 ## 6. The Gap
 Relationally, regret-bounded reordering (SkinnerDB) and robust plans (bouquets) exist, but for **graph pattern + path queries** the gap is open: (a) no reoptimizer that is simultaneously regret-bounded *and* exploits WCOJ/factorization safety nets for cyclic patterns; (b) **path/RPQ** reoptimization (frontier re-routing, automaton-product reorder) has no competitive theory; (c) the **switching-cost model** for graph operators (cost of re-materializing partial traversals) is unquantified; (d) integrating *learned* estimators with provable no-regret guarantees rather than heuristic triggers. Closing it needs an online-algorithms treatment with the graph cost model and AGM-aware floors.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: extending SkinnerDB-style regret-bounded execution to *graph* WCOJ plans and to factorized representations *(frontier — verify)*; reinforcement-learning and contextual-bandit query optimizers specialized to graph workloads (Trummer at Cornell; Salihoglu/Olteanu on hybrid WCOJ); adaptive RPQ/path evaluation with runtime frontier balancing in MillenniumDB/Kùzu *(frontier — verify)*; learned, *uncertainty-aware* cardinality estimators that emit confidence intervals to trigger principled re-plans *(frontier — verify)*. Robust-plan / plan-bouquet ideas are being revisited for the high-skew graph setting (Haritsa, IISc).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Justen et al. (2024) on *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance* ([DOI](https://doi.org/10.14778/3648160.3648175)).
 
 ## 8. Future Work
 - A competitive-ratio theory for mid-query graph reoptimization with explicit switching costs.
@@ -59,10 +61,12 @@ Active directions: extending SkinnerDB-style regret-bounded execution to *graph*
 ## 9. Key References
 - **[Foundational]** Avnur, Hellerstein. *Eddies: Continuously Adaptive Query Processing.* SIGMOD, 2000. — [DOI](https://doi.org/10.1145/342009.335420)
 - **[Foundational]** Kabra, DeWitt. *Efficient Mid-Query Re-Optimization of Sub-Optimal Query Execution Plans.* SIGMOD, 1998. — [DOI](https://doi.org/10.1145/276304.276315)
-- **[SOTA]** Trummer, Wang, Maram, Moseley, Jo, Antonakakis. *SkinnerDB: Regret-Bounded Query Evaluation via Reinforcement Learning.* SIGMOD, 2019 (ACM TODS, 2021). — [arXiv](https://arxiv.org/abs/1901.05152)
+- **[SOTA]** Trummer, Wang, Maram, Moseley, Jo, Antonakakis. *SkinnerDB: Regret-Bounded Query Evaluation via Reinforcement Learning.* SIGMOD, 2019 (ACM TODS, 2021). — [arXiv](https://arxiv.org/abs/1901.05152) — [DOI](https://doi.org/10.1145/3299869.3300088)
 - **[SOTA]** Dutt, Haritsa. *Plan Bouquets: Query Performance Robustness via Cost-Greedy Plan Selection.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2588566) *(published as "Plan Bouquets: Query Processing without Selectivity Estimation")*
-- **[SOTA]** Mhedhbi, Salihoglu. *Optimizing Subgraph Queries by Combining Binary and Worst-Case Optimal Joins.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1903.02076)
-- **[Foundational]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Mhedhbi, Salihoglu. *Optimizing Subgraph Queries by Combining Binary and Worst-Case Optimal Joins.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1903.02076) — [DOI](https://doi.org/10.14778/3342263.3342643)
+- **[Foundational]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** David Justen, Daniel Ritter, et al.. *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance.* 2024. — [DOI](https://doi.org/10.14778/3648160.3648175)
 
 ## 10. Worked Example
 

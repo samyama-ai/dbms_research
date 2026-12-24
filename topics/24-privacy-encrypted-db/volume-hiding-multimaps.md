@@ -4,11 +4,11 @@ title: "Volume-Hiding Encrypted Multi-Maps"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Volume-Hiding Encrypted Multi-Maps
@@ -45,8 +45,10 @@ Key constructions: **dprfMM / VLH / AVLH** (Kamara–Moataz, EUROCRYPT'19) — f
 ## 6. The Gap
 For *single-attribute* EMMs the gap is largely closed under DP relaxation (near-linear storage, $(\epsilon,\delta)$ leakage). **Genuinely open:** (i) exact volume-hiding with simultaneously $O(N)$ storage *and* $O(1)$ amortized query and no false negatives; (ii) **volume-hiding join indexes** with sub-quadratic storage that hide *intermediate* result volumes across a pipeline without AGM-bound blowup; (iii) multi-attribute/conjunctive volume-hiding without leakage cross-products.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: (a) DP-volume-hiding tightened with better noise distributions and tighter composition for workloads *(frontier — verify)*; (b) volume-hiding **conjunctive and join** indexes (extending OXT/SEAL with volume-smoothing) *(frontier — verify)*; (c) frequency-smoothing (Pancake-style) merged with ORAM-lite for KV stores in production encrypted databases; (d) attacks specifically targeting *residual* volume leakage in DP schemes. Groups: Brown/MongoDB (Kamara–Moataz), Google (Patel–Yeo–Persiano), Cornell Tech (Grubbs/Ristenpart), Royal Holloway (Minaud).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zheng et al. (2024) on *SWAT: A System-Wide Approach to Tunable Leakage Mitigation in Encrypted Data Stores* ([DOI](https://doi.org/10.14778/3675034.3675038)); and Li et al. (2024) on *Response-Hiding and Volume-Hiding Verifiable Searchable Encryption With Conjunctive Keyword Search* ([DOI](https://doi.org/10.1109/tc.2024.3485172)).
 
 ## 8. Future Work
 - Provably optimal exact volume-hiding (close storage/query trade-off) or a matching lower bound.
@@ -61,6 +63,8 @@ Active: (a) DP-volume-hiding tightened with better noise distributions and tight
 - **[SOTA]** P. Grubbs, A. Khandelwal, M-S. Lacharité, et al. *Pancake: Frequency Smoothing for Encrypted Data Stores.* USENIX Security, 2020. — [USENIX](https://www.usenix.org/conference/usenixsecurity20/presentation/grubbs) · [ePrint](https://eprint.iacr.org/2020/1501)
 - **[Attack]** P. Grubbs, M-S. Lacharité, B. Minaud, K. Paterson. *Pump up the Volume: Practical Database Reconstruction from Volume Leakage.* CCS, 2018. — [DOI](https://doi.org/10.1145/3243734.3243864) · [ePrint](https://eprint.iacr.org/2018/965)
 - **[Survey]** S. Kamara, T. Moataz, et al. *SoK / Structured Encryption surveys* and the MongoDB Queryable Encryption design notes, 2022–2023. *(unverified)*
+- **[SOTA]** Leqian Zheng, Lei Xu, et al.. *SWAT: A System-Wide Approach to Tunable Leakage Mitigation in Encrypted Data Stores.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675038)
+- **[SOTA]** Jiguo Li, Licheng Ji, et al.. *Response-Hiding and Volume-Hiding Verifiable Searchable Encryption With Conjunctive Keyword Search.* 2024. — [DOI](https://doi.org/10.1109/tc.2024.3485172)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Distribution-Free Learned Index Guarantees"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distribution-Free Learned Index Guarantees
@@ -40,11 +40,13 @@ By the cell-probe predecessor lower bound (Pătrașcu–Thorup), no linear-space
 ## 6. The Gap
 Open in a refined sense. Asymptotically the question is closed (no distribution-free asymptotic win is possible). The genuine open gap is **quantitative**: the best achievable constant-factor worst-case bound while preserving average-case gains, and a *competitive-ratio* characterization against instance-optimal structures across all distributions. No matching upper/lower constants exist.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Worst-case-safe hybrids** with provable constant-factor bounds and graceful degradation under adversarial keys *(frontier — verify)*.
 - **Adversarially robust** learned indexes resistant to poisoning of the training key set *(frontier — verify)*.
 - Connections to *distribution-sensitive* data-structure theory and instance-optimality.
 - Groups: Ferragina–Vinciguerra (Pisa); Binnig (TU Darmstadt) on RadixSpline/robustness; MIT DSAIL on benchmarking.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 - Tight constant-factor worst-case bounds for learned vs. comparison indexes.
@@ -57,6 +59,8 @@ Open in a refined sense. Asymptotically the question is closed (no distribution-
 - **[SOTA]** A. Kipf, et al. *RadixSpline: A Single-Pass Learned Index.* aiDM @ SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3401071.3401659) · [arXiv](https://arxiv.org/abs/2004.14541)
 - **[Foundational]** M. Pătrașcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [DOI](https://doi.org/10.1145/1132516.1132551) · [arXiv](https://arxiv.org/abs/cs/0603043)
 - **[Survey]** R. Marcus, et al. *Benchmarking Learned Indexes (SOSD).* VLDB, 2020. — [DOI](https://doi.org/10.14778/3421424.3421425) · [arXiv](https://arxiv.org/abs/1911.13014)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

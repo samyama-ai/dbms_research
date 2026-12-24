@@ -4,11 +4,11 @@ title: "Verifiable and Trustworthy Approximations"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verifiable and Trustworthy Approximations
@@ -48,7 +48,7 @@ Threads: conformal-prediction and betting-martingale CIs imported into AQP for d
 
 ## 9. Key References
 - **[Foundational]** Kleiner, A., Talwalkar, A., Sarkar, P., Jordan, M. *A Scalable Bootstrap for Massive Data (Bag of Little Bootstraps).* JRSS-B, 2014. — [DOI](https://doi.org/10.1111/rssb.12050)
-- **[SOTA]** Ben-Eliezer, O., Jayaram, R., Woodruff, D., Yogev, E. *A Framework for Adversarially Robust Streaming Algorithms.* PODS, 2020. — [arXiv](https://arxiv.org/abs/2003.14265)
+- **[SOTA]** Ben-Eliezer, O., Jayaram, R., Woodruff, D., Yogev, E. *A Framework for Adversarially Robust Streaming Algorithms.* PODS, 2020. — [arXiv](https://arxiv.org/abs/2003.14265) — [DOI](https://doi.org/10.1145/3498334)
 - **[SOTA]** Agarwal, S., Milner, H., Kleiner, A., Talwalkar, A., Jordan, M., Madden, S., Mozafari, B., Stoica, I. *Knowing When You're Wrong: Building Fast and Reliable Approximate Query Processing Systems.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2593667)
 - **[Foundational]** Vovk, V., Gammerman, A., Shafer, G. *Algorithmic Learning in a Random World (Conformal Prediction).* Springer, 2005. — [DOI](https://doi.org/10.1007/b106715)
 - **[SOTA]** Zhang, Y., Genkin, D., Katz, J., Papadopoulos, D., Papamanthou, C. *vSQL: Verifying Arbitrary SQL Queries over Dynamic Outsourced Databases.* IEEE S&P, 2017. — [DOI](https://doi.org/10.1109/SP.2017.43)

@@ -4,11 +4,11 @@ title: "Schema Mapping Optimization and Minimality"
 topic: 15-data-integration
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema Mapping Optimization and Minimality
@@ -56,9 +56,11 @@ Fagin–Kolaitis–Nash–Popa, *Towards a Theory of Schema-Mapping Optimization
 
 **Partially solved.** For **source-to-target GLAV** mappings the picture is largely complete: the three equivalences are decidable with known (NP/$\Pi_2^p$-range) complexity, and minimal-size results exist. The **open** parts: (i) once **target TGDs/EGDs** are admitted, logical equivalence is **undecidable** and only fragment-restricted islands are mapped; (ii) for **SO-tgds** (closure under composition) the minimization theory is **incomplete** — even deciding equivalence is delicate (Feinerer–Pichler–Sallinger–Savenkov showed SO-tgd equivalence is undecidable in general); (iii) tight bounds for **nested / relational** mappings and for *minimum number of existentials* are open. Closing it means charting the decidable fragments with target constraints and completing the SO-tgd story.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: equivalence and minimization for **SO-tgds and plain SO-tgds** (Pichler, Sallinger, Savenkov), and **core-generating mapping rewriting** at scale. *(frontier — verify)* 2024–2025 work connects mapping minimization to **GLAV fitting/learning** — produce the *smallest* mapping consistent with examples (ten Cate, Funk, Jung, Lutz on fitting and *separability*), an Occam-style objective. *(frontier — verify)* There is renewed interest in **minimal mappings for KG/ontology** integration and in **provenance-preserving** minimization (does the smaller mapping keep why-provenance?). Groups: Kolaitis, ten Cate, Pichler/Sallinger, Mecca/Papotti.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Glavic et al. (2024) on *Similarity Measures For Incomplete Database Instances* ([DOI](https://doi.org/10.48786/edbt.2024.40)).
 
 ## 8. Future Work
 
@@ -74,7 +76,8 @@ Active: equivalence and minimization for **SO-tgds and plain SO-tgds** (Pichler,
 - **[SOTA]** G. Gottlob, R. Pichler, V. Savenkov. *Normalization and Optimization of Schema Mappings.* PVLDB / VLDB Journal, 2009–2011. — [DOI](https://doi.org/10.1007/s00778-011-0226-x)
 - **[SOTA]** I. Feinerer, R. Pichler, E. Sallinger, V. Savenkov. *On the Undecidability of the Equivalence of Second-Order Tuple Generating Dependencies.* AMW / Information Systems, 2015. — [DOI](https://doi.org/10.1016/j.is.2014.09.003)
 - **[SOTA]** G. Mecca, P. Papotti, S. Raunich. *Core Schema Mappings.* SIGMOD, 2009. — [DOI](https://doi.org/10.1145/1559845.1559914)
-- **[Survey]** M. Arenas, P. Barceló, L. Libkin, F. Murlak. *Foundations of Data Exchange.* Cambridge University Press, 2014. — [Cambridge](https://www.cambridge.org/core/books/foundations-of-data-exchange/FABEE52F4A503AA9DEFC54A9382AF54C)
+- **[Survey]** M. Arenas, P. Barceló, L. Libkin, F. Murlak. *Foundations of Data Exchange.* Cambridge University Press, 2014. — [Cambridge](https://www.cambridge.org/core/books/foundations-of-data-exchange/FABEE52F4A503AA9DEFC54A9382AF54C) — [DOI](https://doi.org/10.1017/cbo9781139060158)
+- **[SOTA]** Boris Glavic, Giansalvatore Mecca, et al.. *Similarity Measures For Incomplete Database Instances.* 2024. — [DOI](https://doi.org/10.48786/edbt.2024.40)
 
 ## 10. Worked Example
 

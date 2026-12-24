@@ -4,11 +4,11 @@ title: "Multi-Round Tradeoffs in MPC Joins"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Round Tradeoffs in MPC Joins
@@ -52,9 +52,11 @@ Beame–Koutris–Suciu prove, in the **tuple-based MPC model**, that one round 
 
 For $r=1$ the bounds are tight (matching $\psi^*$). For $r\ge2$, upper bounds give $\tilde O(N/p)$ for many queries while the strongest lower bounds only forbid load below $N/p^{1/\psi^*}$ at $r=1$ — leaving the *shape* of the interior frontier (how load decays as rounds grow from $1$ to $\log p$) essentially open. Closing it requires either an MPC algorithm beating $\tilde O(N/p)$ for cyclic queries at small constant $r$, or a super-constant-round lower bound, likely via new connections to communication complexity or the MPC-vs-circuit barrier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: output-optimal multi-round joins (Hu, Yi, Tao, HKUST); MPC lower bounds via the one-cycle/two-cycles barrier (Roughgarden, Im, Moseley); and fine-grained round/load tradeoffs for specific motifs like cycles and Loomis–Whitney joins. Recent work connects MPC rounds to the *Adaptive MPC* (AMPC) model with a distributed hash-table oracle *(frontier — verify)*. Suciu's group continues on the load–round frontier for unions of conjunctive queries.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2025) on *HoneyComb: A Parallel Worst-Case Optimal Join on Multicores* ([DOI](https://doi.org/10.1145/3725307)); and Keppeler et al. (2026) on *Work-Efficient Query Evaluation in Constant Time with PRAMs* ([DOI](https://doi.org/10.46298/lmcs-22(2:27)2026)).
 
 ## 8. Future Work
 
@@ -67,9 +69,11 @@ Active threads: output-optimal multi-round joins (Hu, Yi, Tao, HKUST); MPC lower
 
 - **[Foundational]** P. Beame, P. Koutris, D. Suciu. *Communication Steps for Parallel Query Processing.* PODS 2013 (journal version JACM 2017). — [DOI](https://doi.org/10.1145/3125644), [arXiv](https://arxiv.org/abs/1306.5972)
 - **[Foundational]** P. Koutris, P. Beame, D. Suciu. *Worst-Case Optimal Algorithms for Parallel Query Processing.* ICDT 2016. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2016.8), [arXiv](https://arxiv.org/abs/1604.01848)
-- **[SOTA]** X. Hu, K. Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS 2019. — [arXiv](https://arxiv.org/abs/1903.09717)
+- **[SOTA]** X. Hu, K. Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS 2019. — [arXiv](https://arxiv.org/abs/1903.09717) — [DOI](https://doi.org/10.1145/3294052.3319698)
 - **[SOTA]** X. Hu. *Cover or Pack: New Upper and Lower Bounds for Massively Parallel Joins.* PODS 2021. — [DOI](https://doi.org/10.1145/3452021.3458319)
 - **[Survey]** P. Koutris, S. Salihoglu, D. Suciu. *Algorithmic Aspects of Parallel Data Processing.* Foundations and Trends in Databases, 2018. — [DOI](https://doi.org/10.1561/1900000055)
+- **[SOTA]** Jiacheng Wu, Dan Mircea Suciu. *HoneyComb: A Parallel Worst-Case Optimal Join on Multicores.* 2025. — [DOI](https://doi.org/10.1145/3725307)
+- **[SOTA]** Jens Keppeler, Thomas Schwentick, Christopher Spinrath. *Work-Efficient Query Evaluation in Constant Time with PRAMs.* 2026. — [DOI](https://doi.org/10.46298/lmcs-22(2:27)2026)
 
 ## 10. Worked Example
 

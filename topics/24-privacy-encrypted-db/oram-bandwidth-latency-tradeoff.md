@@ -4,11 +4,11 @@ title: "Optimal ORAM Bandwidth-Latency Tradeoff"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal ORAM Bandwidth-Latency Tradeoff
@@ -36,8 +36,10 @@ Single-server: $O(\log N)$ amortized bandwidth (OptORAMa), $O(\log^2 N / \log\lo
 ## 6. The Gap
 **Partially solved on bandwidth — open on the joint objective.** Bandwidth alone is *closed*: OptORAMa matches the $\Omega(\log N)$ Larsen–Nielsen bound asymptotically. But the **practical database regime** wants *low constants*, *low rounds*, and *small client memory simultaneously* — and OptORAMa's constants are large, Path ORAM's rounds are $O(\log N)$, and low-round single-server schemes lean on heavy server computation. The genuine open problem: a **single-server, low-constant, $O(1)$-round** ORAM at $O(\log N)$ bandwidth without expensive homomorphic computation — or a proof that rounds and bandwidth cannot both be minimized in the single-server model. Multi-server schemes sidestep this but change the trust model.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: **practical optimal ORAM** narrowing OptORAMa's constants toward Path/Ring ORAM performance *(frontier — verify)*; **DORAM / distributed ORAM** with sublinear online communication and $O(1)$ rounds via function secret sharing and PIR (Doerner, shelat, Bunn–Katz–Kushilevitz–Ostrovsky) for MPC databases; **differentially-oblivious** data structures that relax full obliviousness to a DP guarantee for asymptotically lower cost (Chan–Chung–Maggs–Shi); and **TEE-assisted ORAM** (Oblix/ObliDB successors, Intel TDX/SGX) reducing rounds via in-enclave position maps. Groups: Shi & Asharov & Komargodski (CMU/Bar-Ilan), Wang & Chan (Maryland/CUHK), Doerner & shelat (Northeastern), Persiano–Yeo (Salerno/Google) on lower bounds. A 2025–2026 frontier item: sub-logarithmic *amortized* cost for restricted/structured database access patterns via differential obliviousness *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Lam et al. (2024) on *GPU-based Private Information Retrieval for On-Device Machine Learning Inference* ([DOI](https://doi.org/10.1145/3617232.3624855)).
 
 ## 8. Future Work
 - Single-server ORAM matching $O(\log N)$ bandwidth with small constants *and* $O(1)$ rounds, no homomorphic compute.
@@ -53,6 +55,8 @@ Active: **practical optimal ORAM** narrowing OptORAMa's constants toward Path/Ri
 - **[Lower bound]** Larsen, Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18) — [ePrint](https://eprint.iacr.org/2018/423)
 - **[SOTA]** Doerner, shelat. *Scaling ORAM for Secure Computation (Floram).* CCS, 2017. — [DOI](https://doi.org/10.1145/3133956.3133967) — [ePrint](https://eprint.iacr.org/2017/827)
 - **[SOTA]** Ren, Fletcher, Kwon, Stefanov, Shi, van Dijk, Devadas. *Constants Count: Practical Improvements to Oblivious RAM (Ring ORAM).* USENIX Security, 2015. — [USENIX](https://www.usenix.org/conference/usenixsecurity15/technical-sessions/presentation/ren-ling)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Maximilian Lam, Jeff Johnson, et al.. *GPU-based Private Information Retrieval for On-Device Machine Learning Inference.* 2024. — [DOI](https://doi.org/10.1145/3617232.3624855)
 
 ## 10. Worked Example
 

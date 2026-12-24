@@ -4,11 +4,11 @@ title: "Semijoin Reducers for Cyclic Queries"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Semijoin Reducers for Cyclic Queries
@@ -47,12 +47,14 @@ Best evaluation upper bound for a cyclic CQ $Q$ on input of size $N$: $\tilde{O}
 ## 6. The Gap
 The gap is **structural and genuinely open**: (1) there is no clean combinatorial characterization of "best generalized semijoin reducer" for cyclic queries analogous to GYO; (2) it is open whether $\mathrm{subw}$ is *tight* — no matching fine-grained lower bound is known for all queries, so the exponent could potentially be improved. Whether one can reduce a cyclic query to acyclic with *less* than $N^{\mathrm{subw}}$ materialization, or with communication-optimal multi-round reducers, is open. Closing it requires either a sharper width parameter with matching conditional lower bounds, or new reducer constructions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Bringing PANDA/$\mathrm{subw}$ from theory into practical query engines with predictable constants *(frontier — verify)*.
 - Degree-aware and instance-optimal semijoin reducers that adapt the decomposition to data statistics rather than worst case.
 - Distributed (multi-round MPC) generalized full reducers minimizing total communication, not just one-round load.
 - Connections to **factorized / FAQ / sum-product** computation and to differential privacy-safe joins.
 - Groups: Ngo/Abo Khamis/Suciu (RelationalAI), Ré (Stanford), Olteanu (Zurich), Koutris (Wisconsin), Marx (CISPA).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)); and Hu (2025) on *Output-Optimal Algorithms for Join-Aggregate Queries* ([DOI](https://doi.org/10.1145/3725241)).
 
 ## 8. Future Work
 - A GYO-analogue characterization for cyclic reducers.
@@ -67,6 +69,8 @@ The gap is **structural and genuinely open**: (1) there is no clean combinatoria
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, D. Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another?* (PANDA). PODS, 2017. — [arXiv](https://arxiv.org/abs/1612.02503) · [DOI](https://doi.org/10.1145/3034786.3056105)
 - **[SOTA]** D. Marx. *Tractable Hypergraph Properties for Constraint Satisfaction and Conjunctive Queries.* JACM, 2013. (Submodular width.) — [arXiv](https://arxiv.org/abs/0911.0801) · [DOI](https://doi.org/10.1145/2535926)
 - **[Survey]** D. Olteanu, M. Schleich. *Factorized Databases.* SIGMOD Record, 2016. — [DOI](https://doi.org/10.1145/3003665.3003667)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
+- **[SOTA]** Xiao Hu. *Output-Optimal Algorithms for Join-Aggregate Queries.* 2025. — [DOI](https://doi.org/10.1145/3725241)
 
 ## 10. Worked Example
 

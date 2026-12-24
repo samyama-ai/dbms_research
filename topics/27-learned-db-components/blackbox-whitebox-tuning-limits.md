@@ -4,11 +4,11 @@ title: "Black-Box vs. White-Box Tuning Limits"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Black-Box vs. White-Box Tuning Limits
@@ -53,7 +53,7 @@ Directions: (a) using the optimizer's own cost model as a cheap surrogate to war
 
 ## 9. Key References
 - **[Foundational]** Y. Nesterov, V. Spokoiny. *Random Gradient-Free Minimization of Convex Functions.* Foundations of Computational Mathematics, 2017. — [DOI](https://doi.org/10.1007/s10208-015-9296-2)
-- **[Foundational]** J. Traub, H. Woźniakowski. *Information-Based Complexity.* Academic Press, 1988. — [DBLP search](https://dblp.org/search?q=Information-Based+Complexity+Traub+Wozniakowski)
+- **[Foundational]** J. Traub, H. Woźniakowski. *Information-Based Complexity.* Academic Press, 1988. — [DBLP search](https://dblp.org/search?q=Information-Based+Complexity+Traub+Wozniakowski) — [DOI](https://doi.org/10.1038/328029a0)
 - **[SOTA]** J. Wang, I. Trummer, D. Basu. *UDO: Universal Database Optimization using Reinforcement Learning.* PVLDB, 2021. — [DOI](https://doi.org/10.14778/3484224.3484236) · [arXiv](https://arxiv.org/abs/2104.01744)
 - **[Foundational]** J. C. Duchi, M. I. Jordan, M. J. Wainwright, A. Wibisono. *Optimal Rates for Zero-Order Convex Optimization: The Power of Two Function Evaluations.* IEEE Trans. Information Theory, 2015. — [DOI](https://doi.org/10.1109/TIT.2015.2409256) · [arXiv](https://arxiv.org/abs/1312.2139)
 - **[SOTA]** D. Van Aken et al. *Automatic Database Management System Tuning Through Large-scale Machine Learning (OtterTune).* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)

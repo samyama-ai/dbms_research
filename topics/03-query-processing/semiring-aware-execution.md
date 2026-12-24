@@ -4,11 +4,11 @@ title: "Provenance-aware / semiring execution cost"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance-aware / semiring execution cost
@@ -114,7 +114,7 @@ bound is on expansion, leaving open *which* semirings admit polynomial-overhead 
 which provably do not. Closing it requires a semiring-parameterized complexity theory of
 execution overhead, plus engines that compute provenance circuits at near-zero marginal cost.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Tannen, Senellart, Olteanu, Ngo, Ré, Abo Khamis** lines: ProvSQL provenance circuits,
   factorized/FAQ engines, and semiring-aware in-database ML (e.g. Relational AI's worst-case
@@ -124,6 +124,8 @@ execution overhead, plus engines that compute provenance circuits at near-zero m
 - **Differentiable / gradient semirings** for ML and probabilistic programming inside DB
   engines, and approximate (sampling) execution for #P-hard probability semirings.
 - Hardware-conscious semiring kernels (SIMD/GPU $\oplus,\otimes$) for low-overhead tracking.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)); and Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)).
 
 ## 8. Future Work
 
@@ -141,6 +143,8 @@ execution overhead, plus engines that compute provenance circuits at near-zero m
 - **[SOTA]** Y. Amsterdamer, D. Deutch, V. Tannen. *Provenance for Aggregate Queries.* PODS, 2011. — [arXiv](https://arxiv.org/abs/1101.1110)
 - **[SOTA]** P. Senellart, L. Jachiet, S. Maniu, Y. Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* PVLDB 11(12), 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[Survey]** D. Olteanu, M. Schleich. *Factorized Databases.* SIGMOD Record, 2016. — [DOI](https://doi.org/10.1145/3003665.3003667)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
 
 ## 10. Worked Example
 

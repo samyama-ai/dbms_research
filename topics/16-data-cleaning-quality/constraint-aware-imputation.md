@@ -4,11 +4,11 @@ title: "Imputation Under Constraints"
 topic: 16-data-cleaning-quality
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Imputation Under Constraints
@@ -44,10 +44,12 @@ Deciding existence of a constraint-satisfying completion is **NP-hard** in gener
 ## 6. The Gap
 **Open and wide.** Exact optimal constraint-respecting imputation is NP/coNP-hard; deployed systems (HoloClean) use *approximate* MAP with **no quality certificate**—we cannot generally bound how far an imputed instance is from an optimal or correct one (ties to repair-quality-certification). The gap between PTIME tractable islands (weakly-acyclic, bounded-domain, FD-only) and the NP-hard general case is fundamental. Closing it means either (a) carving larger tractable constraint classes with statistical objectives, or (b) approximation algorithms with provable cost ratios.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **LLM-based imputation respecting constraints:** prompting/finetuning LLMs to fill values, then *verifying/repairing* against $\Sigma$ in a generate-and-check loop *(frontier — verify)*.
 - **Differentiable/neural-symbolic constrained imputation** that bakes denial constraints into the loss *(frontier — verify)*.
 - Groups: Ihab Ilyas & Theo Rekatsinas (HoloClean/Inductiv), Christopher Ré (Stanford), Wang-Chiew Tan, Paolo Papotti (constraint cleaning), Floris Geerts.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yan et al. (2024) on *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models* ([DOI](https://doi.org/10.1145/3698811)); and Hofer et al. (2024) on *Construction of Knowledge Graphs: Current State and Challenges* ([DOI](https://doi.org/10.3390/info15080509)).
 
 ## 8. Future Work
 - Approximation algorithms with cost guarantees for FD/DC-constrained MAP imputation.
@@ -56,11 +58,13 @@ Deciding existence of a constraint-satisfying completion is **NP-hard** in gener
 
 ## 9. Key References
 - **[Foundational]** T. Imielinski, W. Lipski. *Incomplete Information in Relational Databases.* JACM, 1984. — [DOI](https://doi.org/10.1145/1634.1886)
-- **[Foundational]** P. Bohannon, W. Fan, F. Geerts, X. Jia, A. Kementsietsidis. *Conditional Functional Dependencies for Data Cleaning.* (and minimal-repair complexity) ICDE/SIGMOD, 2005–2007. — [DBLP](https://dblp.org/rec/conf/icde/BohannonFGJK07.html)
+- **[Foundational]** P. Bohannon, W. Fan, F. Geerts, X. Jia, A. Kementsietsidis. *Conditional Functional Dependencies for Data Cleaning.* (and minimal-repair complexity) ICDE/SIGMOD, 2005–2007. — [DBLP](https://dblp.org/rec/conf/icde/BohannonFGJK07.html) — [DOI](https://doi.org/10.1109/icde.2007.367920)
 - **[Foundational]** R. Fagin, P. G. Kolaitis, R. J. Miller, L. Popa. *Data Exchange: Semantics and Query Answering.* TCS, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
-- **[SOTA]** T. Rekatsinas, X. Chu, I. F. Ilyas, C. Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
+- **[SOTA]** T. Rekatsinas, X. Chu, I. F. Ilyas, C. Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[SOTA]** F. Geerts, G. Mecca, P. Papotti, D. Santoro. *The LLUNATIC Data-Cleaning Framework.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2536360.2536363)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (incomplete information, chase). — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
+- **[SOTA]** Mengyi Yan, Yaoshu Wang, et al.. *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models.* 2024. — [DOI](https://doi.org/10.1145/3698811)
+- **[SOTA]** Marvin Hofer, Daniel Obraczka, et al.. *Construction of Knowledge Graphs: Current State and Challenges.* 2024. — [DOI](https://doi.org/10.3390/info15080509)
 
 ## 10. Worked Example
 

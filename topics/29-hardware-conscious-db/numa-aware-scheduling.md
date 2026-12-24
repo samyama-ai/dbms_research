@@ -4,11 +4,11 @@ title: "NUMA-aware operator scheduling"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # NUMA-aware operator scheduling
@@ -69,10 +69,10 @@ The *theory* gap (no constant-factor approximation for joint NUMA placement) coe
 
 - **[Foundational]** Leis, Boncz, Kemper, Neumann. *Morsel-Driven Parallelism: A NUMA-Aware Query Evaluation Framework for the Many-Core Age.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610507) — [DBLP](https://dblp.org/rec/conf/sigmod/LeisBK014.html)
 - **[SOTA]** Albutiu, Kemper, Neumann. *Massively Parallel Sort-Merge Joins in Main Memory Multi-Core Database Systems.* VLDB, 2012. — [DOI](https://doi.org/10.14778/2336664.2336678) — [arXiv](https://arxiv.org/abs/1207.0145)
-- **[SOTA]** Balkesen, Teubner, Alonso, Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DBLP](https://dblp.org/rec/conf/icde/BalkesenTAO13.html)
+- **[SOTA]** Balkesen, Teubner, Alonso, Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DBLP](https://dblp.org/rec/conf/icde/BalkesenTAO13.html) — [DOI](https://doi.org/10.1109/icde.2013.6544839)
 - **[Foundational]** Blumofe, Leiserson. *Scheduling Multithreaded Computations by Work Stealing.* JACM, 1999. — [DOI](https://doi.org/10.1145/324133.324234)
 - **[Foundational]** Lenstra, Shmoys, Tardos. *Approximation Algorithms for Scheduling Unrelated Parallel Machines.* Math. Programming, 1990. — [DOI](https://doi.org/10.1007/BF01585745) — [DBLP](https://dblp.org/rec/journals/mp/LenstraST90.html)
-- **[Survey]** Psaroudakis et al. *Scaling Up Concurrent Main-Memory Column-Store Scans: Towards Adaptive NUMA-aware Data and Task Placement.* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/PsaroudakisSMSA15.html)
+- **[Survey]** Psaroudakis et al. *Scaling Up Concurrent Main-Memory Column-Store Scans: Towards Adaptive NUMA-aware Data and Task Placement.* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/PsaroudakisSMSA15.html) — [DOI](https://doi.org/10.14778/2824032.2824043)
 
 ## 10. Worked Example
 

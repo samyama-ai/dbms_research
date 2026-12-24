@@ -4,11 +4,11 @@ title: "Spatial selectivity estimation under skew"
 topic: 20-spatial-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Spatial selectivity estimation under skew
@@ -58,9 +58,9 @@ Active threads: instance-/distribution-adaptive coresets that exploit fractal/in
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational DBMS.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Acharya, Poosala, Ramaswamy. *Selectivity Estimation in Spatial Databases.* SIGMOD, 1999. — [DOI](https://doi.org/10.1145/304182.304184)
 - **[Foundational]** Matoušek. *Geometric Discrepancy.* Springer, 1999 (deterministic $\varepsilon$-approximations). — [DOI](https://doi.org/10.1007/978-3-642-03942-3)
-- **[SOTA]** Phillips. *Coresets and Sketches.* In *Handbook of Discrete and Computational Geometry*, 3rd ed., 2017. — [arXiv](https://arxiv.org/abs/1601.00617)
-- **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1905.04278)
-- **[Survey]** Har-Peled. *Geometric Approximation Algorithms.* AMS, 2011. — [AMS](https://bookstore.ams.org/surv-173)
+- **[SOTA]** Phillips. *Coresets and Sketches.* In *Handbook of Discrete and Computational Geometry*, 3rd ed., 2017. — [arXiv](https://arxiv.org/abs/1601.00617) — [DOI](https://doi.org/10.1201/9781315119601-48)
+- **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1905.04278) — [DOI](https://doi.org/10.14778/3368289.3368294)
+- **[Survey]** Har-Peled. *Geometric Approximation Algorithms.* AMS, 2011. — [AMS](https://bookstore.ams.org/surv-173) — [DOI](https://doi.org/10.1090/surv/173)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Active Learning for Constraint Acquisition"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Active Learning for Constraint Acquisition
@@ -58,12 +58,14 @@ This sits at the intersection of constraint discovery (the hypothesis space) and
 
 **Partially solved.** Where the hypothesis class is simple (FDs over few attributes, ER pair-matching) and the oracle is clean, active acquisition has *matching* upper/lower query-complexity bounds via classical active-learning theory. The gap is genuinely open for: (i) **rich classes** (general DCs, cross-table matching rules) where VC dimension and disagreement coefficient are not characterized; (ii) **noisy/inconsistent human oracles** with provable convergence; (iii) **non-i.i.d. data** (selection-biased samples), where standard PAC guarantees break. Closing it needs VC/teaching-dimension analyses for denial-constraint lattices and robust query strategies for imperfect oracles.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - LLMs as cheap, noisy oracles with human verification only on disagreements; calibration of LLM confidence into active-learning budgets *(frontier — verify)*.
 - Weak-supervision / data-programming (Snorkel lineage) fused with active constraint elicitation.
 - Acquisition under fairness constraints — ensuring elicited rules don't encode protected-attribute proxies (links to Fairness-Aware Cleaning).
 - Theory of active learning of *structured* objects (rule sets, not single classifiers) with combinatorial query complexity (Abedjan, Stoyanovich, Ilyas groups) *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ni et al. (2024) on *Automatic Data Repair: Are We Ready to Deploy?* ([DOI](https://doi.org/10.14778/3675034.3675051)); and Yan et al. (2024) on *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models* ([DOI](https://doi.org/10.1145/3698811)).
 
 ## 8. Future Work
 
@@ -80,6 +82,8 @@ This sits at the intersection of constraint discovery (the hypothesis space) and
 - **[SOTA]** Bleifuß, Kruse, Naumann. *Efficient Denial Constraint Discovery with Hydra.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3157794.3157800)
 - **[SOTA]** Mahdavi et al. *Raha: A Configuration-Free Error Detection System.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3324956)
 - **[SOTA]** Mahdavi, Abedjan. *Baran: Effective Error Correction via a Unified Context Representation.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407801)
+- **[SOTA]** Wei Ni, Xiaoye Miao, et al.. *Automatic Data Repair: Are We Ready to Deploy?.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675051)
+- **[SOTA]** Mengyi Yan, Yaoshu Wang, et al.. *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models.* 2024. — [DOI](https://doi.org/10.1145/3698811)
 
 ## 10. Worked Example
 

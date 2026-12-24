@@ -4,11 +4,11 @@ title: "Tractable Synthesis of Dependency-Preserving BCNF"
 topic: 34-schema-design-normalization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tractable Synthesis of Dependency-Preserving BCNF
@@ -56,11 +56,13 @@ Deciding whether a relation schema with FDs is **in BCNF** (i.e., whether some F
 
 The boundary between the polynomial-time recognizable cases and the coNP-hard general case is **genuinely open** in fine detail. We know: BCNF testing is coNP-complete; 3NF (dependency-preserving) is always achievable in PTIME. What is missing is a **clean structural characterization** of exactly which $(R,\Sigma)$ admit a dependency-preserving BCNF decomposition, plus output-polynomial synthesis for that class. Closing the gap means either a tractable characterization theorem or a tighter hardness reduction pinning the existence decision precisely.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Renewed interest in **output-sensitive** and **parameterized** complexity (parameter = number of FDs, max determinant size) for normalization decisions, building on the FD-discovery community's enumeration techniques.
 - **Approximate / probabilistic normalization** that trades a bounded amount of redundancy for guaranteed dependency preservation *(frontier — verify)*.
 - Integration of BCNF reasoning into automated **schema-advisor tools** and LLM-assisted schema design, where the existence question is delegated to constraint solvers.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Skavantzos et al. (2025) on *Third and Boyce–Codd normal form for property graphs: Foundations, Achievements, and Normalization* ([DOI](https://doi.org/10.1007/s00778-025-00902-2)).
 
 ## 8. Future Work
 
@@ -75,7 +77,8 @@ The boundary between the polynomial-time recognizable cases and the coNP-hard ge
 - **[Foundational]** C. Beeri, P. A. Bernstein. *Computational Problems Related to the Design of Normal Form Relational Schemes.* ACM TODS, 1979. — [DOI](https://doi.org/10.1145/320064.320066)
 - **[Foundational]** C. L. Lucchesi, S. L. Osborn. *Candidate Keys for Relations.* JCSS, 1978. — [DOI](https://doi.org/10.1016/0022-0000(78)90009-0)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
-- **[Foundational]** D. Maier. *The Theory of Relational Databases.* Computer Science Press, 1983. — [DBLP](https://dblp.org/rec/books/cs/Maier83.html)
+- **[Foundational]** D. Maier. *The Theory of Relational Databases.* Computer Science Press, 1983. — [DBLP](https://dblp.org/rec/books/cs/Maier83.html) — [DOI](https://doi.org/10.1016/0167-6423(84)90013-3)
+- **[SOTA]** Philipp Skavantzos, Sebastian Link. *Third and Boyce–Codd normal form for property graphs: Foundations, Achievements, and Normalization.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00902-2)
 
 ## 10. Worked Example
 

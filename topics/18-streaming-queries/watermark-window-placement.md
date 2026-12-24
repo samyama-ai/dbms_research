@@ -4,11 +4,11 @@ title: "Cost-based watermark/window placement in plans"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost-based watermark/window placement in plans
@@ -68,7 +68,7 @@ This is **genuinely open**. There is no accepted cost model that *jointly* captu
 - **[Foundational]** T. Akidau, R. Bradshaw, C. Chambers, S. Chernyak, R. Fernández-Moctezuma, R. Lax, S. McVeety, D. Mills, F. Perry, E. Schmidt, S. Whittle. *The Dataflow Model.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2824032.2824076)
 - **[Foundational]** D. G. Murray, F. McSherry, R. Isaacs, M. Isard, P. Barham, M. Abadi. *Naiad: A Timely Dataflow System.* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522738)
 - **[SOTA]** K. Tangwongsan, M. Hirzel, S. Schneider, K.-L. Wu. *General Incremental Sliding-Window Aggregation.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2752939.2752940)
-- **[SOTA]** V. Kalavri, J. Liagouris, M. Hoffmann, D. Dimitrova, M. Forshaw, T. Roscoe. *Three Steps is All You Need: Fast, Accurate, Automatic Scaling Decisions for Distributed Streaming Dataflows (DS2).* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/kalavri)
+- **[SOTA]** V. Kalavri, J. Liagouris, M. Hoffmann, D. Dimitrova, M. Forshaw, T. Roscoe. *Three Steps is All You Need: Fast, Accurate, Automatic Scaling Decisions for Distributed Streaming Dataflows (DS2).* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/kalavri) — [DOI](https://doi.org/10.25405/ncl.34362192)
 - **[Survey]** M. Hirzel, R. Soulé, S. Schneider, B. Gedik, R. Grimm. *A Catalog of Stream Processing Optimizations.* ACM Computing Surveys, 2014. — [DOI](https://doi.org/10.1145/2528412)
 
 ## 10. Worked Example

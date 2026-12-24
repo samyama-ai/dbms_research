@@ -4,11 +4,11 @@ title: "Adaptive Range vs Hash Partitioning"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive Range vs Hash Partitioning
@@ -53,9 +53,11 @@ No NP-hardness is needed for the additive 1-D offline case (DP solves it). Hardn
 
 The offline single-dimension case is essentially closed; the **online, multi-column, replication-aware, drift-adaptive** problem is genuinely open. Missing: (1) a principled online algorithm with a competitive ratio against re-partitioning cost *and* a balance guarantee; (2) a learned model that predicts when a region should flip policy with provable regret bounds; (3) any production validation of automatic switching.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: learned and instance-optimized data layouts (Kraska/MIT DSAIL — Flood, Tsunami, and successors), workload-driven auto-partitioning advisors, and HTAP systems exposing hybrid hash+range keys. Self-driving DBMS efforts (Pavlo/CMU — NoisePage/OtterTune lineage) target automatic physical-design changes including partitioning *(frontier — verify)*. Emerging interest in *salting* hot range prefixes (a manual hash/range hybrid) suggests demand for automation. No consensus framework yet for per-region policy switching with guarantees.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)).
 
 ## 8. Future Work
 
@@ -66,11 +68,12 @@ Active directions: learned and instance-optimized data layouts (Kraska/MIT DSAIL
 
 ## 9. Key References
 
-- **[Foundational]** Fay Chang, Jeffrey Dean, Sanjay Ghemawat, et al. *Bigtable: A Distributed Storage System for Structured Data.* OSDI 2006. — [USENIX](https://www.usenix.org/conference/osdi-06/bigtable-distributed-storage-system-structured-data)
+- **[Foundational]** Fay Chang, Jeffrey Dean, Sanjay Ghemawat, et al. *Bigtable: A Distributed Storage System for Structured Data.* OSDI 2006. — [USENIX](https://www.usenix.org/conference/osdi-06/bigtable-distributed-storage-system-structured-data) — [DOI](https://doi.org/10.5555/1298455.1298475)
 - **[Foundational]** Giuseppe DeCandia et al. *Dynamo: Amazon's Highly Available Key-Value Store.* SOSP 2007. — [DOI](https://doi.org/10.1145/1294261.1294281)
 - **[SOTA]** Vikram Nathan, Jialin Ding, Mohammad Alizadeh, Tim Kraska. *Learning Multi-Dimensional Indexes (Flood).* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3380579)
-- **[SOTA]** Jialin Ding, Vikram Nathan, Mohammad Alizadeh, Tim Kraska. *Tsunami: A Learned Multi-Dimensional Index for Correlated Data and Skewed Workloads.* VLDB 2020. — [arXiv](https://arxiv.org/abs/2006.13282)
+- **[SOTA]** Jialin Ding, Vikram Nathan, Mohammad Alizadeh, Tim Kraska. *Tsunami: A Learned Multi-Dimensional Index for Correlated Data and Skewed Workloads.* VLDB 2020. — [arXiv](https://arxiv.org/abs/2006.13282) — [DOI](https://doi.org/10.14778/3425879.3425880)
 - **[Survey]** Andrew Pavlo et al. *Self-Driving Database Management Systems.* CIDR 2017. — [PDF](https://db.cs.cmu.edu/papers/2017/p42-pavlo-cidr17.pdf)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
 
 ## 10. Worked Example
 

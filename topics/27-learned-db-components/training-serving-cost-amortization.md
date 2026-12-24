@@ -4,11 +4,11 @@ title: "Training and Serving Cost Amortization"
 topic: 27-learned-db-components
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Training and Serving Cost Amortization
@@ -56,9 +56,11 @@ No nontrivial speedup is guaranteed in the worst case: if the workload is advers
 
 The gap is not an asymptotic complexity gap but a **modeling and measurement** gap: there is no standardized, drift-aware cost accounting that includes data collection, feature extraction, training, validation, and the decay of $\Delta_q$. Closing it requires (a) a benchmark protocol that reports end-to-end TCO including $C_{\text{train}}$, and (b) a drift model that predicts $N^\*$ from measurable workload statistics. Genuinely open empirically.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: *algorithms-with-predictions* costing for learned components; cheap online learners (Bao-style) that shrink $C_{\text{train}}$; transfer/foundation models for cardinality estimation that amortize training across databases *(frontier — verify)*. Groups: Kraska/Marcus (MIT, ex-MIT), Kemper/Neumann (TUM), Ferragina–Vinciguerra (Pisa). There is growing emphasis on reporting "wins" net of training, pushed by the redbench/learned-component reproducibility community *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 
@@ -75,6 +77,8 @@ Active directions: *algorithms-with-predictions* costing for learned components;
 - **[SOTA]** Ferragina, Vinciguerra. *The PGM-index: a fully-dynamic compressed learned index with provable worst-case bounds.* PVLDB 2020. — [DOI](https://doi.org/10.14778/3389133.3389135) — [DBLP](https://dblp.org/rec/journals/pvldb/FerraginaV20.html)
 - **[Foundational]** Karlin, Manasse, Rudolph, Sleator. *Competitive Snoopy Caching* (ski-rental / rent-or-buy). Algorithmica 1988. — [DOI](https://doi.org/10.1007/BF01762111)
 - **[Survey]** Mitzenmacher, Vassilvitskii. *Algorithms with Predictions.* Communications of the ACM, 2022. — [arXiv](https://arxiv.org/abs/2006.09123) — [DOI](https://doi.org/10.1145/3528087)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

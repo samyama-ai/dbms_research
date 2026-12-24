@@ -4,11 +4,11 @@ title: "Worst-case-optimal multidimensional index"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal multidimensional index
@@ -52,11 +52,13 @@ No structure is known achieving $O(n)$ space **and** polylog query for $d \ge 3$
 ## 6. The Gap
 The question is **largely settled negatively in the pointer machine** (no linear-space polylog-query reporting for $d\ge2$) but remains genuinely **open in the word-RAM/cell-probe model**, where bit-packing can beat pointer-machine bounds and the exact achievable space–time–dimension surface is unknown. The gap: closing the polylog-factor and $\log\log$-factor discrepancies between Afshani–Arge–Larsen-style upper bounds and cell-probe lower bounds for $d\ge3$, and determining whether word-RAM tricks evade the pointer-machine impossibility.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Sharpening **cell-probe** lower bounds for higher-dimensional range counting/reporting toward matching the pointer-machine picture *(frontier — verify)*.
 - **Learned multidimensional indexes** (Flood, Tsunami, LISA, RSMI) optimizing data-dependent layouts; theoretical instance-optimality guarantees remain absent *(frontier — verify)*.
 - Cache-oblivious and external-memory range structures; succinct/compressed grids (wavelet trees) pushing the $O(n)$-space counting frontier.
 - Groups: Aarhus (Larsen, Arge, Afshani), MADALGO lineage; MIT/DSAIL on learned spatial indexes; Hong Kong (Tao) on worst-case-optimal spatial query processing.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)).
 
 ## 8. Future Work
 - Resolve the word-RAM space–time tradeoff for $d\ge3$ orthogonal range reporting with matching bounds.
@@ -69,8 +71,9 @@ The question is **largely settled negatively in the pointer machine** (no linear
 - **[Foundational]** B. Chazelle. *Lower Bounds for Orthogonal Range Searching: I. The Reporting Case / II. The Arithmetic Model.* JACM, 1990. — [DOI](https://doi.org/10.1145/77600.77614)
 - **[SOTA]** P. Afshani, L. Arge, K. G. Larsen. *Orthogonal Range Reporting in Three and Higher Dimensions.* FOCS/SoCG, 2009–2012. — [PDF](https://cs.au.dk/~larsen/papers/orth_in_3_and_higher.pdf)
 - **[Foundational]** A. Guttman. *R-Trees: A Dynamic Index Structure for Spatial Searching.* SIGMOD, 1984. — [DOI](https://doi.org/10.1145/602259.602266)
-- **[SOTA]** V. Nathan, J. Ding, M. Alizadeh, T. Kraska. *Learning Multi-dimensional Indexes (Flood).* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1912.01668)
-- **[Survey]** P. K. Agarwal, J. Erickson. *Geometric Range Searching and Its Relatives.* Advances in Discrete and Computational Geometry, 1999. — [PDF](https://jeffe.cs.illinois.edu/pubs/survey.html)
+- **[SOTA]** V. Nathan, J. Ding, M. Alizadeh, T. Kraska. *Learning Multi-dimensional Indexes (Flood).* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1912.01668) — [DOI](https://doi.org/10.1145/3318464.3380579)
+- **[Survey]** P. K. Agarwal, J. Erickson. *Geometric Range Searching and Its Relatives.* Advances in Discrete and Computational Geometry, 1999. — [PDF](https://jeffe.cs.illinois.edu/pubs/survey.html) — [DOI](https://doi.org/10.1090/conm/223/03131)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "GPU-resident join and aggregation execution"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # GPU-resident join and aggregation execution
@@ -113,7 +113,7 @@ larger-than-memory regime without falling off a "data doesn't fit HBM" cliff. Cl
 means principled co-scheduling of PCIe transfer, HBM residency, and spill — with regret
 bounds against the better of CPU-only and idealized in-HBM GPU execution.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **MIT DSAIL (Madden, Shanbhag)** and the Crystal line continue on tile-based GPU
   operators and out-of-core extensions.
@@ -123,6 +123,8 @@ bounds against the better of CPU-only and idealized in-HBM GPU execution.
   active 2025–2026 direction *(frontier — verify)*.
 - **GPU-native vectorized/compiled hybrids** and using **tensor cores** for joins/group-by
   (sort, hash via matrix ops) following TQP *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Li et al. (2025) on *Scaling GPU-Accelerated Databases Beyond GPU Memory Size* ([DOI](https://doi.org/10.14778/3749646.3749710)); and Wu et al. (2025) on *Efficiently Processing Joins and Grouped Aggregations on GPUs* ([DOI](https://doi.org/10.1145/3709689)).
 
 ## 8. Future Work
 
@@ -137,10 +139,12 @@ bounds against the better of CPU-only and idealized in-HBM GPU execution.
 
 - **[Foundational]** B. He, K. Yang, R. Fang, M. Lu, N. Govindaraju, Q. Luo, P. Sander. *Relational Joins on Graphics Processors.* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376670)
 - **[SOTA]** A. Shanbhag, S. Madden, X. Yu. *A Study of the Fundamental Performance Characteristics of GPUs and CPUs for Database Analytics.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3380595) · [arXiv](https://arxiv.org/abs/2003.01178)
-- **[SOTA]** P. Sioulas, P. Chrysogelos, M. Karpathiotakis, R. Appuswamy, A. Ailamaki. *Hardware-Conscious Hash-Joins on GPUs.* ICDE, 2019. — [DBLP](https://dblp.org/pid/233/6232.html)
+- **[SOTA]** P. Sioulas, P. Chrysogelos, M. Karpathiotakis, R. Appuswamy, A. Ailamaki. *Hardware-Conscious Hash-Joins on GPUs.* ICDE, 2019. — [DBLP](https://dblp.org/pid/233/6232.html) — [DOI](https://doi.org/10.1109/icde.2019.00068)
 - **[SOTA]** D. Yan et al. / Microsoft. *The Tensor Data Platform: Towards an Algebraically Defined GPU-Native Query Engine (TQP).* PVLDB / CIDR, 2022. — [Query Processing on Tensor Computation Runtimes, PVLDB 15(11) 2022, DOI](https://doi.org/10.14778/3551793.3551833)
 - **[Foundational]** A. Aggarwal, J. S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[Survey]** B. Gowanlock et al. / S. Breß et al. *GPU-Accelerated Database Systems: Survey and Open Challenges.* TLDKS, 2014. — [DOI](https://doi.org/10.1007/978-3-662-45761-0_1) · [DBLP](https://dblp.org/rec/journals/tlsdkcs/BressHSBS14.html)
+- **[SOTA]** Yinan Li, Bailu Ding, et al.. *Scaling GPU-Accelerated Databases Beyond GPU Memory Size.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749710)
+- **[SOTA]** Bowen Wu, Dimitrios Koutsoukos, Gustavo Alonso. *Efficiently Processing Joins and Grouped Aggregations on GPUs.* 2025. — [DOI](https://doi.org/10.1145/3709689)
 
 ## 10. Worked Example
 

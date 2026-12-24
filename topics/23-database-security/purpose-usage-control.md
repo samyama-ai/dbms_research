@@ -4,11 +4,11 @@ title: "Purpose-Based and Usage Control"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Purpose-Based and Usage Control
@@ -68,7 +68,7 @@ Active threads: GDPR purpose-compliance checking integrated into query compilers
 ## 9. Key References
 
 - **[Foundational]** Park, J., Sandhu, R. *The UCON$_{ABC}$ Usage Control Model.* ACM TISSEC, 2004. — [DOI](https://doi.org/10.1145/984334.984339)
-- **[Foundational]** Agrawal, R., Kiernan, J., Srikant, R., Xu, Y. *Hippocratic Databases.* VLDB, 2002. — [DBLP](https://dblp.org/rec/conf/vldb/AgrawalKSX02.html)
+- **[Foundational]** Agrawal, R., Kiernan, J., Srikant, R., Xu, Y. *Hippocratic Databases.* VLDB, 2002. — [DBLP](https://dblp.org/rec/conf/vldb/AgrawalKSX02.html) — [DOI](https://doi.org/10.1016/b978-155860869-6/50021-4)
 - **[SOTA]** Byun, J.-W., Bertino, E., Li, N. *Purpose Based Access Control of Complex Data for Privacy Protection.* SACMAT, 2005. — [DOI](https://doi.org/10.1145/1063979.1063998)
 - **[SOTA]** Basin, D., Klaedtke, F., Müller, S., Zălinescu, E. *Monitoring Metric First-Order Temporal Properties.* Journal of the ACM, 2015. — [DOI](https://doi.org/10.1145/2699444)
 - **[Survey]** Lazouski, A., Martinelli, F., Mori, P. *Usage Control in Computer Security: A Survey.* Computer Science Review, 2010. — [DOI](https://doi.org/10.1016/j.cosrev.2010.02.002)

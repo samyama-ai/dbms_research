@@ -4,11 +4,11 @@ title: "Adjacency and reachability index tradeoffs"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adjacency and reachability index tradeoffs
@@ -49,11 +49,13 @@ For distances, **Hub Labeling (HL)** generalizes 2-hop: each hub stores $\mathrm
 ## 6. The Gap
 For **road-network-like** graphs the problem is *practically solved* (HL/CH, theory matches practice via highway dimension). For **general** graphs the stretch-2 barrier and OMv hardness mean the static and dynamic frontiers are **essentially tight** in theory — yet a *practice gap* remains: worst-case-tight oracles have impractical constants, while PLL has no good worst-case guarantee but excels empirically. Genuinely open: fully-dynamic, exact, billion-edge distance with provable sublinear update *and* query — believed impossible by OMv, so research shifts to approximate/batch-dynamic.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Parallel/GPU and distributed PLL construction for $>10^9$ edges *(frontier — verify)*.
 - Batch-dynamic and "decremental" hub labeling with amortized guarantees.
 - Learned/ML-augmented landmark selection and learned distance estimators *(frontier — verify)*.
 - Groups: Akiba/Yoshida lineage, MPI (Henzinger/Saranurak on dynamic LBs), KIT (route planning), HKUST/CUHK (Qin, Yu) on scalable labeling.
+
+- **Unified static subsumption + monoid roll-up indexing (2026):** Mandarapu and Kunkunuru ([arXiv:2606.24677](https://arxiv.org/abs/2606.24677); extended to 3D Z-order manifolds in [arXiv:2611.01879](https://arxiv.org/abs/2611.01879)) combine structural-probe poset encoding (`NestedSet`, `NearTree`, `Chain`) with index-resident Fenwick/sparse-table monoid roll-ups on static hierarchies, leaving high-churn dynamic maintenance open.
 
 ## 8. Future Work
 - Closing the OMv-conditional gap with matching algorithms or stronger lower bounds.
@@ -69,6 +71,7 @@ For **road-network-like** graphs the problem is *practically solved* (HL/CH, the
 - **[Lower bound]** Henzinger, M., Krinninger, S., Nanongkai, D., Saranurak, T. *Unifying and Strengthening Hardness for Dynamic Problems via the Online Matrix-Vector Conjecture.* STOC 2015. — [DOI](https://doi.org/10.1145/2746539.2746609) — [DBLP](https://dblp.org/rec/conf/stoc/HenzingerKNS15.html)
 - **[Lower bound]** Pătraşcu, M., Roditty, L. *Distance Oracles Beyond the Thorup–Zwick Bound.* FOCS 2010. — [DOI](https://doi.org/10.1109/FOCS.2010.83)
 - **[Survey]** Sommer, C. *Shortest-Path Queries in Static Networks.* ACM Computing Surveys, 2014. — [DOI](https://doi.org/10.1145/2530531)
+- **[Recent]** Mandarapu, M., Kunkunuru, S. *One Index for Subsumption and Roll-up across Time, Geography, and Ontology.* arXiv, 2026. — [arXiv](https://arxiv.org/abs/2606.24677)
 
 ## 10. Worked Example
 

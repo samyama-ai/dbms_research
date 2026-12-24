@@ -4,11 +4,11 @@ title: "Dependency-Driven Schema Synthesis Complexity"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Dependency-Driven Schema Synthesis Complexity
@@ -72,12 +72,14 @@ Model: finite relational instances, FD implication (and MVD via the chase for 4N
 
 For **3NF**, the gap is closed: polynomial, lossless, dependency-preserving synthesis exists. For **BCNF**, two gaps remain partly open: (a) the practical gap between coNP-hard worst-case recognition and efficient behavior on real schemas (most real FD sets have few keys), and (b) the design gap that dependency-preserving BCNF may not exist, leaving 3NF-with-redundancy vs. BCNF-without-preservation as an unavoidable trade-off. Closing the *optimization* version — minimum-redundancy decomposition with provable approximation — remains open, with information-theoretic redundancy as the natural objective.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Scalable FD/key discovery** on large, dirty data: HPI (Naumann group) and others push HyFD-style algorithms, approximate FDs, and incremental discovery over evolving data.
 - **Information-theoretic optimal design** (Libkin, Kolahi): minimizing worst-case redundancy when BCNF is unattainable, with quantitative guarantees.
 - **Learned / LLM-assisted schema design**: proposing decompositions then verifying lossless + dependency-preserving properties formally *(frontier — verify)*.
 - Synthesis under **denial and cardinality constraints**, connecting to the chase-with-counting line.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *Synthesizing Third Normal Form Schemata that Minimize Integrity Maintenance and Update Overheads: Parameterizing 3NF by the Numbers of Minimal Keys and Functional Dependencies* ([DOI](https://doi.org/10.1145/3725362)); and Skavantzos et al. (2025) on *Third and Boyce–Codd normal form for property graphs: Foundations, Achievements, and Normalization* ([DOI](https://doi.org/10.1007/s00778-025-00902-2)).
 
 ## 8. Future Work
 
@@ -93,7 +95,9 @@ For **3NF**, the gap is closed: polynomial, lossless, dependency-preserving synt
 - **[Foundational]** Lucchesi, C., Osborn, S. *Candidate Keys for Relations.* J. Comput. Syst. Sci., 1978. — [DOI](https://doi.org/10.1016/0022-0000(78)90009-0)
 - **[SOTA]** Papenbrock, T., Naumann, F. *A Hybrid Approach to Functional Dependency Discovery (HyFD).* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915203)
 - **[SOTA]** Kolahi, S., Libkin, L. *An Information-Theoretic Analysis of Worst-Case Redundancy in Database Design.* ACM TODS, 2010. — [DOI](https://doi.org/10.1145/1670243.1670248)
-- **[Survey]** Maier, D. *The Theory of Relational Databases.* Computer Science Press, 1983. — [author PDF](https://web.cecs.pdx.edu/~maier/TheoryBook/TRD.html)
+- **[Survey]** Maier, D. *The Theory of Relational Databases.* Computer Science Press, 1983. — [author PDF](https://web.cecs.pdx.edu/~maier/TheoryBook/TRD.html) — [DOI](https://doi.org/10.1016/0167-6423(84)90013-3)
+- **[SOTA]** Zhuoxing Zhang, Sebastian Link. *Synthesizing Third Normal Form Schemata that Minimize Integrity Maintenance and Update Overheads: Parameterizing 3NF by the Numbers of Minimal Keys and Functional Dependencies.* 2025. — [DOI](https://doi.org/10.1145/3725362)
+- **[SOTA]** Philipp Skavantzos, Sebastian Link. *Third and Boyce–Codd normal form for property graphs: Foundations, Achievements, and Normalization.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00902-2)
 
 ## 10. Worked Example
 

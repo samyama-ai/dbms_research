@@ -4,11 +4,11 @@ title: "Error-Bounded AQP Under DP Noise"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Error-Bounded AQP Under DP Noise
@@ -71,7 +71,7 @@ Active: tight **subsampling amplification under f-DP / Gaussian DP** and its use
 - **[SOTA]** C. Ge, X. He, I. F. Ilyas, A. Machanavajjhala. *APEx: Accuracy-Aware Differentially Private Data Exploration.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1712.10266)
 - **[SOTA]** B. Balle, G. Barthe, M. Gaboardi. *Privacy Amplification by Subsampling: Tight Analyses via Couplings and Divergences.* NeurIPS, 2018. — [arXiv](https://arxiv.org/abs/1807.01647)
 - **[SOTA]** C. Li, M. Hay, V. Rastogi, G. Miklau, A. McGregor. *Optimizing Linear Counting Queries under Differential Privacy (The Matrix Mechanism).* PODS, 2010. — [DOI](https://doi.org/10.1145/1807085.1807104)
-- **[SOTA]** J. Dong, A. Roth, W. J. Su. *Gaussian Differential Privacy.* JRSS-B, 2022. — [arXiv](https://arxiv.org/abs/1905.02383)
+- **[SOTA]** J. Dong, A. Roth, W. J. Su. *Gaussian Differential Privacy.* JRSS-B, 2022. — [arXiv](https://arxiv.org/abs/1905.02383) — [DOI](https://doi.org/10.1111/rssb.12454)
 - **[Foundational]** M. Bun, J. Ullman, S. Vadhan. *Fingerprinting Codes and the Price of Approximate Differential Privacy.* STOC, 2014. — [DOI](https://doi.org/10.1145/2591796.2591877)
 
 ## 10. Worked Example

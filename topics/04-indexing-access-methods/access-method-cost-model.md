@@ -4,11 +4,11 @@ title: "Unified cost model for access-method design"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Unified cost model for access-method design
@@ -36,8 +36,10 @@ The general synthesis variant is hard: **index selection** (choosing an index se
 ## 6. The Gap
 The gap is between **per-family accuracy + tractability** (LSM Pareto models, Data Calculator within a continuum) and a **global, cross-family, hardware-portable model that is both accurate and optimizable**. We lack a smooth, composable cost function spanning B-tree/LSM/hash/learned/GPU designs whose minima can be found efficiently, and lack tight handling of skew, correlation, and concurrency. Because index selection is NP-hard and the design space is non-convex and discrete, an *exact* global optimizer is unlikely; the realistic open target is a **provably-bounded-error model + good approximation/search** with quality guarantees. This is genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: **learned and hybrid analytical/ML cost models** that generalize across hardware (transfer learning over device profiles); design-synthesis tools extending the Data Calculator toward automatic structure generation; **reinforcement-learning index/structure advisors**; and energy-/CXL-/GPU-aware cost terms *(frontier — verify)*. Groups: Idreos (Harvard — design space, Data Calculator, design continuums), Dayan/Athanassoulis (BU — LSM cost theory), Pavlo/Ma (CMU — self-driving DBMS, behavior modeling), Kraska/Marcus (MIT — learned components and benchmarking), and Microsoft/industrial auto-tuning. Reproducibility and cross-hardware portability of learned cost models are recurring concerns.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Huynh et al. (2024) on *Towards flexibility and robustness of LSM trees* ([DOI](https://doi.org/10.1007/s00778-023-00826-9)).
 
 ## 8. Future Work
 - A composable, hardware-portable cost model spanning the full primitive design space.
@@ -48,12 +50,13 @@ Active: **learned and hybrid analytical/ML cost models** that generalize across 
 
 ## 9. Key References
 - **[Foundational]** A. Aggarwal, J. S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** P. G. Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, T. G. Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html)
+- **[Foundational]** P. G. Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, T. G. Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html) — [DOI](https://doi.org/10.1145/582095.582099)
 - **[SOTA]** S. Idreos, K. Zoumpatianos, et al. *The Data Calculator: Data Structure Design and Cost Synthesis from First Principles.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3199671)
 - **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** N. Dayan, S. Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[Foundational]** S. Chaudhuri, V. Narasayya. *An Efficient Cost-Driven Index Selection Tool for Microsoft SQL Server (AutoAdmin).* VLDB, 1997. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN97.html)
 - **[Survey]** S. Idreos, et al. *The Periodic Table of Data Structures.* IEEE Data Engineering Bulletin, 2018. — [DBLP](https://dblp.org/db/journals/debu/debu41.html)
+- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, et al.. *Towards flexibility and robustness of LSM trees.* 2024. — [DOI](https://doi.org/10.1007/s00778-023-00826-9)
 
 ## 10. Worked Example
 

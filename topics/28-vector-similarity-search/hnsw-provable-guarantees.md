@@ -4,11 +4,11 @@ title: "Provable guarantees for HNSW graph search"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provable guarantees for HNSW graph search
@@ -50,8 +50,10 @@ These bound *the problem*, providing evidence that any HNSW guarantee must be di
 ## 6. The Gap
 The gap is essentially total: practitioners observe $\sim O(\log n)$ behavior with $>95\%$ recall, while theory offers either (i) bounds for related-but-different idealized graphs or (ii) hardness for the worst case. What would close it: an analysis tying HNSW's pruning heuristic and geometric layer sampling to a covering/monotonicity invariant under a realistic intrinsic-dimension model, yielding recall–time bounds matching the empirical $n^{\rho}$ or $\mathrm{polylog}$ regime.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: graph-ANN theory under intrinsic-dimension models (Prokhorenkova and collaborators); analyses of $\alpha$-RNG / Vamana pruning that DiskANN uses, which is more analyzable than HNSW's heuristic (Indyk, Xu and others). There is growing interest in *relative neighborhood graph (RNG)* sparsification as the bridge between Delaunay monotonicity and bounded degree *(frontier — verify)*. Work on "navigability of learned graphs" and connections to expander/small-world spectral properties is emerging at NeurIPS/ICML/SODA venues *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Douze et al. (2025) on *The Faiss Library* ([DOI](https://doi.org/10.1109/tbdata.2025.3618474)); and Patel et al. (2024) on *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data* ([DOI](https://doi.org/10.1145/3654923)).
 
 ## 8. Future Work
 - Prove recall–query-time bounds for the exact HNSW build, not a proxy graph.
@@ -66,6 +68,8 @@ Active threads: graph-ANN theory under intrinsic-dimension models (Prokhorenkova
 - **[Foundational]** R. Krauthgamer, J. R. Lee. *Navigating Nets: Simple Algorithms for Proximity Search.* SODA, 2004. — [ACM DL](https://dl.acm.org/doi/10.5555/982792.982913)
 - **[SOTA]** S. J. Subramanya, F. Devvrit, et al. *DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node.* NeurIPS, 2019. — [DBLP](https://dblp.org/rec/conf/nips/SubramanyaDSKK19.html)
 - **[Foundational]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062) · [DOI](https://doi.org/10.1145/2746539.2746553)
+- **[SOTA]** Matthijs Douze, Alexandr Guzhva, et al.. *The Faiss Library.* 2025. — [DOI](https://doi.org/10.1109/tbdata.2025.3618474)
+- **[SOTA]** Liana Patel, Peter Kraft, et al.. *ACORN: Performant and Predicate-Agnostic Search Over Vector Embeddings and Structured Data.* 2024. — [DOI](https://doi.org/10.1145/3654923)
 
 ## 10. Worked Example
 

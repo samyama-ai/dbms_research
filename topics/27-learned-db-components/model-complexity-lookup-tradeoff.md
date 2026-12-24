@@ -4,11 +4,11 @@ title: "Optimal Model Complexity vs. Lookup Cost"
 topic: 27-learned-db-components
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Model Complexity vs. Lookup Cost
@@ -43,11 +43,13 @@ Any structure still inherits the $\Omega(\log n)$ comparison / $\Omega(\log_w n)
 ## 6. The Gap
 Partly closed. The segmentation and single-level tradeoff are solved optimally; PGM is recursively optimal within piecewise-linear models. The remaining gap: (i) optimality when the model class is **not** PLA (splines, neural, radix), (ii) a **hardware-cost-model-exact** joint optimization of hierarchy shape and branching with guarantees, currently done by search (CDFShop). Closing it needs either a provably optimal joint configurator or a hardness result for the general version.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Cost-model-driven auto-tuning** of learned-index architecture for specific CPU/cache/NVMe profiles *(frontier — verify)*.
 - Mixed model families (spline + radix + linear) with optimal per-region selection *(frontier — verify)*.
 - Compression-aware tradeoffs (compressed PGM) balancing space, eval, and search.
 - Groups: Ferragina–Vinciguerra (Pisa); MIT DSAIL (RMI/CDFShop); TU Darmstadt (RadixSpline).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Zhang et al. (2024) on *Making In-Memory Learned Indexes Efficient on Disk* ([DOI](https://doi.org/10.1145/3654954)).
 
 ## 8. Future Work
 - Provably optimal joint hierarchy + branching optimization under explicit memory models.
@@ -55,11 +57,13 @@ Partly closed. The segmentation and single-level tradeoff are solved optimally; 
 - Online re-optimization as data and hardware change.
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-Index.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
-- **[SOTA]** A. Galakatos, M. Markovitch, C. Binnig, R. Fonseca, T. Kraska. *FITing-Tree.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1801.10207)
+- **[SOTA]** A. Galakatos, M. Markovitch, C. Binnig, R. Fonseca, T. Kraska. *FITing-Tree.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1801.10207) — [DOI](https://doi.org/10.1145/3299869.3319860)
 - **[SOTA]** R. Marcus, E. Zhang, T. Kraska. *CDFShop: Exploring and Optimizing Learned Index Structures.* SIGMOD (demo), 2020. — [DOI](https://doi.org/10.1145/3318464.3384706)
 - **[Foundational]** J. O'Rourke. *An On-Line Algorithm for Fitting Straight Lines Between Data Ranges.* CACM, 1981. — [DOI](https://doi.org/10.1145/358746.358758)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Jiaoyi Zhang, Kai Su, Huanchen Zhang. *Making In-Memory Learned Indexes Efficient on Disk.* 2024. — [DOI](https://doi.org/10.1145/3654954)
 
 ## 10. Worked Example
 

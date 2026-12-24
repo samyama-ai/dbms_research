@@ -4,11 +4,11 @@ title: "Vectorized vs. Compiled Execution Frontier"
 topic: 13-column-stores-olap
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Vectorized vs. Compiled Execution Frontier
@@ -48,8 +48,10 @@ No nontrivial lower bound is known beyond the trivial $\Omega(n)$ scan and the h
 ## 6. The Gap
 The gap is **not** between matching mathematical bounds but between **empirical understanding and a predictive theory**. We know *that* the crossover exists and roughly *where* (compile-latency amortization, operator mix, data size), but no portable, hardware-parameterized model predicts the optimal interpret/compile/hybrid choice per pipeline with guarantees. Closing it requires either (a) a validated analytical cost model spanning microarchitectures, or (b) an adaptive runtime with provable competitive ratio vs. the offline-optimal paradigm choice. Adaptive systems (Umbra) close it pragmatically but without guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: **MLIR/LLVM-based unified IRs** (LingoDB, Apache DataFusion's evolving codegen, Velox + compilation experiments) that let a single plan emit either vectorized or compiled code; learned cost models / bandits choosing paradigm per pipeline; **adaptive recompilation** triggered by observed cardinalities (Umbra's flying-start). GPU/accelerator execution (HeavyDB, Crystal, Proteus) reopens the question since SIMT changes the roofline. Groups: TUM (Neumann, Kemper), CWI (Boncz, Mühleisen/DuckDB), Databricks (Photon), Meta (Velox). Frontier claim: MLIR-lowered engines matching hand-tuned both paradigms with one codebase *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Kuiper et al. (2024) on *Robust External Hash Aggregation in the Solid State Age* ([DOI](https://doi.org/10.1109/icde60146.2024.00288)).
 
 ## 8. Future Work
 - A portable, microarchitecture-parameterized analytical model with prediction error bounds.
@@ -59,10 +61,12 @@ Active directions: **MLIR/LLVM-based unified IRs** (LingoDB, Apache DataFusion's
 
 ## 9. Key References
 - **[Foundational]** Boncz, Zukowski, Nes. *MonetDB/X100: Hyper-Pipelining Query Execution.* CIDR 2005. — [PDF](https://www.cidrdb.org/cidr2005/papers/P19.pdf)
-- **[Foundational]** Neumann. *Efficiently Compiling Efficient Query Plans for Modern Hardware.* VLDB 2011. — [PDF](https://www.vldb.org/pvldb/vol4/p539-neumann.pdf)
-- **[SOTA/Survey]** Kersten, Leis, Kemper, Neumann, Pavlo, Boncz. *Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask.* VLDB 2018. — [DBLP](https://dblp.org/rec/journals/pvldb/KerstenLKNPB18.html)
-- **[SOTA]** Kohn, Leis, Neumann. *Adaptive Execution of Compiled Queries.* ICDE 2018. — [DBLP](https://dblp.org/rec/conf/icde/KohnL018.html)
+- **[Foundational]** Neumann. *Efficiently Compiling Efficient Query Plans for Modern Hardware.* VLDB 2011. — [PDF](https://www.vldb.org/pvldb/vol4/p539-neumann.pdf) — [DOI](https://doi.org/10.14778/2002938.2002940)
+- **[SOTA/Survey]** Kersten, Leis, Kemper, Neumann, Pavlo, Boncz. *Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask.* VLDB 2018. — [DBLP](https://dblp.org/rec/journals/pvldb/KerstenLKNPB18.html) — [DOI](https://doi.org/10.14778/3275366.3275370)
+- **[SOTA]** Kohn, Leis, Neumann. *Adaptive Execution of Compiled Queries.* ICDE 2018. — [DBLP](https://dblp.org/rec/conf/icde/KohnL018.html) — [DOI](https://doi.org/10.1109/icde.2018.00027)
 - **[SOTA]** Behm et al. *Photon: A Fast Query Engine for Lakehouse Systems.* SIGMOD 2022. — [DOI](https://doi.org/10.1145/3514221.3526054)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Laurens Kuiper, Peter A. Boncz, Hannes Mühleisen. *Robust External Hash Aggregation in the Solid State Age.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00288)
 
 ## 10. Worked Example
 

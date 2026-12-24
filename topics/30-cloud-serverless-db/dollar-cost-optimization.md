@@ -4,11 +4,11 @@ title: "Cost-based execution with a dollar objective"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost-based execution with a dollar objective
@@ -56,7 +56,7 @@ Active: budget-aware query optimization, learned cost models calibrated to *mone
 ## 9. Key References
 
 - **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
-- **[Foundational]** Trummer, Koch. *Multi-Objective Parametric Query Optimization.* VLDB, 2015 / CACM, 2017. — [VLDB PDF](http://www.vldb.org/pvldb/vol8/p221-trummer.pdf)
+- **[Foundational]** Trummer, Koch. *Multi-Objective Parametric Query Optimization.* VLDB, 2015 / CACM, 2017. — [VLDB PDF](http://www.vldb.org/pvldb/vol8/p221-trummer.pdf) — [DOI](https://doi.org/10.1007/s00778-016-0439-0)
 - **[SOTA]** Dageville, Cruanes, et al. *The Snowflake Elastic Data Warehouse.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2903741)
 - **[SOTA]** Melnik, Gubarev, et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010 (basis of BigQuery's bytes-scanned model). — [DOI](https://doi.org/10.14778/1920841.1920886)
 - **[Survey]** Chaudhuri. *An Overview of Query Optimization in Relational Systems.* PODS, 1998. — [DOI](https://doi.org/10.1145/275487.275492)

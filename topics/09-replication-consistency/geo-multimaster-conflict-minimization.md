@@ -4,11 +4,11 @@ title: "Geo-replicated multi-master conflict minimization"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Geo-replicated multi-master conflict minimization
@@ -54,7 +54,7 @@ Active: Abadi (UMD) and the Calvin/SLOG line on home-region designation; Alvaro/
 - **[Foundational]** Hellerstein, Alvaro. *Keeping CALM: When Distributed Consistency Is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
 - **[Foundational]** Curino, Jones, Zhang, Madden. *Schism: A Workload-Driven Approach to Database Replication and Partitioning.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1920853)
 - **[SOTA]** Ren, Li, Abadi. *SLOG: Serializable, Low-latency, Geo-replicated Transactions.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342647)
-- **[Foundational]** Agarwal et al. *Volley: Automated Data Placement for Geo-Distributed Cloud Services.* NSDI, 2010. — [USENIX](https://www.usenix.org/conference/nsdi10-0/volley-automated-data-placement-geo-distributed-cloud-services)
+- **[Foundational]** Agarwal et al. *Volley: Automated Data Placement for Geo-Distributed Cloud Services.* NSDI, 2010. — [USENIX](https://www.usenix.org/conference/nsdi10-0/volley-automated-data-placement-geo-distributed-cloud-services) — [DOI](https://doi.org/10.5555/1855711.1855713)
 - **[Foundational]** Gilbert, Lynch. *Brewer's Conjecture (CAP).* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 
 ## 10. Worked Example

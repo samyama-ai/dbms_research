@@ -4,11 +4,11 @@ title: "Maximally Contained Rewritings Using Views"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Maximally Contained Rewritings Using Views
@@ -44,8 +44,10 @@ For **recursive** targets, when views are recursive or constraints induce recurs
 ## 6. The Gap
 For UCQ views, the problem is largely **solved** (algorithms + matching bounds). The open frontier is the **recursive/constrained** regime: characterizing exactly when a **finite Datalog MCR** exists, when it collapses to FO, and tight data/combined complexity for rich existential-rule classes. Bag-semantics MCRs and **cost-optimal** rewriting selection (which contained rewriting to run) remain underexplored, as does MCR under **bounded incompleteness** (partially-closed worlds).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 OBDA and **knowledge-graph** querying drive renewed interest: MCR over property-graph/RDF views, MCR with **SHACL/ontology** constraints, and rewriting to scalable SQL/Spark. Groups: Calvanese, Lenzerini, Xiao (Ontop); Mugnier, Leclère, Thomazo (existential rules); Pieris, Gottlob (Datalog$^\pm$); Konstantinidis, Ambite (MCR systems). *(frontier — verify)* Recent work studies MCR under **partially-closed** (mixed OWA/CWA) databases and "**bounded-rewriting**" for graph queries, plus learned/cost-aware rewriting selection inside modern optimizers.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sharma et al. (2025) on *Schema-Based Query Optimisation for Graph Databases* ([DOI](https://doi.org/10.1145/3709722)).
 
 ## 8. Future Work
 - Sharp characterization of finite Datalog-MCR existence under existential rules.
@@ -60,6 +62,7 @@ OBDA and **knowledge-graph** querying drive renewed interest: MCR over property-
 - **[Foundational]** S. Abiteboul, O. Duschka. *Complexity of answering queries using materialized views.* PODS, 1998. — [DOI](https://doi.org/10.1145/275487.275516)
 - **[SOTA]** D. Calvanese, G. De Giacomo, D. Lembo, M. Lenzerini, R. Rosati. *Tractable reasoning and efficient query answering in description logics: The DL-Lite family.* J. Automated Reasoning, 2007. — [DOI](https://doi.org/10.1007/s10817-007-9078-x)
 - **[Survey]** A. Halevy. *Answering queries using views: A survey.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100054)
+- **[SOTA]** Chandan Sharma, Pierre Genevès, et al.. *Schema-Based Query Optimisation for Graph Databases.* 2025. — [DOI](https://doi.org/10.1145/3709722)
 
 ## 10. Worked Example
 

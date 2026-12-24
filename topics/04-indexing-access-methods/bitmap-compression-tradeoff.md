@@ -4,11 +4,11 @@ title: "Bitmap index compression vs. query speed"
 topic: 04-indexing-access-methods
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bitmap index compression vs. query speed
@@ -53,7 +53,7 @@ Directions: SIMD/​AVX-512 and GPU Roaring kernels; learned/​workload-adaptiv
 - **[Foundational]** Wu, Otoo, Shoshani. *Optimizing Bitmap Indices with Efficient Compression (WAH).* ACM TODS, 2006. — [DOI](https://doi.org/10.1145/1132863.1132864)
 - **[SOTA]** Chambi, Lemire, Kaser, Godin. *Better Bitmap Performance with Roaring Bitmaps.* Software: Practice & Experience, 2016. — [DOI](https://doi.org/10.1002/spe.2325)
 - **[SOTA]** Lemire, Ssi-Yan-Kai, Kaser. *Consistently Faster and Smaller Compressed Bitmaps with Roaring (SIMD).* Software: Practice & Experience, 2016/​2018. — [DOI](https://doi.org/10.1002/spe.2402)
-- **[Foundational]** Lemire, Kaser, Aouiche. *Sorting Improves Word-Aligned Bitmap Indexes (EWAH).* Data & Knowledge Engineering, 2010. — [arXiv](https://arxiv.org/abs/0901.3751)
+- **[Foundational]** Lemire, Kaser, Aouiche. *Sorting Improves Word-Aligned Bitmap Indexes (EWAH).* Data & Knowledge Engineering, 2010. — [arXiv](https://arxiv.org/abs/0901.3751) — [DOI](https://doi.org/10.1016/j.datak.2009.08.006)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "FPGA query operator synthesis from SQL"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # FPGA query operator synthesis from SQL
@@ -65,7 +65,7 @@ Individual operators are solved empirically and run at line rate; the **open gap
 - **[Foundational]** Mueller, Teubner, Alonso. *Streams on Wires — A Query Compiler for FPGAs (Glacier).* VLDB, 2009. — [DOI](https://doi.org/10.14778/1687627.1687654)
 - **[Foundational]** Teubner, Woods. *Data Processing on FPGAs.* Synthesis Lectures on Data Management, Morgan & Claypool, 2013. — [DOI](https://doi.org/10.1007/978-3-031-01849-7)
 - **[SOTA]** Woods, István, Alonso. *Ibex — An Intelligent Storage Engine with Support for Advanced SQL Off-loading.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732967.2732972)
-- **[SOTA]** Sidler, Owaida, István, Kara, Alonso. *doppioDB: A Hardware Accelerated Database.* SIGMOD (demo), 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/SidlerIOKA17)
+- **[SOTA]** Sidler, Owaida, István, Kara, Alonso. *doppioDB: A Hardware Accelerated Database.* SIGMOD (demo), 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/SidlerIOKA17) — [DOI](https://doi.org/10.23919/fpl.2017.8056864)
 - **[SOTA]** Teubner, Woods, Nie. *Skeleton Automata for FPGAs: Reconfiguring without Reconstructing.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213863)
 - **[Foundational]** Putnam et al. *A Reconfigurable Fabric for Accelerating Large-Scale Datacenter Services (Catapult).* ISCA, 2014. — [DOI](https://doi.org/10.1145/2678373.2665678)
 

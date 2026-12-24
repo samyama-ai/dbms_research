@@ -4,11 +4,11 @@ title: "Workload-Adaptive Bloom Filter Tuning"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-07
-last_substantive_update: 2026-07
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Workload-Adaptive Bloom Filter Tuning
@@ -56,9 +56,9 @@ Active: learned filters (Kraska et al.'s *learned Bloom filters* and *sandwiched
 - **[Foundational]** B. H. Bloom. *Space/Time Trade-offs in Hash Coding with Allowable Errors.* CACM, 1970. — [DOI](https://doi.org/10.1145/362686.362692)
 - **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** P. C. Dillinger, S. Walzer. *Ribbon Filter: Practically Smaller than Bloom and Xor.* arXiv:2103.02515 / SEA, 2021. — [arXiv](https://arxiv.org/abs/2103.02515)
-- **[SOTA]** M. A. Bender, M. Farach-Colton, M. Goswami, R. Johnson, S. McCauley, S. Singh. *Bloom Filters, Adaptivity, and the Dictionary Problem.* FOCS, 2018. — [arXiv](https://arxiv.org/abs/1711.01616)
+- **[SOTA]** M. A. Bender, M. Farach-Colton, M. Goswami, R. Johnson, S. McCauley, S. Singh. *Bloom Filters, Adaptivity, and the Dictionary Problem.* FOCS, 2018. — [arXiv](https://arxiv.org/abs/1711.01616) — [DOI](https://doi.org/10.1109/focs.2018.00026)
 - **[SOTA]** Y. Li, C. Tian, F. Guo, C. Li, Y. Xu. *ElasticBF: Elastic Bloom Filter with Hotness Awareness for Boosting Read Performance.* USENIX ATC, 2019. — [USENIX](https://www.usenix.org/conference/atc19/presentation/li-yongkun)
-- **[Foundational]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** Samyama Research. *The Value of Adaptivity in LSM Bloom-Filter Tuning: A Log-Law and a Two-Clock Frontier.* arXiv:2606.18138 (cs.DB), 2026. — [arXiv](https://arxiv.org/abs/2606.18138) · [code](https://github.com/samyama-ai/lsm-bloom-allocation)
 
 ## 10. Worked Example

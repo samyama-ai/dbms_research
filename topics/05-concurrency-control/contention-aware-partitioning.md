@@ -4,11 +4,11 @@ title: "Contention-Aware Data Partitioning"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Contention-Aware Data Partitioning
@@ -54,9 +54,11 @@ For the static balanced-cut objective, the **Arora–Rao–Vazirani** $O(\sqrt{\
 
 Genuinely **open**. (1) The static cut problem is NP-hard with a large theory gap (constant-factor approximation for min-bisection is unresolved), but heuristics work well empirically. (2) The *contention-aware non-linear* objective has **no approximation algorithm with guarantees** and no matching hardness — we don't even know whether it admits a constant-factor or only polylog approximation. (3) The *dynamic/online* version lacks competitive-ratio results balancing partition quality against migration cost. Closing the gap requires either a principled approximation for the contention-weighted objective or a hardness result, plus an online theory of repartitioning.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (i) **learned/ML-guided partitioners** predicting access patterns and conflict probabilities to set edge weights *(frontier — verify)*; (ii) contention-model integration — using runtime abort/lock-wait telemetry to drive repartitioning (Clay/E-Store lineage); (iii) **deterministic and partition-aware execution** reducing the *cost* of cross-partition transactions so partition quality matters less (Aria, Calvin — Abadi, Thomson); (iv) elastic cloud repartitioning with migration-cost-aware planning. Groups: MIT (Madden, Curino now industry), CMU-DB (Pavlo — Horticulture/H-Store lineage), EPFL/Brown (Serafini, Zdonik — Clay/E-Store), and graph-partitioning theory groups (KaHyPar at KIT). HTAP and serverless OLTP elasticity push the dynamic frontier.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Enhancing Storage Efficiency and Performance: A Survey of Data Partitioning Techniques* ([DOI](https://doi.org/10.1007/s11390-024-3538-1)); and Wang et al. (2025) on *TXSQL: Lock Optimizations Towards High Contented Workloads* ([DOI](https://doi.org/10.1145/3722212.3724457)).
 
 ## 8. Future Work
 
@@ -73,6 +75,8 @@ Directions: (i) **learned/ML-guided partitioners** predicting access patterns an
 - **[SOTA]** R. Taft et al. *E-Store: Fine-Grained Elastic Partitioning for Distributed Transaction Processing.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2735508.2735514)
 - **[Foundational]** S. Arora, S. Rao, U. Vazirani. *Expander Flows, Geometric Embeddings and Graph Partitioning.* Journal of the ACM, 2009. — [DOI](https://doi.org/10.1145/1502793.1502794)
 - **[Foundational]** J. Gray, P. Homan, R. Obermarck, H. Korth. *A Straw Man Analysis of the Probability of Waiting and Deadlock in a Database System.* IBM RJ, 1981. — [DBLP search](https://dblp.org/search?q=Straw+Man+Analysis+Probability+Waiting+Deadlock+Database)
+- **[SOTA]** Pengju Liu, Cuiping Li, Hong Chen. *Enhancing Storage Efficiency and Performance: A Survey of Data Partitioning Techniques.* 2024. — [DOI](https://doi.org/10.1007/s11390-024-3538-1)
+- **[SOTA]** Donghui Wang, Yuxing Chen, et al.. *TXSQL: Lock Optimizations Towards High Contented Workloads.* 2025. — [DOI](https://doi.org/10.1145/3722212.3724457)
 
 ## 10. Worked Example
 

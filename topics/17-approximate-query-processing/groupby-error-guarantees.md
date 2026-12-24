@@ -4,11 +4,11 @@ title: "Error Guarantees for Group-By Queries"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Error Guarantees for Group-By Queries
@@ -41,11 +41,11 @@ Directions: combining stratified samples with compact per-group sketches; FDR-co
 Provable simultaneous per-group CIs without $\sqrt{\log G}$ slack; missing-group *recovery* with sublinear auxiliary structures; integration with cube/materialized-view selection; private skewed group-by with utility floors.
 
 ## 9. Key References
-- **[Foundational]** Acharya, Gibbons, Poosala. *Congressional Samples for Approximate Answering of Group-By Queries.* SIGMOD 2000. — [DBLP search](https://dblp.org/search?q=Congressional%20Samples%20for%20Approximate%20Answering%20of%20Group-By%20Queries)
+- **[Foundational]** Acharya, Gibbons, Poosala. *Congressional Samples for Approximate Answering of Group-By Queries.* SIGMOD 2000. — [DBLP search](https://dblp.org/search?q=Congressional%20Samples%20for%20Approximate%20Answering%20of%20Group-By%20Queries) — [DOI](https://doi.org/10.1145/342009.335450)
 - **[Foundational]** Charikar, Chaudhuri, Motwani, Narasayya. *Towards Estimation Error Guarantees for Distinct Values.* PODS 2000. — [ACM](https://dl.acm.org/doi/10.1145/335168.335230)
-- **[SOTA]** Ding, Huang, Chaudhuri, Chakkappen, Zhou. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD 2016. — [DBLP](https://dblp.org/rec/conf/sigmod/DingHCC016.html)
+- **[SOTA]** Ding, Huang, Chaudhuri, Chakkappen, Zhou. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD 2016. — [DBLP](https://dblp.org/rec/conf/sigmod/DingHCC016.html) — [DOI](https://doi.org/10.1145/2882903.2915249)
 - **[Foundational]** McAllester, Schapire. *On the Convergence Rate of Good-Turing Estimators.* COLT 2000. — [ACM](https://dl.acm.org/doi/10.5555/648299.755182)
-- **[SOTA]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA 2007. — [HAL](https://hal.science/hal-00406166v2)
+- **[SOTA]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA 2007. — [HAL](https://hal.science/hal-00406166v2) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 
 ## 10. Worked Example
 

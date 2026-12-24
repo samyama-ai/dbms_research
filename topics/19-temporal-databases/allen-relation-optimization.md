@@ -4,11 +4,11 @@ title: "Allen-Relation Query Optimization"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Allen-Relation Query Optimization
@@ -70,7 +70,7 @@ Active: GPU/SIMD-vectorized interval joins; integrating WCOJ into temporal engin
 - **[Foundational]** Nebel, B., Bürckert, H.-J. *Reasoning about Temporal Relations: A Maximal Tractable Subclass of Allen's Interval Algebra.* JACM, 1995. — [DOI](https://doi.org/10.1145/200836.200848)
 - **[SOTA]** Dignös, A., Böhlen, M.H., Gamper, J. *Overlap Interval Partition Join.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2612175)
 - **[SOTA]** Piatov, D., Helmer, S., Dignös, A. *An Interval Join Optimized for Modern Hardware.* VLDB / ICDE, 2016. — [DOI](https://doi.org/10.1109/ICDE.2016.7498316)
-- **[Foundational]** Ngo, H.Q., Ré, C., Rudra, A. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[Foundational]** Ngo, H.Q., Ré, C., Rudra, A. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 
 ## 10. Worked Example
 

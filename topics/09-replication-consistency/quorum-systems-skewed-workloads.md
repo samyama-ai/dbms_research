@@ -4,11 +4,11 @@ title: "Optimal read/write quorum systems for skewed workloads"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal read/write quorum systems for skewed workloads
@@ -45,11 +45,13 @@ For uniform access and i.i.d. failures, the **Paths/projective-plane** quorum sy
 ## 6. The Gap
 **Genuinely open.** The *uniform, i.i.d.* case is essentially **closed** (matching $\Theta(1/\sqrt n)$ bounds, optimal constructions). The **skewed-access + correlated-failure** case is not: there is no general optimal construction, the optimization is NP-hard, and approximation algorithms with provable guarantees for the *joint* load–availability objective under realistic correlation models are missing. Read/write asymmetry (FPaxos-style) interacts with skew in ways not yet characterized by tight bounds. Closing it needs either polynomial approximation schemes with guarantees on the weighted/correlated objective, or hardness-of-approximation results delineating what is achievable.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Flexible/heterogeneous quorums** that adapt read/write quorum shapes to measured per-key skew and geo-topology (FPaxos descendants; WPaxos/DPaxos lines) *(frontier — verify)*.
 - Quorum systems robust to **correlated AZ/region failures** with provable availability under fault-domain models *(frontier — verify)*.
 - Learned/optimization-based quorum selection driven by access telemetry; LP/ILP and approximation algorithms for weighted load minimization.
 - Byzantine and **dynamic/reconfigurable** quorum systems (Malkhi–Reiter masking quorums) under skew.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Alpos et al. (2024) on *Asymmetric distributed trust* ([DOI](https://doi.org/10.1007/s00446-024-00469-1)).
 
 ## 8. Future Work
 - Approximation algorithms (or hardness-of-approximation) for joint load–availability under skew and correlated failures.
@@ -63,6 +65,7 @@ For uniform access and i.i.d. failures, the **Paths/projective-plane** quorum sy
 - **[SOTA]** Malkhi, Reiter, Wool, Wright. *Probabilistic Quorum Systems.* Information and Computation, 2001. — [DOI](https://doi.org/10.1006/inco.2001.3054)
 - **[SOTA]** Howard, Malkhi, Spiegelman. *Flexible Paxos: Quorum Intersection Revisited.* OPODIS, 2016. — [DOI](https://doi.org/10.4230/LIPIcs.OPODIS.2016.25)
 - **[Foundational]** Maekawa. *A √N Algorithm for Mutual Exclusion in Decentralized Systems.* ACM TOCS, 1985. — [DOI](https://doi.org/10.1145/214438.214445)
+- **[SOTA]** Orestis Alpos, Christian Cachin, et al.. *Asymmetric distributed trust.* 2024. — [DOI](https://doi.org/10.1007/s00446-024-00469-1)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Numeric and Order/Differential Dependency Design"
 topic: 34-schema-design-normalization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Numeric and Order/Differential Dependency Design
@@ -43,8 +43,10 @@ Set-based OD discovery (FASTOD, DISTOD) runs in time **exponential in the number
 ## 6. The Gap
 Discovery is *partially solved* (FASTOD/DISTOD scale to realistic widths), but design exploitation is *open*. Three gaps: (1) the **coNP-completeness of OD inference** blocks efficient minimal-cover/design reasoning — no good approximation or fixed-parameter result is established for the design use-case; (2) there is **no normalization theory** that uses ODs/DDs to certify and remove redundancy analogous to BCNF — ODs reveal redundancy (e.g., derivable sorted columns) that FD-based design misses; (3) **physical-design integration** (auto-choosing sort keys, range partitions, interesting orders from discovered ODs) is largely manual/heuristic with no optimality guarantees. Closing requires both tractable design-oriented inference (or proof of hardness with approximations) and an OD/DD-aware decomposition theory.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: **HPI (Papenbrock, Schmidl)** on scalable OD discovery (DISTOD) and unified profiling; **York University (Szlichta, Godfrey, Gryz)** on OD theory and optimizer integration; **Tsinghua (Song)** on differential/metric dependencies for cleaning. Emerging directions unify ODs/DDs with **denial-constraint** predicate spaces, push discovery onto **streaming and approximate** settings, and explore **learned/optimizer-in-the-loop** use of ODs to pick interesting orders and range partitions *(frontier — verify)*. Differential-dependency-driven *physical* design is an open, thinly populated frontier.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kuang et al. (2024) on *Efficient Differential Dependency Discovery* ([DOI](https://doi.org/10.14778/3654621.3654624)); and Kuzin et al. (2024) on *Order in Desbordante: Techniques for Efficient Implementation of Order Dependency Discovery Algorithms* ([DOI](https://doi.org/10.23919/fruct61870.2024.10516381)).
 
 ## 8. Future Work
 - A normalization/decomposition theory certifying redundancy removal under ODs/DDs.
@@ -59,6 +61,8 @@ Active: **HPI (Papenbrock, Schmidl)** on scalable OD discovery (DISTOD) and unif
 - **[SOTA]** S. Schmidl, T. Papenbrock. *Efficient Distributed Discovery of Bidirectional Order Dependencies (DISTOD).* VLDB Journal, 2022. — [DOI](https://doi.org/10.1007/s00778-021-00683-4)
 - **[Foundational]** S. Ginsburg, R. Hull. *Order Dependency in the Relational Model.* Theoretical Computer Science, 1983. — [DOI](https://doi.org/10.1016/0304-3975(83)90084-1)
 - **[Survey]** Z. Abedjan, L. Golab, F. Naumann, T. Papenbrock. *Data Profiling.* Morgan & Claypool, 2018. — [DOI](https://doi.org/10.2200/S00878ED1V01Y201810DTM052)
+- **[SOTA]** Shulei Kuang, Yang Hong-hui, et al.. *Efficient Differential Dependency Discovery.* 2024. — [DOI](https://doi.org/10.14778/3654621.3654624)
+- **[SOTA]** Yakov Kuzin, Dmitriy Shcheka, et al.. *Order in Desbordante: Techniques for Efficient Implementation of Order Dependency Discovery Algorithms.* 2024. — [DOI](https://doi.org/10.23919/fruct61870.2024.10516381)
 
 ## 10. Worked Example
 

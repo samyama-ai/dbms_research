@@ -4,11 +4,11 @@ title: "Optimal load shedding under quality objectives"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal load shedding under quality objectives
@@ -65,11 +65,11 @@ Directions: (i) **learned load shedding** — RL/contextual-bandit drop policies
 
 ## 9. Key References
 
-- **[Foundational]** Nesime Tatbul, Uğur Çetintemel, Stan Zdonik, Mitch Cherniack, Michael Stonebraker. *Load Shedding in a Data Stream Manager.* VLDB, 2003. — [DBLP](https://dblp.org/rec/conf/vldb/TatbulCZCS03.html)
+- **[Foundational]** Nesime Tatbul, Uğur Çetintemel, Stan Zdonik, Mitch Cherniack, Michael Stonebraker. *Load Shedding in a Data Stream Manager.* VLDB, 2003. — [DBLP](https://dblp.org/rec/conf/vldb/TatbulCZCS03.html) — [DOI](https://doi.org/10.1016/b978-012722442-8/50035-5)
 - **[Foundational]** Brian Babcock, Mayur Datar, Rajeev Motwani. *Load Shedding for Aggregation Queries over Data Streams.* ICDE, 2004. — [DOI](https://doi.org/10.1109/ICDE.2004.1320010)
 - **[SOTA]** Nesime Tatbul, Stan Zdonik. *Window-Aware Load Shedding for Aggregation Queries over Data Streams.* VLDB, 2006. — [PDF](https://people.csail.mit.edu/tatbul/publications/vldb06.pdf)
 - **[Foundational]** George L. Nemhauser, Laurence A. Wolsey, Marshall L. Fisher. *An Analysis of Approximations for Maximizing Submodular Set Functions.* Mathematical Programming, 1978. — [DOI](https://doi.org/10.1007/BF01588971)
-- **[SOTA]** Ahmad Slo, Sukanya Bhowmik, Kurt Rothermel. *eSPICE: Probabilistic Load Shedding for Complex Event Processing.* Middleware, 2019. — [arXiv](https://arxiv.org/abs/2002.05896)
+- **[SOTA]** Ahmad Slo, Sukanya Bhowmik, Kurt Rothermel. *eSPICE: Probabilistic Load Shedding for Complex Event Processing.* Middleware, 2019. — [arXiv](https://arxiv.org/abs/2002.05896) — [DOI](https://doi.org/10.1145/3361525.3361548)
 
 ## 10. Worked Example
 

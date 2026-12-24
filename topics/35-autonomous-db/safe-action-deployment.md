@@ -4,11 +4,11 @@ title: "Safe Online Action Deployment"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Safe Online Action Deployment
@@ -60,7 +60,7 @@ Active directions: shielding/CMDP applied to DB knob tuning with verified safe s
 - **[Foundational]** Pavlo, A., et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 - **[SOTA]** Van Aken, D., Pavlo, A., Gordon, G., Zhang, B. *Automatic Database Management System Tuning Through Large-scale Machine Learning (OtterTune).* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
 - **[Foundational]** Wu, Y., Shariff, R., Lattimore, T., Szepesvári, C. *Conservative Bandits.* ICML, 2016. — [arXiv](https://arxiv.org/abs/1602.04282)
-- **[SOTA]** Alshiekh, M., Bloem, R., Ehlers, R., Könighofer, B., Niekum, S., Topcu, U. *Safe Reinforcement Learning via Shielding.* AAAI, 2018. — [arXiv](https://arxiv.org/abs/1708.08611)
+- **[SOTA]** Alshiekh, M., Bloem, R., Ehlers, R., Könighofer, B., Niekum, S., Topcu, U. *Safe Reinforcement Learning via Shielding.* AAAI, 2018. — [arXiv](https://arxiv.org/abs/1708.08611) — [DOI](https://doi.org/10.1609/aaai.v32i1.11797)
 - **[Foundational]** Altman, E. *Constrained Markov Decision Processes.* Chapman & Hall, 1999. — [DBLP search](https://dblp.org/search?q=Altman%20Constrained%20Markov%20Decision%20Processes)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Normalization Beyond Fourth/Fifth Normal Form"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Normalization Beyond Fourth/Fifth Normal Form
@@ -65,12 +65,14 @@ $$\text{Redundancy-free} \iff \forall \text{ position } p:\ H(p \mid \text{rest}
 
 The gap is conceptual, not merely quantitative: above 5NF there is **no decidable, always-achievable target**. DKNF is the ideal but is undecidable and sometimes unreachable; 5NF is decidable but JD reasoning is NP-hard and incomplete for INDs/cardinality. The genuinely open question is whether a *new* normal form exists that (i) is decidable to test, (ii) is achievable by dependency-preserving lossless decomposition, and (iii) eliminates anomalies caused by INDs, cardinality, and embedded dependencies that JDs miss. Closing it requires either such a form or an impossibility theorem ruling it out.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Information-theoretic design** continues (Libkin and collaborators): extending entropy-based redundancy measures to incomplete and probabilistic data, and to constraint languages beyond FD/MVD *(frontier — verify)*.
 - **Embedded multivalued dependencies (EMVDs)** and their non-finite-axiomatizability keep resurfacing in fairness/provenance contexts.
 - Normalization for **JSON / nested / semi-structured** schemas revives high-normal-form questions in a non-1NF setting (nested normal forms, work building on Mok–Ng–Embley) *(frontier — verify)*.
 - ML-assisted schema design proposes decompositions; formal guarantees beyond 4NF remain absent.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Skavantzos et al. (2025) on *Third and Boyce–Codd normal form for property graphs: Foundations, Achievements, and Normalization* ([DOI](https://doi.org/10.1007/s00778-025-00902-2)).
 
 ## 8. Future Work
 
@@ -84,9 +86,10 @@ The gap is conceptual, not merely quantitative: above 5NF there is **no decidabl
 - **[Foundational]** Fagin, R. *A Normal Form for Relational Databases That Is Based on Domains and Keys (DKNF).* ACM TODS, 1981. — [DOI](https://doi.org/10.1145/319587.319592)
 - **[Foundational]** Fagin, R. *Multivalued Dependencies and a New Normal Form for Relational Databases (4NF).* ACM TODS, 1977. — [DOI](https://doi.org/10.1145/320557.320571)
 - **[Foundational]** Bernstein, P. *Synthesizing Third Normal Form Relations from Functional Dependencies.* ACM TODS, 1976. — [DOI](https://doi.org/10.1145/320493.320489)
-- **[SOTA]** Arenas, M., Libkin, L. *An Information-Theoretic Approach to Normal Forms for Relational and XML Data.* J. ACM, 2005. — [PDF](https://marceloarenas.cl/publications/jacm05.pdf)
+- **[SOTA]** Arenas, M., Libkin, L. *An Information-Theoretic Approach to Normal Forms for Relational and XML Data.* J. ACM, 2005. — [PDF](https://marceloarenas.cl/publications/jacm05.pdf) — [DOI](https://doi.org/10.1145/1059513.1059519)
 - **[SOTA]** Kolahi, S., Libkin, L. *An Information-Theoretic Analysis of Worst-Case Redundancy in Database Design.* ACM TODS, 2010. — [DOI](https://doi.org/10.1145/1670243.1670248)
 - **[Survey]** Abiteboul, S., Hull, R., Vianu, V. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
+- **[SOTA]** Philipp Skavantzos, Sebastian Link. *Third and Boyce–Codd normal form for property graphs: Foundations, Achievements, and Normalization.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00902-2)
 
 ## 10. Worked Example
 

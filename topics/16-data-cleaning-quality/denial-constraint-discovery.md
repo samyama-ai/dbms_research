@@ -4,11 +4,11 @@ title: "Denial-Constraint Discovery at Scale"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Denial-Constraint Discovery at Scale
@@ -56,13 +56,15 @@ Evidence-set construction: $O(|r|^2 |P|)$ time, $O(|r| |P| + |\text{ev}|)$ space
 
 For *exact* discovery the gap is the quadratic evidence-set construction vs. the conjectured 3SUM/OV barrier — likely **closed up to subpolynomial factors** for worst-case adversarial data, but practically wide because real data is far from worst case (Hydra exploits this). For *approximate* discovery, sampling closes the time gap to sublinear, but the gap between $g_1$-validity on a sample and on the full instance leaves a tunable error–cost tradeoff that is *not* tight; no algorithm matches the information-theoretic sample-complexity lower bound for the full DC class. The enumeration/dualization gap (quasi-poly vs. poly) is **genuinely open**.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Learned/embedding-guided predicate-space pruning to cut $|P|$ before evidence construction *(frontier — verify)*.
 - DC discovery over **streams and incremental updates** without recomputing evidence sets.
 - Integrating discovery with repair (HoloClean-style) so discovered approximate DCs are weighted by repair utility, not just coverage (Ilyas, Chu; Waterloo).
 - GPU/vectorized evidence-set builders in DESBORDANTE *(frontier — verify)*.
 - Active groups: Naumann (HPI), Ilyas/Chu (Waterloo), Papotti (EURECOM), Abedjan (Leibniz Hannover).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yan et al. (2024) on *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models* ([DOI](https://doi.org/10.1145/3698811)); and Han et al. (2026) on *Fast Diversified Top-k Rule Discovery via User-Guided Embeddings* ([DOI](https://doi.org/10.1109/tkde.2026.3650879)).
 
 ## 8. Future Work
 
@@ -78,7 +80,9 @@ For *exact* discovery the gap is the quadratic evidence-set construction vs. the
 - **[SOTA]** Pena, de Almeida, Naumann. *Discovery of Approximate (and Exact) Denial Constraints.* PVLDB, 2019/2021. — [DOI](https://dl.acm.org/doi/10.14778/3368289.3368293)
 - **[Foundational]** Fredman, Khachiyan. *On the Complexity of Dualization of Monotone Disjunctive Normal Forms.* J. Algorithms, 1996. — [DOI](https://doi.org/10.1006/jagm.1996.0062)
 - **[Survey]** Abedjan, Golab, Naumann, Papenbrock. *Data Profiling.* Synthesis Lectures / VLDB tutorials, 2018. — [DOI](https://doi.org/10.1007/978-3-031-01865-7)
-- **[SOTA]** Chernishev et al. *Desbordante: Data Profiling Toolkit.* 2023–2024. — [arXiv](https://arxiv.org/abs/2301.05965)
+- **[SOTA]** Chernishev et al. *Desbordante: Data Profiling Toolkit.* 2023–2024. — [arXiv](https://arxiv.org/abs/2301.05965) — [DOI](https://doi.org/10.1145/3703323.3703725)
+- **[SOTA]** Mengyi Yan, Yaoshu Wang, et al.. *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models.* 2024. — [DOI](https://doi.org/10.1145/3698811)
+- **[SOTA]** Ziyan Han, Wanjia Chen, et al.. *Fast Diversified Top-k Rule Discovery via User-Guided Embeddings.* 2026. — [DOI](https://doi.org/10.1109/tkde.2026.3650879)
 
 ## 10. Worked Example
 

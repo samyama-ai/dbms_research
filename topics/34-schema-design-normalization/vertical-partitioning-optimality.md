@@ -4,11 +4,11 @@ title: "Cost-Optimal Vertical Partitioning"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost-Optimal Vertical Partitioning
@@ -46,11 +46,13 @@ Cost-optimal vertical partitioning is **NP-hard** (reduction from set/graph-part
 ## 6. The Gap
 The gap is between (i) NP-hardness / APX-hardness of the general recon-aware objective and (ii) heuristics with strong empirical—but unproven—quality. It is **genuinely open** whether a constant-factor approximation exists for realistic cost models, and whether exact solvers can scale beyond a few dozen attributes. Closing it requires either a provable approximation under structural assumptions on workloads (e.g., bounded query width) or a matching inapproximability result.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Learned/cost-model-driven partitioning that replaces hand-tuned cost formulas with calibrated or learned estimators *(frontier — verify)*.
 - Workload-adaptive re-partitioning integrated into self-driving systems (CMU NoisePage / OtterTune lineage) *(frontier — verify)*.
 - Joint vertical + horizontal + index design solved together rather than sequentially *(frontier — verify)*.
 - Groups: Ailamaki (EPFL), Plattner/Grund (HPI, HYRISE), TUM (Neumann), CMU (Pavlo).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Enhancing Storage Efficiency and Performance: A Survey of Data Partitioning Techniques* ([DOI](https://doi.org/10.1007/s11390-024-3538-1)); and Liu et al. (2024) on *Demonstrating PARS: A Decision Support System for Developing Vertical Partitioning Plans* ([DOI](https://doi.org/10.1145/3627673.3679224)).
 
 ## 8. Future Work
 - Approximation algorithms with guarantees for recon-aware cost.
@@ -64,6 +66,8 @@ The gap is between (i) NP-hardness / APX-hardness of the general recon-aware obj
 - **[SOTA]** S. Papadomanolakis, A. Ailamaki. *AutoPart: Automating Schema Design for Large Scientific Databases.* SSDBM, 2004. — [DOI](https://doi.org/10.1109/SSDM.2004.1311234)
 - **[SOTA]** M. Grund, J. Krüger, H. Plattner, A. Zeier, P. Cudre-Mauroux, S. Madden. *HYRISE: A Main Memory Hybrid Storage Engine.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1921071.1921077), [PDF](https://www.vldb.org/pvldb/vol4/p105-grund.pdf)
 - **[SOTA]** A. Jindal, J. Dittrich. *Relax and Let the Database Do the Partitioning Online (O2P).* BIRTE/related, 2011. — [DOI](https://doi.org/10.1007/978-3-642-33500-6_5)
+- **[SOTA]** Pengju Liu, Cuiping Li, Hong Chen. *Enhancing Storage Efficiency and Performance: A Survey of Data Partitioning Techniques.* 2024. — [DOI](https://doi.org/10.1007/s11390-024-3538-1)
+- **[SOTA]** Pengju Liu, Kai Zhong, et al.. *Demonstrating PARS: A Decision Support System for Developing Vertical Partitioning Plans.* 2024. — [DOI](https://doi.org/10.1145/3627673.3679224)
 
 ## 10. Worked Example
 

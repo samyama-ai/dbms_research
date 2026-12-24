@@ -4,11 +4,11 @@ title: "Sample Complexity of Knob Tuning"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Sample Complexity of Knob Tuning
@@ -53,7 +53,7 @@ Directions: (a) measuring effective dimensionality of real engines (PostgreSQL, 
 - Sample-complexity theory for multi-objective (latency, throughput, cost) tuning.
 
 ## 9. Key References
-- **[Foundational]** N. Srinivas, A. Krause, S. Kakade, M. Seeger. *Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design.* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995) — [DBLP](https://dblp.org/rec/conf/icml/SrinivasKKS10.html)
+- **[Foundational]** N. Srinivas, A. Krause, S. Kakade, M. Seeger. *Gaussian Process Optimization in the Bandit Setting: No Regret and Experimental Design.* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995) — [DBLP](https://dblp.org/rec/conf/icml/SrinivasKKS10.html) — [DOI](https://doi.org/10.1109/tit.2011.2182033)
 - **[SOTA]** D. Van Aken, A. Pavlo, G. Gordon, B. Zhang. *Automatic Database Management System Tuning Through Large-scale Machine Learning.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
 - **[SOTA]** K. Kanellis et al. *LlamaTune: Sample-Efficient DBMS Configuration Tuning.* PVLDB, 2022. — [arXiv](https://arxiv.org/abs/2203.05128) — [DOI](https://doi.org/10.14778/3551793.3551844)
 - **[SOTA]** J. Zhang et al. *An End-to-End Automatic Cloud Database Tuning System Using Deep Reinforcement Learning (CDBTune).* SIGMOD, 2019. — [PDF](https://dbgroup.cs.tsinghua.edu.cn/ligl/papers/sigmod19-cdbtune.pdf) — [DBLP search](https://dblp.org/search?q=An%20End-to-End%20Automatic%20Cloud%20Database%20Tuning%20System%20Using%20Deep%20Reinforcement%20Learning)

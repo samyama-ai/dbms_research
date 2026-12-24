@@ -4,11 +4,11 @@ title: "Provenance and explanation for graph queries"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance and explanation for graph queries
@@ -49,8 +49,10 @@ For fixed conjunctive (non-recursive) graph patterns, why/how-provenance is comp
 ## 6. The Gap
 For non-recursive patterns the gap is essentially closed (poly upper, matching circuit lower bounds). The genuine open gaps are: (a) **recursive/path provenance with simple-path semantics** — the $\\#P$ wall versus practically useful approximations with *guarantees*; (b) **minimal explanations** — closing the dualization gap (poly-delay vs quasi-poly) for graph-shaped witness hypergraphs; (c) a **unified semiring** that simultaneously captures bag-semantics, cost, and security/access annotations for navigational queries without exponential blow-up.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: provenance for *property-graph* algebras and GQL/SQL-PGQ (Senellart's group at ENS/IPParis; the ProvSQL line); approximate semiring provenance with sampling-based error bounds for RPQs *(frontier — verify)*; provenance-aware differential dataflow and incremental maintenance (Milo, Deutch at Tel Aviv); connecting provenance to *responsibility/causality* and Shapley-value explanations over databases (Bertossi, Livshits, Kimelfeld) — extending Shapley-value computation to path answers is an open frontier *(frontier — verify)*. GQL standardization (ISO/IEC 39075, 2024) is renewing interest in a standard provenance semantics for the path-pattern algebra *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)); and Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 - Tractable islands: characterize pattern/semiring pairs where minimal-explanation enumeration is output-polynomial.
@@ -66,6 +68,8 @@ Active threads: provenance for *property-graph* algebras and GQL/SQL-PGQ (Senell
 - **[SOTA]** Senellart, Jachiet, Maniu, Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* VLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[SOTA]** Deutch, Milo, Roy, Tannen. *Circuits for Datalog Provenance.* ICDT, 2014. — [DOI](https://doi.org/10.5441/002/icdt.2014.22)
 - **[Survey]** Cheney, Chiticariu, Tan. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

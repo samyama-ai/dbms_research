@@ -4,11 +4,11 @@ title: "Optimal Buffer Replacement Under Workload Drift"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Buffer Replacement Under Workload Drift
@@ -65,7 +65,7 @@ Formalize the drift budget that real workloads satisfy (measure $V$ empirically)
 - **[Foundational]** S. Jiang, X. Zhang. *LIRS: An Efficient Low Inter-reference Recency Set Replacement Policy.* SIGMETRICS, 2002. — [DOI](https://doi.org/10.1145/511334.511340)
 - **[SOTA]** G. Vietri et al. *Driving Cache Replacement with ML-based LeCaR.* USENIX HotStorage, 2018. — [USENIX](https://www.usenix.org/conference/hotstorage18/presentation/vietri)
 - **[SOTA]** L. Rodriguez et al. *Learning Cache Replacement with CACHEUS.* USENIX FAST, 2021. — [USENIX](https://www.usenix.org/conference/fast21/presentation/rodriguez)
-- **[Survey]** N. Cesa-Bianchi, G. Lugosi. *Prediction, Learning, and Games.* Cambridge Univ. Press, 2006. (tracking/shifting regret) — [Cambridge](https://www.cambridge.org/core/books/prediction-learning-and-games/A05C9F6ABC752FAB8954C885D0065C8F)
+- **[Survey]** N. Cesa-Bianchi, G. Lugosi. *Prediction, Learning, and Games.* Cambridge Univ. Press, 2006. (tracking/shifting regret) — [Cambridge](https://www.cambridge.org/core/books/prediction-learning-and-games/A05C9F6ABC752FAB8954C885D0065C8F) — [DOI](https://doi.org/10.1017/cbo9780511546921)
 
 ## 10. Worked Example
 

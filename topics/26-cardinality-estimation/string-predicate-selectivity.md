@@ -4,11 +4,11 @@ title: "Statistics for String & Pattern Predicates"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Statistics for String & Pattern Predicates
@@ -78,7 +78,7 @@ For regex, the match set is the language $L(r)\cap C$; selectivity estimation re
 ## 9. Key References
 
 - **[Foundational]** Krishnan, Vitter, Iyer. *Estimating Alphanumeric Selectivity in the Presence of Wildcards.* SIGMOD, 1996. — [DOI](https://doi.org/10.1145/233269.233341)
-- **[Foundational]** Jagadish, Ng, Srivastava. *Substring Selectivity Estimation.* PODS, 1999. — [DBLP](https://dblp.org/rec/conf/pods/JagadishNS99)
+- **[Foundational]** Jagadish, Ng, Srivastava. *Substring Selectivity Estimation.* PODS, 1999. — [DBLP](https://dblp.org/rec/conf/pods/JagadishNS99) — [DOI](https://doi.org/10.1145/303976.304001)
 - **[SOTA]** Chaudhuri, Ganti, Gravano. *Selectivity Estimation for String Predicates: Overcoming the Underestimation Problem.* ICDE, 2004. — [DOI](https://doi.org/10.1109/ICDE.2004.1319999)
 - **[SOTA]** Shetiya, Thirumuruganathan, Koudas, Das. *Astrid: Accurate Selectivity Estimation for String Predicates using Deep Learning.* PVLDB, 2021. — [DOI](https://doi.org/10.14778/3436905.3436907)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)

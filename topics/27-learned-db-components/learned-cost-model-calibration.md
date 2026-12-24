@@ -4,11 +4,11 @@ title: "Learned Plan Cost Model Calibration"
 topic: 27-learned-db-components
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned Plan Cost Model Calibration
@@ -73,11 +73,11 @@ Partially closed. Marginal calibration and single-axis shift (hardware *or* data
 
 ## 9. Key References
 
-- **[SOTA]** Marcus, Papaemmanouil. *Plan-Structured Deep Neural Network Models for Query Performance Prediction (QPP-Net).* ICDE / VLDB, 2019. — [arXiv](https://arxiv.org/abs/1902.00132)
-- **[SOTA]** Hilprecht, Binnig. *Zero-Shot Cost Models for Out-of-the-Box Learned Cost Prediction.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.00561)
+- **[SOTA]** Marcus, Papaemmanouil. *Plan-Structured Deep Neural Network Models for Query Performance Prediction (QPP-Net).* ICDE / VLDB, 2019. — [arXiv](https://arxiv.org/abs/1902.00132) — [DOI](https://doi.org/10.14778/3342263.3342646)
+- **[SOTA]** Hilprecht, Binnig. *Zero-Shot Cost Models for Out-of-the-Box Learned Cost Prediction.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.00561) — [DOI](https://doi.org/10.14778/3551793.3551799)
 - **[Foundational]** Ben-David, Blitzer, Crammer, Kulesza, Pereira, Vaughan. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
 - **[Foundational]** Tibshirani, Foygel Barber, Candès, Ramdas. *Conformal Prediction Under Covariate Shift.* NeurIPS, 2019. — [arXiv](https://arxiv.org/abs/1904.06019)
-- **[Foundational]** Foygel Barber, Candès, Ramdas, Tibshirani. *The Limits of Distribution-Free Conditional Predictive Inference.* Information and Inference, 2021. — [arXiv](https://arxiv.org/abs/1903.04684)
+- **[Foundational]** Foygel Barber, Candès, Ramdas, Tibshirani. *The Limits of Distribution-Free Conditional Predictive Inference.* Information and Inference, 2021. — [arXiv](https://arxiv.org/abs/1903.04684) — [DOI](https://doi.org/10.1093/imaiai/iaaa017)
 - **[Foundational]** Stillger, Lohman, Markl, Kandil. *LEO — DB2's LEarning Optimizer.* VLDB, 2001. — [DBLP](https://dblp.org/rec/conf/vldb/StillgerLMK01.html)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Multi-region write conflict minimization"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-region write conflict minimization
@@ -46,8 +46,10 @@ The core problem is **NP-hard** (balanced minimum bisection / hypergraph partiti
 ## 6. The Gap
 The gap is between heuristic placement (good in practice, no guarantee) and the inapproximability barrier (no constant-factor optimum in general). It is genuinely open whether *realistic* workload structure (skew, locality, low effective rank) admits placements with provable approximation guarantees, and whether online drift can be tracked with bounded regret + migration cost. Closing it requires either parameterized/structural approximation results tied to measurable workload features, or a tight inapproximability result for the conflict-minimization variant specifically.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: learned and ML-driven autopartitioning (reinforcement learning for placement, e.g., follow-ups to Marcus/Kraska "learned" systems) *(frontier — verify)*; conflict-aware row-level home placement integrated with optimizers; coordination-avoidance (I-confluence) analysis to identify provably conflict-free fragments that need no placement constraint at all. CMU (Pavlo), MIT (Madden/Kraska), and the CockroachDB multi-region team are active. *(frontier — verify)* 2025 work on "regret-bounded online resharding" appears but lacks tight theoretical bounds.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zheng et al. (2024) on *Lion: Minimizing Distributed Transactions Through Adaptive Replica Provision* ([DOI](https://doi.org/10.1109/icde60146.2024.00161)).
 
 ## 8. Future Work
 - Structural approximation guarantees parameterized by workload skew/locality.
@@ -57,9 +59,10 @@ Directions: learned and ML-driven autopartitioning (reinforcement learning for p
 ## 9. Key References
 - **[Foundational]** Curino, Jones, Zhang, Madden. *Schism: a Workload-Driven Approach to Database Replication and Partitioning.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1920853)
 - **[SOTA]** Serafini, Taft, Elmore, Pavlo, Aboulnaga, Stonebraker. *Clay: Fine-Grained Adaptive Partitioning for General Database Schemas.* VLDB, 2016. — [DOI](https://doi.org/10.14778/3025111.3025125)
-- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Bailis, Fekete, Franklin, Ghodsi, Hellerstein, Stoica. *Coordination Avoidance in Database Systems (I-confluence).* VLDB, 2015. — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[Foundational]** Garey, Johnson. *Computers and Intractability* (graph partitioning hardness). W. H. Freeman, 1979. — [DBLP](https://dblp.org/rec/books/fm/GareyJ79.html)
+- **[SOTA]** Qiushi Zheng, Zhanhao Zhao, et al.. *Lion: Minimizing Distributed Transactions Through Adaptive Replica Provision.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00161)
 
 ## 10. Worked Example
 

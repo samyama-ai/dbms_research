@@ -4,11 +4,11 @@ title: "Order-preserving encrypted indexes"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Order-preserving encrypted indexes
@@ -37,8 +37,10 @@ Two hardness pillars: (1) **ORAM lower bound** — any oblivious RAM (or oblivio
 ## 6. The Gap
 There is a stark **leakage-vs-efficiency frontier** with no comfortable middle: OPE/ORE are efficient but provably reconstructible; ORAM-grade obliviousness defeats reconstruction but pays $\Omega(\log N)$ and is heavy in practice. The open question is whether a scheme exists with **sub-logarithmic overhead** and a **leakage profile provably immune to reconstruction** for natural query distributions — current results suggest a real impossibility for access-pattern-revealing schemes, so the gap may be inherent and the genuine open problem is to *characterize the minimal leakage* compatible with efficient ranges, plus practical volume-hiding at scale.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: **leakage-abuse attack** refinement and defenses (Grubbs, Kamara, Kollios, Cash groups); **volume-hiding** and **frequency-smoothing** encrypted multimaps; **differentially private access patterns** (DP-ORAM-lite trading $\varepsilon$-DP leakage for efficiency); **TEE-assisted** oblivious indexes (Intel SGX/TDX-backed B-trees, post-Oblix) *(frontier — verify)*; and oblivious/encrypted indexes integrated into real DBMSs with formal leakage budgets. Renewed interest in **lower bounds for partial obliviousness** and in characterizing which query distributions admit safe leakage.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Zhang et al. (2024) on *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption* ([DOI](https://doi.org/10.1145/3658644.3670384)).
 
 ## 8. Future Work
 - A precise characterization of minimal leakage permitting efficient (sub-log) range queries.
@@ -55,6 +57,8 @@ Active: **leakage-abuse attack** refinement and defenses (Grubbs, Kamara, Kollio
 - **[Foundational]** K. G. Larsen, J. B. Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18)
 - **[SOTA]** R. Poddar, T. Boelter, R. A. Popa. *Arx: An Encrypted Database Using Semantically Secure Encryption.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342641)
 - **[SOTA]** P. Grubbs, M.-S. Lacharité, B. Minaud, K. G. Paterson. *Pump up the Volume: Practical Database Reconstruction from Volume Leakage on Range Queries.* ACM CCS, 2018. — [DOI](https://doi.org/10.1145/3243734.3243864)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Zhou Zhang, Song Bian, et al.. *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption.* 2024. — [DOI](https://doi.org/10.1145/3658644.3670384)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Provenance Polynomial Compression Bounds"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance Polynomial Compression Bounds
@@ -33,8 +33,10 @@ For a CQ $Q$, the provenance factorizes to size $O(|D|^{s^\uparrow(Q)})$ with $s
 ## 6. The Gap
 For **CQs and bounded-treewidth instances** the picture is essentially **tight** (factorization width, treewidth-linear circuits, OBDD dichotomy). The genuinely **open** parts: (i) tight minimum-circuit-size bounds in the *most succinct general* models (d-DNNF and unrestricted arithmetic circuits) — no matching lower bounds, as these would imply breakthroughs in circuit complexity; (ii) compression bounds for *recursive* and *aggregate* provenance, where width measures are not fully developed; (iii) the gap between the OBDD/FBDD lower-bound hierarchy and what general circuits achieve. Closing (i) is entangled with notoriously hard arithmetic-circuit lower bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Amarilli, Bourhis, Capelli, Monet, and Senellart actively push **provenance circuit lower bounds** via communication complexity and knowledge-compilation succinctness; Monet's work on *combined* tractability and circuit size is central. Olteanu's group (Zurich) connects factorization width to learning and tensor decompositions. *(frontier — verify)* recent threads study circuit-size lower bounds for **probabilistic-database provenance beyond OBDD** using d-DNNF lower-bound techniques (e.g., via the rectangle/cover method) and compression of provenance for **conjunctive queries with negation**. Suciu's group continues the dichotomy program tying compressibility to query safety.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Amarilli et al. (2024) on *Tractable Circuits in Database Theory* ([DOI](https://doi.org/10.1145/3685980.3685982)); and Sen et al. (2026) on *Provsql: a General System for Keeping Track of the Provenance and Probability of Data* ([DOI](https://doi.org/10.1109/icde65706.2026.00098)).
 
 ## 8. Future Work
 Articulated directions: unconditional lower bounds for d-DNNF/SDD provenance of unsafe queries; compression theory for recursive and aggregate provenance; instance-optimal (not just worst-case) factorization; adaptive/lossy provenance compression with accuracy guarantees; and connections between provenance circuit size and the broader arithmetic-circuit-complexity frontier.
@@ -45,6 +47,8 @@ Articulated directions: unconditional lower bounds for d-DNNF/SDD provenance of 
 - **[SOTA]** A. Amarilli, P. Bourhis, P. Senellart. *Provenance Circuits for Trees and Treelike Instances.* ICALP, 2015. — [DOI](https://doi.org/10.1007/978-3-662-47666-6_5), [arXiv](https://arxiv.org/abs/1511.08723)
 - **[SOTA]** A. Amarilli, F. Capelli, M. Monet, P. Senellart. *Connecting Knowledge Compilation Classes and Width Parameters.* Theory of Computing Systems, 2020. — [DOI](https://doi.org/10.1007/s00224-019-09930-2), [arXiv](https://arxiv.org/abs/1811.02944)
 - **[Foundational]** N. Dalvi, D. Suciu. *The Dichotomy of Probabilistic Inference for Unions of Conjunctive Queries.* J. ACM, 2012. — [DOI](https://doi.org/10.1145/2395116.2395119)
+- **[SOTA]** Antoine Amarilli, Florent Capelli. *Tractable Circuits in Database Theory.* 2024. — [DOI](https://doi.org/10.1145/3685980.3685982)
+- **[SOTA]** Aryak Sen, Silviu Maniu, Pierre P. Senellart. *Provsql: a General System for Keeping Track of the Provenance and Probability of Data.* 2026. — [DOI](https://doi.org/10.1109/icde65706.2026.00098)
 
 ## 10. Worked Example
 

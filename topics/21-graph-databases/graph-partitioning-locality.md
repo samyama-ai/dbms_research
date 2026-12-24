@@ -4,11 +4,11 @@ title: "Graph partitioning for query locality"
 topic: 21-graph-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Graph partitioning for query locality
@@ -48,7 +48,7 @@ This is **empirically-open**: systems ship effective partitioners (METIS, Fennel
 - **[Foundational]** Karypis, Kumar. *A Fast and High Quality Multilevel Scheme for Partitioning Irregular Graphs (METIS).* SIAM J. Sci. Comput., 1998. — [DOI](https://doi.org/10.1137/S1064827595287997)
 - **[Foundational]** Arora, Rao, Vazirani. *Expander Flows, Geometric Embeddings and Graph Partitioning.* STOC 2004 / J. ACM 2009. — [DOI](https://doi.org/10.1145/1502793.1502794)
 - **[SOTA]** Tsourakakis, Gkantsidis, Radunovic, Vojnovic. *FENNEL: Streaming Graph Partitioning for Massive Scale Graphs.* WSDM 2014. — [DOI](https://doi.org/10.1145/2556195.2556213)
-- **[SOTA]** Gonzalez, Low, Gu, Bickson, Guestrin. *PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs.* OSDI 2012. — [DBLP](https://dblp.org/rec/conf/osdi/GonzalezLGBG12.html)
+- **[SOTA]** Gonzalez, Low, Gu, Bickson, Guestrin. *PowerGraph: Distributed Graph-Parallel Computation on Natural Graphs.* OSDI 2012. — [DBLP](https://dblp.org/rec/conf/osdi/GonzalezLGBG12.html) — [DOI](https://doi.org/10.5555/2387880.2387883)
 - **[Survey]** Buluç, Meyerhenke, Safro, Sanders, Schulz. *Recent Advances in Graph Partitioning.* Algorithm Engineering, 2016. — [arXiv](https://arxiv.org/abs/1311.3144)
 
 ## 10. Worked Example

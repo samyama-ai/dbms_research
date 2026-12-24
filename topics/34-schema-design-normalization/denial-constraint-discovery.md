@@ -4,11 +4,11 @@ title: "Denial-Constraint Discovery and Schema Design"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Denial-Constraint Discovery and Schema Design
@@ -42,8 +42,10 @@ The number of minimal DCs can be **exponential in $|\mathcal{P}|$**, so no algor
 ## 6. The Gap
 Exact discovery is essentially solved at moderate scale (Hydra), but three gaps persist. (1) **Output-sensitivity:** the dualization barrier means we lack guaranteed efficient enumeration; the exact complexity of minimal-DC enumeration is open. (2) **Approximate DCs:** statistically principled thresholds and ranking (which DCs are *genuine* business rules vs. data artifacts) lack ground truth. (3) **Design integration:** there is no theory analogous to BCNF/4NF that says how to *decompose* a schema to eliminate the redundancy/anomalies DCs reveal — DCs are used for cleaning, not yet for principled normalization. Closing the design gap is the main open research lever.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active groups: **HPI (Naumann, Bleifuß, Kruse)** on scalable exact/approximate discovery; **Waterloo/Ilyas, EPFL, QCRI (Chu, Papotti)** on DC-driven cleaning and repair; **Wisconsin/Rekatsinas, Stanford/Ré** lineage on Holoclean-style statistical inference. Recent directions push DC discovery onto **streaming/incremental** data, integrate it with **order and numeric dependencies** (unifying predicate spaces), and use **LLMs to filter/explain** which discovered DCs are semantically meaningful business rules *(frontier — verify)*. DC-aware *schema decomposition* is an emerging but thin thread.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yan et al. (2024) on *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models* ([DOI](https://doi.org/10.1145/3698811)).
 
 ## 8. Future Work
 - Resolve the enumeration-complexity status of minimal-DC discovery (output-P or hardness).
@@ -58,6 +60,7 @@ Active groups: **HPI (Naumann, Bleifuß, Kruse)** on scalable exact/approximate 
 - **[Foundational]** L. Bertossi. *Database Repairing and Consistent Query Answering.* Morgan & Claypool, 2011. — [DOI](https://doi.org/10.2200/S00379ED1V01Y201108DTM020)
 - **[Foundational]** M. L. Fredman, L. Khachiyan. *On the Complexity of Dualization of Monotone Disjunctive Normal Forms.* J. Algorithms, 1996. — [DOI](https://doi.org/10.1006/jagm.1996.0062)
 - **[Survey]** Z. Abedjan, L. Golab, F. Naumann, T. Papenbrock. *Data Profiling.* Morgan & Claypool, 2018. — [DOI](https://doi.org/10.1007/978-3-031-01865-7)
+- **[SOTA]** Mengyi Yan, Yaoshu Wang, et al.. *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models.* 2024. — [DOI](https://doi.org/10.1145/3698811)
 
 ## 10. Worked Example
 

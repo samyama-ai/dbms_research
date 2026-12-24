@@ -4,11 +4,11 @@ title: "Instance-optimal join evaluation"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Instance-optimal join evaluation
@@ -43,9 +43,11 @@ In the comparison/certificate model, any correct algorithm must read enough comp
 
 The gap is genuinely **open and partly an impossibility**. For $\beta$-acyclic queries the gap is essentially closed (Minesweeper/Tetris are instance-optimal up to polylog). For general CQs, comparison-model instance optimality with constant ratio is *ruled out* (width factor is unavoidable), so the open question shifts: (1) what is the right *parameterized* notion of instance optimality (certificate $\times$ width) and is it tight? (2) Is there a meaningful instance-optimality theory in the **RAM-with-hashing** model that better matches real engines, and what is the right certificate definition there? (3) Can any of it be made practical?
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (1) **certificate-aware enumeration** combining instance optimality with constant-delay enumeration (links to `wco-enumeration-delay`); (2) **beyond-worst-case join theory** under the BWCA program — smoothed/parameterized analyses of join cost; (3) bridging to **adaptive query processing** so engines exploit "easy" instances without a priori knowledge; (4) **learned probing orders** approximating certificate-optimal access. Groups: Ngo/Abo Khamis/Rudra (RelationalAI/Buffalo), Olteanu (Zurich), Ré (Stanford), Suciu (UW), and the broader Beyond-Worst-Case-Analysis community (Roughgarden). *(frontier — verify)* 2025–2026 work reportedly explores instance-optimal *enumeration* delay and RAM-model certificate notions, but no production-grade instance-optimal join engine exists.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -57,12 +59,13 @@ Directions: (1) **certificate-aware enumeration** combining instance optimality 
 
 ## 9. Key References
 
-- **[Foundational]** Fagin, Lotem, Naor. *Optimal Aggregation Algorithms for Middleware.* PODS 2001 / JCSS 2003 (instance optimality, the TA algorithm). — [arXiv](https://arxiv.org/abs/cs/0204046)
-- **[Foundational]** Demaine, López-Ortiz, Munro. *Adaptive Set Intersections, Unions, and Differences.* SODA 2000. — [DBLP](https://dblp.org/rec/conf/soda/DemaineLM00.html)
+- **[Foundational]** Fagin, Lotem, Naor. *Optimal Aggregation Algorithms for Middleware.* PODS 2001 / JCSS 2003 (instance optimality, the TA algorithm). — [arXiv](https://arxiv.org/abs/cs/0204046) — [DOI](https://doi.org/10.1016/s0022-0000(03)00026-6)
+- **[Foundational]** Demaine, López-Ortiz, Munro. *Adaptive Set Intersections, Unions, and Differences.* SODA 2000. — [DBLP](https://dblp.org/rec/conf/soda/DemaineLM00.html) — [DOI](https://doi.org/10.5555/338219.338634)
 - **[SOTA]** Ngo, Nguyen, Ré, Olteanu. *Beyond Worst-Case Analysis for Joins with Minesweeper.* PODS 2014. — [arXiv](https://arxiv.org/abs/1302.0914)
-- **[SOTA]** Abo Khamis, Ngo, Ré, Rudra. *Joins via Geometric Resolutions: Worst-Case and Beyond (Tetris).* PODS 2016 / ACM TODS 2017. — [arXiv](https://arxiv.org/abs/1404.0703)
+- **[SOTA]** Abo Khamis, Ngo, Ré, Rudra. *Joins via Geometric Resolutions: Worst-Case and Beyond (Tetris).* PODS 2016 / ACM TODS 2017. — [arXiv](https://arxiv.org/abs/1404.0703) — [DOI](https://doi.org/10.1145/2967101)
 - **[Survey]** Roughgarden (ed.). *Beyond the Worst-Case Analysis of Algorithms.* Cambridge University Press, 2021. — [DOI](https://doi.org/10.1017/9781108637435)
-- **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

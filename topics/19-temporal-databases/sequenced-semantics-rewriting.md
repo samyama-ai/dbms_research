@@ -4,11 +4,11 @@ title: "Sequenced Semantics Query Rewriting"
 topic: 19-temporal-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Sequenced Semantics Query Rewriting
@@ -46,8 +46,10 @@ The splitting/alignment blow-up is intrinsic: a sequenced join of relations with
 ## 6. The Gap
 Why **partially-solved**: for the well-behaved fragment — sequenced SPJUD plus standard aggregation under SQL:2011/ATSQL semantics — the alignment reduction provides a *provably correct, polynomial, compositional* automatic rewrite, essentially closing the correctness question and matching the output-size lower bound up to coalescing. The **open gap** lies in (i) **full SQL**: correlated subqueries, outer joins, window functions, recursion (temporal Datalog), and `NULL`/three-valued logic interacting with periods; (ii) **cost-based optimization** among correct rewrites (no principled optimizer); and (iii) **bitemporal** sequenced semantics (two time axes simultaneously). Equivalence-checking undecidability blocks a fully general verified rewriter.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: (i) extending alignment-based rewriting to **window functions, outer joins, and recursive/temporal Datalog**, and integrating it into a **cost-based optimizer** (Dignös, Böhlen, Gamper at Free University of Bozen-Bolzano; Zürich); (ii) **bitemporal** sequenced operators and their normalization; (iii) standard-tracking of SQL:2011/202x application-time features across engines. *(frontier — verify)* Recent efforts apply *verified compilation* (proof-carrying rewrites, mechanized in Coq/Lean against the snapshot-reducibility criterion) and explore LLM-assisted generation of sequenced SQL checked against the alignment semantics as an oracle. Groups: Bozen-Bolzano temporal-DB group, Snodgrass/Dyreson (Arizona/Utah State), Toman (Waterloo) on point-based foundations.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dyreson et al. (2024) on *Temporal JSON Keyword Search* ([DOI](https://doi.org/10.1145/3654980)); and Neelamegam et al. (2026) on *Comprehensive insights into bitemporal databases: a PRISMA-guided systematic literature review* ([DOI](https://doi.org/10.1007/s42488-026-00162-x)).
 
 ## 8. Future Work
 - Correct automatic rewrites for **full SQL** (outer joins, window functions, recursion, 3-valued logic).
@@ -60,8 +62,10 @@ Active: (i) extending alignment-based rewriting to **window functions, outer joi
 - **[Foundational]** Dignös, A., Böhlen, M., Gamper, J. *Temporal Alignment.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213886)
 - **[Foundational]** Böhlen, M., Jensen, C. S., Snodgrass, R. *Temporal Statement Modifiers.* ACM TODS, 2000. — [DOI](https://doi.org/10.1145/377674.377665)
 - **[Foundational]** Chomicki, J., Toman, D. *Temporal Databases.* (Handbook of Temporal Reasoning in AI / point-based semantics), 2005. — [DOI](https://doi.org/10.1016/S1574-6526(05)80016-1)
-- **[Foundational]** Snodgrass, R. T. (ed.). *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html)
+- **[Foundational]** Snodgrass, R. T. (ed.). *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html) — [DOI](https://doi.org/10.1007/978-1-4615-2289-8)
 - **[Survey]** Kulkarni, K., Michels, J.-E. *Temporal Features in SQL:2011.* SIGMOD Record, 2012. — [DOI](https://doi.org/10.1145/2380776.2380786)
+- **[SOTA]** Curtis E. Dyreson, Amani Shatnawi, et al.. *Temporal JSON Keyword Search.* 2024. — [DOI](https://doi.org/10.1145/3654980)
+- **[SOTA]** Gokul Neelamegam, Jagdev Bhogal, et al.. *Comprehensive insights into bitemporal databases: a PRISMA-guided systematic literature review.* 2026. — [DOI](https://doi.org/10.1007/s42488-026-00162-x)
 
 ## 10. Worked Example
 

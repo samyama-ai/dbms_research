@@ -4,11 +4,11 @@ title: "Interaction-Aware Configuration Search"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Interaction-Aware Configuration Search
@@ -69,9 +69,9 @@ For benefit with **submodularity ratio $\gamma$**, greedy achieves $(1 - e^{-\ga
 - **[Foundational]** K. Schnaitter, N. Polyzotis, L. Getoor. *Index Interactions in Physical Design Tuning: Modeling, Analysis, and Applications.* VLDB, 2009. — [DOI](https://doi.org/10.14778/1687627.1687766)
 - **[Foundational]** A. Das, D. Kempe. *Submodular meets Spectral: Greedy Algorithms for Subset Selection... (submodularity ratio).* ICML, 2011. — [arXiv](https://arxiv.org/abs/1102.3975)
 - **[Foundational]** U. Feige, R. Izsak. *Welfare Maximization and the Supermodular Degree.* ITCS, 2013. — [DOI](https://doi.org/10.1145/2422436.2422466)
-- **[SOTA]** R. Marcus, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html)
+- **[SOTA]** R. Marcus, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html) — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** S. Chaudhuri, V. Narasayya. *Anytime Algorithm of Database Tuning Advisor (DTA).* Microsoft, 2020. — [Microsoft Research](https://www.microsoft.com/en-us/research/publication/anytime-algorithm-of-database-tuning-advisor-for-microsoft-sql-server/)
-- **[Survey]** F. Bach. *Learning with Submodular Functions: A Convex Optimization Perspective.* Foundations and Trends in ML, 2013. — [arXiv](https://arxiv.org/abs/1111.6453)
+- **[Survey]** F. Bach. *Learning with Submodular Functions: A Convex Optimization Perspective.* Foundations and Trends in ML, 2013. — [arXiv](https://arxiv.org/abs/1111.6453) — [DOI](https://doi.org/10.1561/2200000039)
 
 ## 10. Worked Example
 

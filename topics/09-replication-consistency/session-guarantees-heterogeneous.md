@@ -4,11 +4,11 @@ title: "Read-your-writes across heterogeneous sessions"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Read-your-writes across heterogeneous sessions
@@ -55,7 +55,7 @@ The single-shard, sticky case is **closed**. Genuinely open in practice: how to 
 ## 9. Key References
 - **[Foundational]** Terry, Demers, Petersen, Spreitzer, Theimer, Welch. *Session Guarantees for Weakly Consistent Replicated Data.* PDIS, 1994. — [ACM DL](https://dl.acm.org/doi/10.5555/645792.668302)
 - **[Foundational]** Burckhardt. *Principles of Eventual Consistency.* Foundations and Trends in Programming Languages, 2014. — [DOI](https://doi.org/10.1561/2500000011)
-- **[SOTA]** Bailis, Davidson, Fekete, Ghodsi, Hellerstein, Stoica. *Highly Available Transactions: Virtues and Limitations.* VLDB, 2014. — [arXiv](https://arxiv.org/abs/1302.0309)
+- **[SOTA]** Bailis, Davidson, Fekete, Ghodsi, Hellerstein, Stoica. *Highly Available Transactions: Virtues and Limitations.* VLDB, 2014. — [arXiv](https://arxiv.org/abs/1302.0309) — [DOI](https://doi.org/10.14778/2732232.2732237)
 - **[SOTA]** Bailis, Ghodsi, Hellerstein, Stoica. *Bolt-on Causal Consistency.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2465279)
 - **[SOTA]** Lloyd, Freedman, Kaminsky, Andersen. *Don't Settle for Eventual* (COPS). SOSP, 2011. — [DOI](https://doi.org/10.1145/2043556.2043593)
 

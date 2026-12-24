@@ -4,11 +4,11 @@ title: "Streaming ANN with bounded staleness"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Streaming ANN with bounded staleness
@@ -67,7 +67,7 @@ The dynamic LSH upper bounds are tight up to the approximation exponent in theor
 ## 9. Key References
 
 - **[SOTA]** Aditi Singh, Suhas Jayaram Subramanya, Ravishankar Krishnaswamy, Harsha Vardhan Simhadri. *FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search.* arXiv:2105.09613, 2021. — [arXiv](https://arxiv.org/abs/2105.09613)
-- **[SOTA]** Yuming Xu et al. *SPFresh: Incremental In-Place Update for Billion-Scale Vector Search.* SOSP, 2023. — [arXiv](https://arxiv.org/abs/2410.14452)
+- **[SOTA]** Yuming Xu et al. *SPFresh: Incremental In-Place Update for Billion-Scale Vector Search.* SOSP, 2023. — [arXiv](https://arxiv.org/abs/2410.14452) — [DOI](https://doi.org/10.1145/3600006.3613166)
 - **[Foundational]** Alexandr Andoni, Piotr Indyk. *Near-Optimal Hashing Algorithms for Approximate Nearest Neighbor in High Dimensions.* FOCS / CACM, 2006/2008. — [DOI](https://doi.org/10.1145/1327452.1327494)
 - **[Foundational]** Yu A. Malkov, D. A. Yashunin. *Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs.* IEEE TPAMI, 2020. — [arXiv](https://arxiv.org/abs/1603.09320)
 - **[Foundational]** Kasper Green Larsen. *The Cell Probe Complexity of Dynamic Range Counting.* STOC, 2012. — [arXiv](https://arxiv.org/abs/1105.5933)

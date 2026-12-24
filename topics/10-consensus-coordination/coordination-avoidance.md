@@ -4,11 +4,11 @@ title: "Consensus-Free Coordination Avoidance"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consensus-Free Coordination Avoidance
@@ -52,9 +52,11 @@ The **I-confluence theorem itself is a lower bound**: if $(T,I)$ is *not* I-conf
 
 "Partially solved": the *characterization* is complete and beautiful (I-confluence ⇔ coordination-free; CALM ⇔ monotone). The gaps are (i) **decidability/automation** — the test is undecidable in full generality, so practical certification covers only restricted invariant logics, and pushing that frontier (richer invariants, aggregates, derived data) is open; (ii) **minimality of synthesized coordination** — proving the residual coordination is truly optimal, not just analysis-minimal, for general workloads; (iii) **dynamic** coordination avoidance that adapts certification as schema/invariants evolve. Closing these needs better decidable fragments and tighter synthesis-optimality proofs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **SMT/EPR-based invariant certification** at greater expressiveness (CISE descendants, Soteria, Hampa) — automating more of the I-confluence test *(frontier — verify)*; (2) **Hydroflow / Hydro** (Berkeley) compiling to coordination-free dataflow with automatic coordination insertion at non-monotone points; (3) verified CRDT libraries with machine-checked I-confluence; (4) coordination avoidance for **transactional + ML/derived-data** workloads. People/groups: Joseph Hellerstein & the Hydro/Anna team (Berkeley), Peter Alvaro (UCSC, Bloom/CALM), Marc Shapiro & Nuno Preguiça (CRDTs, CISE), Mahsa Najafzadeh, and Indigo/Antidote (EuroSys) authors.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Blackwell (2026) on *Normalization Confluence in Federated Registry Networks* ([DOI](https://doi.org/10.5281/zenodo.18677400)); and Blackwell (2026) on *Normalization Confluence for Registry-Governed Stream Processing* ([DOI](https://doi.org/10.5281/zenodo.18671870)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ The **I-confluence theorem itself is a lower bound**: if $(T,I)$ is *not* I-conf
 - **[SOTA]** C. Li, D. Porto, A. Clement, J. Gehrke, N. Preguiça, R. Rodrigues. *Making Geo-Replicated Systems Fast as Possible, Consistent when Necessary (RedBlue Consistency).* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/li)
 - **[SOTA]** V. Balegas, S. Duarte, C. Ferreira, R. Rodrigues, N. Preguiça, et al. *Putting Consistency Back into Eventual Consistency (Indigo / Explicit Consistency).* EuroSys, 2015. — [DOI](https://doi.org/10.1145/2741948.2741972)
 - **[SOTA]** A. Gotsman, H. Yang, C. Ferreira, M. Najafzadeh, M. Shapiro. *'Cause I'm Strong Enough: Reasoning about Consistency Choices in Distributed Systems (CISE).* POPL, 2016. — [DBLP](https://dblp.org/rec/conf/popl/GotsmanYFNS16.html)
+- **[SOTA]** Dayna Blackwell. *Normalization Confluence in Federated Registry Networks.* 2026. — [DOI](https://doi.org/10.5281/zenodo.18677400)
+- **[SOTA]** Dayna Blackwell. *Normalization Confluence for Registry-Governed Stream Processing.* 2026. — [DOI](https://doi.org/10.5281/zenodo.18671870)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Isolation-Level Anomaly Completeness"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Isolation-Level Anomaly Completeness
@@ -46,8 +46,10 @@ Testing *view* serializability of a history is **NP-complete** (Papadimitriou, J
 ## 6. The Gap
 Conflict-graph taxonomies are decidable and clean but *under-specify* predicate-based phenomena (phantoms, predicate dependencies), which require sequences-of-states reasoning. The genuinely open gap: no single formally verified lattice reconciles (a) Adya's edge semantics, (b) predicate/phantom anomalies, and (c) the *actual* behavior of commercial engines, which deviate from their advertised levels. Closing it requires a mechanized proof (e.g. Coq/Isabelle) that the proposed minimal anomaly set both separates all commercial levels and matches observed engine behavior.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: mechanized isolation semantics in proof assistants (extensions of the Cerone–Gotsman axiomatics); black-box checkers (Elle, Cobra successors) being pushed toward *predicate* anomalies and toward bounded-staleness/causal levels. *(frontier — verify)* Work formalizing CockroachDB/Spanner external-consistency guarantees against the lattice, and efforts to fold *read-atomic* and *transactional causal consistency* into a single hierarchy, appear active in 2025–2026 PODS/VLDB venues.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Clark et al. (2024) on *Validating Database System Isolation Level Implementations with Version Certificate Recovery* ([DOI](https://doi.org/10.1145/3627703.3650080)); and Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)).
 
 ## 8. Future Work
 - A mechanically verified minimal anomaly basis covering predicate dependencies and phantoms.
@@ -61,6 +63,8 @@ Active threads: mechanized isolation semantics in proof assistants (extensions o
 - **[SOTA]** Cerone, Bernardi, Gotsman. *A Framework for Transactional Consistency Models with Atomic Visibility.* CONCUR, 2015. — [DOI](https://doi.org/10.4230/LIPIcs.CONCUR.2015.58)
 - **[SOTA]** Crooks, Pu, Alvisi, Clement. *Seeing is Believing: A Client-Centric Specification of Database Isolation.* PODC, 2017. — [DOI](https://doi.org/10.1145/3087801.3087802)
 - **[SOTA]** Kingsbury, Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3430915.3430918)
+- **[SOTA]** Jack Clark, Alastair F. Donaldson, et al.. *Validating Database System Isolation Level Implementations with Version Certificate Recovery.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650080)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
 
 ## 10. Worked Example
 

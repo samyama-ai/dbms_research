@@ -4,11 +4,11 @@ title: "Heterogeneous-memory data placement (HBM/DRAM/NVM)"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Heterogeneous-memory data placement (HBM/DRAM/NVM)
@@ -61,8 +61,8 @@ Theory cleanly bounds the abstract caching/knapsack problem, yet **real placemen
 - **[Foundational]** P. Denning. *The Working Set Model for Program Behavior.* CACM, 1968. — [DOI](https://doi.org/10.1145/363095.363141)
 - **[SOTA]** J. Levandoski, P.-A. Larson, R. Stoica. *Identifying Hot and Cold Data in Main-Memory Databases (Siberia).* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544811)
 - **[SOTA]** J. DeBrabant, A. Pavlo, S. Tu, M. Stonebraker, S. Zdonik. *Anti-Caching: A New Approach to Database Management System Architecture.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2556549.2556575)
-- **[SOTA]** H. A. Maruf, et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered-Memory.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2206.02878)
-- **[Survey]** A. van Renen, V. Leis, et al. *Persistent Memory I/O Primitives* / managing NVM in DBMS. VLDB/DaMoN, 2019. — [DBLP](https://dblp.org/rec/conf/damon/RenenVL0K19.html)
+- **[SOTA]** H. A. Maruf, et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered-Memory.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2206.02878) — [DOI](https://doi.org/10.1145/3582016.3582063)
+- **[Survey]** A. van Renen, V. Leis, et al. *Persistent Memory I/O Primitives* / managing NVM in DBMS. VLDB/DaMoN, 2019. — [DBLP](https://dblp.org/rec/conf/damon/RenenVL0K19.html) — [DOI](https://doi.org/10.1145/3329785.3329930)
 
 ## 10. Worked Example
 

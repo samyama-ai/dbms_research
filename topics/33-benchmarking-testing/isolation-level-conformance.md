@@ -4,11 +4,11 @@ title: "Checking Isolation-Level Conformance Empirically"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Checking Isolation-Level Conformance Empirically
@@ -46,8 +46,10 @@ Without traceability, the problems are **NP-complete**: deciding serializability
 ## 6. The Gap
 The gap is between **polynomial, witness-producing checking under benign assumptions** (unique values / bounded sessions — largely closed, and the basis of Elle/Cobra/PolySI) and **general, unrestricted black-box histories**, where checking is NP-complete and current SMT tools rely on workload-specific pruning that can blow up adversarially. Also open: *completeness* across the full isolation lattice (most tools target serializability or SI, not every intermediate level uniformly) and inferring the *exact* strongest guarantee rather than checking one level. Closing it needs either tighter parameterized algorithms or principled, provably-bounded SAT encodings.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (1) unified checkers spanning the whole isolation lattice with counterexample visualization (IsoVista-style) *(frontier — verify)*; (2) SMT encodings with provable scalability and incremental/online checking of live traffic *(frontier — verify)*; (3) characterizing distributed/causal+ and transactional-causal-consistency conformance for geo-replicated stores; (4) combining empirical checking with formal CC verification so observed violations become regression specs. Groups: Kingsbury & Alvaro (Jepsen/Elle), Enea/Bouajjani (parameterized isolation checking), the Cobra/PolySI authors (MIT/Aarhus/National Univ. of Singapore lineage), and active Jepsen audits of commercial NewSQL systems.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Møldrup et al. (2025) on *AWDIT: An Optimal Weak Database Isolation Tester* ([DOI](https://doi.org/10.1145/3742465)); and Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)).
 
 ## 8. Future Work
 - Provably scalable checkers for unrestricted histories (beyond pruning heuristics).
@@ -62,6 +64,8 @@ Directions: (1) unified checkers spanning the whole isolation lattice with count
 - **[SOTA]** Tan, Zhao, Mu, Walfish. *Cobra: Making Transactional Key-Value Stores Verifiably Serializable.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/tan) — [DBLP](https://dblp.org/rec/conf/osdi/TanZMW20)
 - **[SOTA]** Biswas, Enea. *On the Complexity of Checking Transactional Consistency.* OOPSLA, 2019. — [arXiv](https://arxiv.org/abs/1908.04509) — [DOI](https://doi.org/10.1145/3360591)
 - **[SOTA]** Huang, Liu, et al. *Efficient Black-Box Checking of Snapshot Isolation in Databases (PolySI).* PVLDB, 2023. — [arXiv](https://arxiv.org/abs/2301.07313) — [DOI](https://doi.org/10.14778/3583140.3583145)
+- **[SOTA]** Lasse Møldrup, Andreas Pavlogiannis. *AWDIT: An Optimal Weak Database Isolation Tester.* 2025. — [DOI](https://doi.org/10.1145/3742465)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
 
 ## 10. Worked Example
 

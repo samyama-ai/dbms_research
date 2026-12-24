@@ -4,11 +4,11 @@ title: "Query Rewriting for Fine-Grained Access"
 topic: 23-database-security
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Query Rewriting for Fine-Grained Access
@@ -80,7 +80,7 @@ For **row filtering and the CQ/SPJ core, the problem is solved** (sound, often c
 ## 9. Key References
 
 - **[Foundational]** Shariq Rizvi, Alberto Mendelzon, S. Sudarshan, Prasan Roy. *Extending Query Rewriting Techniques for Fine-Grained Access Control.* SIGMOD, 2004. — [DOI](https://doi.org/10.1145/1007568.1007631)
-- **[SOTA]** Surajit Chaudhuri, Tanmoy Dutta, S. Sudarshan. *Fine Grained Authorization Through Predicated Grants.* ICDE, 2007. — [DBLP](https://dblp.org/rec/conf/icde/ChaudhuriDS07.html)
+- **[SOTA]** Surajit Chaudhuri, Tanmoy Dutta, S. Sudarshan. *Fine Grained Authorization Through Predicated Grants.* ICDE, 2007. — [DBLP](https://dblp.org/rec/conf/icde/ChaudhuriDS07.html) — [DOI](https://doi.org/10.1109/icde.2007.368976)
 - **[Foundational]** Alan Nash, Luc Segoufin, Victor Vianu. *Views and Queries: Determinacy and Rewriting.* ACM TODS, 2010. — [DOI](https://doi.org/10.1145/1806907.1806913)
 - **[Foundational]** Arnon Rosenthal, Edward Sciore. *View Security as the Basis for Data Warehouse Security.* DMDW, 2000. — [CEUR](https://ceur-ws.org/Vol-28/paper8.pdf)
 - **[Survey]** Andrei Sabelfeld, Andrew C. Myers. *Language-Based Information-Flow Security.* IEEE Journal on Selected Areas in Communications, 2003. — [DOI](https://doi.org/10.1109/JSAC.2002.806121)

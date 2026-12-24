@@ -4,11 +4,11 @@ title: "Temporal Query Language Expressiveness"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Query Language Expressiveness
@@ -63,7 +63,7 @@ The headline FO-vs-FOTL boundary is **closed** (Kamp). What remains genuinely op
 - **[Foundational]** D. Gabbay, A. Pnueli, S. Shelah, J. Stavi. *On the Temporal Analysis of Fairness.* POPL, 1980 (separation theorem). — [ACM](https://dl.acm.org/doi/10.1145/567446.567462)
 - **[Survey]** J. Chomicki, D. Toman. *Temporal Databases.* In Handbook of Temporal Reasoning in Artificial Intelligence / Foundations of AI, Elsevier, 2005. — [DOI](https://doi.org/10.1016/S1574-6526(05)80016-1)
 - **[Foundational]** M. Böhlen, R. T. Snodgrass, M. D. Soo. *Coalescing in Temporal Databases.* VLDB, 1996. — [PDF](https://www.vldb.org/conf/1996/P180.PDF)
-- **[Foundational]** R. T. Snodgrass (ed.). *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html)
+- **[Foundational]** R. T. Snodgrass (ed.). *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html) — [DOI](https://doi.org/10.1007/978-1-4615-2289-8)
 - **[SOTA]** A. Dignös, M. H. Böhlen, J. Gamper. *Temporal Alignment.* ACM SIGMOD, 2012. — [ACM](https://dl.acm.org/doi/10.1145/2213836.2213886)
 - **[Foundational]** N. Immerman. *Descriptive Complexity.* Springer, 1999. — [DOI](https://doi.org/10.1007/978-1-4612-0539-5)
 

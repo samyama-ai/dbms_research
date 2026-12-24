@@ -4,11 +4,11 @@ title: "Lower bounds for XOR float compression"
 topic: 31-time-series-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower bounds for XOR float compression
@@ -75,7 +75,7 @@ The gap is genuinely open. We have (a) a trivial worst-case bound (incompressibl
 - **[SOTA]** P. Liakos, K. Papakonstantinopoulou, Y. Kotidis. *Chimp: Efficient Lossless Floating Point Compression for Time Series Databases.* VLDB, 2022. — [DOI](https://doi.org/10.14778/3551793.3551852)
 - **[SOTA]** R. Li, Z. Li, et al. *Elf: Erasing-Based Lossless Floating-Point Compression.* SIGMOD/VLDB, 2023. — [DOI](https://doi.org/10.14778/3587136.3587149)
 - **[SOTA]** A. Afroozeh, L. Kuffo, P. Boncz. *ALP: Adaptive Lossless Floating-Point Compression.* SIGMOD, 2024. — [DOI](https://doi.org/10.1145/3626717)
-- **[Foundational]** T. Cover, J. Thomas. *Elements of Information Theory.* Wiley, 2006. — [DBLP search](https://dblp.org/search?q=Cover%20Thomas%20Elements%20of%20Information%20Theory)
+- **[Foundational]** T. Cover, J. Thomas. *Elements of Information Theory.* Wiley, 2006. — [DBLP search](https://dblp.org/search?q=Cover%20Thomas%20Elements%20of%20Information%20Theory) — [DOI](https://doi.org/10.1002/047174882x)
 
 ## 10. Worked Example
 

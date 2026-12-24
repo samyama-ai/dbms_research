@@ -4,11 +4,11 @@ title: "Subset/Superset Consistency of Estimates"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Subset/Superset Consistency of Estimates
@@ -54,12 +54,14 @@ Deciding realizability of a set of arbitrary marginal/selectivity constraints by
 
 **Open.** We have consistency *by construction* for restricted methods (max-entropy over compatible marginals; monotone upper bounds), but **no scalable estimator** guarantees full subset/superset monotonicity and additivity across the *entire* plan space *and* high per-query accuracy — especially for learned estimators, which are notoriously non-monotone (adding a predicate can increase the estimate). The gap: worst-case intractability of general marginal consistency vs. the practical need for it. Closing it requires either tractable structural restrictions that real workloads satisfy, or estimator architectures (e.g. measure-realizable learned models) that are monotone by design with quantified accuracy loss.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Monotonicity-constrained learned estimators**: architectures (monotone networks, measure-parameterized models) enforcing $Q_1 \models Q_2 \Rightarrow \hat{c}_1 \le \hat{c}_2$ *(frontier — verify)*.
 - **Consistency as a regularizer/penalty** during training of learned CE models (lattice/inclusion-exclusion losses).
 - **Bound-and-estimate hybrids** that wrap learned estimates inside monotone AGM/SafeBound envelopes.
 - Optimizer-side **plan-stability** work tying estimate inconsistency to non-robust plans.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2024) on *Join Size Bounds using l p -Norms on Degree Sequences* ([DOI](https://doi.org/10.1145/3651597)); and Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)).
 
 ## 8. Future Work
 
@@ -71,10 +73,12 @@ Deciding realizability of a set of arbitrary marginal/selectivity constraints by
 ## 9. Key References
 
 - **[Foundational]** Markl, Megiddo, Kutsch, Tran, Haas, Srivastava. *Consistently Estimating the Selectivity of Conjuncts of Predicates (max-entropy).* VLDB, 2005. — [VLDB Journal version (DOI)](https://doi.org/10.1007/s00778-006-0030-1)
-- **[SOTA]** Srivastava, Haas, Markl, Kutsch, Tran. *ISOMER: Consistent Histogram Construction Using Query Feedback.* ICDE, 2006. — [DBLP](https://dblp.org/rec/conf/icde/SrivastavaHMKT06.html)
+- **[SOTA]** Srivastava, Haas, Markl, Kutsch, Tran. *ISOMER: Consistent Histogram Construction Using Query Feedback.* ICDE, 2006. — [DBLP](https://dblp.org/rec/conf/icde/SrivastavaHMKT06.html) — [DOI](https://doi.org/10.1109/icde.2006.84)
 - **[SOTA]** Cai, Balazinska, Suciu. *Pessimistic Cardinality Estimation.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
-- **[Survey]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html)
-- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) · [arXiv](https://arxiv.org/abs/1711.03860)
+- **[Survey]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html) — [DOI](https://doi.org/10.14778/2850583.2850594)
+- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) · [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
+- **[SOTA]** Mahmoud Abo Khamis, Vasileios Nakos, et al.. *Join Size Bounds using l p -Norms on Degree Sequences.* 2024. — [DOI](https://doi.org/10.1145/3651597)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
 
 ## 10. Worked Example
 

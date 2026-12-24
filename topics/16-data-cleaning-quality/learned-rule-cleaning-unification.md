@@ -4,11 +4,11 @@ title: "Learned vs Rule-Based Cleaning Unification"
 topic: 16-data-cleaning-quality
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned vs Rule-Based Cleaning Unification
@@ -55,9 +55,11 @@ Minimum-cost repair is **NP-hard** already for two FDs and for DCs (reduction fr
 
 The *computational* gap (NP-hard objective vs. polynomial-time heuristic inference) is well understood and arguably "closed" in the sense that hardness is expected. The genuinely **open** gap is **modeling/semantic**: there is no agreed-upon principled way to set the relative weight $\lambda$ (or the $w_\phi$) so that logical and statistical evidence are commensurable, no calibration guarantee that posterior error probabilities are sound, and no characterization of when adding a learned signal can *override* a hard constraint. The empirical gap — generalization across datasets without per-dataset tuning — remains wide.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) LLMs as the statistical prior, with constraints as a verifier/guardrail — *(frontier — verify)* several 2025 systems use retrieval + constraint repair loops; (ii) weak-supervision/data-programming weight learning (Ré group lineage) to set $w_\phi$ from noisy signals; (iii) neuro-symbolic repair where differentiable relaxations of DCs are co-trained with imputation models. Groups: Ilyas/Rekatsinas (Inductiv/Apple, UWaterloo), Ré (Stanford), Abedjan (Leibniz Univ. Hannover/TU Berlin), Chu (Georgia Tech). Calibration and "when to trust the model vs the rule" remain unresolved *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hofer et al. (2024) on *Construction of Knowledge Graphs: Current State and Challenges* ([DOI](https://doi.org/10.3390/info15080509)); and Côté et al. (2024) on *Data cleaning and machine learning: a systematic literature review* ([DOI](https://doi.org/10.1007/s10515-024-00453-w)).
 
 ## 8. Future Work
 
@@ -68,12 +70,14 @@ Active directions: (i) LLMs as the statistical prior, with constraints as a veri
 
 ## 9. Key References
 
-- **[Foundational]** Bohannon, Fan, Flaster, Rastogi. *A Cost-Based Model and Effective Heuristic for Repairing Constraints by Value Modification.* SIGMOD, 2005. — [DBLP](https://dblp.org/rec/conf/sigmod/BohannonFFR05.html)
+- **[Foundational]** Bohannon, Fan, Flaster, Rastogi. *A Cost-Based Model and Effective Heuristic for Repairing Constraints by Value Modification.* SIGMOD, 2005. — [DBLP](https://dblp.org/rec/conf/sigmod/BohannonFFR05.html) — [DOI](https://doi.org/10.1145/1066157.1066175)
 - **[Foundational]** Richardson, Domingos. *Markov Logic Networks.* Machine Learning, 2006. — [DOI](https://doi.org/10.1007/s10994-006-5833-1)
-- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
-- **[SOTA]** Heidari, McGrath, Ilyas, Rekatsinas. *HoloDetect: Few-Shot Learning for Error Detection.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1904.02285)
+- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
+- **[SOTA]** Heidari, McGrath, Ilyas, Rekatsinas. *HoloDetect: Few-Shot Learning for Error Detection.* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1904.02285) — [DOI](https://doi.org/10.1145/3299869.3319888)
 - **[SOTA]** Mahdavi, Abedjan, et al. *Raha: A Configuration-Free Error Detection System.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3324956)
 - **[Survey]** Ilyas, Chu. *Data Cleaning.* ACM Books / Morgan & Claypool, 2019. — [DOI](https://doi.org/10.1145/3310205)
+- **[SOTA]** Marvin Hofer, Daniel Obraczka, et al.. *Construction of Knowledge Graphs: Current State and Challenges.* 2024. — [DOI](https://doi.org/10.3390/info15080509)
+- **[SOTA]** Pierre-Olivier Côté, Amin Nikanjam, et al.. *Data cleaning and machine learning: a systematic literature review.* 2024. — [DOI](https://doi.org/10.1007/s10515-024-00453-w)
 
 ## 10. Worked Example
 

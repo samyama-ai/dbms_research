@@ -4,11 +4,11 @@ title: "Coarse-to-Fine Provenance Refinement"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Coarse-to-Fine Provenance Refinement
@@ -68,7 +68,7 @@ The decision/answerability core is clean (lattice + homomorphism), but the **onl
 ## 9. Key References
 
 - **[Foundational]** T. J. Green, G. Karvounarakis, V. Tannen. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
-- **[Foundational]** R. Ikeda, J. Widom. *Panda: A System for Provenance and Data.* IEEE Data Eng. Bulletin, 2010. — [DBLP](https://dblp.org/rec/journals/debu/IkedaW10.html)
+- **[Foundational]** R. Ikeda, J. Widom. *Panda: A System for Provenance and Data.* IEEE Data Eng. Bulletin, 2010. — [DBLP](https://dblp.org/rec/journals/debu/IkedaW10.html) — [DOI](https://doi.org/10.5555/1855795.1855800)
 - **[SOTA]** F. Psallidas, E. Wu. *Smoke: Fine-grained Lineage at Interactive Speed.* PVLDB, 2018. — [arXiv](https://arxiv.org/abs/1801.07237) · [DOI](https://doi.org/10.14778/3199517.3199522)
 - **[SOTA]** M. Interlandi et al. *Titian: Data Provenance Support in Spark.* PVLDB, 2016. — [DOI](https://doi.org/10.14778/2850583.2850595)
 - **[SOTA]** B. Glavic et al. *GProM: A Swiss Army Knife for Your Provenance Needs.* IEEE Data Eng. Bulletin, 2018. — [DBLP](https://dblp.org/rec/journals/debu/ArabFGLNZ18.html)

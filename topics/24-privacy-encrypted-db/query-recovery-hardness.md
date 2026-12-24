@@ -4,11 +4,11 @@ title: "Query-Recovery Hardness for Encrypted DBs"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Query-Recovery Hardness for Encrypted DBs
@@ -44,8 +44,10 @@ On the **adversary** side (recovery is *easy*): KKNO (and Lacharité–Minaud–
 ## 6. The Gap
 **Open.** Two-sided tight results exist only for the *specific* case of **range queries under access-pattern (or volume) leakage with uniform query distribution**. Outside it — non-uniform/correlated queries, keyword search, joins, partial auxiliary knowledge, or leakage profiles between "full access pattern" and "nothing" — we lack a *characterization* of when recovery is hard. Specifically missing: (i) a general theorem mapping a leakage profile $\mathcal{L}$ to a recovery sample-complexity bound; (ii) computational-hardness reductions (rather than information-theoretic counting) showing a given $\mathcal{L}$ resists *efficient* attack under a standard assumption. Closing the gap means a "leakage-to-hardness" dictionary.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **leakage-profile taxonomies** and subgraph/SAP-style frameworks pinning the *minimal* leakage enabling recovery; reconstruction under **unknown / adversarial query distributions** (Kornaropoulos line); **fine-grained / sample-complexity-tight** bounds for approximate reconstruction; **computational** hardness of query recovery from search-pattern-only leakage *(frontier — verify)*; security analyses of deployed encrypted-search products (**MongoDB Queryable Encryption**, **CipherStash**, **AWS DynamoDB encrypted client**) against these attacks *(frontier — verify)*. Groups: Kamara/Moataz (Brown/MongoDB), Cash (Chicago), Ristenpart/Grubbs (Cornell Tech/Colorado), Kornaropoulos (George Mason), Papamanthou (Yale), Patel/Yeo (Google).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Zhang et al. (2024) on *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption* ([DOI](https://doi.org/10.1145/3658644.3670384)).
 
 ## 8. Future Work
 - A general leakage-profile $\to$ recovery-hardness characterization.
@@ -60,8 +62,10 @@ Directions: **leakage-profile taxonomies** and subgraph/SAP-style frameworks pin
 - **[SOTA]** Kellaris, Kollios, Nissim, O'Neill. *Generic Attacks on Secure Outsourced Databases.* CCS, 2016. — [DOI](https://doi.org/10.1145/2976749.2978386) · [DBLP](https://dblp.org/rec/conf/ccs/KellarisKNO16.html)
 - **[SOTA]** Grubbs, Lacharité, Minaud, Paterson. *Pump up the Volume: Practical Database Reconstruction from Volume Leakage on Range Queries.* CCS, 2018. — [DOI](https://doi.org/10.1145/3243734.3243864) · [ePrint](https://eprint.iacr.org/2018/965)
 - **[SOTA]** Kamara, Moataz. *Computationally Volume-Hiding Structured Encryption.* EUROCRYPT, 2019. — [DOI](https://doi.org/10.1007/978-3-030-17656-3_7)
-- **[SOTA]** Kornaropoulos, Papamanthou, Tamassia. *The State of the Uniform: Attacks on Encrypted Databases Beyond the Uniform Query Distribution.* IEEE S&P, 2020. — [DBLP](https://dblp.org/rec/conf/sp/KornaropoulosPT20.html) · [ePrint](https://eprint.iacr.org/2019/441)
+- **[SOTA]** Kornaropoulos, Papamanthou, Tamassia. *The State of the Uniform: Attacks on Encrypted Databases Beyond the Uniform Query Distribution.* IEEE S&P, 2020. — [DBLP](https://dblp.org/rec/conf/sp/KornaropoulosPT20.html) · [ePrint](https://eprint.iacr.org/2019/441) — [DOI](https://doi.org/10.1109/sp40000.2020.00029)
 - **[Survey]** Blackstone, Kamara, Moataz. *Revisiting Leakage Abuse Attacks.* NDSS, 2020. — [DOI](https://doi.org/10.14722/ndss.2020.23103) · [ePrint](https://eprint.iacr.org/2019/1175)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Zhou Zhang, Song Bian, et al.. *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption.* 2024. — [DOI](https://doi.org/10.1145/3658644.3670384)
 
 ## 10. Worked Example
 

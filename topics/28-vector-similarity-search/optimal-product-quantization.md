@@ -4,11 +4,11 @@ title: "Optimal product quantization codebooks"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal product quantization codebooks
@@ -60,8 +60,8 @@ Active: learned/neural quantizers and residual VQ (RVQ/RQ-VAE) for ANN, with ana
 ## 9. Key References
 - **[Foundational]** H. Jégou, M. Douze, C. Schmid. *Product Quantization for Nearest Neighbor Search.* IEEE TPAMI, 2011. — [DOI](https://doi.org/10.1109/TPAMI.2010.57)
 - **[SOTA]** T. Ge, K. He, Q. Ke, J. Sun. *Optimized Product Quantization.* CVPR, 2013 / IEEE TPAMI 2014. — [DOI](https://doi.org/10.1109/TPAMI.2013.240)
-- **[SOTA]** R. Guo, P. Sun, E. Lindgren, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396)
-- **[Foundational]** D. Arthur, S. Vassilvitskii. *k-means++: The Advantages of Careful Seeding.* SODA, 2007. — [DBLP](https://dblp.org/rec/conf/soda/ArthurV07.html)
+- **[SOTA]** R. Guo, P. Sun, E. Lindgren, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DOI](https://doi.org/10.4230/lipics.esa.2022.54)
+- **[Foundational]** D. Arthur, S. Vassilvitskii. *k-means++: The Advantages of Careful Seeding.* SODA, 2007. — [DBLP](https://dblp.org/rec/conf/soda/ArthurV07.html) — [DOI](https://doi.org/10.5555/1283383.1283494)
 - **[Foundational]** P. Awasthi, M. Charikar, R. Krishnaswamy, A. Sinop. *The Hardness of Approximation of Euclidean k-means.* SoCG, 2015. — [DOI](https://doi.org/10.4230/LIPIcs.SOCG.2015.754)
 - **[SOTA]** J. Martinez, S. Zakhmi, H. Hoos, J. Little. *LSQ++: Lower Running Time and Higher Recall in Multi-codebook Quantization.* ECCV, 2018. — [DOI](https://doi.org/10.1007/978-3-030-01270-0_30)
 

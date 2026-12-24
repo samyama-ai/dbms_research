@@ -4,11 +4,11 @@ title: "Optimal radix partitioning fan-out"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal radix partitioning fan-out
@@ -35,8 +35,10 @@ Reading and writing each tuple at least once per pass gives an unconditional $\O
 ## 6. The Gap
 For **uniform** data the optimal $(k,F)$ is essentially **closed**: the analytic $k^\*=\lceil\log_T(N/C)\rceil$ with $F\le$ TLB reach plus software buffers matches both the I/O lower bound and measured performance. What keeps it **partially-solved**: (i) **data skew** — a single heavy bucket can violate the size target, and optimal *adaptive per-bucket* fan-out under arbitrary skew lacks a clean characterization; (ii) cross-architecture portability of the constants (TLB reach, huge pages, prefetcher behavior, NUMA write bandwidth) means the "optimal" fan-out must be re-derived per CPU/GPU; (iii) interaction with concurrency/NUMA. Closing it: a skew- and architecture-parametric model giving provably optimal adaptive fan-out.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **adaptive / learned fan-out** that detects skew at runtime and varies per-bucket pass count *(frontier — verify)*; huge-page and TLB-reach-aware partitioning on modern server CPUs with very large TLBs that raise the safe fan-out ceiling *(frontier — verify)*; GPU radix partitioning where the analogous constraints are shared-memory size and coalescing rather than TLB; CXL/NUMA-aware write placement. Groups: TUM, ETH Zürich, Columbia (Ross), TU Dortmund (Dittrich).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Maltenberger et al. (2025) on *Efficiently Joining Large Relations on Multi-GPU Systems* ([DOI](https://doi.org/10.14778/3749646.3749720)); and Zhang et al. (2025) on *TQEx: Tensor-based Query Engine Enhanced by Bridging the Gap* ([DOI](https://doi.org/10.1145/3769835)).
 
 ## 8. Future Work
 A unified skew-and-hardware-parametric model for optimal adaptive fan-out with guarantees; automatic fan-out tuning portable across CPU TLB regimes and GPU shared-memory; integration with worst-case-optimal multi-way join partitioning; co-tuning fan-out with vectorized/streaming-store kernels.
@@ -45,8 +47,10 @@ A unified skew-and-hardware-parametric model for optimal adaptive fan-out with g
 - **[Foundational]** S. Manegold, P. Boncz, M. Kersten. *Optimizing Main-Memory Join on Modern Hardware.* IEEE TKDE, 2002. — [DOI](https://doi.org/10.1109/TKDE.2002.1019210)
 - **[SOTA]** C. Kim, T. Kaldewey, V. W. Lee, E. Sedlar, A. D. Nguyen et al. *Sort vs. Hash Revisited: Fast Join Implementation on Modern Multi-Core CPUs.* VLDB, 2009. — [DOI](https://doi.org/10.14778/1687553.1687564)
 - **[SOTA]** O. Polychroniou, K. A. Ross. *A Comprehensive Study of Main-Memory Partitioning and Its Application to Large-Scale Comparison- and Radix-Sort.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610522)
-- **[SOTA]** C. Balkesen, J. Teubner, G. Alonso, M. T. Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/BalkesenTAO13.html)
+- **[SOTA]** C. Balkesen, J. Teubner, G. Alonso, M. T. Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/BalkesenTAO13.html) — [DOI](https://doi.org/10.1109/icde.2013.6544839)
 - **[Survey]** S. Schuh, X. Chen, J. Dittrich. *An Experimental Comparison of Thirteen Relational Equi-Joins in Main Memory.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882917)
+- **[SOTA]** Tobias Maltenberger, Ilin Tolovski, Tilmann Rabl. *Efficiently Joining Large Relations on Multi-GPU Systems.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749720)
+- **[SOTA]** Haitao Zhang, Ran Pang, et al.. *TQEx: Tensor-based Query Engine Enhanced by Bridging the Gap.* 2025. — [DOI](https://doi.org/10.1145/3769835)
 
 ## 10. Worked Example
 

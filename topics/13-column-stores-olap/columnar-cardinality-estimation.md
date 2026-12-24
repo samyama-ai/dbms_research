@@ -4,11 +4,11 @@ title: "Cardinality Estimation for Columnar Plans"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality Estimation for Columnar Plans
@@ -44,8 +44,10 @@ Exact cardinality estimation is as hard as evaluation (counting query answers is
 ## 6. The Gap
 NDV estimation is essentially closed (matching $\Theta(\varepsilon^{-2}+\log n)$ bounds). The open gap is **multi-column, layout-aware selectivity**: learned models are accurate but lack guarantees and are costly to train/maintain under updates; pessimistic bounds have guarantees but can be loose by orders of magnitude. No estimator simultaneously (a) exploits encoding + sort order + zone-map correlation, (b) gives bounded q-error, and (c) updates cheaply. Closing it requires either a synopsis class with provable q-error under a stated correlation model, or learned models with certified bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: **bounded-error learned estimators** that combine pessimistic AGM guards with neural correction *(frontier — verify)*; **update-robust** learned cardinality (incremental retraining, drift detection); **layout-coupled** estimators that read encoding/zone-map metadata directly rather than re-sampling. Groups: the DeepDB/Naru lineage (TU Darmstadt — Binnig; Berkeley — Stoica/Yang), MIT (Kraska, learned DB components), CWI/DuckDB (Mühleisen/Raasveldt) on cheap exact stats from dictionaries. Benchmarks: **CardBench / JOB-light / STATS-CEB** driving comparisons. Robustness-vs-accuracy and "when does CE error actually change plans" (Leis et al.'s "How Good Are Query Optimizers, Really?") remain central.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)).
 
 ## 8. Future Work
 - A synopsis with **provable q-error** under a declared correlation budget.
@@ -55,12 +57,14 @@ Active threads: **bounded-error learned estimators** that combine pessimistic AG
 
 ## 9. Key References
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational DBMS.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
-- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 (AGM bound). — [arXiv](https://arxiv.org/abs/1711.03860)
-- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* PVLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607)
+- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 (AGM bound). — [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
+- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* PVLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607) — [DOI](https://doi.org/10.14778/3384345.3384349)
 - **[SOTA]** Yang et al. *NeuroCard: One Cardinality Estimator for All Tables.* PVLDB, 2021. — [arXiv](https://arxiv.org/abs/2006.08109)
 - **[SOTA]** Cai, Balazinska, Suciu. *Pessimistic Cardinality Estimation.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
 - **[Survey]** Leis et al. *How Good Are Query Optimizers, Really?* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594)
 - **[Foundational]** Flajolet et al. *HyperLogLog.* AofA, 2007. — [HAL](https://inria.hal.science/hal-00406166v1)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
 
 ## 10. Worked Example
 

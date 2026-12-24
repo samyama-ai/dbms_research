@@ -4,11 +4,11 @@ title: "Compiled vs. vectorized execution unification"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compiled vs. vectorized execution unification
@@ -101,7 +101,7 @@ TPC-DS/ClickBench spectrum. Adaptive tier-up closes the *worst-case regret* but 
 of carrying two execution engines. A truly unified lowering that needs only one codegen path
 and never loses to either extreme remains undemonstrated.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Vectorized compilation / fused-primitive IRs**: generating compiled code that operates on
   batches to retain SIMD and profiling while removing dispatch (Umbra line; Menon/Pavlo's
@@ -113,6 +113,8 @@ and never loses to either extreme remains undemonstrated.
 - **Substrait/Velox-style portable plans** decoupling logical plan from the chosen execution
   paradigm, enabling per-deployment paradigm choice. *(frontier — verify)*
 
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Kuiper et al. (2024) on *Robust External Hash Aggregation in the Solid State Age* ([DOI](https://doi.org/10.1109/icde60146.2024.00288)).
+
 ## 8. Future Work
 
 - A formal cost model with provable competitive guarantees for the online compile-or-vectorize
@@ -123,12 +125,14 @@ and never loses to either extreme remains undemonstrated.
 
 ## 9. Key References
 
-- **[Foundational]** Neumann. *Efficiently Compiling Efficient Query Plans for Modern Hardware.* VLDB 2011. — [DBLP](https://dblp.org/rec/journals/pvldb/Neumann11.html)
-- **[SOTA]** Kersten, Leis, Kemper, Neumann, Pavlo, Boncz. *Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask.* VLDB 2018. — [DBLP](https://dblp.org/rec/journals/pvldb/KerstenLKNPB18.html)
+- **[Foundational]** Neumann. *Efficiently Compiling Efficient Query Plans for Modern Hardware.* VLDB 2011. — [DBLP](https://dblp.org/rec/journals/pvldb/Neumann11.html) — [DOI](https://doi.org/10.14778/2002938.2002940)
+- **[SOTA]** Kersten, Leis, Kemper, Neumann, Pavlo, Boncz. *Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask.* VLDB 2018. — [DBLP](https://dblp.org/rec/journals/pvldb/KerstenLKNPB18.html) — [DOI](https://doi.org/10.14778/3275366.3275370)
 - **[SOTA]** Neumann, Freitag. *Umbra: A Disk-Based System with In-Memory Performance.* CIDR 2020. — [DBLP](https://dblp.org/rec/conf/cidr/NeumannF20.html)
 - **[Foundational]** Boncz, Zukowski, Nes. *MonetDB/X100: Hyper-Pipelining Query Execution.* CIDR 2005. — [DBLP](https://dblp.org/rec/conf/cidr/BonczZN05.html)
 - **[SOTA]** Xu, Kjolstad. *Copy-and-Patch Compilation.* OOPSLA 2021. — [DOI](https://doi.org/10.1145/3485513) · [arXiv](https://arxiv.org/abs/2011.13127)
-- **[SOTA]** Menon, Mowry, Pavlo. *Relaxed Operator Fusion for In-Memory Databases.* VLDB 2017. — [DBLP](https://dblp.org/rec/journals/pvldb/MenonPM17.html)
+- **[SOTA]** Menon, Mowry, Pavlo. *Relaxed Operator Fusion for In-Memory Databases.* VLDB 2017. — [DBLP](https://dblp.org/rec/journals/pvldb/MenonPM17.html) — [DOI](https://doi.org/10.14778/3151113.3151114)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Laurens Kuiper, Peter A. Boncz, Hannes Mühleisen. *Robust External Hash Aggregation in the Solid State Age.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00288)
 
 ## 10. Worked Example
 

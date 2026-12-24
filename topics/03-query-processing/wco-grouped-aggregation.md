@@ -4,11 +4,11 @@ title: "Worst-case-optimal grouped aggregation"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal grouped aggregation
@@ -45,9 +45,11 @@ Lower bounds are **conditional and fine-grained**. For non-free-connex acyclic q
 
 The gap is **genuinely open** on two fronts. (1) *Theory:* whether $\mathrm{subw}$ (not just $\mathrm{fhw}$) is achievable for *general semiring aggregates* — PANDA-style $\mathrm{subw}$ is established mainly for Boolean/count CQs; extending it tightly to arbitrary $\oplus/\otimes$ with group-by variables, and proving matching lower bounds, remains unresolved. (2) *Systems:* the theory-optimal algorithms (InsideOut, PANDA) have large polylog/constant overheads and intricate proof-driven plans; **no production engine implements them**, relying instead on heuristic aggregation push-down with no width guarantee. Bridging width-optimal theory to a vectorized, parallel operator is the practical open problem.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **factorized databases and FAQ for ML** (Olteanu's group, Oxford/Zürich; Abo Khamis/Ngo/Nguyen at RelationalAI) computing aggregates and gradients over joins without materialization; **information-theoretic bounds** refining $\mathrm{subw}$ and degree-aware (PANDA) execution; **WCOJ-integrated aggregation** folding generic-join intersection with semiring contraction in one pass. *(frontier — verify)* 2025–2026 efforts report engine prototypes that execute degree-constrained FAQ plans and approach $\mathrm{subw}$ on cyclic group-by queries, and connections between FAQ and differential/incremental aggregation. People: Ngo, Abo Khamis, Nguyen (RelationalAI), Olteanu, Schleich (Oxford/CWI), Suciu (UW), Re (Stanford).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)); and Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -65,6 +67,8 @@ Active directions: **factorized databases and FAQ for ML** (Olteanu's group, Oxf
 - **[SOTA]** Olteanu, Schleich. *Factorized Databases.* SIGMOD Record, 2016. — [DOI](https://doi.org/10.1145/3003665.3003667)
 - **[SOTA]** Schleich, Olteanu, Abo Khamis, Ngo, Nguyen. *A Layered Aggregate Engine for Analytics Workloads (LMFAO).* SIGMOD, 2019. — [arXiv](https://arxiv.org/abs/1906.08687)
 - **[Foundational]** Marx. *Tractable Hypergraph Properties for Constraint Satisfaction and Conjunctive Queries (submodular width).* JACM, 2013. — [DOI](https://doi.org/10.1145/2535926)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

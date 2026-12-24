@@ -4,11 +4,11 @@ title: "Spatial data partitioning for skew"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Spatial data partitioning for skew
@@ -44,10 +44,12 @@ The joint balanced-partition-with-minimum-replication problem is **NP-hard** by 
 ## 6. The Gap
 Asymptotically, balance vs. crossing is **tight ($\Theta(\sqrt p)$)** for point data and line crossings. The genuine gap is **empirical and multi-objective**: (i) for *extended* objects (polygons) no partitioner provably co-optimizes imbalance and replication; (ii) the right Pareto operating point is workload- and skew-dependent and chosen by heuristics; (iii) one-pass/streaming construction with guarantees is open. Hence *empirically-open*: idealized point/line bounds exist, but the deployed multi-objective skew problem lacks both a sharp characterization and a robust auto-tuner.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned / cost-model-driven partitioners** predicting the imbalance–replication trade-off from a sample to minimize end-to-end join cost *(frontier — verify)*.
 - Adaptive re-partitioning for evolving/streaming workloads; partitioning co-designed with the join operator.
 - Groups/people: Ahmed Eldawy & Mohamed Mokbel (SpatialHadoop/Beast), Jia Yu & Mohamed Sarwat (Sedona), the Simba/LocationSpark lines.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Georgiadis et al. (2024) on *Raster interval object approximations for spatial intersection joins* ([DOI](https://doi.org/10.1007/s00778-024-00887-4)).
 
 ## 8. Future Work
 Provable bi-criteria approximation for polygon partitioning; streaming one-pass balanced partitioners with replication guarantees; partitioners co-optimized with multi-way join order; theory linking stabbing number to end-to-end distributed-join cost.
@@ -58,6 +60,7 @@ Provable bi-criteria approximation for polygon partitioning; streaming one-pass 
 - **[SOTA]** Eldawy, Mokbel. *SpatialHadoop: A MapReduce Framework for Spatial Data.* ICDE, 2015. — [DOI](https://doi.org/10.1109/ICDE.2015.7113382)
 - **[SOTA]** Yu, Zhang, Sarwat. *Spatial Data Management in Apache Spark: The GeoSpark Perspective.* GeoInformatica, 2019. — [DOI](https://doi.org/10.1007/s10707-018-0330-9)
 - **[Survey]** Pandey, Kipf, Neumann, Kemper. *How Good Are Modern Spatial Analytics Systems?* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3236187.3236213)
+- **[SOTA]** Thanasis Georgiadis, Eleni Tzirita Zacharatou, Nikos Mamoulis. *Raster interval object approximations for spatial intersection joins.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00887-4)
 
 ## 10. Worked Example
 

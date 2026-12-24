@@ -4,11 +4,11 @@ title: "Cloud Storage Caching with Egress Cost"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-07
-last_substantive_update: 2026-07
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cloud Storage Caching with Egress Cost
@@ -80,7 +80,7 @@ Marked **empirically-open**. Generic generalized-caching theory supplies tight-u
 - **[Foundational]** Bansal, Buchbinder, Naor. *Randomized Competitive Algorithms for Generalized Caching.* SIAM J. Computing, 2012. — [DOI](https://doi.org/10.1137/090779000)
 - **[Foundational]** Cao, Irani. *Cost-Aware WWW Proxy Caching Algorithms (GreedyDual-Size).* USENIX Symp. Internet Tech., 1997. — [USENIX](https://www.usenix.org/conference/usits-97/cost-aware-www-proxy-caching-algorithms)
 - **[SOTA]** Lykouris, Vassilvitskii. *Competitive Caching with Machine Learned Advice.* JACM, 2021 (orig. ICML 2018). — [DOI](https://doi.org/10.1145/3447579)
-- **[SOTA]** Antoniadis, Coester, Eliáš, Polak, Simon. *Online Metric Algorithms with Untrusted Predictions.* ICML, 2020. — [arXiv](https://arxiv.org/abs/2003.02144)
+- **[SOTA]** Antoniadis, Coester, Eliáš, Polak, Simon. *Online Metric Algorithms with Untrusted Predictions.* ICML, 2020. — [arXiv](https://arxiv.org/abs/2003.02144) — [DOI](https://doi.org/10.1145/3582689)
 - **[SOTA]** Dageville, Cruanes, Zukowski, et al. *The Snowflake Elastic Data Warehouse.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2903741)
 - **[Survey]** Karlsson, Mahalingam. *Do We Need Replacement Algorithms? Cost-Aware Caching Surveys.* (cost-aware caching literature), 2000s. *(unverified)* — [DBLP search](https://dblp.org/search?q=cost-aware%20caching%20replacement)
 - **[SOTA]** Samyama Research. *Caching for Dollars, Not Hits: An Exact Offline Reference for Cloud-Egress Caching and the Crossover That Decides When It Pays.* arXiv:2606.20539 (cs.DB), 2026. — [arXiv](https://arxiv.org/abs/2606.20539) · [code](https://github.com/samyama-ai/cloud-egress-cache)

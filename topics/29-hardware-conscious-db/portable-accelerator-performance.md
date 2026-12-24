@@ -4,11 +4,11 @@ title: "Portable performance across accelerator generations"
 topic: 29-hardware-conscious-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Portable performance across accelerator generations
@@ -45,13 +45,15 @@ The portability gap is **information-theoretically irreducible** in general: two
 
 **Open.** There is no method that provably retains near-peak efficiency across *unseen* future accelerator generations without per-target search, and the static no-free-lunch bound says one cannot exist for a fixed configuration — so the real question is whether **automatic, low-cost re-specialization** (cost-model- or transfer-learning-driven) can close the gap with little human effort and few/no expensive evaluations. The divide is between (a) single-source code portability (solved by SYCL/Kokkos) and (b) *performance* portability with guarantees (unsolved). Closing it requires transfer-learnable cost models (overlaps with accelerator cost estimation) plus search algorithms with regret/transfer bounds, validated across real GPU/FPGA generations.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **ML-guided, transfer-learning autotuners** that warm-start search on a new generation from prior generations' data, targeting near-zero manual effort *(frontier — verify)*.
 - **Triton/TVM-style DB operator IRs** specialized for relational operators, retargeting to new GPUs and to non-NVIDIA accelerators (AMD ROCm, Intel) *(frontier — verify portability claims)*.
 - Decoupled **algorithm/schedule** DB engines extending Halide/Voodoo ideas; LLM-assisted schedule generation *(frontier — verify)*.
 - FPGA HLS generators that re-place-and-route automatically with predicted directives to cut search cost.
 - Groups: MIT (Madden, Amarasinghe — Halide/auto-scheduling lineage; Crystal), ETH Zürich (Alonso, Pirk-adjacent — Voodoo, FPGA), UW (TVM, Ceze), TUM/CWI (vectorized engines), NVIDIA/AMD research.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ansel et al. (2024) on *PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation* ([DOI](https://doi.org/10.1145/3620665.3640366)).
 
 ## 8. Future Work
 
@@ -69,6 +71,7 @@ The portability gap is **information-theoretically irreducible** in general: two
 - **[SOTA]** Pirk, H., Moll, O., Zaharia, M., Madden, S. *Voodoo: A Vector Algebra for Portable Database Performance on Modern Hardware.* VLDB, 2016. — [DOI](https://doi.org/10.14778/3007328.3007336)
 - **[SOTA]** Ansel, J. et al. *OpenTuner: An Extensible Framework for Program Autotuning.* PACT, 2014. — [DOI](https://doi.org/10.1145/2628071.2628092)
 - **[Foundational]** Ben-David, S. et al. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
+- **[SOTA]** Jason Ansel, Edward Z. Yang, et al.. *PyTorch 2: Faster Machine Learning Through Dynamic Python Bytecode Transformation and Graph Compilation.* 2024. — [DOI](https://doi.org/10.1145/3620665.3640366)
 
 ## 10. Worked Example
 

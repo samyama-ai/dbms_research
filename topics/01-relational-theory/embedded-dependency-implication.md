@@ -4,11 +4,11 @@ title: "Implication Problem for Embedded Dependencies"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Implication Problem for Embedded Dependencies
@@ -78,7 +78,7 @@ Active directions: (1) sharpening the **guarded / frontier-guarded / sticky / wa
 - **[Foundational]** M. A. Casanova, R. Fagin, C. H. Papadimitriou. *Inclusion Dependencies and Their Interaction with Functional Dependencies.* JCSS, 1984. — [DOI](https://doi.org/10.1016/0022-0000(84)90075-8)
 - **[SOTA]** C. Herrmann. *On the Undecidability of Implications Between Embedded Multivalued Dependencies.* Information and Computation, 1995. — [DOI](https://doi.org/10.1006/inco.1995.1148)
 - **[Foundational]** S. S. Cosmadakis, P. C. Kanellakis, M. Y. Vardi. *Polynomial-Time Implication Problems for Unary Inclusion Dependencies.* JACM, 1990. — [DOI](https://doi.org/10.1145/78935.78937)
-- **[SOTA]** B. Kenig, D. Suciu. *Integrity Constraints Revisited: From Exact to Approximate Implication.* ICDT / LMCS, 2020–2022. — [arXiv](https://arxiv.org/abs/1812.09987)
+- **[SOTA]** B. Kenig, D. Suciu. *Integrity Constraints Revisited: From Exact to Approximate Implication.* ICDT / LMCS, 2020–2022. — [arXiv](https://arxiv.org/abs/1812.09987) — [DOI](https://doi.org/10.46298/lmcs-18(1:5)2022)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (Ch. 8–10). — [book site](http://webdam.inria.fr/Alice/)
 
 ## 10. Worked Example

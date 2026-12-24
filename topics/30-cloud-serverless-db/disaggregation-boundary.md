@@ -4,11 +4,11 @@ title: "Optimal storage-compute disaggregation boundary"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal storage-compute disaggregation boundary
@@ -44,9 +44,11 @@ Adding multiple storage-side resource constraints (CPU *and* IOPS *and* allowed-
 
 The unconstrained tree case is *closed* (polynomial, optimal). The genuinely open part is the **realistic** case: shared subplans, multi-resource storage limits, runtime-adaptive selectivities, and dollar-priced heterogeneous resources jointly. No system provably minimizes data movement here; production systems use heuristics. Closing the gap requires either a tight approximation algorithm for the capacitated DAG placement or a matching hardness-of-approximation result.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active threads: computational-storage / SmartSSD pushdown (CIDR, VLDB), "near-data" processing for lakehouse engines, and learned pushdown decisions. Groups at CMU (Andy Pavlo's group), MIT (DSAIL), Wisconsin, and cloud-vendor labs (AWS, Microsoft GSL, Alibaba) are active. *(frontier — verify)* Several 2025–2026 papers explore RDMA/CXL-based memory disaggregation shifting the boundary toward *memory* rather than storage, which reframes the cost model around far-memory latency.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dong et al. (2024) on *Cloud-Native Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3397508)); and Li et al. (2024) on *GaussDB: A Cloud-Native Multi-Primary Database with Compute-Memory-Storage Disaggregation* ([DOI](https://doi.org/10.14778/3685800.3685806)).
 
 ## 8. Future Work
 
@@ -62,6 +64,8 @@ Active threads: computational-storage / SmartSSD pushdown (CIDR, VLDB), "near-da
 - **[SOTA]** Yang, Wu, et al. *FlexPushdownDB: Hybrid Pushdown and Caching in a Cloud DBMS.* VLDB, 2021. — [DOI](https://doi.org/10.14778/3476249.3476265)
 - **[SOTA]** Cao, Liu, et al. *PolarDB Serverless: A Cloud Native Database for Disaggregated Data Centers.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3457560)
 - **[Survey]** Dageville, Cruanes, et al. *The Snowflake Elastic Data Warehouse.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2903741)
+- **[SOTA]** Haowen Dong, Chao Zhang, et al.. *Cloud-Native Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3397508)
+- **[SOTA]** Guoliang Li, Wengang Tian, et al.. *GaussDB: A Cloud-Native Multi-Primary Database with Compute-Memory-Storage Disaggregation.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685806)
 
 ## 10. Worked Example
 

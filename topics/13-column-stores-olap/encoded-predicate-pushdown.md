@@ -4,11 +4,11 @@ title: "Selection Pushdown into Encoded Scans"
 topic: 13-column-stores-olap
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Selection Pushdown into Encoded Scans
@@ -53,11 +53,13 @@ Any scan that must report which of $n$ rows satisfy a predicate with non-trivial
 
 **Partially solved.** For the canonical encodings (bit-pack, RLE, FOR, dictionary) and canonical predicates (=, range, IN), pushdown is well-understood and near-optimal in the word-RAM/SIMD model. Open gaps: (1) **cross-encoding cost models** — given a predicate workload, *which* encoding minimizes evaluation cost (ties to the encoding-selection problem); (2) **complex predicate** pushdown (string functions, regex, UDFs, multi-column expressions) over compressed data; (3) hardware-portable optimality across SIMD widths, GPUs, and FPGAs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **AVX-512 / SVE and GPU** kernels for predicate-on-encoded evaluation in Velox/Photon/DuckDB, and FPGA pushdown in smart storage *(frontier — verify)*.
 - Pushing predicates through **FSST**-compressed strings and learned encodings without full decode *(frontier — verify)*.
 - Cost-based **encoding-aware predicate planning** that picks evaluation strategy per block based on observed run structure and selectivity.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Li et al. (2025) on *Scaling GPU-Accelerated Databases Beyond GPU Memory Size* ([DOI](https://doi.org/10.14778/3749646.3749710)); and Afroozeh et al. (2025) on *The FastLanes File Format* ([DOI](https://doi.org/10.14778/3749646.3749718)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ Any scan that must report which of $n$ rows satisfy a predicate with non-trivial
 - **[SOTA]** Z. Feng, E. Lo, B. Kao, W. Xu. *ByteSlice: Pushing the Envelope of Main Memory Data Processing with a New Storage Layout.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2747642)
 - **[SOTA]** T. Willhalm et al. *SIMD-Scan: Ultra Fast In-Memory Table Scan Using On-Chip Vector Processing Units.* VLDB, 2009. — [DOI](https://doi.org/10.14778/1687627.1687671)
 - **[Foundational]** D. Abadi, S. Madden, M. Ferreira. *Integrating Compression and Execution in Column-Oriented Database Systems.* SIGMOD, 2006. — [DOI](https://doi.org/10.1145/1142473.1142548)
+- **[SOTA]** Yinan Li, Bailu Ding, et al.. *Scaling GPU-Accelerated Databases Beyond GPU Memory Size.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749710)
+- **[SOTA]** Azim Afroozeh, Peter A. Boncz. *The FastLanes File Format.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749718)
 
 ## 10. Worked Example
 

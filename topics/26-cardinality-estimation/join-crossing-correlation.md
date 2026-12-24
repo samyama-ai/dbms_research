@@ -4,11 +4,11 @@ title: "Join-Crossing Correlation Estimation"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Join-Crossing Correlation Estimation
@@ -36,19 +36,23 @@ Estimating multi-way join size within a constant factor from samples requires, i
 ## 6. The Gap
 There is a wide, genuinely open gap. Worst-case bounds (AGM) ignore correlation direction; independence heuristics ignore it too but in the optimistic direction. Sampling captures correlation but suffers variance blow-up under skew and join-path explosion; learned methods capture it on the training workload/data but lack guarantees and degrade under drift and unseen join templates. No method offers compact, certified, correlation-aware multi-way estimates. Closing it needs cross-table statistics whose space is bounded yet whose error against adversarial correlation is controlled.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: (i) **schema-level learned models** (NeuroCard, FactorJoin) that combine learned single-table joints with principled join propagation, reducing data needed and improving generalization across templates *(frontier — verify)*; (ii) **robust sampling** with variance reduction for skewed join keys and adaptive walk strategies; (iii) **hybrid bound+estimate** systems giving an optimistic learned estimate plus a pessimistic certificate. Groups: Berkeley (Stoica/RISELab lineage), TUM (Neumann/Leis), HKUST (Yi), and the learned-DB community broadly.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)); and Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)).
 
 ## 8. Future Work
 Compact cross-table correlation statistics with error guarantees; integrating join-crossing estimates into plan enumeration without combinatorial cost; principled handling of cyclic queries; drift-robust learned join estimators; and benchmarks isolating join-crossing correlation (most benchmarks conflate it with single-table error).
 
 ## 9. Key References
 - **[Foundational]** Yannakakis. *Algorithms for Acyclic Database Schemes.* VLDB, 1981. — [DBLP](https://dblp.org/rec/conf/vldb/Yannakakis81.html)
-- **[Foundational]** Leis et al. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html)
+- **[Foundational]** Leis et al. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html) — [DOI](https://doi.org/10.14778/2850583.2850594)
 - **[SOTA]** Li, Wu, Yi, Zhang. *Wander Join: Online Aggregation via Random Walks.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915235)
 - **[SOTA]** Kipf et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[SOTA]** Yang et al. *NeuroCard: One Cardinality Estimator for All Tables.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.08109)
 - **[SOTA]** Wu, Negi, Alizadeh, Kraska, Madden. *FactorJoin: A New Cardinality Estimation Framework for Join Queries.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2212.05526) · [DOI](https://doi.org/10.1145/3588721)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
 
 ## 10. Worked Example
 

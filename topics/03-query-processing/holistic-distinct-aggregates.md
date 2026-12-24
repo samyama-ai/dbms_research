@@ -4,11 +4,11 @@ title: "Holistic and distinct aggregate evaluation"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Holistic and distinct aggregate evaluation
@@ -55,11 +55,11 @@ Directions: efficient **multi-distinct** execution (single-scan, shared hashing 
 
 ## 9. Key References
 
-- **[Foundational]** Gray, Chaudhuri, Bosworth, Layman, Reichart, Venkatrao, Pellow, Pirahesh. *Data Cube: A Relational Aggregation Operator (distributive/algebraic/holistic).* ICDE/Data Mining and Knowledge Discovery, 1996/1997. — [arXiv](https://arxiv.org/abs/cs/0701155)
-- **[Foundational]** Munro, Paterson. *Selection and Sorting with Limited Storage.* Theoretical Computer Science / FOCS, 1980. — [DBLP](https://dblp.org/rec/journals/tcs/MunroP80.html)
+- **[Foundational]** Gray, Chaudhuri, Bosworth, Layman, Reichart, Venkatrao, Pellow, Pirahesh. *Data Cube: A Relational Aggregation Operator (distributive/algebraic/holistic).* ICDE/Data Mining and Knowledge Discovery, 1996/1997. — [arXiv](https://arxiv.org/abs/cs/0701155) — [DOI](https://doi.org/10.1023/a:1009726021843)
+- **[Foundational]** Munro, Paterson. *Selection and Sorting with Limited Storage.* Theoretical Computer Science / FOCS, 1980. — [DBLP](https://dblp.org/rec/journals/tcs/MunroP80.html) — [DOI](https://doi.org/10.1016/0304-3975(80)90061-4)
 - **[Foundational]** Blum, Floyd, Pratt, Rivest, Tarjan. *Time Bounds for Selection.* JCSS, 1973. — [DOI](https://doi.org/10.1016/S0022-0000(73)80033-9)
-- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166v1)
-- **[SOTA]** Karnin, Lang, Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166v1) — [DOI](https://doi.org/10.46298/dmtcs.3545)
+- **[SOTA]** Karnin, Lang, Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[SOTA]** Agarwal, Cormode, Huang, Phillips, Wei, Yi. *Mergeable Summaries.* PODS / ACM TODS, 2012/2013. — [DOI](https://doi.org/10.1145/2500128)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
 

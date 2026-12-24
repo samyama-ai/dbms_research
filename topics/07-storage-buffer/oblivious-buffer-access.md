@@ -4,11 +4,11 @@ title: "Encrypted/Oblivious Buffer Access Patterns"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Encrypted/Oblivious Buffer Access Patterns
@@ -59,12 +59,14 @@ Variants:
 
 For the *generic* hiding problem the gap is **closed**: OptORAMa meets the $\Omega(\log N)$ Larsen–Nielsen bound. What is **open** is everything buffer-pool-specific: (i) **policy-aware obliviousness** — can we run ARC/LRU-quality replacement while keeping eviction order oblivious, and at what overhead?; (ii) the **right leakage/overhead trade-off** for buffer pools via differential obliviousness, where the constant in front of $\log N$ and the achievable leakage budget are unsettled; (iii) **side-channel-faithful** models (page-fault, cache-timing, NUMA traffic) under which "oblivious" actually holds — current ORAM models the storage channel, not all enclave side channels. These are genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Differentially-oblivious DB operators** trading provable leakage budgets for big overhead cuts (Cornell, CMU, NUS). *(frontier — verify)*
 - **Oblivious buffer/index structures** for confidential-computing DBs (SGX/TDX/SEV-SNP, CXL-attached secure memory). *(frontier — verify)*
 - **Hardware-assisted ORAM** and oblivious memory controllers to cut the $\log N$ constant. *(frontier — verify)*
 - Leakage-quantification frameworks measuring $I(\text{query};\text{access trace})$ for real engines.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)).
 
 ## 8. Future Work
 
@@ -79,8 +81,9 @@ For the *generic* hiding problem the gap is **closed**: OptORAMa meets the $\Ome
 - **[Foundational]** Stefanov, van Dijk, Shi, et al. *Path ORAM: An Extremely Simple Oblivious RAM Protocol.* CCS, 2013. — [DOI](https://doi.org/10.1145/2508859.2516660)
 - **[Foundational]** Larsen, Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18)
 - **[SOTA]** Asharov, Komargodski, Lin, Nayak, Peserico, Shi. *OptORAMa: Optimal Oblivious RAM.* EUROCRYPT, 2020. — [DOI](https://doi.org/10.1007/978-3-030-45724-2_14)
-- **[SOTA]** Crooks, Burke, Cecchetti, et al. *Obladi: Oblivious Serializable Transactions in the Cloud.* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/crooks)
+- **[SOTA]** Crooks, Burke, Cecchetti, et al. *Obladi: Oblivious Serializable Transactions in the Cloud.* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/crooks) — [arXiv:1809.10559](https://arxiv.org/abs/1809.10559)
 - **[SOTA]** Chan, Chung, Maggs, Shi. *Foundations of Differentially Oblivious Algorithms.* SODA, 2019. — [DOI](https://doi.org/10.1145/3555984)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
 
 ## 10. Worked Example
 

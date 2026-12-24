@@ -4,11 +4,11 @@ title: "Now-Relative & Indeterminate Time"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Now-Relative & Indeterminate Time
@@ -64,7 +64,7 @@ For **semantics**, the gap is largely *definitional/adoption*, not complexity: a
 
 ## 9. Key References
 
-- **[Foundational]** J. Clifford, C. Dyreson, T. Isakowitz, C. S. Jensen, R. T. Snodgrass. *On the Semantics of "NOW" in Databases.* ACM Transactions on Database Systems, 22(2):171–214, 1997. — [DBLP search](https://dblp.org/search?q=On%20the%20Semantics%20of%20NOW%20in%20Databases%20Clifford)
+- **[Foundational]** J. Clifford, C. Dyreson, T. Isakowitz, C. S. Jensen, R. T. Snodgrass. *On the Semantics of "NOW" in Databases.* ACM Transactions on Database Systems, 22(2):171–214, 1997. — [DBLP search](https://dblp.org/search?q=On%20the%20Semantics%20of%20NOW%20in%20Databases%20Clifford) — [DOI](https://doi.org/10.1145/249978.249980)
 - **[Foundational]** C. E. Dyreson, R. T. Snodgrass. *Supporting Valid-Time Indeterminacy.* ACM Transactions on Database Systems, 23(1), 1998. — [DOI](https://doi.org/10.1145/288086.288087)
 - **[Foundational]** C. S. Jensen, C. E. Dyreson et al. (eds.). *The Consensus Glossary of Temporal Database Concepts.* In Temporal Databases: Research and Practice, LNCS 1399, 1998. — [DOI](https://doi.org/10.1007/BFb0053710)
 - **[SOTA]** N. Dalvi, D. Suciu. *The Dichotomy of Probabilistic Inference for Unions of Conjunctive Queries.* Journal of the ACM, 2012. — [DOI](https://doi.org/10.1145/2395116.2395119)

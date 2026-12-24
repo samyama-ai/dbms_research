@@ -4,11 +4,11 @@ title: "RPQ containment and equivalence decidability"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # RPQ containment and equivalence decidability
@@ -52,11 +52,13 @@ Single RPQ containment $r_1 \sqsubseteq r_2$ is exactly **regular-language conta
 
 **Partially solved.** The *worst-case complexity* is **tight** for the central fragments: RPQ/2RPQ containment is PSPACE-complete and (U)C2RPQ containment is EXPSPACE-complete — upper and lower bounds **match**. The remaining gaps are *practical and structural*: (1) EXPSPACE is hopeless in practice, so the open problem is **efficient decision procedures / heuristics** that are complete on the fragments arising in real workloads; (2) the exact decidability boundary for *expressive extensions* (data values, path comparisons, regular-relation atoms, counting) is only partially mapped; (3) tight bounds for *approximate* containment and for containment **under integrity constraints / schema** (e.g. PG-Schema, shapes). Closing it is less about complexity classes than about *useful, implementable* algorithms.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - *(frontier — verify)* Decidability/complexity of containment for **GQL/SQL-PGQ** path patterns under restricted path modes (TRAIL/ACYCLIC/SHORTEST), where semantics differ from classical arbitrary-path RPQs (groups: Edinburgh, Oxford, IMFD Chile, Warsaw).
 - Containment for **C2RPQs with comparisons / data paths** — pinpointing decidable islands (Figueira, Barceló, Romero).
 - *(frontier — verify)* practical *incomplete-but-useful* containment checkers integrated into graph optimizers and view-based rewriting for property paths.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Libkin et al. (2025) on *Querying Graph Data: Where We Are and Where To Go* ([DOI](https://doi.org/10.1145/3722234.3725822)).
 
 ## 8. Future Work
 
@@ -73,6 +75,7 @@ Single RPQ containment $r_1 \sqsubseteq r_2$ is exactly **regular-language conta
 - **[SOTA]** Barceló, Romero, Vardi. *Semantic Acyclicity on Graph Databases / Does Query Evaluation Tractability Help?* SIGMOD/PODS 2013–2016. — [DOI](https://doi.org/10.1145/2463664.2463671)
 - **[SOTA]** Figueira. *Containment of UC2RPQs: The Hard and Easy Cases.* ICDT 2020. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2020.9)
 - **[Survey]** Barceló. *Querying Graph Databases.* PODS 2013 (tutorial); Angles et al. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys 2017. — [DOI](https://doi.org/10.1145/3104031) — [arXiv](https://arxiv.org/abs/1610.06264)
+- **[SOTA]** Leonid O. Libkin, Wim Martens, et al.. *Querying Graph Data: Where We Are and Where To Go.* 2025. — [DOI](https://doi.org/10.1145/3722234.3725822)
 
 ## 10. Worked Example
 

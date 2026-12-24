@@ -4,11 +4,11 @@ title: "Consistency model checking at runtime"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consistency model checking at runtime
@@ -45,8 +45,10 @@ Linearizability of a register history with unique values: $O(n\log n)$ per the W
 ## 6. The Gap
 The decision-complexity gap is essentially **resolved per-model** (poly with version info / NP-hard without). The genuinely open part is the *runtime* gap: bridging the offline NP-hardness with hard real-time per-event budgets. We lack tight characterizations of the **space–completeness Pareto frontier** for online monitors, and tight bounds for *quantitative* distance-to-consistency under streaming constraints.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active lines: Enea, Bouajjani (IRIF/Paris) on polynomial-time consistency checking and parametric data-independence; Kingsbury/Alvaro (Jepsen, UC Santa Cruz) extending Elle to weaker isolation and online operation; Wattenhofer/ETH and the runtime-verification (RV) community on streaming monitors with formal completeness guarantees. Emerging work couples consistency monitoring with **eBPF/in-network telemetry** for low-overhead capture *(frontier — verify)*, and LLM-assisted witness minimization for violation reports *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Møldrup et al. (2025) on *AWDIT: An Optimal Weak Database Isolation Tester* ([DOI](https://doi.org/10.1145/3742465)); and Wei et al. (2025) on *Boosting End-to-End Database Isolation Checking via Mini-Transactions* ([DOI](https://doi.org/10.1109/icde65448.2025.00298)).
 
 ## 8. Future Work
 - A unified online-monitoring framework parameterized by model axioms with provable per-event and space bounds.
@@ -60,6 +62,8 @@ Active lines: Enea, Bouajjani (IRIF/Paris) on polynomial-time consistency checki
 - **[SOTA]** Kingsbury, Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3430915.3430918)
 - **[SOTA]** Biswas, Enea. *On the Complexity of Checking Transactional Consistency.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360591)
 - **[SOTA]** Tan, Zhao, et al. *COBRA: Making Transactional Key-Value Stores Verifiably Serializable.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/tan)
+- **[SOTA]** Lasse Møldrup, Andreas Pavlogiannis. *AWDIT: An Optimal Weak Database Isolation Tester.* 2025. — [DOI](https://doi.org/10.1145/3742465)
+- **[SOTA]** Hengfeng Wei, Jiang Xiao, et al.. *Boosting End-to-End Database Isolation Checking via Mini-Transactions.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00298)
 
 ## 10. Worked Example
 

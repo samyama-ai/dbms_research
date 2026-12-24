@@ -4,11 +4,11 @@ title: "Deterministic execution with dynamic read/write sets"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Deterministic execution with dynamic read/write sets
@@ -45,11 +45,13 @@ No matching lower bound is established. Informally: discovering a data-dependent
 ## 6. The Gap
 Upper bounds are constant-round *in expectation* under benign workloads; there is **no lower bound** characterizing worst-case cost, and no upper bound guaranteeing bounded retries under contention/adversarial writes. The gap is wide open: we lack both (a) a deterministic scheme with provable worst-case round/abort bounds for arbitrary dynamic transactions, and (b) a hardness result proving such bounds are unattainable. Closing it requires either a progress-guaranteeing deterministic protocol (e.g., escalating to pessimistic global ordering for repeatedly-aborting transactions) or a lower bound on access-set discovery rounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Daniel Abadi's group (UMD) and the Calvin/Aria/Detock lineage extending deterministic execution to dynamic and geo-distributed settings.
 - *(frontier — verify)* hybrids that combine speculative execution with deterministic conflict resolution to avoid recon rounds while bounding aborts.
 - Deterministic execution on modern hardware (RDMA, in-memory) reducing per-round cost (work from MIT/Madden, Sadoghi's ExpoLab at UC Davis).
 - *(frontier — verify)* formal characterizations of which SQL fragments admit efficient deterministic execution with dynamic predicates.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Psarakis et al. (2025) on *Styx: Transactional Stateful Functions on Streaming Dataflows* ([DOI](https://doi.org/10.1145/3725363)); and Nguyen et al. (2025) on *Are Database System Researchers Making Correct Assumptions about Transaction Workloads?* ([DOI](https://doi.org/10.1145/3725268)).
 
 ## 8. Future Work
 - A deterministic protocol with provable worst-case retry/round bounds for dynamic read/write sets.
@@ -63,6 +65,8 @@ Upper bounds are constant-round *in expectation* under benign workloads; there i
 - **[SOTA]** Y. Lu, X. Yu, L. Cao, S. Madden. *Aria: A Fast and Practical Deterministic OLTP Database.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407808)
 - **[SOTA]** T. Qadah, M. Sadoghi. *QueCC: A Queue-Oriented, Control-Free Concurrency Architecture.* Middleware, 2018. — [DOI](https://doi.org/10.1145/3274808.3274810)
 - **[Survey]** D. Abadi, J. Faleiro. *An Overview of Deterministic Database Systems.* CACM, 2018. — [DOI](https://doi.org/10.1145/3181853)
+- **[SOTA]** Kyriakos Psarakis, George Christodoulou, et al.. *Styx: Transactional Stateful Functions on Streaming Dataflows.* 2025. — [DOI](https://doi.org/10.1145/3725363)
+- **[SOTA]** Cuong D. T. Nguyen, Kevin Chen, et al.. *Are Database System Researchers Making Correct Assumptions about Transaction Workloads?.* 2025. — [DOI](https://doi.org/10.1145/3725268)
 
 ## 10. Worked Example
 

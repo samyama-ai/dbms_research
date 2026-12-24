@@ -4,11 +4,11 @@ title: "Optimal top-k operator algorithms"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal top-k operator algorithms
@@ -41,9 +41,11 @@ Fagin–Lotem–Naor prove **no deterministic algorithm in the middleware model 
 
 For the **monotone middleware model, the problem is essentially closed**: TA/CA are instance-optimal with matching lower bounds (ratio $m$). The genuinely open parts are: (1) **top-$k$ over multi-way joins** with general (possibly non-monotone) scoring — no instance-optimal operator is known, and worst case degenerates to full join + sort; (2) **unknown / heterogeneous access costs** and **expensive predicates**, where the optimal probe order is itself an optimization problem (sibling page); (3) **bridging to systems**: production top-$k$ ignores TA's guarantees because real workloads lack the sorted-list precondition or pay too much for RA. Closing the gap means instance-optimal rank-join under realistic access models and an operator engines will actually adopt.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: **top-$k$ over joins integrated with worst-case-optimal joins** and factorized representations, aiming for output-sensitive bounds; **learned/index-aware pruning** (BlockMax-WAND-style) ported from IR into relational top-$k$; **top-$k$ with vector / similarity scores** (ANN-assisted, e.g., HNSW) blending Fagin-style thresholds with approximate nearest-neighbor access *(frontier — verify)*. Theory work refines instance optimality for richer access models and for **direct/ random-access-only** settings. People/groups: Ilyas (Waterloo, rank-join lineage), Fagin (IBM, foundational), Suciu/RelationalAI (top-$k$ over WCOJ), IR/vector-search groups (Malkov-style ANN) feeding cross-pollination.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -60,6 +62,7 @@ Directions: **top-$k$ over joins integrated with worst-case-optimal joins** and 
 - **[SOTA]** Ilyas, Aref, Elmagarmid. *Supporting Top-k Join Queries in Relational Databases (HRJN).* VLDB, 2003 / VLDB Journal, 2004. — [DOI](https://doi.org/10.1007/s00778-004-0128-2)
 - **[Survey]** Ilyas, Beskales, Soliman. *A Survey of Top-k Query Processing Techniques in Relational Database Systems.* ACM Computing Surveys, 2008. — [DOI](https://doi.org/10.1145/1391729.1391730)
 - **[SOTA]** Schnaitter, Polyzotis. *Evaluating Rank Joins with Optimal Cost.* PODS, 2008. — [DOI](https://doi.org/10.1145/1376916.1376924)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

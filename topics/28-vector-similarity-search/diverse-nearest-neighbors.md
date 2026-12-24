@@ -4,11 +4,11 @@ title: "Provable diversity-aware nearest neighbors"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provable diversity-aware nearest neighbors
@@ -45,9 +45,11 @@ Max-dispersion (remote-clique) is NP-hard and **inapproximable beyond $2$** in g
 
 Closed in the candidate-pool model (matching $2$ / $(1-1/e)$ bounds). **Genuinely open** in the truly-sublinear model: there is no index that returns diversity-guaranteed top-$k$ in time sublinear in $n$ *and* polynomial in $d$. The over-fetch heuristic has no bound relating pool-diversity to global-diversity — adversarial datasets make any fixed $K$ arbitrarily bad. Closing it requires either a diversity-aware index primitive (proximity-and-dispersion in one structure) or a reduction proving the over-fetch gap is inherent.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) diversity-aware graph indices that bias HNSW edge selection toward angular/spatial spread *(frontier — verify)*; (ii) coreset-based streaming diversification with relevance constraints; (iii) submodular maximization over ANN candidate sets with data-dependent pool-size bounds. Groups at CMU, MIT, and IT University of Copenhagen (Pagh) work on LSH-with-fairness/diversity; the "fair near-neighbor" line (Aumüller, Pagh, Silvestri) is closely related and partially transferable.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2024) on *Result Diversification in Search and Recommendation: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3382262)).
 
 ## 8. Future Work
 
@@ -61,8 +63,9 @@ Active directions: (i) diversity-aware graph indices that bias HNSW edge selecti
 - **[Foundational]** Carbonell, J., Goldstein, J. *The Use of MMR, Diversity-Based Reranking for Reordering Documents.* SIGIR, 1998. — [DOI](https://doi.org/10.1145/290941.291025)
 - **[Foundational]** Ravi, S. S., Rosenkrantz, D. J., Tayi, G. K. *Heuristic and Special Case Algorithms for Dispersion Problems.* Operations Research, 1994. — [DOI](https://doi.org/10.1287/opre.42.2.299)
 - **[SOTA]** Chen, L., Zhang, G., Zhou, E. *Fast Greedy MAP Inference for Determinantal Point Process.* NeurIPS, 2018. — [arXiv](https://arxiv.org/abs/1709.05135)
-- **[SOTA]** Aumüller, M., Pagh, R., Silvestri, F. *Fair Near Neighbor Search via Sampling.* ICDT / SIGMOD Record, 2021–2022. — [SIGMOD Record PDF](https://sigmodrecord.org/publications/sigmodRecord/2103/pdfs/12_fnn-aumuller.pdf)
-- **[Survey]** Kulesza, A., Taskar, B. *Determinantal Point Processes for Machine Learning.* Foundations and Trends in ML, 2012. — [arXiv](https://arxiv.org/abs/1207.6083)
+- **[SOTA]** Aumüller, M., Pagh, R., Silvestri, F. *Fair Near Neighbor Search via Sampling.* ICDT / SIGMOD Record, 2021–2022. — [SIGMOD Record PDF](https://sigmodrecord.org/publications/sigmodRecord/2103/pdfs/12_fnn-aumuller.pdf) — [DOI](https://doi.org/10.1145/3471485.3471496)
+- **[Survey]** Kulesza, A., Taskar, B. *Determinantal Point Processes for Machine Learning.* Foundations and Trends in ML, 2012. — [arXiv](https://arxiv.org/abs/1207.6083) — [DOI](https://doi.org/10.1561/2200000044)
+- **[SOTA]** Haolun Wu, Yansen Zhang, et al.. *Result Diversification in Search and Recommendation: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3382262)
 
 ## 10. Worked Example
 

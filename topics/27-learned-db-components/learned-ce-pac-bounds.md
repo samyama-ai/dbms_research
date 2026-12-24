@@ -4,11 +4,11 @@ title: "PAC Bounds for Learned Cardinality Estimation"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # PAC Bounds for Learned Cardinality Estimation
@@ -123,7 +123,7 @@ heavy-hitter lower bound.
 - **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* FOCS 2008 / SICOMP 2013. — [DOI](https://doi.org/10.1137/110859440)
 - **[SOTA]** Z. Yang et al. *NeuroCard: One Cardinality Estimator for All Tables.* VLDB 2021. — [arXiv](https://arxiv.org/abs/2006.08109)
 - **[SOTA]** M. Mitzenmacher, S. Vassilvitskii. *Algorithms with Predictions.* CACM 2022. — [DOI](https://doi.org/10.1145/3528087)
-- **[Survey]** X. Wang et al. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743)
+- **[Survey]** X. Wang et al. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
 
 ## 10. Worked Example
 

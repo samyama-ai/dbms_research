@@ -4,11 +4,11 @@ title: "Access Control for Provenance Queries"
 topic: 23-database-security
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Access Control for Provenance Queries
@@ -56,7 +56,7 @@ For specific, restricted settings, safe-and-useful release is computable. **Modu
 
 We have (a) a complete semantic theory of *what* provenance is (semirings) and (b) point solutions and hardness results for *hiding* it (module privacy, security views). The **open gap**: a *general, declarative* access-control model for provenance that is **provably consistent with the base-data policy** (no formal guarantee currently composes provenance policies with row/column/aggregate policies), is **utility-aware** (returns maximal safe lineage), and is **practical** over how-provenance (polynomials), not just lineage sets. The availability/confidentiality trade-off lacks tight characterizations. Closing it needs: a noninterference-grounded provenance-release semantics, tractable approximations to the NP-hard sanitization, and integration with DP for quantitative aggregate lineage.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Provenance for **explanations** in ML/data systems (why a prediction, why an anomaly) — and the privacy of those explanations, echoing membership-inference attacks via explanations *(frontier — verify)*.
 - ProvSQL/GProM-style systems gaining policy-aware provenance filters; semiring provenance over access-controlled views.
@@ -64,6 +64,8 @@ We have (a) a complete semantic theory of *what* provenance is (semirings) and (
 - Differential privacy for lineage and counting provenance; bounding $I(H;\textit{view})$ for aggregate explanations.
 - PROV-graph abstraction/redaction for compliance (GDPR "right to explanation" vs. third-party data) *(frontier — verify)*.
 - Groups: Tannen/Davidson/Roy (Penn), Glavic (IIT), Senellart (ENS), Suciu (UW).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)); and Fan et al. (2025) on *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations* ([DOI](https://doi.org/10.1109/icde65448.2025.00010)).
 
 ## 8. Future Work
 
@@ -81,6 +83,8 @@ We have (a) a complete semantic theory of *what* provenance is (semirings) and (
 - **[SOTA]** Senellart, P., et al. *ProvSQL: Provenance and Probability Management in PostgreSQL.* VLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[Survey]** Cheney, J., Chiticariu, L., Tan, W.-C. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
 - **[SOTA]** Glavic, B., et al. *GProM: A Generic Provenance Middleware.* (TaPP / VLDB), 2014–2017. — [DBLP search](https://dblp.org/search?q=Generic+Provenance+Middleware+Queries+Updates+Transactions+Arab+Glavic)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
+- **[SOTA]** Yuankai Fan, Tonghui Ren, et al.. *Grounding Natural Language to SQL Translation with Data-Based Self-Explanations.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00010)
 
 ## 10. Worked Example
 

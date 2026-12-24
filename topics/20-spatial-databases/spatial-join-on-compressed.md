@@ -4,11 +4,11 @@ title: "Spatial joins on compressed/encoded data"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Spatial joins on compressed/encoded data
@@ -42,10 +42,12 @@ Exact topological predicates can require $\Omega(\text{boundary vertices})$ in t
 ## 6. The Gap
 We have strong heuristics (key-domain filtering, progressive refinement) but **no proven decompression-sensitive complexity** characterizing when joins beat decompress-then-join. The problem is empirically open: systems show large wins on real, redundant data, yet lack guarantees and a clear model relating compression ratio, selectivity, and decode work. Closing it needs (a) join algorithms with bounds in the *bits-decoded* model, and (b) codecs designed jointly with the join (predicate-aware compression).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: predicate-pushdown into columnar/encoded geometry (GeoArrow/GeoParquet ecosystems) *(frontier — verify)*; learned and grammar-/topology-aware geometry codecs that expose coarse predicates without full decode *(frontier — verify)*; succinct geometry indexes (wavelet-tree / SFC-key joins) for in-memory analytics; and GPU joins directly over Morton-encoded points. Active groups: Sedona/GeoArrow maintainers, columnar-spatial-storage groups (e.g. work around SpatialParquet), and the succinct-data-structures community (Navarro lineage) bridging to geometry.
 
 A reproducible attack on the *true* objective (bytes decoded, not pairs compared): over a Douglas–Peucker level-of-detail ladder, a **progressive certificate join** certified by a two-sided Hausdorff-margin test returns the provably exact intersection join while decoding **3.4–16.8× (median 5.9×) fewer vertices** than decompress-then-refine, and ≈4.9× fewer than the single-approximation multi-step baseline of Brinkhoff et al. (1994), with zero correctness violations across 31 workloads on US Census TIGER water polygons. The characterisation — the **decode-work law** — is that decode work is governed by each pair's signed-clearance margin, i.e. how close the pair sits to the predicate flip, which is the decompression-sensitive complexity §6 asks for, stated empirically rather than proved (Samyama, arXiv:2607.01182) *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Papamichalopoulos et al. (2024) on *Three-dimensional Geospatial Interlinking with JedAI-spatial* ([DOI](https://doi.org/10.1016/j.websem.2024.100817)).
 
 ## 8. Future Work
 - A formal *decompression-sensitive* complexity model for spatial predicates.
@@ -61,6 +63,8 @@ A reproducible attack on the *true* objective (bytes decoded, not pairs compared
 - **[Survey]** Navarro. *Compact Data Structures: A Practical Approach.* Cambridge University Press, 2016. — [DOI](https://doi.org/10.1017/CBO9781316588284)
 
 - **[SOTA]** Samyama Research. *The Decode-Work Law: Margin-Governed, Provably-Exact Spatial Joins over Compressed Geometry.* arXiv:2607.01182 (cs.DB), 2026. — [arXiv](https://arxiv.org/abs/2607.01182) · [code](https://github.com/samyama-ai/spatial-join-on-compressed)
+- **[SOTA]** Marios Papamichalopoulos, George Papadakis, et al.. *Three-dimensional Geospatial Interlinking with JedAI-spatial.* 2024. — [DOI](https://doi.org/10.1016/j.websem.2024.100817)
+
 ## 10. Worked Example
 
 Join two polygons stored progressively (Douglas–Peucker hierarchies), testing **intersects**. Each polygon has $1{,}000$ vertices; full decode = $1{,}000$ coordinate pairs each.

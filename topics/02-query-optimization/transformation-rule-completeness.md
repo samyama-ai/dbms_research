@@ -4,11 +4,11 @@ title: "Transformation-rule completeness and confluence"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Transformation-rule completeness and confluence
@@ -45,12 +45,14 @@ General relational expression **equivalence is undecidable** once arbitrary oper
 
 This problem is **genuinely open** in a strong sense: for restricted fragments (CQ, join-only) completeness and termination are understood, but for the **full algebra used by real optimizers** there is (a) no general completeness theorem — indeed undecidability blocks one — and (b) essentially no confluence analysis, so deployed optimizers cannot certify that their reachable plan set is order-independent or maximal. The gap is therefore not "upper vs. lower bound on one algorithm" but a missing **theory delineating the largest algebra fragment for which a finite complete confluent terminating rule set exists**, and a **characterization of the unreachable plans** for the incomplete fragments beyond it. Closing it requires fragment-by-fragment completeness results plus a principled account of how memoization substitutes for TRS termination.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Mechanized equivalence proving** for individual rewrites (Cosette/UDP, HoTTSQL lineage; Suciu, Wang, Chu) extending toward libraries of *verified* rules. *(frontier — verify)*
 - **Formal semantics for Calcite/Cascades** enabling completeness and confluence reasoning over the actual rule library (Calcite community; academic formalizations). *(frontier — verify)*
 - **Constraint-aware completeness** using the chase and homomorphism theory for CQ-with-constraints rewriting (links to *semantic-query-optimization*).
 - Automated **rule synthesis / learning** that discovers missing rewrites to close incompleteness empirically (e.g., learned or SMT-guided rule discovery). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes He et al. (2024) on *VeriEQL: Bounded Equivalence Verification for Complex SQL Queries with Integrity Constraints* ([DOI](https://doi.org/10.1145/3649849)).
 
 ## 8. Future Work
 
@@ -66,7 +68,8 @@ This problem is **genuinely open** in a strong sense: for restricted fragments (
 - **[Foundational]** Graefe. *The Cascades Framework for Query Optimization.* IEEE Data Eng. Bulletin, 1995. — [DBLP](https://dblp.org/rec/journals/debu/Graefe95a.html)
 - **[SOTA]** Chu, Weiss, Suciu, et al. *Cosette / HoTTSQL: Proving Query Rewrites with Univalent SQL Semantics.* PLDI / CIDR, 2017. — [ACM](https://dl.acm.org/doi/10.1145/3062341.3062348)
 - **[SOTA]** Begoli, Camacho-Rodríguez, Hyde, et al. *Apache Calcite: A Foundational Framework for Optimized Query Processing.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1802.10233)
-- **[Survey]** Baader, Nipkow. *Term Rewriting and All That.* Cambridge University Press, 1998. — [Cambridge](https://www.cambridge.org/core/books/term-rewriting-and-all-that/71768055278D0DEF4FFC74722DE0D707)
+- **[Survey]** Baader, Nipkow. *Term Rewriting and All That.* Cambridge University Press, 1998. — [Cambridge](https://www.cambridge.org/core/books/term-rewriting-and-all-that/71768055278D0DEF4FFC74722DE0D707) — [DOI](https://doi.org/10.1017/cbo9781139172752)
+- **[SOTA]** Yang He, P. Zhao, et al.. *VeriEQL: Bounded Equivalence Verification for Complex SQL Queries with Integrity Constraints.* 2024. — [DOI](https://doi.org/10.1145/3649849)
 
 ## 10. Worked Example
 

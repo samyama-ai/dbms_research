@@ -4,11 +4,11 @@ title: "Expressiveness and Design of Graph Query Languages"
 topic: 25-query-languages-expressiveness
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Expressiveness and Design of Graph Query Languages
@@ -48,8 +48,10 @@ Key formal devices: **Ehrenfeucht–Fraïssé games** and **locality** (Gaifman/
 ## 6. The Gap
 There is **no settled, complete expressiveness hierarchy** for the *full* standardized languages (with path modes, lists, aggregation, composition) and **no canonical core algebra** with the role relational algebra plays for SQL. Open: exact logical characterizations of GQL's **path-mode** semantics (trail/simple/shortest), the expressive cost of **path/list values as first-class data**, and where decidable static analysis ends. Closing the gap needs new logics over *path-valued* structures and matching games/locality tools.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active work formalizes **GQL/SQL/PGQ semantics**, defines **graph algebras** closed over paths and groupings, and maps fragments to FO+TC, Datalog, and counting logics. Strong activity on **composability** (graph-to-graph queries, views) and on **path-mode expressiveness**. *(frontier — verify)* Several 2024–2026 papers give denotational semantics and complexity for GQL's pattern-matching core and study **bag/list semantics** and **regular path with data values**. Groups/people: Libkin, Martens, Vansummeren, Reutter, Barceló, Hogan, Arenas, Francis, Bonifati, and the **LDBC** and ISO/GQL communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gheerbrant et al. (2025) on *GQL and SQL/PGQ: Theoretical Models and Expressive Power* ([DOI](https://doi.org/10.14778/3725688.3725707)); and Colombo et al. (2025) on *An LLM-assisted ETL pipeline to build a high-quality knowledge graph of the Italian legislation* ([DOI](https://doi.org/10.1016/j.ipm.2025.104082)).
 
 ## 8. Future Work
 - A canonical **graph relational algebra** (path-closed) and its expressive-completeness theorem.
@@ -64,6 +66,8 @@ Active work formalizes **GQL/SQL/PGQ semantics**, defines **graph algebras** clo
 - **[Foundational]** J. Pérez, M. Arenas, C. Gutierrez. *Semantics and complexity of SPARQL.* ACM TODS, 2009. — [DOI](https://doi.org/10.1145/1567274.1567278)
 - **[Foundational]** L. Libkin. *Elements of Finite Model Theory.* Springer, 2004. — [DOI](https://doi.org/10.1007/978-3-662-07003-1)
 - **[Survey]** P. Barceló. *Querying graph databases.* PODS, 2013. — [ACM](https://doi.org/10.1145/2463664.2465216)
+- **[SOTA]** Amélie Gheerbrant, Leonid O. Libkin, et al.. *GQL and SQL/PGQ: Theoretical Models and Expressive Power.* 2025. — [DOI](https://doi.org/10.14778/3725688.3725707)
+- **[SOTA]** Andrea Colombo, Anna Bernasconi, Stefano Ceri. *An LLM-assisted ETL pipeline to build a high-quality knowledge graph of the Italian legislation.* 2025. — [DOI](https://doi.org/10.1016/j.ipm.2025.104082)
 
 ## 10. Worked Example
 

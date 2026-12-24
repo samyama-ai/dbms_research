@@ -4,11 +4,11 @@ title: "Scalable Serializability Checking"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Scalable Serializability Checking
@@ -65,12 +65,14 @@ For SI, Cerone–Gotsman give an axiomatic characterization: $H \in \mathrm{SI}$
 
 The *theory* gap is closed in the classical sense — the problem is NP-complete and FPT in sessions. The *open* engineering gap is the distance between worst-case NP-hardness and the near-linear behavior seen on real histories. We lack a crisp structural parameter (beyond session count) that provably governs tractability and matches why Elle/Cobra succeed. Closing it means a parameterized or smoothed-analysis theorem predicting which observable histories are easy.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending Elle-style *recoverability* to richer datatypes and to SQL (range predicates, secondary indexes) so anti-dependencies become observable *(frontier — verify)*.
 - Incremental / streaming checkers that validate histories online in CI rather than post-hoc.
 - SMT-portfolio and GPU-reachability hybrids (Cobra successors, PolySI line).
 - Formal connections between Adya cycle classes and parameterized complexity (Enea, Gotsman, Alvaro/Kingsbury groups).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)); and Møldrup et al. (2025) on *AWDIT: An Optimal Weak Database Isolation Tester* ([DOI](https://doi.org/10.1145/3742465)).
 
 ## 8. Future Work
 
@@ -82,11 +84,13 @@ The *theory* gap is closed in the classical sense — the problem is NP-complete
 ## 9. Key References
 
 - **[Foundational]** C. H. Papadimitriou. *The Serializability of Concurrent Database Updates.* JACM, 1979. — [DOI](https://doi.org/10.1145/322154.322158)
-- **[Foundational]** A. Adya, B. Liskov, P. O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html)
+- **[Foundational]** A. Adya, B. Liskov, P. O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html) — [DOI](https://doi.org/10.1109/icde.2000.839388)
 - **[SOTA]** K. Kingsbury, P. Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3430915.3430918)
 - **[SOTA]** C. Tan, C. Zhao, S. Mu, M. Walfish. *Cobra: Making Transactional Key-Value Stores Verifiably Serializable.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/tan)
 - **[SOTA]** R. Biswas, C. Enea. *On the Complexity of Checking Transactional Consistency.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360591)
 - **[Foundational]** A. Cerone, A. Gotsman. *Analysing Snapshot Isolation.* JACM, 2018 (PODC 2016). — [DOI](https://doi.org/10.1145/3152396)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
+- **[SOTA]** Lasse Møldrup, Andreas Pavlogiannis. *AWDIT: An Optimal Weak Database Isolation Tester.* 2025. — [DOI](https://doi.org/10.1145/3742465)
 
 ## 10. Worked Example
 

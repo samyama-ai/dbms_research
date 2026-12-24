@@ -4,11 +4,11 @@ title: "FD-Aware Query Minimization"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # FD-Aware Query Minimization
@@ -46,9 +46,11 @@ Plain CQ minimization (no constraints) is **NP-complete** (Chandra–Merlin); ad
 
 For FDs/keys alone the problem is **essentially closed in theory** (NP-complete; canonical minimal core via chase) but **only partially solved in practice**: optimizers apply narrow, pattern-based rules and miss minimizations requiring multi-step chase reasoning. The open gaps: (i) tractable islands beyond acyclicity; (ii) cost-aware minimization (fewest *expensive* joins, not fewest atoms); (iii) minimization under **FD + ID** mixtures where the line between decidable and undecidable is not exploited by engines.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Groups: **Suciu / Khamis / Ngo (worst-case-optimal joins, where FDs/keys shrink the AGM/polymatroid bound)**, **Pichler / Sallinger (TU Wien)**, **ten Cate / Kolaitis (mappings & rewriting)**, optimizer teams at **CockroachDB / DuckDB / Umbra**. Threads: FD-aware **cardinality bounds** via entropic/AGM inequalities tightened by keys; learned detection of redundant joins; FD propagation through window functions and lateral joins; and minimization in **semiring / provenance** semantics where set-minimization no longer applies *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)).
 
 ## 8. Future Work
 
@@ -60,8 +62,10 @@ Groups: **Suciu / Khamis / Ngo (worst-case-optimal joins, where FDs/keys shrink 
 - **[Foundational]** Aho, Sagiv, Ullman. *Equivalences Among Relational Expressions.* SIAM J. Computing, 1979. — [DOI](https://doi.org/10.1137/0208017)
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[SOTA]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another?* PODS 2017. — [DOI](https://doi.org/10.1145/3034786.3056105)
-- **[SOTA]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS 2012 / JACM 2018. — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[SOTA]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS 2012 / JACM 2018. — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[Survey]** Abiteboul, Hull, Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [book site](http://webdam.inria.fr/Alice/)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
 
 ## 10. Worked Example
 

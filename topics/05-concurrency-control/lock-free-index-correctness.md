@@ -4,11 +4,11 @@ title: "Lock-Free Index Concurrency Correctness"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lock-Free Index Concurrency Correctness
@@ -52,9 +52,11 @@ Fundamental limits constrain lock-free indexes: **(1)** wait-free implementation
 
 **Partially closed.** Standalone linearizability of the major structures is established (hand proofs widely; machine-checked for several). The genuine open gap is **composability**: a *general, mechanized* theory proving that (lock-free index) ∘ (memory reclamation) ∘ (transactional isolation protocol) is correct end-to-end, including phantom-freedom for range scans and use-after-free safety under EBR/hazard pointers. Today each combination is re-verified ad hoc; subtle bugs (e.g., OpenBw-Tree findings) show the gap is real. Closing it requires a modular refinement/separation-logic framework where index linearizability plugs into an isolation-level specification as a verified component.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (i) **mechanized concurrent-index proofs in Iris/separation logic**, extending to reclamation safety *(frontier — verify)*; (ii) verified OLC/ROWEX templates so new index variants inherit correctness; (iii) composable specs linking index linearizability to SI/serializability (phantom-free range scans); (iv) persistent-memory lock-free indexes whose crash-consistency + linearizability must be jointly proven (e.g., PM-aware Bw-Tree/ART variants). Groups: TU Munich (Leis, Neumann — ART/OLC), MIT/Harvard (Kohler, Morris — Masstree), Microsoft Research (Lomet, Levandoski — Bw-Tree), and verification groups (MPI-SWS Iris; Enea/Bouajjani on concurrent-object verification). Persistent-memory and disaggregated-memory indexes are the active correctness frontier.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)); and Lu et al. (2024) on *DEX: Scalable Range Indexing on Disaggregated Memory* ([DOI](https://doi.org/10.14778/3675034.3675050)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ Directions: (i) **mechanized concurrent-index proofs in Iris/separation logic**,
 - **[SOTA]** Y. Mao, E. Kohler, R. T. Morris. *Cache Craftiness for Fast Multicore Key-Value Storage (Masstree).* EuroSys, 2012. — [DOI](https://doi.org/10.1145/2168836.2168855)
 - **[Foundational]** A. Bouajjani, M. Emmi, C. Enea, J. Hamza. *Verifying Concurrent Programs against Sequential Specifications.* ESOP, 2013. — [DOI](https://doi.org/10.1007/978-3-642-37036-6_17)
 - **[Foundational]** M. Herlihy. *Wait-Free Synchronization.* ACM TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
+- **[SOTA]** Baotong Lu, Kaisong Huang, et al.. *DEX: Scalable Range Indexing on Disaggregated Memory.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675050)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Practical worst-case-optimal subgraph matching"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Practical worst-case-optimal subgraph matching
@@ -46,11 +46,13 @@ For *clique* enumeration, listing all $k$-cliques requires $\Omega(\text{AGM})$ 
 
 The *worst-case* gap is essentially **closed** for enumeration (WCOJ matches AGM). The genuinely **open** gap is *instance-optimality*: real graphs are far from worst case, and binary-join or hybrid plans often win by large constants. No engine is provably *Pareto-optimal* across the skew spectrum, and there is no tight characterization of *when* WCOJ beats join-at-a-time beyond coarse $\mathsf{subw}$ vs. $\mathsf{fhw}$ comparisons. Closing it requires an adaptive cost model with provable competitiveness against the best plan per instance.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Adaptive/hybrid planners that switch between binary and multiway joins per sub-pattern (Salihoglu/Kùzu, Waterloo) remain active. *(frontier — verify)* recent work pushes *factorized* + WCOJ combinations into vectorized query engines (DuckDB-style) for graph workloads.
 - GPU and out-of-core WCOJ with load-balanced intersection (2023–2025).
 - *(frontier — verify)* "beyond-worst-case" / *certificate-based* matching aiming for instance-optimal guarantees on degree-bounded and bounded-expansion graphs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction* ([DOI](https://doi.org/10.1145/3639315)); and Ye et al. (2024) on *Efficient Exact Subgraph Matching via GNN-Based Path Dominance Embedding* ([DOI](https://doi.org/10.14778/3654621.3654630)).
 
 ## 8. Future Work
 
@@ -61,12 +63,14 @@ The *worst-case* gap is essentially **closed** for enumeration (WCOJ matches AGM
 
 ## 9. Key References
 
-- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html)
+- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS 2008. — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) — [DOI](https://doi.org/10.1109/focs.2008.43)
 - **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-case Optimal Join Algorithms.* PODS 2012 / JACM 2018. — [DOI](https://doi.org/10.1145/3180143)
 - **[Foundational]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA / submodular width).* PODS 2017. — [arXiv](https://arxiv.org/abs/1612.02503)
 - **[SOTA]** Aberger, Lamb, Tu, Nötzli, Olukotun, Ré. *EmptyHeaded: A Relational Engine for Graph Processing.* ACM TODS 2017. — [DOI](https://doi.org/10.1145/3129246)
 - **[SOTA]** Mhedhbi, Salihoglu. *Optimizing Subgraph Queries by Combining Binary and Worst-Case Optimal Joins.* PVLDB 2019. — [DOI](https://doi.org/10.14778/3342263.3342643)
 - **[Survey]** Sun, Luo. *In-Memory Subgraph Matching: An In-depth Study.* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3380581)
+- **[SOTA]** Zhijie Zhang, Yujie Lu, et al.. *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction.* 2024. — [DOI](https://doi.org/10.1145/3639315)
+- **[SOTA]** Yutong Ye, Xiang Lian, Mingsong Chen. *Efficient Exact Subgraph Matching via GNN-Based Path Dominance Embedding.* 2024. — [DOI](https://doi.org/10.14778/3654621.3654630)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Point-vs-Interval Semantics Reconciliation"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -105,7 +105,7 @@ point-faithfulness silently matters *(frontier — verify)*.
 - Cost-aware compilers that choose point vs interval physical representation per subquery.
 
 ## 9. Key References
-- **[Foundational]** R. Snodgrass et al. *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html)
+- **[Foundational]** R. Snodgrass et al. *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html) — [DOI](https://doi.org/10.1007/978-1-4615-2289-8)
 - **[Foundational]** M. Böhlen, C. Jensen, R. Snodgrass. *Evaluating and Enhancing the
   Completeness of TSQL2.* (and related TODS work on snapshot reducibility), 1996. — [DBLP search](https://dblp.org/search?q=Evaluating%20and%20Enhancing%20the%20Completeness%20of%20TSQL2)
 - **[Foundational]** D. Toman. *A Point-Based Temporal Extension of SQL.* DOOD, 1997. — [DOI](https://doi.org/10.1007/3-540-63792-3_11)

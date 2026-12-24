@@ -4,11 +4,11 @@ title: "Schema Design for Graph and Property-Graph Stores"
 topic: 34-schema-design-normalization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema Design for Graph and Property-Graph Stores
@@ -46,8 +46,10 @@ There is no algorithm with proven optimality for workload-aware graph factoring;
 ## 6. The Gap
 The gap is foundational, not just quantitative: **there is no normalization theory for property graphs** — no agreed redundancy/anomaly measure, no "graph BCNF," and no lossless-decomposition analog certifying that a node/edge/property refactoring removes redundancy without losing information. Empirically, factoring choices demonstrably swing performance, but predictions rest on benchmarks rather than guarantees. The dependency layer (GFD/GED) supplies the language to *state* redundancy, yet its coNP-hardness, plus NP-hard pattern matching, means even checking a proposed normal form is expensive. Closing requires (1) an information-theoretic redundancy definition for graphs and (2) workload-aware factoring with cost-model and anomaly guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: **Edinburgh (Fan)** on graph dependencies, keys, and cleaning; the **GQL/SQL-PGQ standardization** effort and the **PG-Schema/PG-Keys** group (Angles, Bonifati, Hartig, Vrgoč, Voigt) defining schema languages that could host normalization; **CWI (Boncz)** lineage on RDF emergent schemas and graph storage. Emerging 2025–2026 threads: workload-aware and **learned** graph-schema/storage design, GED-driven graph cleaning, and translating relational normal-form intuition into PG-Schema constraints *(frontier — verify)*. A principled graph normalization theory has not yet consolidated.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Han et al. (2024) on *Implementation Strategies for Views over Property Graphs* ([DOI](https://doi.org/10.1145/3654949)); and Sharma et al. (2025) on *Schema-Based Query Optimisation for Graph Databases* ([DOI](https://doi.org/10.1145/3709722)).
 
 ## 8. Future Work
 - An information-theoretic redundancy measure and "normal forms" for property graphs and RDF.
@@ -58,11 +60,13 @@ Active: **Edinburgh (Fan)** on graph dependencies, keys, and cleaning; the **GQL
 ## 9. Key References
 - **[Foundational]** W. Fan, Y. Wu, J. Xu. *Functional Dependencies for Graphs.* SIGMOD, 2016. — [ACM](https://dl.acm.org/doi/10.1145/2882903.2915232)
 - **[Foundational]** W. Fan, P. Lu. *Dependencies for Graphs.* ACM TODS, 2019. — [ACM](https://dl.acm.org/doi/10.1145/3287285)
-- **[Foundational]** W. Fan, Z. Fan, C. Tian, X. L. Zhao. *Keys for Graphs.* PVLDB, 2015. — [PVLDB](http://www.vldb.org/pvldb/vol8/p1590-fan.pdf) · [DBLP](https://dblp.org/rec/journals/pvldb/FanFTD15.html)
+- **[Foundational]** W. Fan, Z. Fan, C. Tian, X. L. Zhao. *Keys for Graphs.* PVLDB, 2015. — [PVLDB](http://www.vldb.org/pvldb/vol8/p1590-fan.pdf) · [DBLP](https://dblp.org/rec/journals/pvldb/FanFTD15.html) — [DOI](https://doi.org/10.14778/2824032.2824056)
 - **[SOTA]** R. Angles, A. Bonifati, S. Dumbrava, G. Fletcher, et al. *PG-Schema: Schemas for Property Graphs.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589778) · [arXiv](https://arxiv.org/abs/2211.10962)
 - **[SOTA]** M.-D. Pham, P. Boncz, et al. *Deriving an Emergent Relational Schema from RDF Data.* WWW / VLDB Journal, 2015–2018. — [DOI](https://doi.org/10.1145/2736277.2741121) · [DBLP](https://dblp.org/rec/conf/www/PhamPEB15.html)
 - **[Survey]** R. Angles, M. Arenas, P. Barceló, A. Hogan, J. Reutter, D. Vrgoč. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [DOI](https://doi.org/10.1145/3104031) · [arXiv](https://arxiv.org/abs/1610.06264)
 - **[Foundational]** A. Deutsch, N. Francis, A. Green, et al. *Graph Pattern Matching in GQL and SQL/PGQ.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3526057) · [arXiv](https://arxiv.org/abs/2112.06217)
+- **[SOTA]** Soonbo Han, Zachary G. Ives. *Implementation Strategies for Views over Property Graphs.* 2024. — [DOI](https://doi.org/10.1145/3654949)
+- **[SOTA]** Chandan Sharma, Pierre Genevès, et al.. *Schema-Based Query Optimisation for Graph Databases.* 2025. — [DOI](https://doi.org/10.1145/3709722)
 
 ## 10. Worked Example
 Consider modeling "a Person lives in a City, which is in a Country." Two factorings:

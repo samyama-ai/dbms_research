@@ -4,11 +4,11 @@ title: "Worst-case-optimal joins on parallel hardware"
 topic: 29-hardware-conscious-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal joins on parallel hardware
@@ -45,11 +45,13 @@ Any join algorithm must at least produce the output, so $\Omega(\text{OUT})$ and
 ## 6. The Gap
 The work bound is closed (WCOJ is optimal). The genuinely **open** gap is the *parallel-efficiency* one: no known algorithm simultaneously (1) keeps $\tilde{O}(\text{AGM})$ work, (2) achieves low parallel depth with full lane utilization, and (3) handles general (not just triangle/clique) cyclic queries on GPUs. EmptyHeaded's SIMD gains are concentrated on dense bitset intersections; sparse, high-skew adjacency lists cause divergence and the speedup evaporates. Closing the gap requires a vectorization-friendly reformulation of multiway intersection (e.g., partitioned/blocked galloping, hash-based intersection with bounded probes, or matrix-multiplication embeddings) that provably retains AGM-optimality while bounding depth and divergence as a function of $p$.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Free Join and factorized-representation engines extending WCOJ to be optimizer-friendly and amenable to vectorized columnar execution (Suciu group, UW) *(frontier — verify)*.
 - GPU triangle/clique and subgraph-matching kernels with load-balanced intersection that researchers are trying to generalize to arbitrary WCOJ queries *(frontier — verify)*.
 - Tensor/matrix-multiplication embeddings of joins to ride GPU tensor cores while preserving output-sensitivity (links to the "joins via fast matrix multiplication" line) *(frontier — verify)*.
 - Work by Hung Ngo, Dan Suciu, Semih Salihoğlu (Kùzu), and the EmptyHeaded/Relational-AI lineage.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Zhang et al. (2024) on *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction* ([DOI](https://doi.org/10.1145/3639315)).
 
 ## 8. Future Work
 - A SIMT cost model that predicts, per query and data distribution, when vectorized WCOJ beats binary-join columnar plans.
@@ -59,11 +61,13 @@ The work bound is closed (WCOJ is optimal). The genuinely **open** gap is the *p
 
 ## 9. Key References
 - **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins.* SIAM J. Computing, 2013 (FOCS 2008). — [DOI](https://doi.org/10.1137/110859440)
-- **[Foundational]** H. Q. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013; *Worst-case Optimal Join Algorithms*, JACM 2018. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[Foundational]** H. Q. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013; *Worst-case Optimal Join Algorithms*, JACM 2018. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[Foundational]** T. Veldhuizen. *Leapfrog Triejoin: A Simple, Worst-Case Optimal Join Algorithm.* ICDT, 2014. — [arXiv](https://arxiv.org/abs/1210.0481)
 - **[SOTA]** C. Aberger, A. Lamb, S. Tu, A. Nötzli, K. Olukotun, C. Ré. *EmptyHeaded: A Relational Engine for Graph Processing.* SIGMOD, 2016 / TODS 2017. — [DOI](https://doi.org/10.1145/3129246)
-- **[SOTA]** Y. Wang, M. Willsey, D. Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2301.10841)
+- **[SOTA]** Y. Wang, M. Willsey, D. Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2301.10841) — [DOI](https://doi.org/10.1145/3589295)
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, D. Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA).* PODS, 2017. — [DOI](https://doi.org/10.1145/3034786.3056105)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Zhijie Zhang, Yujie Lu, et al.. *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction.* 2024. — [DOI](https://doi.org/10.1145/3639315)
 
 ## 10. Worked Example
 

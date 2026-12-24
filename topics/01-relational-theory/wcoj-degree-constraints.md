@@ -4,11 +4,11 @@ title: "Worst-Case-Optimal Joins from Degree Constraints"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-Case-Optimal Joins from Degree Constraints
@@ -60,9 +60,11 @@ This is the **entropic / Shannon-flow bound**; using polymatroids gives the **po
 
 For pure cardinalities, the gap is **closed** (AGM is tight; WCOJ algorithms match). With **degree constraints**, a genuine gap remains: the achievable/computable **polymatroid (submodular-width)** bound can be **strictly above the true entropic bound**, because the entropic cone's boundary is governed by infinitely many (non-Shannon) inequalities and is not even known to be decidable. So the *exact* worst-case output size under arbitrary degree constraints is, in general, **not known to be computable**, and matching algorithms inherit this slack. Closing it requires either characterizing the relevant entropic region or proving the polymatroid bound is achievable (or tight) for the query classes that matter.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Entropic vs polymatroid** bound gap and when degree constraints make them coincide; new **Shannon-flow** inequalities and their algorithmic realization (Abo Khamis, Ngo, Suciu) *(frontier — verify)*. (2) **Output-sensitive and instance-optimal** joins, **free-join** adaptivity unifying WCOJ with binary joins (Wang–Willsey–Suciu). (3) Degree-aware **cardinality estimation** and bounds feeding real optimizers (RelationalAI, Umbra, DuckDB) *(frontier — verify)*. (4) WCOJ for **differential/incremental** maintenance, for **conjunctive queries with predicates**, and for **FAQ-AI** (ML aggregates over joins). (5) Lower bounds tying specific bounds to fine-grained conjectures (Fan, Koutris, Berkholz).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kara et al. (2025) on *Conjunctive Queries with Free Access Patterns under Updates* ([DOI](https://doi.org/10.46298/lmcs-21(2:23)2025)); and Khamis et al. (2025) on *Fast Matrix Multiplication meets the Submodular Width* ([DOI](https://doi.org/10.1145/3725235)).
 
 ## 8. Future Work
 
@@ -79,6 +81,8 @@ For pure cardinalities, the gap is **closed** (AGM is tight; WCOJ algorithms mat
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, D. Suciu. *What Do Shannon-Type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA).* PODS, 2017. — [DOI](https://doi.org/10.1145/3034786.3056105)
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, A. Rudra. *FAQ: Questions Asked Frequently.* PODS, 2016. — [arXiv](https://arxiv.org/abs/1504.04044)
 - **[SOTA]** T. L. Veldhuizen. *Triejoin: A Simple, Worst-Case Optimal Join Algorithm.* ICDT, 2014. — [DOI](https://doi.org/10.5441/002/icdt.2014.13)
+- **[SOTA]** Ahmet Kara, Miloš Nikolić, et al.. *Conjunctive Queries with Free Access Patterns under Updates.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:23)2025)
+- **[SOTA]** Mahmoud Abo Khamis, Xiao Hu, Dan Mircea Suciu. *Fast Matrix Multiplication meets the Submodular Width.* 2025. — [DOI](https://doi.org/10.1145/3725235)
 
 ## 10. Worked Example
 

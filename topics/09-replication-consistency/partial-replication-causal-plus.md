@@ -4,11 +4,11 @@ title: "Genuine partial replication with causal+ consistency"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Genuine partial replication with causal+ consistency
@@ -52,9 +52,11 @@ Unconditional: exact causality tracking across $N$ peers requires $\Omega(N)$-en
 
 The gap is between practical genuine-ish protocols at $O(\\#DC)$ metadata (PaRiS/Cure) or $O(1)$ labels with latency cost (Saturn), and the absence of any **tight lower bound** establishing that genuineness *forces* this cost. It is genuinely open whether a protocol can be simultaneously (i) genuine (no work for un-hosted keys), (ii) $o(\\#DC)$ metadata, and (iii) bounded visibility latency without false dependencies. Closing it requires either a labeling-scheme / communication-complexity lower bound for genuine deliverability, or a protocol beating $O(\\#DC)$ while remaining genuine and convergent.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: dependency-tracking that exploits causal-graph structure (bounded fan-in, locality) to shrink metadata *(frontier — verify)*; probabilistic / Bloom-clock dependencies with quantified false-staleness for partial replication *(frontier — verify)*; transactional causal+ under partial replication optimized for read latency (Eiger-PORT/PaRiS lineage). The formal framing as a *genuineness lower bound* (borrowing from genuine atomic multicast) is being revisited *(frontier — verify)*. Groups: EPFL (Zwaenepoel, Didona, Spirovska), INESC-TEC / U. Minho (Baquero, Almeida, Bravo), Sorbonne/IMDEA (Shapiro, Gotsman), and UT Austin (Alvisi lineage on observable causal consistency).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *NOC-NOC: Towards Performance-optimal Distributed Transactions* ([DOI](https://doi.org/10.1145/3639264)); and Barros et al. (2026) on *Reasoning about Transactional Isolation Levels with Isolde* ([DOI](https://doi.org/10.14778/3849398.3849399)).
 
 ## 8. Future Work
 
@@ -65,13 +67,15 @@ Active directions: dependency-tracking that exploits causal-graph structure (bou
 
 ## 9. Key References
 
-- **[Foundational]** B. Charron-Bost. *Concerning the size of logical clocks in distributed systems.* Information Processing Letters, 1991. — [DBLP](https://dblp.org/rec/journals/ipl/Charron-Bost91.html)
+- **[Foundational]** B. Charron-Bost. *Concerning the size of logical clocks in distributed systems.* Information Processing Letters, 1991. — [DBLP](https://dblp.org/rec/journals/ipl/Charron-Bost91.html) — [DOI](https://doi.org/10.1016/0020-0190(91)90055-m)
 - **[Foundational]** W. Lloyd, M. Freedman, M. Kaminsky, D. Andersen. *Don't settle for eventual: scalable causal consistency for wide-area storage with COPS.* SOSP, 2011. — [DOI](https://doi.org/10.1145/2043556.2043593)
 - **[Foundational]** P. Mahajan, L. Alvisi, M. Dahlin. *Consistency, availability, and convergence.* Tech. report TR-11-22, UT Austin, 2011. — [PDF](https://www.cs.utexas.edu/~dahlin/papers/cac-tr.pdf)
 - **[SOTA]** D. Akkoorath, A. Tomsic, M. Bravo, Z. Li, T. Crain, A. Bieniusa, N. Preguiça, M. Shapiro. *Cure: strong semantics meets high availability and low latency.* ICDCS, 2016. — [DOI](https://doi.org/10.1109/ICDCS.2016.98)
-- **[SOTA]** K. Spirovska, D. Didona, W. Zwaenepoel. *Paris: causally consistent transactions with non-blocking reads and partial replication.* ICDCS, 2019. — [arXiv](https://arxiv.org/abs/1902.09327)
+- **[SOTA]** K. Spirovska, D. Didona, W. Zwaenepoel. *Paris: causally consistent transactions with non-blocking reads and partial replication.* ICDCS, 2019. — [arXiv](https://arxiv.org/abs/1902.09327) — [DOI](https://doi.org/10.1109/icdcs.2019.00038)
 - **[SOTA]** M. Bravo, L. Rodrigues, P. Van Roy. *Saturn: a distributed metadata service for causal consistency.* EuroSys, 2017. — [DOI](https://doi.org/10.1145/3064176.3064210)
 - **[Foundational]** R. Guerraoui, A. Schiper. *Genuine atomic multicast in asynchronous distributed systems.* Theoretical Computer Science, 2001. — [DOI](https://doi.org/10.1016/S0304-3975(99)00161-9)
+- **[SOTA]** Si Liu, Luca Multazzu, et al.. *NOC-NOC: Towards Performance-optimal Distributed Transactions.* 2024. — [DOI](https://doi.org/10.1145/3639264)
+- **[SOTA]** Manuel Barros, Alcino Cunha, et al.. *Reasoning about Transactional Isolation Levels with Isolde.* 2026. — [DOI](https://doi.org/10.14778/3849398.3849399)
 
 ## 10. Worked Example
 

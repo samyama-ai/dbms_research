@@ -4,11 +4,11 @@ title: "Document store cardinality estimation"
 topic: 32-multimodel-document-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Document store cardinality estimation
@@ -61,12 +61,14 @@ For a *single* path predicate, an equi-depth histogram over the extracted column
 
 For single-path scalar predicates the gap is essentially **closed** (histograms + HLL match the sampling lower bounds). For **multi-path conjunctions, array-existential, and type-heterogeneous** predicates the gap is **genuinely open**: learned methods do well empirically but lack any error guarantee, while provable methods either cost $\Omega(N)$ samples (distinct sparse paths) or assume independence. Closing it requires either (a) a synopsis with a provable q-error bound for typed-path conjunctions in sublinear space, or (b) a matching impossibility showing no such synopsis exists.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Query-driven histograms on auto-extracted paths shipping in MongoDB, CockroachDB, Couchbase.
 - Learned multi-model estimators that condition on *(path, type)* tokens rather than columns *(frontier — verify)*.
 - Robustness/q-error-bounded learned CE (Negi et al. flow-loss line) extended to nested data *(frontier — verify)*.
 - Groups: Stanford/UW data-systems (Kraska, Suciu), CWI (Boncz) on JSON-in-columnar stats, EPFL/TUM (Neumann) optimizer integration.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences* ([DOI](https://doi.org/10.1145/3725321)); and Weng et al. (2024) on *Eraser: Eliminating Performance Regression on Learned Query Optimizer* ([DOI](https://doi.org/10.14778/3641204.3641205)).
 
 ## 8. Future Work
 
@@ -79,11 +81,13 @@ For single-path scalar predicates the gap is essentially **closed** (histograms 
 
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Charikar, Chaudhuri, Motwani, Narasayya. *Towards Estimation Error Guarantees for Distinct Values.* PODS, 2000. — [DOI](https://doi.org/10.1145/335168.335230)
-- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm.* AofA, 2007. — [DBLP](https://dblp.org/rec/journals/dmtcs/FlajoletFGM07.html)
+- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm.* AofA, 2007. — [DBLP](https://dblp.org/rec/journals/dmtcs/FlajoletFGM07.html) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[SOTA]** Polyzotis, Garofalakis. *XSKETCH Synopses for XML Data Graphs.* ACM TODS, 2006. — [DOI](https://doi.org/10.1145/1166074.1166082)
 - **[SOTA]** Kipf, Kemper, et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning.* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
-- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607)
+- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607) — [DOI](https://doi.org/10.14778/3384345.3384349)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* FnT Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
+- **[SOTA]** Haozhe Zhang, Christoph Mayer, et al.. *LpBound: Pessimistic Cardinality Estimation Using ℓ p -Norms of Degree Sequences.* 2025. — [DOI](https://doi.org/10.1145/3725321)
+- **[SOTA]** Lianggui Weng, Rong Zhu, et al.. *Eraser: Eliminating Performance Regression on Learned Query Optimizer.* 2024. — [DOI](https://doi.org/10.14778/3641204.3641205)
 
 ## 10. Worked Example
 

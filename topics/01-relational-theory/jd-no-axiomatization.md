@@ -4,11 +4,11 @@ title: "MVD/JD Inference Without a Complete Axiomatization"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # MVD/JD Inference Without a Complete Axiomatization
@@ -68,12 +68,12 @@ Renewed interest comes from the **information-theoretic reformulation** of depen
 
 ## 9. Key References
 
-- **[Foundational]** C. Beeri, R. Fagin, J. H. Howard. *A complete axiomatization for functional and multivalued dependencies in database relations.* SIGMOD, 1977. — [DBLP search](https://dblp.org/search?q=A%20complete%20axiomatization%20for%20functional%20and%20multivalued%20dependencies)
-- **[Foundational]** Y. Sagiv, S. F. Walecka. *Subset dependencies and a completeness result for a subclass of embedded multivalued dependencies.* JACM, 1982. — [DBLP search](https://dblp.org/search?q=Subset%20dependencies%20completeness%20embedded%20multivalued%20Sagiv%20Walecka)
+- **[Foundational]** C. Beeri, R. Fagin, J. H. Howard. *A complete axiomatization for functional and multivalued dependencies in database relations.* SIGMOD, 1977. — [DBLP search](https://dblp.org/search?q=A%20complete%20axiomatization%20for%20functional%20and%20multivalued%20dependencies) — [DOI](https://doi.org/10.1145/509404.509414)
+- **[Foundational]** Y. Sagiv, S. F. Walecka. *Subset dependencies and a completeness result for a subclass of embedded multivalued dependencies.* JACM, 1982. — [DBLP search](https://dblp.org/search?q=Subset%20dependencies%20completeness%20embedded%20multivalued%20Sagiv%20Walecka) — [DOI](https://doi.org/10.1145/322290.322297)
 - **[Foundational]** D. Maier, A. O. Mendelzon, Y. Sagiv. *Testing implications of data dependencies.* ACM TODS, 1979. — [DOI](https://doi.org/10.1145/320107.320115)
 - **[Foundational]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. (Chapters on dependencies and the chase.) — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
 - **[Survey]** F. Matúš. *Infinitely many information inequalities.* IEEE ISIT, 2007. (Entropy region non-finite-axiomatizability.) — [DOI](https://doi.org/10.1109/ISIT.2007.4557201)
-- **[SOTA]** B. Kenig, D. Suciu. *Integrity constraints revisited: from exact to approximate implication.* ICDT / Logical Methods in CS, 2020–2022. — [arXiv](https://arxiv.org/abs/1812.09987)
+- **[SOTA]** B. Kenig, D. Suciu. *Integrity constraints revisited: from exact to approximate implication.* ICDT / Logical Methods in CS, 2020–2022. — [arXiv](https://arxiv.org/abs/1812.09987) — [DOI](https://doi.org/10.46298/lmcs-18(1:5)2022)
 
 ## 10. Worked Example
 

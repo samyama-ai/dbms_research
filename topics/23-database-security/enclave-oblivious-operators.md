@@ -4,11 +4,11 @@ title: "Enclave-Backed Oblivious Operators"
 topic: 23-database-security
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Enclave-Backed Oblivious Operators
@@ -49,9 +49,11 @@ Any fully oblivious operator that must hide which tuples match incurs the **ORAM
 
 The gap is **empirical, not asymptotic**: theory says $\Theta(n\log n)$–$\Theta(n\log^2 n)$, but real-hardware overheads (EPC paging at ~4 KB granularity, ORAM constants, cache-line obliviousness via `cmov`, padding to worst-case output) make oblivious plans 1–2 orders of magnitude slower than non-oblivious ones on realistic data. Closing it requires either hardware support (larger oblivious memory, MEE improvements), better leakage models that trade a quantified amount of leakage for performance, or new operator designs whose worst-case padding matches typical-case output.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (a) **DP-relaxed obliviousness** — pad output/intermediate sizes to a noised bound rather than worst case (Chu et al.; Stanford/Berkeley) *(frontier — verify)*; (b) porting oblivious operators to **Intel TDX and AMD SEV-SNP** large-enclave VMs where EPC paging vanishes but bus/cache leakage remains; (c) **oblivious worst-case-optimal joins** that align padding with the AGM bound *(frontier — verify)*; (d) compiler toolchains (Raccoon, oblivious DSLs) auto-generating constant-time operators. Groups: Berkeley RISELab successors, Stanford (Zaharia, Dauterman), MIT, EPFL, and TEE teams at Microsoft Research.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sun et al. (2024) on *SQL queries over encrypted databases: a survey* ([DOI](https://doi.org/10.1080/09540091.2024.2323059)); and Zhang et al. (2024) on *FedKNN: Secure Federated k-Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3639266)).
 
 ## 8. Future Work
 
@@ -69,6 +71,8 @@ Active directions: (a) **DP-relaxed obliviousness** — pad output/intermediate 
 - **[SOTA]** Eskandarian, S., Zaharia, M. *ObliDB: Oblivious Query Processing for Secure Databases.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3364324.3364331)
 - **[SOTA]** Larsen, K.G., Nielsen, J.B. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18)
 - **[SOTA]** Dauterman, E., Fang, V., Demertzis, I., Crooks, N., Popa, R.A. *Snoopy: Surpassing the Scalability Bottleneck of Oblivious Storage.* SOSP, 2021. — [DOI](https://doi.org/10.1145/3477132.3483562)
+- **[SOTA]** Bo Sun, Sen Zhao, Guohua Tian. *SQL queries over encrypted databases: a survey.* 2024. — [DOI](https://doi.org/10.1080/09540091.2024.2323059)
+- **[SOTA]** Xinyi Zhang, Qichen Wang, et al.. *FedKNN: Secure Federated k-Nearest Neighbor Search.* 2024. — [DOI](https://doi.org/10.1145/3639266)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Write-Back Scheduling to Minimize Stall and Wear"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Write-Back Scheduling to Minimize Stall and Wear
@@ -44,12 +44,14 @@ Ski-rental's deterministic lower bound of $2$ and randomized $e/(e-1)$ are tight
 
 The decomposed pieces (ski-rental timing, $(s,S)$ provisioning) are tight, but the **coupled online objective** — jointly minimizing stall and SSD wear under a recovery constraint — has no matching upper/lower bound. Practice ships PID-style adaptive controllers (InnoDB, PostgreSQL) with no competitive guarantee, and their WAF behavior on modern SSDs is largely empirical. The gap is genuinely open: we lack both a tight competitive algorithm and a proof that constant-competitiveness is unattainable when WAF and stall are weighted adversarially.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **SSD-WAF-aware cleaners** that group dirty pages into device-aligned flush units and exploit FTL hints / NVMe ZNS (zoned namespaces) to control internal write amplification *(frontier — verify)*.
 - **Learned flush controllers** replacing PID heuristics with RL/predictive models of re-dirty rates (LeanStore/Umbra lineage at TU Munich; CMU DB group's self-driving systems) *(frontier — verify)*.
 - **CXL/persistent-memory** changes the cost model (byte-addressable durability shifts where the stall vs. wear tradeoff lives).
 - Recovery-bounded checkpoint scheduling formalized with competitive analysis.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)).
 
 ## 8. Future Work
 
@@ -62,10 +64,11 @@ The decomposed pieces (ski-rental timing, $(s,S)$ provisioning) are tight, but t
 
 - **[Foundational]** Jim Gray, Andreas Reuter. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1992. (Checkpointing, buffer management.) — [ACM](https://dl.acm.org/doi/10.5555/573304)
 - **[Foundational]** C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh, Peter Schwarz. *ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging.* ACM TODS, 1992. — [DOI](https://doi.org/10.1145/128765.128770)
-- **[SOTA]** Viktor Leis, Michael Haubenschild, Alfons Kemper, Thomas Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DBLP](https://dblp.org/rec/conf/icde/LeisHK018.html)
+- **[SOTA]** Viktor Leis, Michael Haubenschild, Alfons Kemper, Thomas Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DBLP](https://dblp.org/rec/conf/icde/LeisHK018.html) — [DOI](https://doi.org/10.1109/icde.2018.00026)
 - **[Foundational]** Anna Karlin, Mark Manasse, Larry Rudolph, Daniel Sleator. *Competitive Snoopy Caching.* Algorithmica, 1988. (Rent-or-buy / ski-rental.) — [DOI](https://doi.org/10.1007/BF01762111)
 - **[SOTA]** Matias Bjørling, et al. *ZNS: Avoiding the Block Interface Tax for Flash-based SSDs.* USENIX ATC, 2021. — [USENIX](https://www.usenix.org/conference/atc21/presentation/bjorling)
 - **[Survey]** Goetz Graefe. *A Survey of B-Tree Logging and Recovery Techniques.* ACM TODS, 2012. — [DOI](https://doi.org/10.1145/2109196.2109197)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
 
 ## 10. Worked Example
 

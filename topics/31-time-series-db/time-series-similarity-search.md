@@ -4,11 +4,11 @@ title: "Approximate similarity search over series"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate similarity search over series
@@ -74,7 +74,7 @@ For **Euclidean** the gap is essentially closed (near-optimal ANN; $O(n\log n)$ 
 - **[Foundational]** E. Keogh, C. Ratanamahatana. *Exact indexing of dynamic time warping.* KAIS, 2005. — [DOI](https://doi.org/10.1007/s10115-004-0154-9)
 - **[SOTA]** T. Rakthanmanon et al. *Searching and Mining Trillions of Time Series Subsequences under DTW.* KDD, 2012. — [DOI](https://doi.org/10.1145/2339530.2339576)
 - **[SOTA]** C.-C. M. Yeh et al. *Matrix Profile I.* ICDM, 2016. — [DOI](https://doi.org/10.1109/ICDM.2016.0179)
-- **[Foundational]** K. Bringmann, M. Künnemann. *Quadratic Conditional Lower Bounds for String Problems and DTW.* FOCS, 2015. — [arXiv](https://arxiv.org/abs/1502.01063)
+- **[Foundational]** K. Bringmann, M. Künnemann. *Quadratic Conditional Lower Bounds for String Problems and DTW.* FOCS, 2015. — [arXiv](https://arxiv.org/abs/1502.01063) — [DOI](https://doi.org/10.1109/focs.2015.15)
 - **[SOTA]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)
 - **[Survey]** T. Palpanas et al. *Data Series Management and Analytics.* (data-series indexing line / surveys), 2019–2023. — [DBLP search](https://dblp.org/search?q=Palpanas+Data+Series+Management+and+Analytics)
 

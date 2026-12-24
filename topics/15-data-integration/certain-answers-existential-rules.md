@@ -4,11 +4,11 @@ title: "Certain Answers Under Existential Rules"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Certain Answers Under Existential Rules
@@ -50,9 +50,11 @@ BCQ answering under **general TGDs is undecidable** (encodes the halting problem
 
 The frontier is **genuinely open** in two places: (1) precise **combined-complexity** classifications for several intersections/unions of decidable classes (notably bounded-treewidth-set TGDs and frontier-guarded fragments at fixed arity); (2) the boundary between **first-order rewritable** and **PTime-complete-but-not-FO** fragments — a fine-grained "rewritability vs. recursion" gap. Closing these requires either new automata-theoretic upper bounds matching existing reductions, or new $\Sigma_2^p$/ExpTime-hardness gadgets.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work: **bounded-treewidth and "well-behaved" chase variants** (oblivious, semi-oblivious, restricted, core chase) and their termination/complexity interplay (Gottlob, Pieris, Marnette, Grau). The VADALOG group pushes **PTime warded** extensions with aggregation and recursion. *(frontier — verify)* Recent work on **combined approximation / "approximate certain answers"** and on parallel/streaming chase for incremental reasoning. *(frontier — verify)* Connections to **existential rules over probabilistic/weighted data** and to neuro-symbolic rule learning are emerging at PODS/ICDT 2025–2026.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ivliev et al. (2024) on *Nemo: Your Friendly and Versatile Rule Reasoning Toolkit* ([DOI](https://doi.org/10.24963/kr.2024/70)); and Baldazzi et al. (2024) on *Explaining Enterprise Knowledge Graphs with Large Language Models and Ontological Reasoning* ([DOI](https://doi.org/10.4230/oasics.tannen.1)).
 
 ## 8. Future Work
 
@@ -69,6 +71,8 @@ Active work: **bounded-treewidth and "well-behaved" chase variants** (oblivious,
 - **[SOTA]** L. Bellomarini, E. Sallinger, G. Gottlob. *The VADALOG System: Datalog-based Reasoning for Knowledge Graphs.* VLDB, 2018. — [DOI](https://doi.org/10.14778/3213880.3213888)
 - **[Survey]** A. Calì, G. Gottlob, A. Pieris. *Towards more expressive ontology languages: The query answering problem.* Artificial Intelligence, 2012. — [DOI](https://doi.org/10.1016/j.artint.2012.08.002)
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data exchange: semantics and query answering.* TCS, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
+- **[SOTA]** Alex Ivliev, Lukas Gerlach, et al.. *Nemo: Your Friendly and Versatile Rule Reasoning Toolkit.* 2024. — [DOI](https://doi.org/10.24963/kr.2024/70)
+- **[SOTA]** Teodoro Baldazzi, Luigi Bellomarini, et al.. *Explaining Enterprise Knowledge Graphs with Large Language Models and Ontological Reasoning.* 2024. — [DOI](https://doi.org/10.4230/oasics.tannen.1)
 
 ## 10. Worked Example
 

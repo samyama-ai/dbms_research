@@ -4,11 +4,11 @@ title: "Hybrid Row/Column (HTAP) Layout"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hybrid Row/Column (HTAP) Layout
@@ -53,11 +53,13 @@ The tension is *information-/architecture-theoretic*, not NP-hardness. With a **
 
 **Genuinely open.** There is no agreed optimal point on the {OLTP latency, OLAP throughput, freshness, memory, isolation} surface, no tight formal model that an optimizer can solve, and no single-copy layout that beats dual-format without sacrificing a dimension. Closing it would require either a provably Pareto-optimal adaptive layout or a tight lower bound proving the dual-format 2×-space penalty is necessary for given SLAs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Adaptive / morphing layouts** that transition tuples row↔column based on access (H2O, Casper; modern successors in lakehouse engines) *(frontier — verify)*.
 - **Lakehouse HTAP**: serving fresh OLTP into open columnar formats (Iceberg/Delta/Hudi) with low-latency upserts and deletion vectors *(frontier — verify)*.
 - Hardware-assisted isolation (CXL/NUMA-aware scan throttling) to bound transactional tail-latency interference.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *HTAP Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3389693)); and Song et al. (2024) on *A survey on hybrid transactional and analytical processing* ([DOI](https://doi.org/10.1007/s00778-024-00858-9)).
 
 ## 8. Future Work
 
@@ -68,11 +70,13 @@ The tension is *information-/architecture-theoretic*, not NP-hardness. With a **
 ## 9. Key References
 
 - **[Foundational]** A. Ailamaki, D. DeWitt, M. Hill, M. Skounakis. *Weaving Relations for Cache Performance (PAX).* VLDB, 2001. — [VLDB PDF](https://www.vldb.org/conf/2001/P169.pdf)
-- **[SOTA]** A. Kemper, T. Neumann. *HyPer: A Hybrid OLTP&OLAP Main Memory Database System Based on Virtual Memory Snapshots.* ICDE, 2011. — [DBLP](https://dblp.org/rec/conf/icde/KemperN11.html)
+- **[SOTA]** A. Kemper, T. Neumann. *HyPer: A Hybrid OLTP&OLAP Main Memory Database System Based on Virtual Memory Snapshots.* ICDE, 2011. — [DBLP](https://dblp.org/rec/conf/icde/KemperN11.html) — [DOI](https://doi.org/10.1109/icde.2011.5767867)
 - **[SOTA]** V. Sikka et al. *Efficient Transaction Processing in SAP HANA Database.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213946)
 - **[SOTA]** D. Huang et al. *TiDB: A Raft-based HTAP Database.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3415478.3415535)
 - **[Survey]** F. Özcan, Y. Tian, P. Tözün. *Hybrid Transactional/Analytical Processing: A Survey.* SIGMOD (tutorial), 2017. — [DOI](https://doi.org/10.1145/3035918.3054784)
-- **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DiSC lab](https://disc.bu.edu/papers/monkey-optimal-navigable-key-value-store)
+- **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DiSC lab](https://disc.bu.edu/papers/monkey-optimal-navigable-key-value-store) — [DOI](https://doi.org/10.1145/3035918.3064054)
+- **[SOTA]** Chao Zhang, Guoliang Li, et al.. *HTAP Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3389693)
+- **[SOTA]** Haoze Song, Wenchao Zhou, et al.. *A survey on hybrid transactional and analytical processing.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00858-9)
 
 ## 10. Worked Example
 

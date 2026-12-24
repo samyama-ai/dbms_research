@@ -4,11 +4,11 @@ title: "Log compression and reclamation bounds"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Log compression and reclamation bounds
@@ -61,8 +61,8 @@ The correctness lower bound on truncation ($\text{minLSN}$) is exact and matched
 
 ## 9. Key References
 - **[Foundational]** Mohan, C. et al. *ARIES (log truncation, dirty-page table, minLSN).* ACM TODS, 1992. — [DOI](https://dl.acm.org/doi/10.1145/128765.128770)
-- **[Foundational]** O'Neil, P., Cheng, E., Gawlick, D. & O'Neil, E. *The Log-Structured Merge-Tree.* Acta Informatica, 1996. — [DBLP](https://dblp.org/rec/journals/acta/ONeilCGO96.html)
-- **[SOTA]** Athanassoulis, M. et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
+- **[Foundational]** O'Neil, P., Cheng, E., Gawlick, D. & O'Neil, E. *The Log-Structured Merge-Tree.* Acta Informatica, 1996. — [DBLP](https://dblp.org/rec/journals/acta/ONeilCGO96.html) — [DOI](https://doi.org/10.1007/s002360050048)
+- **[SOTA]** Athanassoulis, M. et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[SOTA]** Dayan, N. & Idreos, S. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores via Adaptive Removal of Superfluous Merging.* SIGMOD, 2018. — [DOI](https://dl.acm.org/doi/10.1145/3183713.3196927)
 - **[Foundational]** Cover, T. & Thomas, J. *Elements of Information Theory.* Wiley, 2006. (Source-coding / conditional-entropy bounds.) — [DOI](https://doi.org/10.1002/047174882X)
 - **[SOTA]** Verbitski, A. et al. *Amazon Aurora: Design Considerations for High-Throughput Cloud-Native Relational Databases.* SIGMOD, 2017. — [DOI](https://dl.acm.org/doi/10.1145/3035918.3056101)

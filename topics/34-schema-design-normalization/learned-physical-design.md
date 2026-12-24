@@ -4,11 +4,11 @@ title: "Learned and ML-Driven Physical Schema Design"
 topic: 34-schema-design-normalization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned and ML-Driven Physical Schema Design
@@ -41,12 +41,14 @@ Even with a *perfect* cost oracle, the underlying selection problems are **NP-ha
 ## 6. The Gap
 The gap is between (a) empirical RL/learned-cost designers that win on average but can regress under shift, and (b) the desired **provable anti-regression guarantee over the full action space and under drift**. It is **genuinely open**: current guarantees hold only for restricted action sets and near-stationary workloads. Closing it requires drift-robust safe RL with verifiable bounds, calibrated uncertainty integrated into the search, and possibly hybrid analytic+learned cost models with provable error envelopes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Conformal / calibrated uncertainty around learned cost models to gate unsafe actions *(frontier — verify)*.
 - Offline + pessimistic RL for physical design with provable baseline-safety *(frontier — verify)*.
 - LLM-assisted design proposal + learned-cost verification loops *(frontier — verify)*.
 - Benchmarks for robustness under workload drift (extensions of JOB, DSB) *(frontier — verify)*.
 - Groups: Kraska/Marcus (MIT/Intel→), Pavlo (CMU), Chaudhuri/Narasayya (MSR), Aboulnaga (Waterloo/Apple), Binnig (TU Darmstadt).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)); and Wu et al. (2024) on *Stage: Query Execution Time Prediction in Amazon Redshift* ([DOI](https://doi.org/10.1145/3626246.3653391)).
 
 ## 8. Future Work
 - Verifiable anti-regression guarantees under non-stationary workloads.
@@ -56,11 +58,13 @@ The gap is between (a) empirical RL/learned-cost designers that win on average b
 
 ## 9. Key References
 - **[SOTA]** R. Marcus et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
-- **[SOTA]** R. Marcus et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711)
+- **[SOTA]** R. Marcus et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711) — [DOI](https://doi.org/10.14778/3342263.3342644)
 - **[SOTA]** A. Kipf et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[SOTA]** D. Van Aken, A. Pavlo, G. Gordon, B. Zhang. *Automatic Database Management System Tuning Through Large-scale Machine Learning (OtterTune).* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
-- **[SOTA]** R. M. Perera et al. *DBA Bandits: Self-Driving Index Tuning under Ad-hoc, Analytical Workloads with Safety Guarantees.* ICDE, 2021. — [arXiv](https://arxiv.org/abs/2010.09208)
+- **[SOTA]** R. M. Perera et al. *DBA Bandits: Self-Driving Index Tuning under Ad-hoc, Analytical Workloads with Safety Guarantees.* ICDE, 2021. — [arXiv](https://arxiv.org/abs/2010.09208) — [DOI](https://doi.org/10.1109/icde51399.2021.00058)
 - **[Survey]** Z. Zhou, et al. / X. Zhou et al. *Database Meets Artificial Intelligence: A Survey.* IEEE TKDE, 2022. — [DOI](https://doi.org/10.1109/TKDE.2020.2994641)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
+- **[SOTA]** Ziniu Wu, Ryan C. Marcus, et al.. *Stage: Query Execution Time Prediction in Amazon Redshift.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653391)
 
 ## 10. Worked Example
 

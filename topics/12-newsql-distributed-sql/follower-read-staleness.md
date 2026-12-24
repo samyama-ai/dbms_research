@@ -4,11 +4,11 @@ title: "Bounding staleness in follower reads"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bounding staleness in follower reads
@@ -46,9 +46,11 @@ Linearizable reads from a non-leader fundamentally require either (a) communicat
 
 Bounded-staleness follower reads are essentially **solved up to the propagation-delay floor** — upper and lower bounds match within the heartbeat granularity. The open frontier (hence *partially-solved*) is: (1) making linearizable local reads cheap under churn without lease-revocation stalls; (2) *tight workload-aware* bounds that track per-key, not per-shard, lag (hot keys lag differently); and (3) jointly optimizing routing + staleness across many shards under an end-to-end SLO, which is a global optimization not captured by per-shard closed timestamps.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: per-key / per-range closed timestamps and learned lag predictors to push $\Delta$ down adaptively; integration with global-snapshot reads for HTAP. Cockroach Labs, PingCAP (TiDB), and Yugabyte publish engineering reports on closed-timestamp tuning *(frontier — verify)*. Academic interest in **mixed-consistency** query planners that pick the weakest sufficient consistency per query, and in formally verified lease protocols. Quorum-lease revival for read-heavy geo workloads is being revisited *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yang et al. (2024) on *PolarDB-MP: A Multi-Primary Cloud-Native Database via Disaggregated Shared Memory* ([DOI](https://doi.org/10.1145/3626246.3653377)); and Li et al. (2024) on *GaussDB: A Cloud-Native Multi-Primary Database with Compute-Memory-Storage Disaggregation* ([DOI](https://doi.org/10.14778/3685800.3685806)).
 
 ## 8. Future Work
 
@@ -59,12 +61,14 @@ Active directions: per-key / per-range closed timestamps and learned lag predict
 
 ## 9. Key References
 
-- **[Foundational]** Corbett, Dean, et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** Corbett, Dean, et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Ongaro, Ousterhout. *In Search of an Understandable Consensus Algorithm (Raft).* USENIX ATC, 2014. — [USENIX](https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro)
 - **[SOTA]** Moraru, Andersen, Kaminsky. *Paxos Quorum Leases: Fast Reads Without Sacrificing Writes.* SoCC, 2014. — [DOI](https://doi.org/10.1145/2670979.2671001)
 - **[SOTA]** Taft, et al. *CockroachDB: The Resilient Geo-Distributed SQL Database.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3386134)
 - **[SOTA]** Huang, et al. *TiDB: A Raft-based HTAP Database.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3415478.3415535)
-- **[Survey]** Bailis, et al. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[Survey]** Bailis, et al. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
+- **[SOTA]** Xinjun Yang, Yingqiang Zhang, et al.. *PolarDB-MP: A Multi-Primary Cloud-Native Database via Disaggregated Shared Memory.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653377)
+- **[SOTA]** Guoliang Li, Wengang Tian, et al.. *GaussDB: A Cloud-Native Multi-Primary Database with Compute-Memory-Storage Disaggregation.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685806)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "End-to-End Privacy Budget Accounting for Workloads"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # End-to-End Privacy Budget Accounting for Workloads
@@ -46,11 +46,13 @@ The advanced-composition $\Omega(\sqrt{k}\,\varepsilon)$ growth is **tight** —
 
 **Independent-mechanism accounting is closed** (PLD optimal; filters near-optimal). The **open gap** is **correlation-aware** accounting: when $Q_i$ overlap heavily, true joint leakage can be far below $\sum$-style bounds, yet we lack a sound, general, tight accountant that certifies this — current practice over-charges. Also open: tight *online* allocation maximizing workload utility under the cap. Closing it needs joint-leakage characterization (e.g., via $f$-DP trade-off composition that detects shared randomness/overlap) with provable optimality.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - $f$-DP / Gaussian-DP unified accounting and its tight composition for SQL pipelines (Dong–Roth–Su line) *(frontier — verify)*.
 - Correlation- and overlap-aware accounting that treats repeated columns as a single measurement (PrivateSQL "sensitivity views" extended to budget reuse) *(frontier — verify)*.
 - Budget-scheduling systems (Cohere, Turbo/Sage successors) treating $\varepsilon$ as a multi-tenant resource with fairness *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Steinke (2025) on *Chapter 3 Composition of Differential Privacy & Privacy Amplification by Subsampling* ([DOI](https://doi.org/10.1561/978-1-63828-477-220251005)); and Fu et al. (2026) on *Differentially Private Federated Learning: A Systematic Review* ([DOI](https://doi.org/10.1145/3801079)).
 
 ## 8. Future Work
 
@@ -62,12 +64,14 @@ The advanced-composition $\Omega(\sqrt{k}\,\varepsilon)$ growth is **tight** —
 ## 9. Key References
 
 - **[Foundational]** Dwork, Rothblum, Vadhan. *Boosting and Differential Privacy (Advanced Composition).* FOCS, 2010. — [DOI](https://doi.org/10.1109/FOCS.2010.12)
-- **[Foundational]** Kairouz, Oh, Viswanath. *The Composition Theorem for Differential Privacy.* ICML, 2015. — [PMLR](https://proceedings.mlr.press/v37/kairouz15.html) — [arXiv](https://arxiv.org/abs/1311.0776)
+- **[Foundational]** Kairouz, Oh, Viswanath. *The Composition Theorem for Differential Privacy.* ICML, 2015. — [PMLR](https://proceedings.mlr.press/v37/kairouz15.html) — [arXiv](https://arxiv.org/abs/1311.0776) — [DOI](https://doi.org/10.1109/tit.2017.2685505)
 - **[Foundational]** Bun, Steinke. *Concentrated Differential Privacy: Simplifications, Extensions, and Lower Bounds.* TCC, 2016. — [DOI](https://doi.org/10.1007/978-3-662-53641-4_24) — [arXiv](https://arxiv.org/abs/1605.02065)
 - **[SOTA]** Rogers, Roth, Ullman, Vadhan. *Privacy Odometers and Filters: Pay-as-you-Go Composition.* NeurIPS, 2016. — [arXiv](https://arxiv.org/abs/1605.08294)
 - **[SOTA]** Gopi, Lee, Wutschitz. *Numerical Composition of Differential Privacy.* NeurIPS, 2021. — [arXiv](https://arxiv.org/abs/2106.02848)
 - **[SOTA]** Dong, Roth, Su. *Gaussian Differential Privacy.* J. Royal Statistical Society B, 2022. — [DOI](https://doi.org/10.1111/rssb.12454)
 - **[Survey]** McSherry. *Privacy Integrated Queries (PINQ).* SIGMOD, 2009. — [DOI](https://doi.org/10.1145/1559845.1559850)
+- **[SOTA]** Thomas Steinke. *Chapter 3 Composition of Differential Privacy & Privacy Amplification by Subsampling.* 2025. — [DOI](https://doi.org/10.1561/978-1-63828-477-220251005)
+- **[SOTA]** Jie Fu, Yuan Hong, et al.. *Differentially Private Federated Learning: A Systematic Review.* 2026. — [DOI](https://doi.org/10.1145/3801079)
 
 ## 10. Worked Example
 

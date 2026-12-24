@@ -4,11 +4,11 @@ title: "SLA-Constrained Self-Tuning"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # SLA-Constrained Self-Tuning
@@ -55,11 +55,11 @@ Threads: (a) **constrained / safe RL** for tuning with per-tenant penalty shapin
 - Joint admission-control and tuning with provable global-objective optimality on the feasible set.
 
 ## 9. Key References
-- **[Foundational]** A. Badanidiyuru, R. Kleinberg, A. Slivkins. *Bandits with Knapsacks.* JACM, 2018 (FOCS 2013). — [arXiv](https://arxiv.org/abs/1305.2545)
+- **[Foundational]** A. Badanidiyuru, R. Kleinberg, A. Slivkins. *Bandits with Knapsacks.* JACM, 2018 (FOCS 2013). — [arXiv](https://arxiv.org/abs/1305.2545) — [DOI](https://doi.org/10.1109/focs.2013.30)
 - **[SOTA]** Y. Efroni, S. Mannor, M. Pirotta. *Exploration-Exploitation in Constrained MDPs.* arXiv:2003.02189, 2020. — [arXiv](https://arxiv.org/abs/2003.02189)
 - **[Foundational]** V. Narasayya, S. Das, M. Syamala, B. Chandramouli, S. Chaudhuri. *SQLVM: Performance Isolation in Multi-Tenant Relational Database-as-a-Service.* CIDR, 2013. — [PDF](https://www.cidrdb.org/cidr2013/Papers/CIDR13_Paper25.pdf)
 - **[SOTA]** Y. Sui, A. Gotovos, J. Burdick, A. Krause. *Safe Exploration for Optimization with Gaussian Processes (SafeOpt).* ICML, 2015. — [PMLR](https://proceedings.mlr.press/v37/sui15.html)
-- **[Foundational]** M. Mahdavi, R. Jin, T. Yang. *Trading Regret for Efficiency: Online Convex Optimization with Long-Term Constraints.* JMLR, 2012. — [JMLR](https://www.jmlr.org/papers/v13/mahdavi12a.html)
+- **[Foundational]** M. Mahdavi, R. Jin, T. Yang. *Trading Regret for Efficiency: Online Convex Optimization with Long-Term Constraints.* JMLR, 2012. — [JMLR](https://www.jmlr.org/papers/v13/mahdavi12a.html) — [arXiv:1111.6082](https://arxiv.org/abs/1111.6082)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [PDF](https://www.cidrdb.org/cidr2017/papers/p42-pavlo-cidr17.pdf)
 
 ## 10. Worked Example

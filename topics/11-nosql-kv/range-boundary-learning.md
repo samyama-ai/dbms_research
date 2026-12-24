@@ -4,11 +4,11 @@ title: "Range-Partition Boundary Learning"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Range-Partition Boundary Learning
@@ -71,11 +71,11 @@ For the **static** min-max partition given an $\epsilon$-quantile summary, placi
 ## 9. Key References
 
 - **[Foundational]** Greenwald, M., Khanna, S. *Space-Efficient Online Computation of Quantile Summaries.* SIGMOD, 2001. — [DOI](https://doi.org/10.1145/375663.375670)
-- **[Foundational]** Chang, F., et al. *Bigtable: A Distributed Storage System for Structured Data.* OSDI, 2006. — [USENIX](https://www.usenix.org/conference/osdi-06/bigtable-distributed-storage-system-structured-data)
-- **[SOTA]** Masson, C., Rim, J.E., Lee, H.K. *DDSketch: A Fast and Fully-Mergeable Quantile Sketch with Relative-Error Guarantees.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1908.10693)
-- **[SOTA]** Kraska, T., Beutel, A., Chi, E., Dean, J., Polyzotis, N. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** Chang, F., et al. *Bigtable: A Distributed Storage System for Structured Data.* OSDI, 2006. — [USENIX](https://www.usenix.org/conference/osdi-06/bigtable-distributed-storage-system-structured-data) — [DOI](https://doi.org/10.5555/1298455.1298475)
+- **[SOTA]** Masson, C., Rim, J.E., Lee, H.K. *DDSketch: A Fast and Fully-Mergeable Quantile Sketch with Relative-Error Guarantees.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1908.10693) — [DOI](https://doi.org/10.14778/3352063.3352135)
+- **[SOTA]** Kraska, T., Beutel, A., Chi, E., Dean, J., Polyzotis, N. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** Metwally, A., Agrawal, D., El Abbadi, A. *Efficient Computation of Frequent and Top-k Elements in Data Streams (Space-Saving).* ICDT, 2005. — [DOI](https://doi.org/10.1007/978-3-540-30570-5_27)
-- **[Survey]** Cormode, G., Veselý, P. *A Tight Lower Bound for Comparison-Based Quantile Summaries.* PODS, 2020. — [arXiv](https://arxiv.org/abs/1905.03838)
+- **[Survey]** Cormode, G., Veselý, P. *A Tight Lower Bound for Comparison-Based Quantile Summaries.* PODS, 2020. — [arXiv](https://arxiv.org/abs/1905.03838) — [DOI](https://doi.org/10.1145/3375395.3387650)
 
 ## 10. Worked Example
 

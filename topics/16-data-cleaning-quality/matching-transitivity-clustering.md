@@ -4,11 +4,11 @@ title: "Transitive Closure in Matching"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Transitive Closure in Matching
@@ -59,13 +59,15 @@ Let $G=(V,E^+ \cup E^-)$ with positive (match) and negative (non-match) edges, p
 
 For **complete $\pm1$** instances the gap is nearly closed: upper bound $\approx 1.4$–$2.06$ (recent LP results) vs. an APX-hardness lower bound of a small constant — a *narrow but genuinely open* constant-factor gap. For **general weighted / incomplete** graphs the gap is $O(\log n)$ upper vs. $\Omega(\log n)$ (multicut/UGC) lower — essentially **closed up to constants** but the achievable constant is open. The *practical* gap is bigger: real pipelines still use transitive closure (no guarantee) because constant-factor algorithms are costlier and need calibrated weights the matcher rarely provides.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Sublinear-memory and differentially private correlation clustering (Cohen-Addad, Lattanzi, et al.) *(frontier — verify)*.
 - Better-than-2 approximations for the disagreement objective via stronger LP/SDP relaxations *(frontier — verify)*.
 - Learned weighting so matcher confidences are *calibrated* log-odds suitable for MAP correlation clustering.
 - GNN-based collective resolution that bakes transitivity into the model.
 - Active groups: Cohen-Addad/Lattanzi (Google Research), Ré (Stanford), Suciu (UW), Rahm (Leipzig).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cao et al. (2024) on *Understanding the Cluster Linear Program for Correlation Clustering* ([DOI](https://doi.org/10.1145/3618260.3649749)); and Cohen-Addad et al. (2024) on *Combinatorial Correlation Clustering* ([DOI](https://doi.org/10.1145/3618260.3649712)).
 
 ## 8. Future Work
 
@@ -78,10 +80,12 @@ For **complete $\pm1$** instances the gap is nearly closed: upper bound $\approx
 
 - **[Foundational]** Bansal, Blum, Chawla. *Correlation Clustering.* Machine Learning / FOCS, 2004. — [DOI](https://doi.org/10.1023/B:MACH.0000033116.57574.95)
 - **[SOTA]** Ailon, Charikar, Newman. *Aggregating Inconsistent Information: Ranking and Clustering.* JACM, 2008. — [DOI](https://doi.org/10.1145/1411509.1411513)
-- **[SOTA]** Chawla, Makarychev, Schramm, Yaroslavtsev. *Near Optimal LP Rounding Algorithm for Correlation Clustering.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1412.0681)
+- **[SOTA]** Chawla, Makarychev, Schramm, Yaroslavtsev. *Near Optimal LP Rounding Algorithm for Correlation Clustering.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1412.0681) — [DOI](https://doi.org/10.1145/2746539.2746604)
 - **[Foundational]** Arasu, Ré, Suciu. *Large-Scale Deduplication with Constraints using Dedupalog.* ICDE, 2009. — [DOI](https://doi.org/10.1109/ICDE.2009.43)
 - **[SOTA]** Cohen-Addad, Lattanzi, et al. *Correlation Clustering in Constant Many Parallel Rounds / Sublinear Memory.* ICML/PODS, 2021–2024. — [arXiv](https://arxiv.org/abs/2106.08448)
 - **[Survey]** Böcker, Baumbach. *Cluster Editing.* CiE, 2013. — [DOI](https://doi.org/10.1007/978-3-642-39053-1_5)
+- **[SOTA]** Nairen Cao, Vincent Cohen-Addad, et al.. *Understanding the Cluster Linear Program for Correlation Clustering.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649749)
+- **[SOTA]** Vincent Cohen-Addad, David Rasmussen Lolck, et al.. *Combinatorial Correlation Clustering.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649712)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Page Clustering / Co-Location for Locality"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Page Clustering / Co-Location for Locality
@@ -79,7 +79,7 @@ This is **genuinely open**. The static layout problem is NP-/APX-hard with only 
 - **[Foundational]** Arora, Rao, Vazirani. *Expander Flows, Geometric Embeddings and Graph Partitioning.* JACM, 2009. — [DOI](https://doi.org/10.1145/1502793.1502794)
 - **[SOTA]** Yang, Wu, Kandula, et al. *Qd-tree: Learning Data Layouts for Big Data Analytics.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389770)
 - **[Foundational]** Idreos, Kersten, Manegold. *Database Cracking.* CIDR, 2007. — [PDF](https://www.cidrdb.org/cidr2007/papers/cidr07p07.pdf)
-- **[SOTA]** Schlag, Heuer, Sanders, et al. *KaHyPar: Multilevel Hypergraph Partitioning.* ALENEX/JEA, 2016–2023. — [arXiv](https://arxiv.org/abs/1511.03137)
+- **[SOTA]** Schlag, Heuer, Sanders, et al. *KaHyPar: Multilevel Hypergraph Partitioning.* ALENEX/JEA, 2016–2023. — [arXiv](https://arxiv.org/abs/1511.03137) — [DOI](https://doi.org/10.1137/1.9781611974317.5)
 - **[Survey]** Charikar, Hajiaghayi, Karloff, Rao. *$\ell_2^2$ Spreading Metrics for Vertex Ordering Problems.* SODA/Algorithmica, 2006. — [DOI](https://doi.org/10.1007/s00453-008-9191-1)
 
 ## 10. Worked Example

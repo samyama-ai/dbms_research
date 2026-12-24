@@ -4,11 +4,11 @@ title: "Pipeline breaker minimization"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Pipeline breaker minimization
@@ -41,9 +41,11 @@ Minimizing materialized volume over join orders is **NP-hard** (reduction from j
 
 For *trees / bounded-treewidth* plans the problem is essentially closed (polynomial exact algorithms). For *general DAG* plans — which arise with shared subplans, bushy joins, and common-table-expression reuse — the gap between heuristic systems practice and any approximation guarantee is wide and **genuinely open**: there is no algorithm that provably minimizes (or $c$-approximates) peak/total breaker materialization for arbitrary plans under a memory budget, and no matching hardness-of-approximation tailored to realistic plan structure. Closing it means either an approximation algorithm with a query-relevant guarantee or a tight inapproximability result, plus a cost model validated against real spill behavior.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Memory-aware adaptive execution** — runtime spill decisions and dynamic build-side flipping in DuckDB/Umbra/Velox, with work on minimizing materialization under concurrency. (2) **Sub-plan reuse & materialization-vs-recompute** for DAG plans with shared CTEs (a coverage/submodular tradeoff). (3) **Pipeline scheduling for heterogeneous hardware** (GPU/CPU, disaggregated memory) where breaker placement governs data movement. (4) **Robust/learning-based** breaker placement under cardinality uncertainty. Groups: Neumann/Leis (TUM), the DuckDB team (CWI), Velox/Meta. *(frontier — verify)* 2025–2026 efforts report DP-based breaker schedulers for bushy plans on disaggregated memory that bound peak footprint; guarantees remain restricted to special plan shapes.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Wehrstein et al. (2026) on *Bespoke OLAP: Synthesizing Workload-Specific One-Size-Fits-One Database Engines* ([DOI](https://doi.org/10.14778/3836663.3836723)).
 
 ## 8. Future Work
 
@@ -61,6 +63,8 @@ For *trees / bounded-treewidth* plans the problem is essentially closed (polynom
 - **[SOTA]** Leis, Boncz, Kemper, Neumann. *Morsel-Driven Parallelism.* SIGMOD 2014. — [DOI](https://doi.org/10.1145/2588555.2610507)
 - **[Foundational]** Ibaraki, Kameda. *On the Optimal Nesting Order for Computing N-Relational Joins.* ACM TODS, 1984. — [DOI](https://doi.org/10.1145/1270.1498)
 - **[SOTA]** Raasveldt, Mühleisen. *DuckDB: An Embeddable Analytical Database.* SIGMOD 2019 (and execution-engine papers). — [DOI](https://doi.org/10.1145/3299869.3320212)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Johannes Wehrstein, Timo Eckmann, et al.. *Bespoke OLAP: Synthesizing Workload-Specific One-Size-Fits-One Database Engines.* 2026. — [DOI](https://doi.org/10.14778/3836663.3836723)
 
 ## 10. Worked Example
 

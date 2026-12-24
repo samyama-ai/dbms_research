@@ -4,11 +4,11 @@ title: "Constraint Repair Itself"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Constraint Repair Itself
@@ -55,9 +55,11 @@ The joint min-cost problem is **NP-hard**: it contains classical min-cost data r
 
 This is why the status is **partially-solved**: practical joint frameworks (Chiang–Miller and successors) exist and work on CFDs, and the hardness landscape is mapped (NP-hard, log-inapproximable). But the gap between the $O(\log n)$ cover-style upper bound and the $\ln n$ lower bound is essentially *closed up to constants* only for the relaxation-only variant; the **full joint** optimization has no matching approximation guarantee and no agreed model for the relative weights $\alpha,\beta$. Choosing $\alpha,\beta$ — i.e., a *prior* on whether humans or data are more trustworthy — is unresolved and largely empirical.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (i) confidence-weighted joint repair where mined-constraint confidence directly sets the cost of editing that constraint; (ii) LLM-assisted constraint critique — using language models to judge whether a violated DC is *semantically* sensible *(frontier — verify)*; (iii) drift-aware constraint maintenance for streaming/evolving schemas. Active groups: Naumann/Papenbrock (HPI Potsdam) on discovery and maintenance, Miller (Northeastern) and Chiang (TU Dortmund) on unified repair, Ilyas/Chu lineage on DC discovery. Interactive/active-learning to allocate the human budget across the two sides is an open thread *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Carmeli et al. (2024) on *Database Repairing with Soft Functional Dependencies* ([DOI](https://doi.org/10.1145/3651156)); and Fan et al. (2024) on *Discovering Top-k Relevant and Diversified Rules* ([DOI](https://doi.org/10.1145/3677131)).
 
 ## 8. Future Work
 
@@ -74,6 +76,8 @@ Directions: (i) confidence-weighted joint repair where mined-constraint confiden
 - **[SOTA]** Chu, Ilyas, Papotti. *Discovering Denial Constraints.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2536258.2536262)
 - **[SOTA]** Pena, de Almeida, Naumann. *Discovery of Approximate (and Exact) Denial Constraints.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3368289.3368293)
 - **[Survey]** Abedjan, Golab, Naumann, Papenbrock. *Data Profiling.* Morgan & Claypool, 2018. — [DOI](https://doi.org/10.1007/978-3-031-01865-7)
+- **[SOTA]** Nofar Carmeli, Martin Grohe, et al.. *Database Repairing with Soft Functional Dependencies.* 2024. — [DOI](https://doi.org/10.1145/3651156)
+- **[SOTA]** Wenfei Fan, Ziyan Han, et al.. *Discovering Top-k Relevant and Diversified Rules.* 2024. — [DOI](https://doi.org/10.1145/3677131)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Competitive Caching with Delayed Hits"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Competitive Caching with Delayed Hits
@@ -58,11 +58,13 @@ so caching decisions affect cost **across requests coupled in time** — evictio
 
 This is **partially-solved**: the model is formalized, the offline optimum's divergence from Bélády is understood, and online policies with latency-dependent competitive ratios exist with matching adversarial lower bounds in limiting regimes. The remaining gaps: (i) a **tight** online competitive ratio as a *joint* function of $k$ and $Z$ (current upper and lower bounds do not meet for intermediate $Z$); (ii) **per-page variable latency** $Z_p$ unifying delayed hits with weighted/general caching, where neither side is tight; (iii) **randomized and learning-augmented** delayed-hit policies with consistency/robustness guarantees. Closing it requires matching upper/lower bounds across the full $(k, Z)$ regime.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Disaggregated / far-memory caching:** CXL and RDMA backends make $Z \gg$ inter-arrival, putting delayed hits at the center of buffer-pool design. *(frontier — verify)*
 - **Learning-augmented delayed-hit caching:** combining predicted reuse with delay-aware fallback to get consistency + robustness. *(frontier — verify)*
 - **Variable- and stochastic-latency** extensions, and connections to **online-with-delay / rent-or-buy** scheduling theory (Azar, Touitou lineage). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Eliáš et al. (2024) on *Learning-Augmented Algorithms with Explicit Predictors* ([DOI](https://doi.org/10.52202/079017-3109)).
 
 ## 8. Future Work
 
@@ -76,9 +78,10 @@ This is **partially-solved**: the model is formalized, the offline optimum's div
 - **[Foundational/SOTA]** Atre, Sherry, Wang, Berger. *Caching with Delayed Hits.* ACM SIGCOMM, 2020. — [DOI](https://doi.org/10.1145/3387514.3405883)
 - **[Foundational]** Belady. *A Study of Replacement Algorithms for a Virtual-Storage Computer (MIN).* IBM Systems Journal, 1966. — [DOI](https://doi.org/10.1147/sj.52.0078)
 - **[Foundational]** Sleator, Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
-- **[Foundational]** Fiat, Karp, Luby, McGeoch, Sleator, Young. *Competitive Paging Algorithms.* Journal of Algorithms, 1991. — [arXiv](https://arxiv.org/abs/cs/0205038)
+- **[Foundational]** Fiat, Karp, Luby, McGeoch, Sleator, Young. *Competitive Paging Algorithms.* Journal of Algorithms, 1991. — [arXiv](https://arxiv.org/abs/cs/0205038) — [DOI](https://doi.org/10.1016/0196-6774(91)90041-v)
 - **[SOTA]** Bansal, Buchbinder, Naor. *A Primal-Dual Randomized Algorithm for Weighted Paging.* JACM, 2012. — [DOI](https://doi.org/10.1145/2339123.2339126)
 - **[Survey]** Lykouris, Vassilvitskii. *Competitive Caching with Machine Learned Advice.* JACM, 2021. — [DOI](https://doi.org/10.1145/3447579)
+- **[SOTA]** Marek Eliáš, Haim Y. Kaplan, et al.. *Learning-Augmented Algorithms with Explicit Predictors.* 2024. — [DOI](https://doi.org/10.52202/079017-3109)
 
 ## 10. Worked Example
 

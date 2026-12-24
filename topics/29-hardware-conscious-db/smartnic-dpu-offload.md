@@ -4,11 +4,11 @@ title: "Smart-NIC / DPU offload of DB operators"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Smart-NIC / DPU offload of DB operators
@@ -66,10 +66,10 @@ This is **empirically-open**: there is no agreed analytical model that predicts,
 
 ## 9. Key References
 
-- **[SOTA]** Tirmazi, M. et al. *Cheetah: Accelerating Database Queries with Switch Pruning.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2004.05076)
+- **[SOTA]** Tirmazi, M. et al. *Cheetah: Accelerating Database Queries with Switch Pruning.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/2004.05076) — [DOI](https://doi.org/10.1145/3318464.3389698)
 - **[SOTA]** Jin, X. et al. *NetChain: Scale-Free Sub-RTT Coordination.* NSDI, 2018. — [arXiv](https://arxiv.org/abs/1802.08236)
 - **[SOTA]** Barthels, C. et al. *Distributed Join Algorithms on Thousands of Cores (RDMA radix join).* VLDB, 2017. — [DBLP](https://dblp.org/rec/journals/pvldb/BarthelsAHSM17.html)
-- **[SOTA]** Phothilimthana, P. M. et al. *Floem: A Programming System for NIC-Accelerated Network Applications.* OSDI, 2018. — [DBLP](https://dblp.org/rec/conf/osdi/PhothilimthanaL18.html)
+- **[SOTA]** Phothilimthana, P. M. et al. *Floem: A Programming System for NIC-Accelerated Network Applications.* OSDI, 2018. — [DBLP](https://dblp.org/rec/conf/osdi/PhothilimthanaL18.html) — [DOI](https://doi.org/10.5555/3291168.3291217)
 - **[Foundational]** Shmoys, D. B., Tardos, É. *An Approximation Algorithm for the Generalized Assignment Problem.* Mathematical Programming, 1993. — [DOI](https://doi.org/10.1007/BF01585178)
 - **[Foundational]** Alon, N., Matias, Y., Szegedy, M. *The Space Complexity of Approximating the Frequency Moments.* JCSS, 1999. — [DOI](https://doi.org/10.1006/jcss.1997.1545)
 

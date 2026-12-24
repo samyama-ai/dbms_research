@@ -4,11 +4,11 @@ title: "Mixed deterministic/nondeterministic execution"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Mixed deterministic/nondeterministic execution
@@ -101,7 +101,7 @@ The gap is between a heavy-handed sound recipe and a hypothetical lightweight on
 a clever bridging protocol with quantified flexibility, or a hardness result pinning the cost of mixed-mode
 conflicts.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Adaptive per-transaction mode selection**: route pre-declarable one-shot txns to the deterministic
   path and interactive/dependent ones to MVCC/OCC, with a verified bridging invariant *(frontier — verify)*.
@@ -110,6 +110,8 @@ conflicts.
 - Reconnaissance-free deterministic execution (learned read/write-set prediction) to widen the
   deterministic path's applicability and shrink the nondeterministic remainder.
 Groups: Yale (Abadi, Faleiro), MIT, CMU (Pavlo), and deterministic-DB startups (Fauna lineage).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Psarakis et al. (2025) on *Styx: Transactional Stateful Functions on Streaming Dataflows* ([DOI](https://doi.org/10.1145/3725363)).
 
 ## 8. Future Work
 
@@ -126,6 +128,7 @@ Groups: Yale (Abadi, Faleiro), MIT, CMU (Pavlo), and deterministic-DB startups (
 - **[SOTA]** Faleiro, J., Abadi, D. *Rethinking Serializable Multiversion Concurrency Control (Bohm).* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1412.2324)
 - **[Foundational]** Bernstein, P., Hadzilacos, V., Goodman, N. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/db/books/dbtext/bernstein87.html)
 - **[Foundational]** Fischer, M., Lynch, N., Paterson, M. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
+- **[SOTA]** Kyriakos Psarakis, George Christodoulou, et al.. *Styx: Transactional Stateful Functions on Streaming Dataflows.* 2025. — [DOI](https://doi.org/10.1145/3725363)
 
 ## 10. Worked Example
 

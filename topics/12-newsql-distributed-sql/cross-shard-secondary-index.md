@@ -4,11 +4,11 @@ title: "Cross-shard secondary index consistency"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-shard secondary index consistency
@@ -49,9 +49,11 @@ If a base write and its index entries reside on different shards and must be **a
 
 The space is **partially solved**: parallel-commit and read-validation push the *common-case* cost well below classic 2PC, and determinism removes per-write commit entirely. The remaining gap: under contention or failures these fast paths fall back to full agreement, and there is no protocol that is simultaneously (a) strongly consistent, (b) coordination-free on writes in *all* cases, and (c) cheap on reads — the atomic-commit lower bound forbids the ideal. Open: tight characterization of which index-read patterns truly need serializability, so the rest can safely use cheaper bounded-staleness paths.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: read-time validation / lazy index maintenance with provable orphan-freedom; covering-index design to avoid base round-trips; and consistency-level-aware query planning that mixes strong and bounded-staleness index reads. Cockroach Labs (parallel commits), PingCAP (TiDB global indexes), and Yugabyte publish on this *(frontier — verify)*. Academic work on deterministic index maintenance (SLOG/Aria lineage) and on minimizing 2PC via logical leases (Sundial) continues *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yang et al. (2024) on *PolarDB-MP: A Multi-Primary Cloud-Native Database via Disaggregated Shared Memory* ([DOI](https://doi.org/10.1145/3626246.3653377)); and Chen et al. (2024) on *TDSQL: Tencent Distributed Database System* ([DOI](https://doi.org/10.14778/3685800.3685812)).
 
 ## 8. Future Work
 
@@ -68,6 +70,8 @@ Directions: read-time validation / lazy index maintenance with provable orphan-f
 - **[SOTA]** Huang, et al. *TiDB: A Raft-based HTAP Database.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3415478.3415535)
 - **[SOTA]** Thomson, Abadi, et al. *Calvin: Fast Distributed Transactions for Partitioned Database Systems.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213838)
 - **[Survey]** Bernstein, Hadzilacos, Goodman. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/db/books/dbtext/bernstein87.html)
+- **[SOTA]** Xinjun Yang, Yingqiang Zhang, et al.. *PolarDB-MP: A Multi-Primary Cloud-Native Database via Disaggregated Shared Memory.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653377)
+- **[SOTA]** Yuxing Chen, Anqun Pan, et al.. *TDSQL: Tencent Distributed Database System.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685812)
 
 ## 10. Worked Example
 

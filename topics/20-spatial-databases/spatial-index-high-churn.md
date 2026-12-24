@@ -4,11 +4,11 @@ title: "Updatable spatial index under high churn"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Updatable spatial index under high churn
@@ -63,7 +63,7 @@ Groups: Aarhus (Arge/optimal external structures), UC Irvine (AsterixDB), Harvar
 - **[Foundational]** L. Arge, M. de Berg, H. Haverkort, K. Yi. *The priority R-tree: a practically efficient and worst-case optimal R-tree.* SIGMOD, 2004. — [ACM](https://dl.acm.org/doi/10.1145/1007568.1007608)
 - **[SOTA]** O. Procopiuc, P. K. Agarwal, L. Arge, J. S. Vitter. *Bkd-tree: a dynamic scalable kd-tree.* SSTD, 2003. — [DOI](https://doi.org/10.1007/978-3-540-45072-6_4) · [DBLP](https://dblp.org/rec/conf/ssd/ProcopiucAAV03.html)
 - **[SOTA]** S. Alsubaiee et al. *Storage management in AsterixDB (LSM-based indexing).* PVLDB, 2014. — [PDF](https://www.vldb.org/pvldb/vol7/p841-alsubaiee.pdf) · [DBLP search](https://dblp.org/search?q=Storage+Management+in+AsterixDB)
-- **[SOTA]** M. Athanassoulis, M. S. Kester, L. M. Maas, R. Stoica, S. Idreos, A. Ailamaki, M. Callaghan. *Designing access methods: the RUM conjecture.* EDBT, 2016. — [PDF](https://openproceedings.org/2016/conf/edbt/paper-12.pdf) · [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
+- **[SOTA]** M. Athanassoulis, M. S. Kester, L. M. Maas, R. Stoica, S. Idreos, A. Ailamaki, M. Callaghan. *Designing access methods: the RUM conjecture.* EDBT, 2016. — [PDF](https://openproceedings.org/2016/conf/edbt/paper-12.pdf) · [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[Survey]** V. Gaede, O. Günther. *Multidimensional access methods.* ACM Computing Surveys, 1998. — [ACM](https://dl.acm.org/doi/10.1145/280277.280279)
 
 ## 10. Worked Example

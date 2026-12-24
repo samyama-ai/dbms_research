@@ -4,11 +4,11 @@ title: "Optimal Core Computation for Data Exchange"
 topic: 15-data-integration
 status: solved-but-impractical
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Core Computation for Data Exchange
@@ -48,9 +48,11 @@ The general "**is $J$ a core?**" problem is **coNP-complete** (recognizing cores
 
 The complexity question is **closed in theory** (PTime for the main class). The gap is **theory-vs-practice**: poly-time core algorithms have high constants and assume in-memory homomorphism checking; they do not exploit indexes, parallelism, or incremental/streaming updates well. ++Spicy narrows this for many mappings but does not handle the **full** expressive class (rich target TGDs/EGDs) at scale, and **incremental core maintenance** under source updates is largely open. So the open problem is *engineering optimality and incrementality*, not decidability.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: **scalable, parallel, and incremental** core materialization. *(frontier — verify)* Recent work pushes **GPU/columnar chase** and **worst-case-optimal-join-style** evaluation of the rewritten core SQL, plus **provenance-annotated cores** so updates can be propagated. *(frontier — verify)* The Mecca–Papotti–Santoro line and the LLunatic team explore cores for **data cleaning/repairing** at scale; interest in cores for **lakehouse/ELT** materialized views is growing. Approximate / "good-enough" cores with bounded redundancy are an emerging compromise.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Glavic et al. (2024) on *Similarity Measures For Incomplete Database Instances* ([DOI](https://doi.org/10.48786/edbt.2024.40)).
 
 ## 8. Future Work
 
@@ -63,10 +65,11 @@ Directions: **scalable, parallel, and incremental** core materialization. *(fron
 
 - **[Foundational]** R. Fagin, P. Kolaitis, L. Popa. *Data Exchange: Getting to the Core.* PODS 2003 / TODS, 2005. — [DOI](https://doi.org/10.1145/1061318.1061323)
 - **[Foundational]** G. Gottlob, A. Nash. *Efficient Core Computation in Data Exchange.* PODS 2006 / JACM, 2008. — [DOI](https://doi.org/10.1145/1346330.1346334)
-- **[SOTA]** B. Marnette, G. Mecca, P. Papotti. *Scalable Data Exchange with Functional Dependencies.* VLDB, 2010. — [PVLDB](https://vldb.org/pvldb/vol3/R09.pdf)
+- **[SOTA]** B. Marnette, G. Mecca, P. Papotti. *Scalable Data Exchange with Functional Dependencies.* VLDB, 2010. — [PVLDB](https://vldb.org/pvldb/vol3/R09.pdf) — [DOI](https://doi.org/10.14778/1920841.1920859)
 - **[SOTA]** G. Mecca, P. Papotti, S. Raunich. *Core Schema Mappings.* SIGMOD, 2009. (++Spicy.) — [DOI](https://doi.org/10.1145/1559845.1559914)
-- **[SOTA]** F. Geerts, G. Mecca, P. Papotti, D. Santoro. *Mapping and Cleaning.* ICDE / VLDB (LLUNATIC), 2014. — [DOI](https://doi.org/10.1109/ICDE.2014.6816655)
+- **[SOTA]** F. Geerts, G. Mecca, P. Papotti, D. Santoro. *Mapping and Cleaning.* ICDE / VLDB (LLUNATIC), 2014. — [DOI](https://doi.org/10.1109/ICDE.2014.6816654)
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data exchange: semantics and query answering.* TCS, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
+- **[SOTA]** Boris Glavic, Giansalvatore Mecca, et al.. *Similarity Measures For Incomplete Database Instances.* 2024. — [DOI](https://doi.org/10.48786/edbt.2024.40)
 
 ## 10. Worked Example
 

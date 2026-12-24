@@ -4,11 +4,11 @@ title: "Transactional throughput under skewed hot keys"
 topic: 12-newsql-distributed-sql
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Transactional throughput under skewed hot keys
@@ -100,7 +100,7 @@ $\Theta(1/L)$ ceiling for general transactions while preserving full SQL semanti
 matching lower bound rules it out — it is **empirically open**: systems differ by orders of
 magnitude on the same skewed benchmark without a tight theoretical separator.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Adaptive switching between optimistic, pessimistic, and deterministic execution *per
   key* based on observed contention (CockroachDB, TiDB) *(frontier — verify)*.
@@ -112,6 +112,8 @@ magnitude on the same skewed benchmark without a tight theoretical separator.
 - Hardware-assisted commit (RDMA, programmable switches) to shrink $L$.
 Groups: Yale (Abadi), CMU (Pavlo/OtterTune), MIT, and the Cockroach/Yugabyte/TiDB
 engineering teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Chen et al. (2024) on *Spectrum: Speedy and Strictly-Deterministic Smart Contract Transactions for Blockchain Ledgers* ([DOI](https://doi.org/10.14778/3675034.3675045)).
 
 ## 8. Future Work
 
@@ -127,9 +129,10 @@ engineering teams.
 - **[Foundational]** O'Neil, P. *The Escrow Transactional Method.* ACM TODS, 1986. — [DOI](https://doi.org/10.1145/7239.7265)
 - **[Foundational]** Eswaran, K., Gray, J., Lorie, R., Traiger, I. *The Notions of Consistency and Predicate Locks in a Database System.* CACM, 1976. — [DOI](https://doi.org/10.1145/360363.360369)
 - **[SOTA]** Thomson, A., Diamond, T., Ren, K., et al. *Calvin: Fast Distributed Transactions for Partitioned Database Systems.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213838)
-- **[SOTA]** Corbett, J., Dean, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett, J., Dean, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Lu, Y., Yu, X., Cao, L., Madden, S. *Aria: A Fast and Practical Deterministic OLTP Database.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407808)
 - **[Survey]** Abadi, D. *Consistency Tradeoffs in Modern Distributed Database System Design (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)
+- **[SOTA]** Zhihao Chen, Tianji Yang, et al.. *Spectrum: Speedy and Strictly-Deterministic Smart Contract Transactions for Blockchain Ledgers.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675045)
 
 ## 10. Worked Example
 

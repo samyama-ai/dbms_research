@@ -4,11 +4,11 @@ title: "Exploration Cost on Production Systems"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Exploration Cost on Production Systems
@@ -56,7 +56,7 @@ Directions: (a) **safe RL / constrained MDPs** for tuning with high-probability 
 - **[Foundational]** P. Auer, N. Cesa-Bianchi, P. Fischer. *Finite-time Analysis of the Multiarmed Bandit Problem.* Machine Learning, 2002. — [DOI](https://doi.org/10.1023/A:1013689704352)
 - **[Foundational]** Y. Sui, A. Gotovos, J. Burdick, A. Krause. *Safe Exploration for Optimization with Gaussian Processes (SafeOpt).* ICML, 2015. — [PMLR](https://proceedings.mlr.press/v37/sui15.html)
 - **[SOTA]** A. Kazerouni, M. Ghavamzadeh, Y. Abbasi-Yadkori, B. Van Roy. *Conservative Contextual Linear Bandits.* NeurIPS, 2017. — [arXiv](https://arxiv.org/abs/1611.06426)
-- **[SOTA]** N. Srinivas, A. Krause, S. Kakade, M. Seeger. *Gaussian Process Optimization in the Bandit Setting (GP-UCB).* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995)
+- **[SOTA]** N. Srinivas, A. Krause, S. Kakade, M. Seeger. *Gaussian Process Optimization in the Bandit Setting (GP-UCB).* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995) — [DOI](https://doi.org/10.1109/tit.2011.2182033)
 - **[SOTA]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 
 ## 10. Worked Example

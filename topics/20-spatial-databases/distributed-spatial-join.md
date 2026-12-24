@@ -4,11 +4,11 @@ title: "Scalable distributed spatial join"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Scalable distributed spatial join
@@ -46,11 +46,13 @@ Duplicate avoidance uses the **reference-point / tile-anchor** rule: a pair is e
 ## 6. The Gap
 The relational MPC theory gives clean load bounds, but **does not capture spatial replication**: real cost is governed by geometric overlap and density skew, not by a uniform hash with bounded fan-out. Systems achieve excellent average-case scaling yet have **no provable makespan guarantee** under adversarial or heavy-tailed spatial skew, and replication factor is bounded only empirically. The gap is therefore between strong empirical performance and the **absence of a worst-case-optimal, skew-and-replication-aware** distributed algorithm — hence *empirically-open*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Cost-model-driven repartitioning:** learned/sampled density models to predict per-cell join cost and rebalance (Eldawy's group at UC Riverside; Sarwat/ASU Sedona team).
 - **H3 / S2 discrete global grids** as the partition substrate for cloud SQL engines, trading exactness of cells for hash-like uniformity *(frontier — verify the worst-case replication bounds claimed by vendors)*.
 - **Output-sensitive MPC** geometric joins importing Hu–Yi–Koutris techniques to the spatial setting.
 - **Straggler mitigation** via work-stealing and speculative re-execution specialized to heavy spatial cells.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tong et al. (2025) on *Hu-Fu: efficient and secure spatial queries over data federation* ([DOI](https://doi.org/10.1007/s00778-024-00896-3)); and Geng et al. (2024) on *RayJoin: Fast and Precise Spatial Join* ([DOI](https://doi.org/10.1145/3650200.3656610)).
 
 ## 8. Future Work
 - A distributed spatial join with **provable** load $\tilde O((\mathrm{IN}+\mathrm{OUT})/p)$ and replication factor $1+o(1)$ under bounded skew assumptions.
@@ -65,6 +67,8 @@ The relational MPC theory gives clean load bounds, but **does not capture spatia
 - **[SOTA]** D. Xie, F. Li, B. Yao, G. Li, L. Zhou, M. Guo. *Simba: Efficient in-memory spatial analytics.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915237)
 - **[SOTA]** X. Hu, K. Yi. *Output-optimal massively parallel algorithms for similarity joins.* ACM TODS, 2019. — [DOI](https://doi.org/10.1145/3311967)
 - **[Survey]** A. Eldawy, M. F. Mokbel. *The era of big spatial data.* PVLDB tutorial / survey, 2016. — [DOI](https://doi.org/10.14778/3137765.3137828)
+- **[SOTA]** Yongxin Tong, Yuxiang Zeng, et al.. *Hu-Fu: efficient and secure spatial queries over data federation.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00896-3)
+- **[SOTA]** Liang Geng, Rubao Lee, Xiaodong Zhang. *RayJoin: Fast and Precise Spatial Join.* 2024. — [DOI](https://doi.org/10.1145/3650200.3656610)
 
 ## 10. Worked Example
 

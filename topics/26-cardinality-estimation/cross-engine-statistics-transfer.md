@@ -4,11 +4,11 @@ title: "Cross-Engine Transfer of Statistics"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-Engine Transfer of Statistics
@@ -74,8 +74,8 @@ Cross-engine adds a **cost-model mismatch**: even a perfectly transferred cardin
 
 ## 9. Key References
 
-- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166)
-- **[Foundational]** Cormode, Muthukrishnan. *An Improved Data Stream Summary: The Count-Min Sketch and its Applications.* J. Algorithms, 2005. — [DBLP](https://dblp.org/rec/journals/jal/CormodeM05.html)
+- **[Foundational]** Flajolet, Fusy, Gandouet, Meunier. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AofA, 2007. — [HAL](https://hal.science/hal-00406166) — [DOI](https://doi.org/10.46298/dmtcs.3545)
+- **[Foundational]** Cormode, Muthukrishnan. *An Improved Data Stream Summary: The Count-Min Sketch and its Applications.* J. Algorithms, 2005. — [DBLP](https://dblp.org/rec/journals/jal/CormodeM05.html) — [DOI](https://doi.org/10.1016/j.jalgor.2003.12.001)
 - **[Foundational]** Ben-David, Blitzer, Crammer, Kulesza, Pereira, Vaughan. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
 - **[Foundational]** Bar-Yossef, Jayram, Kumar, Sivakumar, Trevisan. *Counting Distinct Elements in a Data Stream.* RANDOM, 2002. — [DOI](https://doi.org/10.1007/3-540-45726-7_1)
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)

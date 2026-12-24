@@ -4,11 +4,11 @@ title: "Optimal LSM-tree compaction policy"
 topic: 04-indexing-access-methods
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal LSM-tree compaction policy
@@ -46,11 +46,13 @@ No tight unconditional lower bound over *all* compaction policies. Known constra
 ## 6. The Gap
 Closed-form optimality exists **within** $(T, K, Z, \text{filter bits})$ families; **open** is (a) optimality *across all* policies including partial/range-partitioned and key-skew-aware compaction, and (b) **online/adaptive** optimality under drifting workloads with provable regret. Closing it needs either a matching lower bound proving the Fluid family is universal, or new policies (e.g., learned, per-key-range) that escape it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned/RL compaction schedulers** that predict hot ranges and trigger merges adaptively *(frontier — verify)*.
 - **Robust tuning** beyond Endure — distributionally-robust and bandit formulations of $(T,K,Z)$ selection *(frontier — verify)*.
 - Delete- and TTL-aware compaction (Lethe lineage); disaggregated/NVM and key-value-separation (WiscKey, BlobDB) reshaping the cost model.
 - Groups: Harvard DASlab, BU (Athanassoulis), Wisconsin (WiscKey lineage), industrial RocksDB/Speedb teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Huynh et al. (2024) on *Towards flexibility and robustness of LSM trees* ([DOI](https://doi.org/10.1007/s00778-023-00826-9)); and Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)).
 
 ## 8. Future Work
 - Prove an online competitive ratio for adaptive compaction vs. best fixed policy.
@@ -62,8 +64,10 @@ Closed-form optimality exists **within** $(T, K, Z, \text{filter bits})$ familie
 - **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** N. Dayan, S. Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree-Based Key-Value Stores via Adaptive Removal of Superfluous Merging.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[SOTA]** S. Sarkar, et al. *Lethe: A Tunable Delete-Aware LSM Engine.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389757)
-- **[SOTA]** A. Huynh, et al. *Endure: A Robust Tuning Paradigm for LSM Trees Under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801)
+- **[SOTA]** A. Huynh, et al. *Endure: A Robust Tuning Paradigm for LSM Trees Under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801) — [DOI](https://doi.org/10.14778/3529337.3529345)
 - **[Survey]** C. Luo, M. Carey. *LSM-based Storage Techniques: A Survey.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00555-y)
+- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, et al.. *Towards flexibility and robustness of LSM trees.* 2024. — [DOI](https://doi.org/10.1007/s00778-023-00826-9)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
 
 ## 10. Worked Example
 

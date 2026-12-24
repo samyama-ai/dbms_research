@@ -4,11 +4,11 @@ title: "End-to-End Plan-Cost Sensitivity to CE Error"
 topic: 26-cardinality-estimation
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # End-to-End Plan-Cost Sensitivity to CE Error
@@ -60,12 +60,14 @@ Foundations:
 
 We know (empirically, JOB) that *few* errors matter, but we lack a cheap, predictive, optimizer-integrated way to flag *which* — without first knowing the truth. The gap is **empirically open**: global q-error→cost bounds are loose, exact per-estimate sensitivity is exponential to enumerate, and learned optimizers capture sensitivity only implicitly. Closing it needs a tractable per-subplan regret-sensitivity score with guarantees, plus optimizer cost models exposing decision-boundary geometry.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Regret-centric CE: training/evaluating estimators against plan regret rather than q-error *(frontier — verify)*.
 - Sensitivity-guided budget allocation: spend sampling/learning effort on high-leverage subplans (links to robust PQO).
 - Learned and feedback optimizers (Bao, Neo, Balsa) that route around bad estimates via end-to-end reward (Marcus, Kraska/MIT; Stoica/Berkeley).
 - Differentiable/relaxed optimizers exposing $\partial\,\text{cost}/\partial\,\hat c$ to attribute regret to estimates *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2024) on *Stage: Query Execution Time Prediction in Amazon Redshift* ([DOI](https://doi.org/10.1145/3626246.3653391)); and Schmidt et al. (2025) on *SQLStorm: Taking Database Benchmarking into the LLM Era* ([DOI](https://doi.org/10.14778/3749646.3749683)).
 
 ## 8. Future Work
 
@@ -77,11 +79,13 @@ We know (empirically, JOB) that *few* errors matter, but we lack a cheap, predic
 ## 9. Key References
 
 - **[Foundational]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really? (Join Order Benchmark).* VLDB, 2015. — [PDF](https://www.vldb.org/pvldb/vol9/p204-leis.pdf) — [DOI](https://doi.org/10.14778/2850583.2850594)
-- **[Foundational]** Moerkotte, Neumann, Steidl. *Preventing Bad Plans by Bounding the Impact of Cardinality Estimation Errors.* VLDB, 2009. — [PDF](http://www.vldb.org/pvldb/vol2/vldb09-657.pdf) — [DBLP](https://dblp.org/rec/journals/pvldb/MoerkotteNS09.html)
+- **[Foundational]** Moerkotte, Neumann, Steidl. *Preventing Bad Plans by Bounding the Impact of Cardinality Estimation Errors.* VLDB, 2009. — [PDF](http://www.vldb.org/pvldb/vol2/vldb09-657.pdf) — [DBLP](https://dblp.org/rec/journals/pvldb/MoerkotteNS09.html) — [DOI](https://doi.org/10.14778/1687627.1687738)
 - **[Foundational]** Ibaraki, Kameda. *On the Optimal Nesting Order for Computing N-Relational Joins.* ACM TODS, 1984. — [DOI](https://doi.org/10.1145/1270.1498) — [DBLP](https://dblp.org/rec/journals/tods/IbarakiK84.html)
-- **[Foundational]** Hulgeri, Sudarshan. *Parametric Query Optimization for Linear and Piecewise Linear Cost Functions.* VLDB, 2002. — [PDF](https://www.vldb.org/conf/2002/S06P01.pdf)
+- **[Foundational]** Hulgeri, Sudarshan. *Parametric Query Optimization for Linear and Piecewise Linear Cost Functions.* VLDB, 2002. — [PDF](https://www.vldb.org/conf/2002/S06P01.pdf) — [DOI](https://doi.org/10.1016/b978-155860869-6/50023-8)
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838) — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html)
 - **[SOTA]** Marcus, Negi, Mao, et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711) — [DOI](https://doi.org/10.14778/3342263.3342644)
+- **[SOTA]** Ziniu Wu, Ryan C. Marcus, et al.. *Stage: Query Execution Time Prediction in Amazon Redshift.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653391)
+- **[SOTA]** Tobias Schmidt, Viktor Leis, et al.. *SQLStorm: Taking Database Benchmarking into the LLM Era.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749683)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Benchmark Gaming and Specification Robustness"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Benchmark Gaming and Specification Robustness
@@ -92,7 +92,7 @@ Genuinely **open**. We have (a) a strong impossibility intuition (Goodhart), (b)
 
 - **[Foundational]** C. A. E. Goodhart. *Problems of Monetary Management: The UK Experience.* 1975 (Goodhart's law); see also M. Strathern's restatement. — [DBLP search](https://dblp.org/search?q=Goodhart%20Problems%20of%20Monetary%20Management) *(unverified)*
 - **[Foundational]** C. Dwork, V. Feldman, M. Hardt, T. Pitassi, O. Reingold, A. Roth. *The Reusable Holdout: Preserving Validity in Adaptive Data Analysis.* Science, 2015. — [DOI](https://doi.org/10.1126/science.aaa9375)
-- **[SOTA]** D. Kiela et al. *Dynabench: Rethinking Benchmarking in NLP.* NAACL, 2021. — [arXiv](https://arxiv.org/abs/2104.14337)
+- **[SOTA]** D. Kiela et al. *Dynabench: Rethinking Benchmarking in NLP.* NAACL, 2021. — [arXiv](https://arxiv.org/abs/2104.14337) — [DOI](https://doi.org/10.18653/v1/2021.naacl-main.324)
 - **[SOTA]** B. Recht, R. Roelofs, L. Schmidt, V. Shankar. *Do ImageNet Classifiers Generalize to ImageNet?* ICML, 2019. — [arXiv](https://arxiv.org/abs/1902.10811)
 - **[Foundational]** J. Gray (ed.). *The Benchmark Handbook for Database and Transaction Systems.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/db/books/collections/gray93.html)
 - **[Survey]** Transaction Processing Performance Council. *TPC Benchmark Specifications and Audit Requirements.* tpc.org. — [TPC](https://www.tpc.org/)

@@ -4,11 +4,11 @@ title: "Hybrid dense-sparse retrieval fusion"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hybrid dense-sparse retrieval fusion
@@ -53,9 +53,9 @@ Directions: (i) "anytime"/budget-aware fusion that adapts $\alpha$ per query usi
 - Joint index structures (graph + inverted) that share traversal work.
 
 ## 9. Key References
-- **[Foundational]** R. Fagin, A. Lotem, M. Naor. *Optimal Aggregation Algorithms for Middleware.* JCSS (PODS), 2003. — [arXiv](https://arxiv.org/abs/cs/0204046)
+- **[Foundational]** R. Fagin, A. Lotem, M. Naor. *Optimal Aggregation Algorithms for Middleware.* JCSS (PODS), 2003. — [arXiv](https://arxiv.org/abs/cs/0204046) — [DOI](https://doi.org/10.1016/s0022-0000(03)00026-6)
 - **[Foundational]** C. Dwork, R. Kumar, M. Naor, D. Sivakumar. *Rank Aggregation Methods for the Web.* WWW, 2001. — [DOI](https://doi.org/10.1145/371920.372165)
-- **[SOTA]** T. Formal, B. Piwowarski, S. Clinchant. *SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking.* SIGIR, 2021. — [arXiv](https://arxiv.org/abs/2107.05720)
+- **[SOTA]** T. Formal, B. Piwowarski, S. Clinchant. *SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking.* SIGIR, 2021. — [arXiv](https://arxiv.org/abs/2107.05720) — [DOI](https://doi.org/10.1145/3404835.3463098)
 - **[SOTA]** G. V. Cormack, C. L. A. Clarke, S. Büttcher. *Reciprocal Rank Fusion Outperforms Condorcet and Individual Rank Learning Methods.* SIGIR, 2009. — [DOI](https://doi.org/10.1145/1571941.1572114)
 - **[Survey]** N. Thakur, N. Reimers, A. Rücklé, A. Srivastava, I. Gurevych. *BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models.* NeurIPS Datasets, 2021. — [arXiv](https://arxiv.org/abs/2104.08663)
 

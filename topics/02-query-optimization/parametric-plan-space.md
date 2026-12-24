@@ -4,11 +4,11 @@ title: "Parametric query optimization plan-space size"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Parametric query optimization plan-space size
@@ -46,12 +46,14 @@ The arrangement bounds are **tight**: there exist configurations of $m$ linear c
 
 For **fixed low dimension and structured (linear / low-degree) cost models**, upper and lower bounds essentially **match** (arrangement / Davenport–Schinzel theory) — this slice is *closed*, which is why the status is *partially-solved*. The open gap is: (1) **realistic cost models** are neither linear nor low-degree (they involve min/max, step functions from buffer effects, non-convexity), and no tight POSP bound is known for them; (2) **high $d$** makes exact decomposition intractable, so the practical frontier is *approximate* decompositions with provable suboptimality — but the tradeoff between region count and guaranteed cost increase is not tightly characterized beyond the empirical anorexic-reduction results; (3) connecting POSP size to **robust plan selection** (choosing one plan minimizing regret across $\Theta$, see *robust-plan-selection*) lacks tight bounds. Closing the gap needs POSP complexity results for non-convex/min-cost-model classes and a provable region-count vs. suboptimality frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned / amortized PQO**: models that predict $p^*(\theta)$ directly, avoiding explicit decomposition, with calibrated error (links to *learned-join-optimizers*). *(frontier — verify)*
 - Tight **region-count vs. suboptimality** tradeoff theory generalizing anorexic reduction beyond 2–3D plan diagrams (Haritsa group lineage, IISc). *(frontier — verify)*
 - PQO integrated with **adaptive re-optimization** so the parametric decomposition guides mid-query plan switching (links to *adaptive-reoptimization* and *plan-diagram-geometry*).
 - POSP bounds for **non-linear / piecewise cost models** via realistic algebraic-geometry envelope analysis. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Xiu et al. (2024) on *PARQO: Penalty-Aware Robust Plan Selection in Query Optimization* ([DOI](https://doi.org/10.14778/3704965.3704971)); and Li et al. (2025) on *APQO: An Adaptive Framework for Parametric Query Optimization* ([DOI](https://doi.org/10.1145/3769761)).
 
 ## 8. Future Work
 
@@ -68,6 +70,8 @@ For **fixed low dimension and structured (linear / low-degree) cost models**, up
 - **[SOTA]** Harish, Darera, Haritsa. *On the Production of Anorexic Plan Diagrams.* VLDB, 2007. — [DBLP search](https://dblp.org/search?q=On%20the%20Production%20of%20Anorexic%20Plan%20Diagrams)
 - **[Foundational]** Sharir, Agarwal. *Davenport–Schinzel Sequences and Their Geometric Applications.* Cambridge University Press, 1995. — [Cambridge](https://www.cambridge.org/9780521470254)
 - **[Survey]** Dey, Bhaumik, Haritsa, et al. *Efficiently Approximating Query Optimizer Plan Diagrams.* PVLDB, 2008. — [DOI](https://doi.org/10.14778/1454159.1454173)
+- **[SOTA]** Haibo Xiu, Pankaj Kumar Agarwal, Jun Yang. *PARQO: Penalty-Aware Robust Plan Selection in Query Optimization.* 2024. — [DOI](https://doi.org/10.14778/3704965.3704971)
+- **[SOTA]** Sijia Li, Peng Cai, et al.. *APQO: An Adaptive Framework for Parametric Query Optimization.* 2025. — [DOI](https://doi.org/10.1145/3769761)
 
 ## 10. Worked Example
 

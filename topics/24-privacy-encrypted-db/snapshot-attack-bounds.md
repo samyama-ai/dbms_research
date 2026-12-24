@@ -4,11 +4,11 @@ title: "Provable Bounds for Snapshot Encrypted DBs"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provable Bounds for Snapshot Encrypted DBs
@@ -42,8 +42,10 @@ On the **attack** (adversary-power) side: Naveed–Kamara–Wright (CCS'15) empi
 ## 6. The Gap
 Genuinely **open**: there is a chasm between strong *empirical attacks* (lots of recovery) and weak, loose *information-theoretic upper bounds*. We have neither (i) a tight, distribution-parameterized formula for snapshot reconstruction as a function of $(\phi, \mathcal{D}, \mathcal{Z}, n, N)$, nor (ii) encryption schemes with *proven* reconstruction bounds matching an attacker's best case. Closing it requires a reconstruction-theory framework — analogous to the access-pattern reconstruction theory of Kellaris et al. but for the *snapshot/at-rest* setting — that pins the optimal adversary's success and yields schemes provably at that frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: **reconstruction-theoretic snapshot bounds** parameterized by auxiliary-distribution distance and column entropy; **frequency-smoothing schemes with proven bounds** rather than heuristic smoothing; analysis of **ORE/OPE under correlated multi-column** snapshots; quantifying snapshot leakage of newer **encrypted-search / structured-encryption** indices at rest. Practical relevance is high given deployments like **MongoDB Queryable Encryption** and **CipherStash** that must argue about snapshot security *(frontier — verify)*. Groups: Kamara/Moataz (Brown/MongoDB), Cash (Chicago), Ristenpart/Grubbs (Cornell Tech/Colorado), Kerschbaum (Waterloo), Naveed (UIUC).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Liang et al. (2025) on *SecPQ: Secure Prediction Queries on Encrypted Outsourced Databases* ([DOI](https://doi.org/10.1109/tdsc.2025.3549052)).
 
 ## 8. Future Work
 - A tight, general snapshot-reconstruction theorem and matching schemes.
@@ -54,11 +56,13 @@ Directions: **reconstruction-theoretic snapshot bounds** parameterized by auxili
 
 ## 9. Key References
 - **[Foundational]** Naveed, Kamara, Wright. *Inference Attacks on Property-Preserving Encrypted Databases.* CCS, 2015. — [DOI](https://doi.org/10.1145/2810103.2813651) · [DBLP](https://dblp.org/rec/conf/ccs/NaveedKW15.html)
-- **[SOTA]** Grubbs, Sekniqi, Bindschaedler, Naveed, Ristenpart. *Leakage-Abuse Attacks against Order-Revealing Encryption.* IEEE S&P, 2017. — [ePrint](https://eprint.iacr.org/2016/895)
+- **[SOTA]** Grubbs, Sekniqi, Bindschaedler, Naveed, Ristenpart. *Leakage-Abuse Attacks against Order-Revealing Encryption.* IEEE S&P, 2017. — [ePrint](https://eprint.iacr.org/2016/895) — [DOI](https://doi.org/10.1109/sp.2017.44)
 - **[SOTA]** Kerschbaum. *Frequency-Hiding Order-Preserving Encryption.* CCS, 2015. — [DOI](https://doi.org/10.1145/2810103.2813629) · [DBLP](https://dblp.org/rec/conf/ccs/Kerschbaum15.html)
 - **[SOTA]** Lewi, Wu. *Order-Revealing Encryption: New Constructions, Applications, and Lower Bounds.* CCS, 2016. — [DOI](https://doi.org/10.1145/2976749.2978376) · [ePrint](https://eprint.iacr.org/2016/612)
 - **[SOTA]** Durak, DuBuisson, Cash. *What Else is Revealed by Order-Revealing Encryption?* CCS, 2016. — [DOI](https://doi.org/10.1145/2976749.2978379) · [ePrint](https://eprint.iacr.org/2016/786)
 - **[Survey]** Fuller, Varia, Hamlin, et al. *SoK: Cryptographically Protected Database Search.* IEEE S&P, 2017. — [arXiv](https://arxiv.org/abs/1703.02014) · [DBLP](https://dblp.org/rec/conf/sp/FullerVYSHGSMC17.html)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Jinwen Liang, Song Guo, et al.. *SecPQ: Secure Prediction Queries on Encrypted Outsourced Databases.* 2025. — [DOI](https://doi.org/10.1109/tdsc.2025.3549052)
 
 ## 10. Worked Example
 

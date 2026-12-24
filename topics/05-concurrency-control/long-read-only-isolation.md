@@ -4,11 +4,11 @@ title: "Long-Running Read-Only Transaction Isolation"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Long-Running Read-Only Transaction Isolation
@@ -52,9 +52,11 @@ With a fixed snapshot, $Q$ reads consistently in $O(\text{read-set} + \text{chai
 
 The consistency mechanism is *solved* (MVCC snapshots + SSI). What is **open** is the *resource-optimal* policy: given a distribution over reader durations and write hotspots, which versions to retain, when to spill cold versions to secondary/columnar storage, and how to schedule GC so that worst-case bloat is bounded while OLTP latency stays flat. No algorithm provably minimizes peak version-store space subject to serving all live readers under online (unknown-duration) arrivals, and no competitive-ratio result exists for online version retention. Closing the gap means an online retention/spilling policy with proven competitive guarantees, or a hardness result.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (i) **HTAP version-store offloading** — migrating overwritten versions to columnar/secondary stores so long readers don't pin the hot store *(frontier — verify)*; (ii) GC scheduling that is hot-path-aware (Umbra, Neumann/Leis at TU Munich); (iii) **disaggregated and tiered MVCC** keeping old versions in cheaper memory/SSD; (iv) bounded-staleness analytical engines with formal freshness SLAs. Leading groups: TU Munich (Neumann, Leis, Kemper), CMU-DB (Pavlo — version-storage study, Wu et al. VLDB 2017), MIT (Madden), and HTAP vendors (TiDB/PingCAP, SingleStore). Cloud-native separation of compute/storage (Aurora, Socrates) reshapes the bloat tradeoff by externalizing version history to the log store.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Song et al. (2024) on *A survey on hybrid transactional and analytical processing* ([DOI](https://doi.org/10.1007/s00778-024-00858-9)); and Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)).
 
 ## 8. Future Work
 
@@ -71,6 +73,8 @@ Directions: (i) **HTAP version-store offloading** — migrating overwritten vers
 - **[SOTA]** M. J. Cahill, U. Röhm, A. D. Fekete. *Serializable Isolation for Snapshot Databases.* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376690)
 - **[Survey]** Y. Wu, J. Arulraj, J. Lin, R. Xian, A. Pavlo. *An Empirical Evaluation of In-Memory Multi-Version Concurrency Control.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3067421.3067427)
 - **[Foundational]** H. Berenson, P. Bernstein, J. Gray, J. Melton, E. O'Neil, P. O'Neil. *A Critique of ANSI SQL Isolation Levels.* SIGMOD, 1995. — [DOI](https://doi.org/10.1145/223784.223785)
+- **[SOTA]** Haoze Song, Wenchao Zhou, et al.. *A survey on hybrid transactional and analytical processing.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00858-9)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
 
 ## 10. Worked Example
 

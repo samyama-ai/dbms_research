@@ -4,11 +4,11 @@ title: "Approximate spatial query with error bounds"
 topic: 20-spatial-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate spatial query with error bounds
@@ -61,12 +61,12 @@ For single-table spatial range aggregates the gap is essentially closed: matchin
 
 ## 9. Key References
 - **[Foundational]** Olken, Rotem. *Simple Random Sampling from Relational Databases.* VLDB, 1986. — [DBLP](https://dblp.org/rec/conf/vldb/OlkenR86.html)
-- **[Foundational]** Hellerstein, Haas, Wang. *Online Aggregation.* SIGMOD, 1997. — [DBLP](https://dblp.org/rec/conf/sigmod/HellersteinHW97.html)
+- **[Foundational]** Hellerstein, Haas, Wang. *Online Aggregation.* SIGMOD, 1997. — [DBLP](https://dblp.org/rec/conf/sigmod/HellersteinHW97.html) — [DOI](https://doi.org/10.1145/253260.253291)
 - **[SOTA]** Agarwal, Mozafari, Panda, Milner, Madden, Stoica. *BlinkDB: Queries with Bounded Errors and Bounded Response Times on Very Large Data.* EuroSys, 2013. — [DOI](https://doi.org/10.1145/2465351.2465355)
 - **[SOTA]** Li, Wu, Yi, Zhao. *Wander Join: Online Aggregation via Random Walks.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915235)
 - **[SOTA]** Park, Mozafari et al. *VerdictDB: Universalizing Approximate Query Processing.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196905)
 - **[SOTA]** Cormode, Muthukrishnan. *An Improved Data Stream Summary: The Count-Min Sketch.* J. Algorithms, 2005. — [DOI](https://doi.org/10.1016/j.jalgor.2003.12.001)
-- **[Survey]** Phillips. *Coresets and Sketches.* Handbook of Discrete and Computational Geometry, 3rd ed., 2017. — [arXiv](https://arxiv.org/abs/1601.00617)
+- **[Survey]** Phillips. *Coresets and Sketches.* Handbook of Discrete and Computational Geometry, 3rd ed., 2017. — [arXiv](https://arxiv.org/abs/1601.00617) — [DOI](https://doi.org/10.1201/9781315119601-48)
 
 ## 10. Worked Example
 

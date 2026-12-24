@@ -4,11 +4,11 @@ title: "Optimal Schedule Recognition Complexity"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Schedule Recognition Complexity
@@ -68,7 +68,7 @@ Active threads connect serializability recognition to constraint-satisfaction di
 - **[Foundational]** Eswaran, K. P.; Gray, J. N.; Lorie, R. A.; Traiger, I. L. *The Notions of Consistency and Predicate Locks in a Database System.* CACM, 1976. — [DOI](https://doi.org/10.1145/360363.360369)
 - **[Foundational]** Papadimitriou, C. H. *The Theory of Database Concurrency Control.* Computer Science Press, 1986. — [DBLP search](https://dblp.org/search?q=Theory+of+Database+Concurrency+Control+Papadimitriou)
 - **[Survey]** Bernstein, P. A.; Hadzilacos, V.; Goodman, N. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/db/books/dbtext/bernstein87.html)
-- **[SOTA]** Fekete, A. *Allocating Isolation Levels to Transactions.* PODS, 2005. — [DBLP search](https://dblp.org/search?q=Allocating+Isolation+Levels+to+Transactions+Fekete)
+- **[SOTA]** Fekete, A. *Allocating Isolation Levels to Transactions.* PODS, 2005. — [DBLP search](https://dblp.org/search?q=Allocating+Isolation+Levels+to+Transactions+Fekete) — [DOI](https://doi.org/10.1145/1065167.1065193)
 
 ## 10. Worked Example
 

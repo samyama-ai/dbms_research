@@ -4,11 +4,11 @@ title: "Secondary Index Selection for KV"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Secondary Index Selection for KV
@@ -56,12 +56,14 @@ For the **budgeted submodular** formulation, greedy yields a provable $(1-1/e)\a
 
 For the **submodular** model the gap is essentially **closed**: greedy $(1-1/e)$ matches Feige's $(1-1/e)$ hardness. The genuinely **open** parts are: (1) accurate, cheap **benefit estimation** for KV/LSM stores where maintenance cost depends on compaction dynamics (not a static what-if model), (2) handling **non-submodular interactions** (covering indexes, intersection) with guarantees, and (3) the **online/drifting** setting where create/drop has switching cost — no tight regret-vs-reconfiguration-cost bound exists. The "open" status reflects that the *static relational* theory does not transfer cleanly to *write-heavy LSM KV stores* with compaction-coupled maintenance cost.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - RL / contextual-bandit index advisors with safety/regret guarantees (Kossmann, Schlosser — HPI; Microsoft Research) *(frontier — verify)*.
 - Learned cost models replacing what-if calls for LSM write amplification *(frontier — verify)*.
 - Workload-drift-aware online index tuning with bounded switching cost; "self-driving" databases (Pavlo — CMU, OtterTune lineage).
 - KV-native global secondary index maintenance protocols minimizing write fan-out (DynamoDB, TiDB, Cassandra communities).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Buchbinder et al. (2024) on *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions* ([DOI](https://doi.org/10.1145/3618260.3649630)).
 
 ## 8. Future Work
 
@@ -78,6 +80,7 @@ For the **submodular** model the gap is essentially **closed**: greedy $(1-1/e)$
 - **[SOTA]** Sviridenko, M. *A Note on Maximizing a Submodular Set Function Subject to a Knapsack Constraint.* Operations Research Letters, 2004. — [DOI](https://doi.org/10.1016/S0167-6377(03)00062-2)
 - **[SOTA]** Kossmann, J., Schlosser, R., et al. *SWIRL: Selection of Workload-aware Indexes using Reinforcement Learning.* EDBT, 2022. — [PDF](https://openproceedings.org/2022/conf/edbt/paper-37.pdf)
 - **[Survey]** Chaudhuri, S., Narasayya, V. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
+- **[SOTA]** Niv Buchbinder, Moran Feldman. *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649630)
 
 ## 10. Worked Example
 

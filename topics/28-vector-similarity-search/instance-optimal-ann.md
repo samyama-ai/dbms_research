@@ -4,11 +4,11 @@ title: "Instance-optimal ANN index selection"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Instance-optimal ANN index selection
@@ -53,7 +53,7 @@ Active: (i) learned cost/recall models per index family feeding query-level plan
 - Per-query (not just per-dataset) routing with regret guarantees.
 
 ## 9. Key References
-- **[Foundational]** R. Fagin, A. Lotem, M. Naor. *Optimal Aggregation Algorithms for Middleware.* JCSS, 2003. — [arXiv](https://arxiv.org/abs/cs/0204046)
+- **[Foundational]** R. Fagin, A. Lotem, M. Naor. *Optimal Aggregation Algorithms for Middleware.* JCSS, 2003. — [arXiv](https://arxiv.org/abs/cs/0204046) — [DOI](https://doi.org/10.1016/s0022-0000(03)00026-6)
 - **[Foundational]** P. Afshani, J. Barbay, T. M. Chan. *Instance-Optimal Geometric Algorithms.* FOCS, 2009 / JACM, 2017. — [arXiv](https://arxiv.org/abs/1505.00184) · [DOI](https://doi.org/10.1145/3046673)
 - **[Foundational]** R. Gupta, T. Roughgarden. *A PAC Approach to Application-Specific Algorithm Selection.* SIAM J. Computing, 2017. — [arXiv](https://arxiv.org/abs/1511.07147) · [DOI](https://doi.org/10.1137/15M1050276)
 - **[SOTA]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)

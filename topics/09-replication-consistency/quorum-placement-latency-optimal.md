@@ -4,11 +4,11 @@ title: "Latency-optimal quorum placement on real topologies"
 topic: 09-replication-consistency
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Latency-optimal quorum placement on real topologies
@@ -68,10 +68,10 @@ Active threads: learning-augmented online placement (predictions + worst-case ro
 
 - **[Foundational]** Garcia-Molina, H., Barbara, D. *How to Assign Votes in a Distributed System.* JACM, 1985. — [DOI](https://doi.org/10.1145/4221.4223)
 - **[Foundational]** Naor, M., Wool, A. *The Load, Capacity, and Availability of Quorum Systems.* SIAM J. Computing, 1998. — [DOI](https://doi.org/10.1137/S0097539795281232)
-- **[SOTA]** Corbett, J. et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html)
+- **[SOTA]** Corbett, J. et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Moraru, I., Andersen, D., Kaminsky, M. *There Is More Consensus in Egalitarian Parliaments (EPaxos).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2517350)
 - **[SOTA]** Howard, H., Malkhi, D., Spiegelman, A. *Flexible Paxos: Quorum Intersection Revisited.* OPODIS, 2016. — [DOI](https://doi.org/10.4230/LIPIcs.OPODIS.2016.25)
-- **[Survey]** Agarwal, S. et al. *Volley: Automated Data Placement for Geo-Distributed Cloud Services.* NSDI, 2010. — [USENIX](https://www.usenix.org/conference/nsdi10-0/volley-automated-data-placement-geo-distributed-cloud-services)
+- **[Survey]** Agarwal, S. et al. *Volley: Automated Data Placement for Geo-Distributed Cloud Services.* NSDI, 2010. — [USENIX](https://www.usenix.org/conference/nsdi10-0/volley-automated-data-placement-geo-distributed-cloud-services) — [DOI](https://doi.org/10.5555/1855711.1855713)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Disaggregated-memory transaction protocols"
 topic: 30-cloud-serverless-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Disaggregated-memory transaction protocols
@@ -47,9 +47,11 @@ Lower bounds are primitive- and round-driven. **(a)** With only atomic READ/WRIT
 
 Genuinely **open**. Empirically, RDMA/disaggregated transactions hit microsecond latencies, but there is no tight theory pinning the *minimal* number of network round-trips and remote atomics for serializable commit + failure-independent recovery as a function of the available verb set and the contention level. The interplay of one-sided vs two-sided, the cost of orphaned-lock cleanup, and durable replication under independent failures lacks a unifying optimality result. CXL's cache-coherent loads/stores may change the primitive set and reopen the design space. Closing the gap needs (i) a formal cost model over $(V,\text{round-trips},\text{atomics})$ and (ii) matching protocol lower bounds for that model.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: protocols *native* to compute/memory separation that tolerate compute-node crashes without losing remote locks (lease + helper-based cleanup); **CXL 3.0** shared/pooled memory with hardware coherence enabling load/store transactions rather than verbs *(frontier — verify)*; one-sided indexes and learned remote indexes (Sherman successors); and hybrid CXL+RDMA tiered memory engines. Groups/people: Aguilera and collaborators (VMware Research → broad disaggregation theory/systems), Chen/Chen (SJTU — DrTM line), Kaminsky/Andersen (CMU — FaSST/eRPC), and the FAST/OSDI/SIGMOD disaggregated-memory community. Frontier claim: *CXL coherent memory pooling makes one-sided-verb concurrency control partly obsolete, shifting CC back toward shared-memory algorithms over a slower coherence fabric* *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lu et al. (2024) on *DEX: Scalable Range Indexing on Disaggregated Memory* ([DOI](https://doi.org/10.14778/3675034.3675050)); and Luo et al. (2024) on *CHIME: A Cache-Efficient and High-Performance Hybrid Index on Disaggregated Memory* ([DOI](https://doi.org/10.1145/3694715.3695959)).
 
 ## 8. Future Work
 
@@ -62,11 +64,13 @@ Active: protocols *native* to compute/memory separation that tolerate compute-no
 
 - **[Foundational]** M. Herlihy. *Wait-Free Synchronization.* ACM TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
 - **[Foundational]** C. Mohan et al. *ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging.* ACM TODS, 1992. — [DOI](https://doi.org/10.1145/128765.128770)
-- **[SOTA]** A. Dragojević, D. Narayanan, M. Castro, O. Hodson. *FaRM: Fast Remote Memory.* NSDI, 2014. — [DBLP](https://dblp.org/rec/conf/nsdi/DragojevicNCH14.html)
-- **[SOTA]** A. Kalia, M. Kaminsky, D. Andersen. *FaSST: Fast, Scalable and Simple Distributed Transactions with Two-Sided RDMA Datagram RPCs.* OSDI, 2016. — [DBLP](https://dblp.org/rec/conf/osdi/KaliaKA16.html)
+- **[SOTA]** A. Dragojević, D. Narayanan, M. Castro, O. Hodson. *FaRM: Fast Remote Memory.* NSDI, 2014. — [DBLP](https://dblp.org/rec/conf/nsdi/DragojevicNCH14.html) — [DOI](https://doi.org/10.5555/2616448.2616486)
+- **[SOTA]** A. Kalia, M. Kaminsky, D. Andersen. *FaSST: Fast, Scalable and Simple Distributed Transactions with Two-Sided RDMA Datagram RPCs.* OSDI, 2016. — [DBLP](https://dblp.org/rec/conf/osdi/KaliaKA16.html) — [DOI](https://doi.org/10.5555/3026877.3026892)
 - **[SOTA]** Q. Wang et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [DOI](https://doi.org/10.1145/3514221.3517824) · [arXiv](https://arxiv.org/abs/2112.07320)
 - **[SOTA]** M. Zhang et al. *FORD: Fast One-sided RDMA-based Distributed Transactions for Disaggregated Persistent Memory.* FAST, 2022. — [USENIX](https://www.usenix.org/conference/fast22/presentation/zhang-ming)
 - **[Survey]** M. K. Aguilera et al. *Designing Far Memory Data Structures: Think Outside the Box.* HotOS, 2019. — [DOI](https://doi.org/10.1145/3317550.3321433)
+- **[SOTA]** Baotong Lu, Kaisong Huang, et al.. *DEX: Scalable Range Indexing on Disaggregated Memory.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675050)
+- **[SOTA]** Xuchuan Luo, Jiacheng Shen, et al.. *CHIME: A Cache-Efficient and High-Performance Hybrid Index on Disaggregated Memory.* 2024. — [DOI](https://doi.org/10.1145/3694715.3695959)
 
 ## 10. Worked Example
 

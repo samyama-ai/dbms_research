@@ -4,11 +4,11 @@ title: "Mergeable Summaries Lower Bounds"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Mergeable Summaries Lower Bounds
@@ -51,8 +51,10 @@ For distinct counts, sketches occupy $\Theta(\tfrac1{\varepsilon^2}+\log n)$ bit
 ## 6. The Gap
 Distinct counts are essentially **closed** ($\Theta(\tfrac1{\varepsilon^2})$). Heavy hitters are closed up to constants. Quantiles remain genuinely open: the deterministic mergeable gap is a $\sqrt{\log(1/\varepsilon)}$ (or $\log^{1.5}$ vs. $\log$) factor, and whether *deterministic* mergeable quantiles can match the randomized $O(\tfrac1\varepsilon)$ is unresolved. Closing it needs either a smaller deterministic merge construction or a stronger comparison-tree lower bound.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Relative-error and weighted/streaming variants (ReqSketch, DDSketch) are actively refined. *(frontier — verify)* Recent work tightens deterministic quantile merge constants and studies mergeability under differential privacy and under sliding windows; private mergeable summaries (Smith, Thakurta et al.) are an active frontier. Groups: Phillips/Yi/Cormode/Karnin/Liberty lineage; DataSketches contributors.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gupta et al. (2024) on *Optimal Quantile Estimation: Beyond the Comparison Model* ([DOI](https://doi.org/10.1109/focs61266.2024.00075)).
 
 ## 8. Future Work
 - Close the deterministic mergeable quantile gap.
@@ -61,10 +63,11 @@ Relative-error and weighted/streaming variants (ReqSketch, DDSketch) are activel
 
 ## 9. Key References
 - **[Foundational]** Agarwal, P.K., Cormode, G., Huang, Z., Phillips, J., Wei, Z., Yi, K. *Mergeable Summaries.* PODS 2012 / ACM TODS 2013. — [DOI](https://doi.org/10.1145/2500128)
-- **[SOTA]** Karnin, Z., Lang, K., Liberty, E. *Optimal Quantile Approximation in Streams (KLL).* FOCS 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
-- **[SOTA]** Cormode, G., Karnin, Z., Liberty, E., Thaler, J., Veselý, P. *Relative Error Streaming Quantiles (ReqSketch).* PODS 2021. — [arXiv](https://arxiv.org/abs/2004.01668)
+- **[SOTA]** Karnin, Z., Lang, K., Liberty, E. *Optimal Quantile Approximation in Streams (KLL).* FOCS 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
+- **[SOTA]** Cormode, G., Karnin, Z., Liberty, E., Thaler, J., Veselý, P. *Relative Error Streaming Quantiles (ReqSketch).* PODS 2021. — [arXiv](https://arxiv.org/abs/2004.01668) — [DOI](https://doi.org/10.1145/3452021.3458323)
 - **[Foundational]** Kane, D., Nelson, J., Woodruff, D. *An Optimal Algorithm for the Distinct Elements Problem.* PODS 2010. — [DOI](https://doi.org/10.1145/1807085.1807094)
 - **[Foundational]** Greenwald, M., Khanna, S. *Space-Efficient Online Computation of Quantile Summaries.* SIGMOD 2001. — [DOI](https://doi.org/10.1145/375663.375670)
+- **[SOTA]** Meghal Gupta, Mihir Singhal, Hongxun Wu. *Optimal Quantile Estimation: Beyond the Comparison Model.* 2024. — [DOI](https://doi.org/10.1109/focs61266.2024.00075)
 
 ## 10. Worked Example
 

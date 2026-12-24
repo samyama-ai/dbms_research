@@ -4,11 +4,11 @@ title: "Approximate-membership for dynamic sets"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate-membership for dynamic sets
@@ -52,8 +52,8 @@ Active directions: practical **adaptive AMQs** that combine CQF-style space with
 - **[Foundational]** L. Carter, R. Floyd, J. Gill, G. Markowsky, M. Wegman. *Exact and Approximate Membership Testers.* STOC, 1978. — [DOI](https://doi.org/10.1145/800133.804332)
 - **[SOTA]** P. Pandey, M. A. Bender, R. Johnson, R. Patro. *A General-Purpose Counting Filter: Making Every Bit Count.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3035963)
 - **[SOTA]** B. Fan, D. G. Andersen, M. Kaminsky, M. Mitzenmacher. *Cuckoo Filter: Practically Better Than Bloom.* CoNEXT, 2014. — [DOI](https://doi.org/10.1145/2674005.2674994)
-- **[Foundational]** S. Lovett, E. Porat. *A Lower Bound for Dynamic Approximate Membership Data Structures.* FOCS, 2010. — [DBLP](https://dblp.org/rec/conf/focs/LovettP10.html)
-- **[SOTA]** M. A. Bender, M. Farach-Colton, M. Goswami, R. Johnson, S. McCauley, S. Singh. *Bloom Filters, Adaptivity, and the Dictionary Problem (Broom Filter).* FOCS, 2018. — [arXiv](https://arxiv.org/abs/1711.01616)
+- **[Foundational]** S. Lovett, E. Porat. *A Lower Bound for Dynamic Approximate Membership Data Structures.* FOCS, 2010. — [DBLP](https://dblp.org/rec/conf/focs/LovettP10.html) — [DOI](https://doi.org/10.1109/focs.2010.81)
+- **[SOTA]** M. A. Bender, M. Farach-Colton, M. Goswami, R. Johnson, S. McCauley, S. Singh. *Bloom Filters, Adaptivity, and the Dictionary Problem (Broom Filter).* FOCS, 2018. — [arXiv](https://arxiv.org/abs/1711.01616) — [DOI](https://doi.org/10.1109/focs.2018.00026)
 
 ## 10. Worked Example
 

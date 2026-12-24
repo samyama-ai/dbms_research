@@ -4,11 +4,11 @@ title: "Massively parallel sorting lower bounds"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Massively parallel sorting lower bounds
@@ -55,7 +55,7 @@ Active directions: (1) **Conditional MPC lower bounds** tying sorting/order-by t
 
 ## 9. Key References
 
-- **[Foundational]** Goodrich. *Communication-Efficient Parallel Sorting.* SIAM J. Computing, 1999. — [ACM](https://dl.acm.org/doi/10.5555/333115.333120)
+- **[Foundational]** Goodrich. *Communication-Efficient Parallel Sorting.* SIAM J. Computing, 1999. — [ACM](https://dl.acm.org/doi/10.5555/333115.333120) — [DOI](https://doi.org/10.1137/s0097539795294141)
 - **[Foundational]** Roughgarden, Vassilvitskii, Wang. *Shuffles and Circuits: On Lower Bounds for Modern Parallel Computation.* SPAA 2016 / JACM 2018. — [DOI](https://doi.org/10.1145/3232536)
 - **[SOTA]** Tao, Lin, Xiao. *Minimal MapReduce Algorithms.* SIGMOD 2013. — [DOI](https://doi.org/10.1145/2463676.2463719)
 - **[SOTA]** Tao, Lin, Xiao. *Minimal MPC / Output-Sensitive Sorting and Joins.* PODS, 2013–2020 line of work. — [DBLP search](https://dblp.org/search?q=minimal+MPC+output-sensitive+sorting+joins)

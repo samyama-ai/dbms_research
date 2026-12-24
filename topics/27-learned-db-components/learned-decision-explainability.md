@@ -4,11 +4,11 @@ title: "Explainability and Debuggability of Learned Decisions"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Explainability and Debuggability of Learned Decisions
@@ -53,9 +53,11 @@ Exact Shapley attribution is **#P-hard** for general models (Deng–Papadimitrio
 
 Two gaps. (1) **Faithfulness vs. tractability:** exact explanations are #P/NP-hard, while cheap approximations (LIME, sampled SHAP) can be *unfaithful* — no DB-specific result bounds the approximation error against optimizer regret. (2) **Decision-relevance:** generic ML attribution explains the *prediction* (e.g. an estimated cardinality) but DBAs need to explain the *downstream consequence* (the chosen plan, the latency regression). Bridging from feature attribution to plan-level causal blame is **open**. Closing it needs DB-aware explanation primitives with error guarantees tied to query cost.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: constrained/interpretable-by-design optimizers (Bao, hint-steering) preferred over end-to-end black boxes; provenance-style "why this plan" tracing of model inputs; influence-function debugging to find the training queries that caused a regression; formal verification of safety guards on learned knob tuners *(frontier — verify)*. Groups: Marcus/Kraska (interpretable optimization), Katz/Barrett (neural verification, Stanford/Hebrew U.), Lundberg (SHAP). There is rising interest in LLM-generated natural-language explanations of plan choices, with the open worry that such narratives are *plausible but unfaithful* *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2024) on *Explainability for Large Language Models: A Survey* ([DOI](https://doi.org/10.1145/3639372)); and Bobadilla et al. (2024) on *Practical guide to SHAP analysis: Explaining supervised machine learning model predictions in drug development* ([DOI](https://doi.org/10.1111/cts.70056)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ Directions: constrained/interpretable-by-design optimizers (Bao, hint-steering) 
 - **[SOTA]** Marcus, Negi, Mao, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[Foundational]** Shapley. *A Value for n-Person Games.* In Contributions to the Theory of Games, 1953. — [DOI](https://doi.org/10.1515/9781400881970-018)
 - **[Survey]** Sundararajan, Taly, Yan. *Axiomatic Attribution for Deep Networks (Integrated Gradients).* ICML 2017. — [arXiv](https://arxiv.org/abs/1703.01365)
+- **[SOTA]** Haiyan Zhao, Hanjie Chen, et al.. *Explainability for Large Language Models: A Survey.* 2024. — [DOI](https://doi.org/10.1145/3639372)
+- **[SOTA]** Ana Victoria Ponce Bobadilla, Vanessa Schmitt, et al.. *Practical guide to SHAP analysis: Explaining supervised machine learning model predictions in drug development.* 2024. — [DOI](https://doi.org/10.1111/cts.70056)
 
 ## 10. Worked Example
 

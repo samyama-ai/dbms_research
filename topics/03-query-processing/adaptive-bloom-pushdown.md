@@ -4,11 +4,11 @@ title: "Optimal learned/adaptive Bloom-filter pushdown"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal learned/adaptive Bloom-filter pushdown
@@ -41,9 +41,11 @@ Approximate membership requires at least $n\log_2(1/f)$ bits (Carter–Floyd–G
 
 Offline (known $\sigma$) sizing and placement is **closed**. The **empirically-open** gap is the *adaptive, learned, workload-aware* decision: production systems and learned-filter research show large practical wins, but there is **no algorithm with a proven competitive ratio / regret bound** for the full build-vs-skip, size, and push-depth decision against the best-in-hindsight policy on general join plans — and the sampling lower bound says some exploration regret is unavoidable. Closing it means a regret-bounded online policy (with learning) plus a validated cost model that engines can adopt, replacing today's hand-tuned thresholds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 (1) **Learned & adaptive AMQ structures** — learned Bloom successors, adaptive cuckoo/quotient/broom filters that repair false positives and track shifting query distributions (Bender, Mitzenmacher, Kraska lineage). (2) **Cost-based & cardinality-driven runtime-filter planning** in Trino/Spark/Velox, increasingly using runtime sampling to gate filters. (3) **Storage-level pushdown** — runtime Bloom/min-max driving Iceberg/Delta/Parquet data skipping, with net-benefit accounting for I/O saved. (4) **Bandit / optimal-stopping formulations** of the build/size/abort decision. Groups: Mitzenmacher (Harvard), Bender (Stony Brook), Kraska/Marcus (MIT), the Trino/Presto and Databricks runtime-filter teams. *(frontier — verify)* 2025–2026 efforts report learned, self-sizing runtime filters that abort unprofitable builds via early sampling and beat static thresholds across TPC-H/DS; regret guarantees remain partial.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)).
 
 ## 8. Future Work
 
@@ -57,12 +59,13 @@ Offline (known $\sigma$) sizing and placement is **closed**. The **empirically-o
 
 - **[Foundational]** Bloom. *Space/Time Trade-offs in Hash Coding with Allowable Errors.* CACM, 1970. — [DOI](https://doi.org/10.1145/362686.362692)
 - **[Foundational]** Carter, Floyd, Gill, Markowsky, Wegman. *Exact and Approximate Membership Testers.* STOC 1978. *(the $n\log_2(1/f)$ space lower bound)* — [DOI](https://doi.org/10.1145/800133.804332)
-- **[Foundational]** Pagh, Pagh, Rao. *An Optimal Bloom Filter Replacement.* SODA 2005. — [DBLP](https://dblp.org/rec/conf/soda/PaghPR05.html)
-- **[SOTA]** Kraska, Beutel, Chi, Dean, Polyzotis. *The Case for Learned Index Structures (learned Bloom filters).* SIGMOD 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
-- **[SOTA]** Mitzenmacher. *A Model for Learned Bloom Filters and Optimizing by Sandwiching.* NeurIPS 2018. — [NeurIPS](https://papers.nips.cc/paper_files/paper/2018/hash/0f49c89d1e7298bb9930789c8ed59d48-Abstract.html)
-- **[SOTA]** Bender, Farach-Colton, et al. *Bloom Filters, Adaptivity, and the Dictionary Problem (Adaptive AMQ / Broom Filters).* FOCS 2018. — [arXiv](https://arxiv.org/abs/1711.01616)
+- **[Foundational]** Pagh, Pagh, Rao. *An Optimal Bloom Filter Replacement.* SODA 2005. — [DBLP](https://dblp.org/rec/conf/soda/PaghPR05.html) — [DOI](https://doi.org/10.5555/1070432.1070548)
+- **[SOTA]** Kraska, Beutel, Chi, Dean, Polyzotis. *The Case for Learned Index Structures (learned Bloom filters).* SIGMOD 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
+- **[SOTA]** Mitzenmacher. *A Model for Learned Bloom Filters and Optimizing by Sandwiching.* NeurIPS 2018. — [NeurIPS](https://papers.nips.cc/paper_files/paper/2018/hash/0f49c89d1e7298bb9930789c8ed59d48-Abstract.html) — [arXiv:1901.00902](https://arxiv.org/abs/1901.00902)
+- **[SOTA]** Bender, Farach-Colton, et al. *Bloom Filters, Adaptivity, and the Dictionary Problem (Adaptive AMQ / Broom Filters).* FOCS 2018. — [arXiv](https://arxiv.org/abs/1711.01616) — [DOI](https://doi.org/10.1109/focs.2018.00026)
 - **[SOTA]** Zhu, Potti, Saurabh, Patel. *Looking Ahead Makes Query Plans Robust (LIP).* PVLDB 2017. — [PVLDB](https://www.vldb.org/pvldb/vol10/p889-zhu.pdf)
 - **[Survey]** Broder, Mitzenmacher. *Network Applications of Bloom Filters: A Survey.* Internet Mathematics, 2004. — [DOI](https://doi.org/10.1080/15427951.2004.10129096)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
 
 ## 10. Worked Example
 

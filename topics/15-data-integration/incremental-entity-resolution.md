@@ -4,11 +4,11 @@ title: "Incremental Entity Resolution Maintenance"
 topic: 15-data-integration
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Incremental Entity Resolution Maintenance
@@ -64,8 +64,8 @@ For ICAR/insert-only workloads the problem is essentially **solved** (cheap, ord
 - **[SOTA]** A. Gruenheid, X. L. Dong, D. Srivastava. *Incremental Record Linkage.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732939.2732943)
 - **[SOTA]** S. E. Whang, H. Garcia-Molina. *Incremental Entity Resolution on Rules and Data.* VLDB Journal, 2014. — [DOI](https://doi.org/10.1007/s00778-013-0315-0)
 - **[Foundational]** J. Holm, K. de Lichtenberg, M. Thorup. *Poly-logarithmic deterministic fully-dynamic algorithms for connectivity, minimum spanning tree, 2-edge, and biconnectivity.* JACM, 2001. — [DOI](https://doi.org/10.1145/502090.502095)
-- **[Foundational]** M. Henzinger, S. Krinninger, D. Nanongkai, T. Saranurak. *Unifying and strengthening hardness for dynamic problems via the online matrix-vector multiplication conjecture.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1511.06773)
-- **[Survey]** G. Papadakis, E. Ioannou, E. Thanos, T. Palpanas. *The Four Generations of Entity Resolution.* Morgan & Claypool, 2021. — [Semantic Scholar](https://www.semanticscholar.org/paper/The-Four-Generations-of-Entity-Resolution-Papadakis-Ioannou/61c1dd89dd999eb6056a8b2bec595425d92d7b99)
+- **[Foundational]** M. Henzinger, S. Krinninger, D. Nanongkai, T. Saranurak. *Unifying and strengthening hardness for dynamic problems via the online matrix-vector multiplication conjecture.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1511.06773) — [DOI](https://doi.org/10.1145/2746539.2746609)
+- **[Survey]** G. Papadakis, E. Ioannou, E. Thanos, T. Palpanas. *The Four Generations of Entity Resolution.* Morgan & Claypool, 2021. — [Semantic Scholar](https://www.semanticscholar.org/paper/The-Four-Generations-of-Entity-Resolution-Papadakis-Ioannou/61c1dd89dd999eb6056a8b2bec595425d92d7b99) — [DOI](https://doi.org/10.1007/978-3-031-01878-7)
 
 ## 10. Worked Example
 

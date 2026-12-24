@@ -4,11 +4,11 @@ title: "Reconfiguration Without Quorum Stalls"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Reconfiguration Without Quorum Stalls
@@ -39,8 +39,10 @@ Agreeing on the activation point is itself a consensus instance, so FLP forbids 
 ## 6. The Gap
 **Open.** Steady-state stall-free reconfiguration exists in the *failure-free* case, but the open gap is guaranteeing *no liveness loss when a reconfiguration is itself triggered by failures* — exactly when nodes are crashing, agreeing on $a$ and forming overlap quorums is hardest. No protocol simultaneously gives: (i) never pausing command processing, (ii) supporting arbitrary overlapping/concurrent configuration changes, and (iii) provable liveness under the same fault model that motivated the change. Closing it needs a protocol whose configuration-agreement path cannot be starved by the very failures being repaired.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: decoupling configuration management from the data path (Matchmaker Paxos); lattice/CRDT-style consensus-free reconfiguration extended toward ordered SMR; learner-based smooth membership transitions in production Raft. Groups: MSR (Lamport/Malkhi lineage), Technion, UC Berkeley (Matchmaker), and the etcd/TiKV/Cockroach engineering communities. *(frontier — verify)* Recent proposals claim fully non-blocking reconfiguration under concurrent failures by precomputing overlap quorums, but rigorous liveness proofs under adversarial failure timing are still being established.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Xiong et al. (2025) on *ReCraft: Self-Contained Split, Merge, and Membership Change of Raft Protocol* ([DOI](https://doi.org/10.1109/dsn64029.2025.00028)); and Bravo et al. (2024) on *Vertical Atomic Broadcast and Passive Replication* ([DOI](https://doi.org/10.4230/lipics.disc.2024.10)).
 
 ## 8. Future Work
 - A reconfiguration protocol with proven liveness under the failure model that triggered it.
@@ -54,6 +56,8 @@ Directions: decoupling configuration management from the data path (Matchmaker P
 - **[SOTA]** Diego Ongaro, John Ousterhout. *In Search of an Understandable Consensus Algorithm (Raft).* USENIX ATC, 2014. — [USENIX](https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro)
 - **[SOTA]** Michael Whittaker et al. *Matchmaker Paxos: A Reconfigurable Consensus Protocol.* JSys / 2020. — [arXiv](https://arxiv.org/abs/2007.09468)
 - **[Foundational]** Jacob R. Lorch, Atul Adya, William J. Bolosky, Ronnie Chaiken, John R. Douceur, Jon Howell. *The SMART Way to Migrate Replicated Stateful Services.* EuroSys, 2006. — [DOI](https://doi.org/10.1145/1217935.1217946)
+- **[SOTA]** Kezhi Xiong, Soonwon Moon, et al.. *ReCraft: Self-Contained Split, Merge, and Membership Change of Raft Protocol.* 2025. — [DOI](https://doi.org/10.1109/dsn64029.2025.00028)
+- **[SOTA]** Manuel Bravo, Gregory V. Chockler, et al.. *Vertical Atomic Broadcast and Passive Replication.* 2024. — [DOI](https://doi.org/10.4230/lipics.disc.2024.10)
 
 ## 10. Worked Example
 

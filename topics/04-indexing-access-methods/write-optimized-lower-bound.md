@@ -4,11 +4,11 @@ title: "Write-optimized index lower bounds"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Write-optimized index lower bounds
@@ -49,11 +49,11 @@ Active directions: extending lower bounds to the cell-probe model and to dynamic
 - Formal three-way (read/update/memory, i.e. RUM) impossibility frontier with matching constructions.
 
 ## 9. Key References
-- **[Foundational]** Gerth Stølting Brodal, Rolf Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html)
+- **[Foundational]** Gerth Stølting Brodal, Rolf Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html) — [DOI](https://doi.org/10.5555/644108.644201)
 - **[Foundational]** Alok Aggarwal, Jeffrey S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[SOTA]** Michael A. Bender, Martin Farach-Colton, William Jannen, et al. *An Introduction to Bε-trees and Write-Optimization.* ;login: / USENIX, 2015. — [USENIX](https://www.usenix.org/publications/login/oct15/bender)
 - **[Foundational]** Michael A. Bender, Martin Farach-Colton, et al. *Cache-Oblivious Streaming B-trees (COLA / shuttle trees).* SPAA, 2007. — [DOI](https://doi.org/10.1145/1248377.1248393)
-- **[Survey]** Manos Athanassoulis, Michael S. Kester, Lukas Maas, et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/edbt/AthanassoulisKM16.html)
+- **[Survey]** Manos Athanassoulis, Michael S. Kester, Lukas Maas, et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.uni-trier.de/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 
 ## 10. Worked Example
 

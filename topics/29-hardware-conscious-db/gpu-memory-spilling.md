@@ -4,11 +4,11 @@ title: "GPU memory management for spilling queries"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # GPU memory management for spilling queries
@@ -41,11 +41,13 @@ The Aggarwal–Vitter bounds are **tight lower bounds** in the I/O model: sortin
 ## 6. The Gap
 The I/O-complexity theory is closed (tight bounds), but **systems remain empirically open** because the model assumes intermediate sizes and access sequences are known. In reality: (1) **cardinality misestimation** means partition sizes are wrong, causing partitions to overflow $M$ mid-flight and trigger unplanned recursive spills; (2) UVM's automatic paging thrashes precisely when the working set marginally exceeds $M$ (page-fault storms), while explicit management requires accurate sizing the optimizer can't provide; (3) the choice between **spill-to-host vs offload-to-CPU vs recursive-partition** is plan-dependent and lacks a unified cost model. Closing the gap needs adaptive, **size-oblivious** out-of-core operators with competitive spill guarantees under online cardinality, plus interconnect-aware (NVLink/CXL vs PCIe) cost models.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Adaptive out-of-core operators that re-partition on overflow without a global restart, and spill-aware cardinality feedback loops in Spark-RAPIDS / cuDF *(frontier — verify)*.
 - **Grace-Hopper / unified coherent memory (NVLink-C2C, CXL)** changing the spill economics — fast cache-coherent host access narrows the PCIe cliff, prompting re-evaluation of when to spill vs offload *(frontier — verify)*.
 - HetExchange-style CPU+GPU co-execution that routes overflow to the CPU pipeline (Chrysogelos, Ailamaki / EPFL DIAS) *(frontier — verify)*.
 - Learned spill/eviction policies and Belady-imitation caching for GPU buffer managers *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kabić et al. (2025) on *Powerful GPUs or Fast Interconnects: Analyzing Relational Workloads on Modern GPUs* ([DOI](https://doi.org/10.14778/3749646.3749698)).
 
 ## 8. Future Work
 - Size-oblivious out-of-core join/sort with proven competitive spill traffic under online cardinality.
@@ -60,6 +62,7 @@ The I/O-complexity theory is closed (tight bounds), but **systems remain empiric
 - **[SOTA]** P. Chrysogelos, M. Karpathiotakis, R. Appuswamy, A. Ailamaki. *HetExchange: Encapsulating Heterogeneous CPU-GPU Parallelism in JIT Compiled Engines.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3303753.3303760)
 - **[Foundational]** D. Sleator, R. Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. (Competitive caching / spill.) — [DOI](https://doi.org/10.1145/2786.2793)
 - **[Survey]** S. Breß, et al. *GPU-Accelerated Database Systems: Survey and Open Challenges.* TLDKS, 2014. — [DOI](https://doi.org/10.1007/978-3-662-45761-0_1)
+- **[SOTA]** Marko Kabić, Bowen Wu, et al.. *Powerful GPUs or Fast Interconnects: Analyzing Relational Workloads on Modern GPUs.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749698)
 
 ## 10. Worked Example
 

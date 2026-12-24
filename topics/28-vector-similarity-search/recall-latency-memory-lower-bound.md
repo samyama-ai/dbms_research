@@ -4,11 +4,11 @@ title: "Recall-latency-memory Pareto lower bound"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -63,9 +63,9 @@ Directions: extending ALRW-style optimality from the sphere to general/data-depe
 
 ## 9. Key References
 - **[Foundational]** R. Panigrahy, K. Talwar, U. Wieder. *Lower Bounds on Near Neighbor Search via Metric Expansion.* FOCS, 2010. — [arXiv](https://arxiv.org/abs/1005.0418)
-- **[SOTA]** A. Andoni, T. Laarhoven, I. Razenshteyn, E. Waingarten. *Optimal Hashing-based Time–Space Trade-offs for Approximate Near Neighbors.* SODA, 2017. — [arXiv](https://arxiv.org/abs/1608.03580)
-- **[SOTA]** R. Guo, P. Sun, E. Lindgren, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396)
-- **[Foundational]** A. Andoni, P. Indyk, M. Pătraşcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [DBLP](https://dblp.org/rec/conf/focs/AndoniIP06.html)
+- **[SOTA]** A. Andoni, T. Laarhoven, I. Razenshteyn, E. Waingarten. *Optimal Hashing-based Time–Space Trade-offs for Approximate Near Neighbors.* SODA, 2017. — [arXiv](https://arxiv.org/abs/1608.03580) — [DOI](https://doi.org/10.1137/1.9781611974782.4)
+- **[SOTA]** R. Guo, P. Sun, E. Lindgren, et al. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (ScaNN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DOI](https://doi.org/10.4230/lipics.esa.2022.54)
+- **[Foundational]** A. Andoni, P. Indyk, M. Pătraşcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [DBLP](https://dblp.org/rec/conf/focs/AndoniIP06.html) — [DOI](https://doi.org/10.1109/focs.2006.56)
 - **[Survey]** H. Simhadri et al. *Results of the Big ANN: NeurIPS 2021 Competition.* PMLR / NeurIPS Competition Track, 2022. — [arXiv](https://arxiv.org/abs/2205.03763)
 - **[Foundational]** T. M. Cover, J. A. Thomas. *Elements of Information Theory* (rate–distortion). Wiley, 2006. — [DOI](https://doi.org/10.1002/047174882X)
 

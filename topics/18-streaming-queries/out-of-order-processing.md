@@ -4,11 +4,11 @@ title: "Out-of-order stream processing without buffering blowup"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Out-of-order stream processing without buffering blowup
@@ -64,12 +64,14 @@ Differential dataflow supports incremental updates under arbitrary partial order
 
 **Partially solved.** For bounded-disorder (K-slack) and the watermark+trigger+retraction model, the gap between upper and lower bounds is essentially closed — $O(w+K)$ is optimal and the trilemma is well-understood. The genuinely open part is **heavy-tailed / adversarial lateness**: how to choose watermarks to *minimize expected (latency + correction cost)* with provable competitive ratios, and how to bound state for **CEP / pattern** queries under disorder without enumerating exponential partial matches. Adaptive, learning-based watermark estimators lack formal regret/competitive guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Adaptive / learned watermarks:** predicting lateness distributions online to set watermarks minimizing a latency–completeness loss; the open challenge is competitive-ratio guarantees *(frontier — verify)*.
 - **Disorder-resilient CEP:** bounded-state pattern matching tolerating reordering, with speculative matching + retraction (work in the CEP community at DEBS/VLDB) *(frontier — verify)*.
 - **Watermark robustness in disaggregated/cloud-native streaming** (idle-source and skew handling across autoscaled tasks).
 - Active groups: McSherry/ETH timely-dataflow lineage, Google Dataflow/Beam team, Flink community (TU Berlin/dataArtisans alumni), Portland State (Maier/Tufte) OOP lineage.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mei et al. (2025) on *Disaggregated State Management in Apache Flink® 2.0* ([DOI](https://doi.org/10.14778/3750601.3750609)).
 
 ## 8. Future Work
 
@@ -87,6 +89,7 @@ Differential dataflow supports incremental updates under arbitrary partial order
 - **[SOTA]** Akidau, Bradshaw, Chambers, et al. *The Dataflow Model.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2824032.2824076)
 - **[Foundational]** Datar, Gionis, Indyk, Motwani. *Maintaining Stream Statistics over Sliding Windows.* SIAM J. Comput., 2002. — [DOI](https://doi.org/10.1137/S0097539701398363)
 - **[SOTA]** Carbone, Katsifodimos, Ewen, Markl, Haridi, Tzoumas. *Apache Flink: Stream and Batch Processing in a Single Engine.* IEEE Data Eng. Bull., 2015. — [PDF](https://asterios.katsifodimos.com/assets/publications/flink-deb.pdf)
+- **[SOTA]** Yuan Mei, Rui Xia, et al.. *Disaggregated State Management in Apache Flink® 2.0.* 2025. — [DOI](https://doi.org/10.14778/3750601.3750609)
 
 ## 10. Worked Example
 

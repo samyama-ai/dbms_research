@@ -4,11 +4,11 @@ title: "Cache-oblivious vs cache-conscious join tradeoff"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cache-oblivious vs cache-conscious join tradeoff
@@ -37,8 +37,10 @@ The sorting/permutation I/O lower bound $\Omega\!\big(\frac{N}{B}\log_{M/B}\frac
 ## 6. The Gap
 **Asymptotically the bounds match** (both hit external-memory optimum under tall-cache) — so the theory question is largely settled. The genuinely **partially-solved** part is the practice–theory gap: (i) **TLB reach** and hardware prefetchers, unmodeled by the ideal-cache model, persistently favor tuned cache-conscious radix; (ii) without tall-cache (some real L1/TLB regimes), cache-oblivious is provably *not* optimal; (iii) constants and write-traffic differ. Closing it means a refined model capturing TLB/prefetch under which a cache-oblivious join provably matches tuned code — open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: TLB- and prefetch-aware refined cost models; cache-oblivious layouts for NUMA and tiered/CXL memory where the "hierarchy" has more levels, plausibly tipping the balance toward oblivious designs *(frontier — verify)*; revisiting the partition-vs-no-partition debate on very-large-LLC server CPUs and on GPUs *(frontier — verify)*. Groups: ETH Zürich (Alonso/Teubner lineage), Saarland/TU Dortmund (Dittrich), MIT (Bender/Demaine cache-oblivious theory), TUM.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lutsch et al. (2024) on *Benchmarking Analytical Query Processing in Intel SGXv2* ([DOI](https://doi.org/10.48786/edbt.2025.41)); and Kuschewski et al. (2024) on *High-Performance Query Processing with NVMe Arrays: Spilling without Killing Performance* ([DOI](https://doi.org/10.1145/3698813)).
 
 ## 8. Future Work
 A memory-hierarchy model that prices TLB and prefetch so cache-oblivious optimality claims transfer to wall-clock; cache-oblivious worst-case-optimal multi-way joins; adaptive algorithms that detect the hierarchy at runtime; tiered-memory (DRAM/CXL/PMEM) oblivious joins.
@@ -50,6 +52,8 @@ A memory-hierarchy model that prices TLB and prefetch so cache-oblivious optimal
 - **[SOTA]** C. Balkesen, J. Teubner, G. Alonso, M. T. Özsu. *Main-Memory Hash Joins on Multi-Core CPUs: Tuning to the Underlying Hardware.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544839) · [DBLP](https://dblp.org/rec/conf/icde/BalkesenTAO13.html)
 - **[SOTA]** S. Blanas, Y. Li, J. M. Patel. *Design and Evaluation of Main Memory Hash Join Algorithms for Multi-core CPUs.* SIGMOD, 2011. — [DOI](https://doi.org/10.1145/1989323.1989328)
 - **[Survey]** S. Schuh, X. Chen, J. Dittrich. *An Experimental Comparison of Thirteen Relational Equi-Joins in Main Memory.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882917) · [DBLP](https://dblp.org/rec/conf/sigmod/SchuhCD16.html)
+- **[SOTA]** Adrian Lutsch, Muhammad El-Hindi, et al.. *Benchmarking Analytical Query Processing in Intel SGXv2.* 2024. — [DOI](https://doi.org/10.48786/edbt.2025.41)
+- **[SOTA]** Maximilian Kuschewski, Jana Giceva, et al.. *High-Performance Query Processing with NVMe Arrays: Spilling without Killing Performance.* 2024. — [DOI](https://doi.org/10.1145/3698813)
 
 ## 10. Worked Example
 

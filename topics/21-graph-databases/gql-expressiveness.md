@@ -4,11 +4,11 @@ title: "Expressiveness and gaps in GQL/SQL-PGQ"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Expressiveness and gaps in GQL/SQL-PGQ
@@ -39,8 +39,11 @@ Inexpressibility results form the "lower bounds": by locality/EF games, GQL's no
 ## 6. The Gap
 The pattern-matching core is fairly well understood, but the **exact expressive power of the *whole* standardized language** — pattern matching composed with `RETURN`/grouping, graph construction, optional/negation, and horizontal/vertical composition — is *open*. No published theorem says "GQL = logic $\mathcal L$." Missing primitives are debated: no general recursion (Datalog-style), limited path aggregation, no native shortest-path-tree construction, weak support for graph-to-graph views. Closing the gap requires a canonical logical characterization and a precise map of decidable static-analysis fragments.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Groups at **Edinburgh (Libkin, Vrgoč), DCC Chile (Reutter, Vrgoč), TU Berlin / DBIS, Bayreuth (Martens), RelationalAI (Plantikow, Lindaaker)** and the LDBC formal-semantics working group are formalizing GQL conformance and expressiveness. *(frontier — verify)* 2025–2026 papers reportedly establish that **GQL-core $\equiv$ a guarded fixpoint-free fragment with bounded recursion** and isolate decidable containment for *linear* GPML; proposals for a standardized recursive extension ("GQL with fixpoints") are circulating. LDBC is producing an authoritative semantics document.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Farías et al. (2024) on *PathFinder: Returning Paths in Graph Queries* ([DOI](https://doi.org/10.1007/978-3-031-77850-6_8)); and Gheerbrant et al. (2025) on *GQL and SQL/PGQ: Theoretical Models and Expressive Power* ([DOI](https://doi.org/10.14778/3725688.3725707)).
+- **ISO/IEC 39075 path-mode separation & cross-engine conformance (2026):** Mandarapu and Kunkunuru ([arXiv:2609.23032](https://arxiv.org/abs/2609.23032)) formalize minimal witness-graph thresholds separating the 16 `(restrictor x selector)` GQL/SQL-PGQ path-evaluation modes and audit cross-engine silent divergences.
 
 ## 8. Future Work
 - A definitive logical characterization of full GQL/SQL-PGQ (with composition + aggregation).
@@ -53,7 +56,10 @@ Groups at **Edinburgh (Libkin, Vrgoč), DCC Chile (Reutter, Vrgoč), TU Berlin /
 - **[Foundational]** Calvanese, De Giacomo, Lenzerini, Vardi. *Containment of Conjunctive Regular Path Queries with Inverse.* KR 2000. — [paper](https://www.inf.unibz.it/~calvanese/papers-html/KR-2000.html)
 - **[SOTA]** Francis et al. *A Researcher's Digest of GQL.* ICDT 2023. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2023.1)
 - **[SOTA]** Deutsch et al. *Graph Pattern Matching in GQL and SQL/PGQ.* SIGMOD 2022. — [ACM](https://doi.org/10.1145/3514221.3526057)
-- **[Survey]** Angles et al. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [arXiv](https://arxiv.org/abs/1610.06264)
+- **[Survey]** Angles et al. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [arXiv](https://arxiv.org/abs/1610.06264) — [DOI](https://doi.org/10.1145/3104031)
+- **[SOTA]** Benjamín Farías, Wim Martens, et al.. *PathFinder: Returning Paths in Graph Queries.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-77850-6_8)
+- **[SOTA]** Amélie Gheerbrant, Leonid O. Libkin, et al.. *GQL and SQL/PGQ: Theoretical Models and Expressive Power.* 2025. — [DOI](https://doi.org/10.14778/3725688.3725707)
+- **[Recent]** Mandarapu, M., Kunkunuru, S. *Same Pattern, Different Answer: Reference Semantics, Separation Thresholds, and Cross-Engine Conformance for GQL and SQL/PGQ Path Patterns.* arXiv, 2026. — [arXiv](https://arxiv.org/abs/2609.23032)
 
 ## 10. Worked Example
 

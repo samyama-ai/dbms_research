@@ -4,11 +4,11 @@ title: "Non-Blocking Atomic Commit at Scale"
 topic: 10-consensus-coordination
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Non-Blocking Atomic Commit at Scale
@@ -37,8 +37,10 @@ Any non-blocking commit must, on the decision, perform work equivalent to one co
 ## 6. The Gap
 The qualitative answer (replicate the coordinator) is known and deployed, so 3PC's *extra synchrony assumption* is provably avoidable. The **open** part is the *cost*: can commit be non-blocking at **2PC's exact common-case latency** (no additive consensus round) without conflict-freedom assumptions, across many shards and wide-area links? TAPIR/Janus get there only for conflict-free workloads; under contention they fall back to extra rounds. No protocol simultaneously achieves: 1-RTT common case, contention-robust, partition-graceful, and minimal durable writes. Whether that combination is impossible or merely undiscovered is genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (a) **deterministic databases** (Calvin/Aria lineage, Abadi & collaborators) that pre-order transactions to avoid the commit vote entirely; (b) leaderless/EPaxos-style commit merging ordering and atomicity; (c) RDMA- and CXL-accelerated commit paths cutting the durable-write term; (d) **detock**/deterministic geo-commit reducing cross-region rounds. Groups: Abadi (UMD), Aguilera/Microsoft Research, Zhang/Ports lineage (UW), CockroachDB/FoundationDB engineering teams. A 2025–2026 frontier explores commit on **disaggregated memory** where the durable-write semantics change entirely *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Geng et al. (2025) on *Tiga: Accelerating Geo-Distributed Transactions with Synchronized Clocks* ([DOI](https://doi.org/10.1145/3731569.3764854)).
 
 ## 8. Future Work
 - A tight lower bound separating contention-robust 1-RTT commit from conflict-free 1-RTT commit.
@@ -49,10 +51,11 @@ Directions: (a) **deterministic databases** (Calvin/Aria lineage, Abadi & collab
 ## 9. Key References
 - **[Foundational]** Gray, J., Lamport, L. *Consensus on Transaction Commit.* ACM TODS, 2006. — [DOI](https://doi.org/10.1145/1132863.1132867)
 - **[Foundational]** Skeen, D. *Nonblocking Commit Protocols.* SIGMOD, 1981. — [DOI](https://doi.org/10.1145/582318.582339)
-- **[SOTA]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** Corbett, J., et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Zhang, I., et al. *Building Consistent Transactions with Inconsistent Replication (TAPIR).* SOSP, 2015. — [DOI](https://doi.org/10.1145/2815400.2815404)
 - **[SOTA]** Mu, S., Nelson, L., Lloyd, W., Li, J. *Consolidating Concurrency Control and Consensus for Commits under Conflicts (Janus).* OSDI, 2016. — [USENIX](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/mu)
 - **[Survey]** Bernstein, P., Hadzilacos, V., Goodman, N. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/rec/books/aw/BernsteinHG87.html)
+- **[SOTA]** Jinkun Geng, Shuai Mu, et al.. *Tiga: Accelerating Geo-Distributed Transactions with Synchronized Clocks.* 2025. — [DOI](https://doi.org/10.1145/3731569.3764854)
 
 ## 10. Worked Example
 

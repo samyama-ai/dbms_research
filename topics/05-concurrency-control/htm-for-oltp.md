@@ -4,11 +4,11 @@ title: "Hardware Transactional Memory for OLTP"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hardware Transactional Memory for OLTP
@@ -43,8 +43,10 @@ Fundamental limits are *physical/architectural*, not complexity-theoretic: best-
 ## 6. The Gap
 Empirically open. We know HTM helps *small, low-contention* transactions and needs chopping + fallback elsewhere, but there is no general, workload-portable method to (a) decompose arbitrary transactions into capacity-fitting HTM regions automatically while preserving serializability, and (b) predict when HTM wins. The gap is between hand-tuned demonstrations and a principled, automatic HTM CC framework. Closing it needs automatic transaction chopping with capacity/abort models and robust fallback that avoids the lemming effect — plus newer hardware (larger HTM capacity, ARM TME, PM-backed HTM) re-opening the design space.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: HTM on ARM TME and on persistent memory; HTM-assisted latch-free indexes and learned-index concurrency; combining HTM with epoch-based OCC. *(frontier — verify)* Given Intel's deprecation/disabling of TSX on many client parts, 2025–2026 work appears to be shifting toward ARM TME and toward GPU/CXL-coherence-based transactional primitives, with renewed interest in HTM for short index critical sections rather than whole-transaction wrapping; treat specific 2025–2026 system claims as unverified.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Behrang et al. (2025) on *DR.FIX: Automatically Fixing Data Races at Industry Scale* ([DOI](https://doi.org/10.1145/3729265)).
 
 ## 8. Future Work
 - Automatic, serializability-preserving transaction chopping for HTM capacity.
@@ -58,6 +60,7 @@ Directions: HTM on ARM TME and on persistent memory; HTM-assisted latch-free ind
 - **[SOTA]** Wang, Qian, Li, Chen. *Using Restricted Transactional Memory to Build a Scalable In-Memory Database (DBX).* EuroSys, 2014. — [DOI](https://doi.org/10.1145/2592798.2592815)
 - **[SOTA]** Yoo, Hughes, Lai, Rajwar. *Performance Evaluation of Intel Transactional Synchronization Extensions for High-Performance Computing.* SC, 2013. — [DOI](https://doi.org/10.1145/2503210.2503232)
 - **[Survey]** Harris, Larus, Rajwar. *Transactional Memory (2nd ed.).* Morgan & Claypool, 2010. — [DOI](https://doi.org/10.1007/978-3-031-01728-5)
+- **[SOTA]** Farnaz Behrang, Zhizhou Zhang, et al.. *DR.FIX: Automatically Fixing Data Races at Industry Scale.* 2025. — [DOI](https://doi.org/10.1145/3729265)
 
 ## 10. Worked Example
 

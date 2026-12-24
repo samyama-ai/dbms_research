@@ -4,11 +4,11 @@ title: "Streaming and Windowed Provenance"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Streaming and Windowed Provenance
@@ -48,8 +48,8 @@ A formal sliding-window provenance model with tight space lower/upper bounds per
 - **[SOTA]** Boris Glavic, Kyumars Sheykh Esmaili, Peter M. Fischer, Nesime Tatbul. *Ariadne: Managing Fine-Grained Provenance on Data Streams.* DEBS, 2013. — [DOI](https://doi.org/10.1145/2488222.2488256)
 - **[SOTA]** Dimitris Palyvos-Giannas, Vincenzo Gulisano, Marina Papatriantafilou. *GeneaLog: Fine-grained Data Streaming Provenance at the Edge.* Middleware, 2018 (extended in Parallel Computing, 2019). — [DOI](https://doi.org/10.1145/3274808.3274826)
 - **[Foundational]** Mayur Datar, Aristides Gionis, Piotr Indyk, Rajeev Motwani. *Maintaining Stream Statistics over Sliding Windows.* SIAM J. Computing, 2002. — [DOI](https://doi.org/10.1137/S0097539701398363)
-- **[Foundational]** Vladimir Braverman, Rafail Ostrovsky. *Smooth Histograms for Sliding Windows.* FOCS, 2007. — [DBLP search](https://dblp.org/search?q=Smooth+Histograms+for+Sliding+Windows)
-- **[Foundational]** Todd Green, Grigoris Karvounarakis, Val Tannen. *Provenance Semirings.* PODS, 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html)
+- **[Foundational]** Vladimir Braverman, Rafail Ostrovsky. *Smooth Histograms for Sliding Windows.* FOCS, 2007. — [DBLP search](https://dblp.org/search?q=Smooth+Histograms+for+Sliding+Windows) — [DOI](https://doi.org/10.1109/focs.2007.55)
+- **[Foundational]** Todd Green, Grigoris Karvounarakis, Val Tannen. *Provenance Semirings.* PODS, 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html) — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Survey]** Boris Glavic. *Data Provenance.* Foundations and Trends in Databases, 2021. — [DOI](https://doi.org/10.1561/1900000068)
 
 ## 10. Worked Example

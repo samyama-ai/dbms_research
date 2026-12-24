@@ -4,11 +4,11 @@ title: "Faster-than-AGM joins via fast matrix multiplication"
 topic: 03-query-processing
 status: solved-but-impractical
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Faster-than-AGM joins via fast matrix multiplication
@@ -41,9 +41,11 @@ The natural barrier is the value of $\omega$ itself: it is **conjectured (but un
 
 There are **two gaps**, and the problem is "solved-but-impractical" because of the second. (1) *Theory gap:* the FMM-based upper bounds depend on $\omega$, whose true value (conjectured $2$) is unknown, so exact exponents for FMM-aided CQ counting are not pinned down. (2) *Practicality gap (the dominant one):* the asymptotically fast FMM algorithms have galactic constants and only help counting/Boolean/aggregate variants — full enumeration is bounded below by output size. Thus the speedups are real and proven asymptotically (hence "solved") but essentially never realizable in a deployed engine (hence "impractical"). Closing the practical gap would require a *practical* subcubic matrix multiply or relational encodings that exploit Strassen-level (not galactic) FMM.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (1) **FMM-aware CQ counting** — tight exponents for counting/Boolean conjunctive (and aggregate/semiring) queries as a function of width and $\omega$; (2) **rectangular and sparse FMM** refinements feeding output-sensitive subgraph counting; (3) ongoing improvements to $\omega$ via the laser method and its refinements *(frontier — verify: the 2023–2024 Williams–Xu–Xu–Zhou and follow-ups pushing $\omega$ below $2.372$)*; (4) **practical** angles: when Strassen-level recursion plus relational/Boolean tricks (e.g., for path counting, reachability, GNN message passing) actually pays off on real hardware/GPUs. Groups: Vassilevska Williams (MIT) and the FMM-exponent community; Abo Khamis/Ngo/Rudra and Olteanu on FMM-aided FAQ/counting; the fine-grained-complexity community (Bringmann, Künnemann) on matching lower bounds.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2025) on *Fast Matrix Multiplication meets the Submodular Width* ([DOI](https://doi.org/10.1145/3725235)).
 
 ## 8. Future Work
 
@@ -57,10 +59,11 @@ Directions: (1) **FMM-aware CQ counting** — tight exponents for counting/Boole
 
 - **[Foundational]** Itai, Rodeh. *Finding a Minimum Circuit in a Graph.* SIAM J. Computing, 1978 (triangles via matrix multiplication). — [DOI](https://doi.org/10.1137/0207033)
 - **[Foundational]** Alon, Yuster, Zwick. *Finding and Counting Given Length Cycles.* Algorithmica, 1997 (sparse subgraph counting via FMM). — [DOI](https://doi.org/10.1007/BF02523189)
-- **[SOTA]** Alman, Duan, Vassilevska Williams, Xu, Xu, Zhou. *More Asymmetry Yields Faster Matrix Multiplication.* SODA 2025 *(frontier — verify exact venue/exponent)*. — [arXiv](https://arxiv.org/abs/2404.16349)
-- **[SOTA]** Abo Khamis, Curtin, Moseley, Ngo, Nguyen, Olteanu, Schleich. *Functional Aggregate Queries with Additive Inequalities / FMM-aided evaluation.* (FAQ / counting line) PODS/SIGMOD, 2019–2021. — [arXiv](https://arxiv.org/abs/1812.09526)
+- **[SOTA]** Alman, Duan, Vassilevska Williams, Xu, Xu, Zhou. *More Asymmetry Yields Faster Matrix Multiplication.* SODA 2025 *(frontier — verify exact venue/exponent)*. — [arXiv](https://arxiv.org/abs/2404.16349) — [DOI](https://doi.org/10.1137/1.9781611978322.63)
+- **[SOTA]** Abo Khamis, Curtin, Moseley, Ngo, Nguyen, Olteanu, Schleich. *Functional Aggregate Queries with Additive Inequalities / FMM-aided evaluation.* (FAQ / counting line) PODS/SIGMOD, 2019–2021. — [arXiv](https://arxiv.org/abs/1812.09526) — [DOI](https://doi.org/10.1145/3426865)
 - **[Survey]** Vassilevska Williams. *On Some Fine-Grained Questions in Algorithms and Complexity.* ICM 2018 (BMM/triangle hardness and FMM). — [DOI](https://doi.org/10.1142/9789813272880_0188)
-- **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Mahmoud Abo Khamis, Xiao Hu, Dan Mircea Suciu. *Fast Matrix Multiplication meets the Submodular Width.* 2025. — [DOI](https://doi.org/10.1145/3725235)
 
 ## 10. Worked Example
 

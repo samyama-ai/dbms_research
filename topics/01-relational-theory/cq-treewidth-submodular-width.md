@@ -4,11 +4,11 @@ title: "Tractable CQs via Treewidth/Submodular Width"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tractable CQs via Treewidth/Submodular Width
@@ -58,12 +58,14 @@ $$
 
 For **bounded-arity** CQs the frontier is *closed*: treewidth, via Grohe's dichotomy. For **general (unbounded-arity) CQs**, submodular width is the proven frontier for **fixed-parameter tractability** (Marx, under ETH) — but several gaps remain: (i) the precise relationship between **subw upper bounds (PANDA) and matching unconditional lower bounds** beyond ETH; (ii) tractability of **counting (#CQ)** and **enumeration** is governed by *different* (stricter) measures, not yet unified; (iii) the constants/exponents hidden in $\tilde O$ and whether subw is computable efficiently. So: closed for Boolean bounded-arity decision; **partially open** for general/counting/enumeration variants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Information-theoretic query evaluation**: extending **FAQ/PANDA** with Shannon-inequality machinery, **degree-aware** and **output-sensitive** bounds (Abo Khamis, Ngo, Suciu; Joglekar, Ré). *(frontier — verify)* Tighter "polymatroid bound" vs. "Shannon bound" separations for join output size remain actively studied.
 - **WCOJ in real systems**: integration into DuckDB, Umbra, and graph engines; cost-based mixing of binary and WCOJ plans. *(frontier — verify)* Learned/adaptive width-aware optimizers.
 - **Enumeration & counting dichotomies** beyond free-connex (Carmeli, Kröll, Schweikardt, Segoufin), and **CQs with negation/aggregation**.
 - **Disjunctive/UCQ and CQ-with-comparisons** width theory.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)); and Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)).
 
 ## 8. Future Work
 
@@ -81,6 +83,8 @@ For **bounded-arity** CQs the frontier is *closed*: treewidth, via Grohe's dicho
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, D. Suciu. *What do Shannon-type inequalities, submodular width, and disjunctive Datalog have to do with one another? (PANDA).* PODS, 2017. — [DOI](https://doi.org/10.1145/3034786.3056105)
 - **[SOTA]** C. R. Aberger, S. Tu, K. Olukotun, C. Ré. *EmptyHeaded: a relational engine for graph processing.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2915213)
 - **[Survey]** D. Olteanu, M. Schleich. *Factorized databases.* SIGMOD Record, 2016. — [DOI](https://doi.org/10.1145/3003665.3003667)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
 
 ## 10. Worked Example
 

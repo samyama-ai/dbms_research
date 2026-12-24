@@ -4,11 +4,11 @@ title: "Bug-Inducing Query Minimization"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bug-Inducing Query Minimization
@@ -55,12 +55,14 @@ ddmin is **1-minimal** in $O(n^2)$ oracle calls (worst case), typically near $O(
 
 We have provable **1-minimality** (ddmin) and validity-preserving tree-minimality (HDD/Perses) efficiently; we **lack** efficient *global* minimality with guarantees, which is provably out of reach under the black-box non-monotone model. The practical gap is for the *coupled* query+schema+data triple: current tools shrink the query well but reduce data/schema less aggressively, and there is no near-minimality certificate. *Partially-solved*: local guarantees are solid; global/near-minimality with certificates is open. Probabilistic reducers (ProbDD) improve empirical size but still without provable bounds.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Joint query+schema+data** reduction with binding-aware edits and SMT-assisted data shrinking *(frontier — verify)*.
 - **ProbDD / learned** reducers giving smaller outputs and (sought) probabilistic near-minimality guarantees *(frontier — verify)*.
 - LLM-assisted transformation generation (e.g., rewriting subqueries to constants) to escape local minima.
 - Groups: Zhendong Su / Chengnian Sun (Perses, ProbDD lineage), Andreas Zeller (delta debugging), Manuel Rigger (NUS, SQL-specific reducers).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *LPR: Large Language Models-Aided Program Reduction* ([DOI](https://doi.org/10.1145/3650212.3652126)); and Zhang et al. (2025) on *Toward a Better Understanding of Probabilistic Delta Debugging* ([DOI](https://doi.org/10.1109/icse55347.2025.00117)).
 
 ## 8. Future Work
 
@@ -76,6 +78,8 @@ We have provable **1-minimality** (ddmin) and validity-preserving tree-minimalit
 - **[SOTA]** C. Sun, Y. Li, Q. Zhang, T. Gu, Z. Su. *Perses: Syntax-Guided Program Reduction.* ICSE, 2018. — [DOI](https://doi.org/10.1145/3180155.3180236)
 - **[SOTA]** G. Wang, R. Shen, J. Chen, Y. Xiong, L. Zhang. *Probabilistic Delta Debugging (ProbDD).* ESEC/FSE, 2021. — [DOI](https://doi.org/10.1145/3468264.3468625)
 - **[SOTA]** J. Regehr et al. *Test-Case Reduction for C Compiler Bugs (C-Reduce).* PLDI, 2012. — [DOI](https://doi.org/10.1145/2345156.2254104)
+- **[SOTA]** Mengxiao Zhang, Yongqiang Tian, et al.. *LPR: Large Language Models-Aided Program Reduction.* 2024. — [DOI](https://doi.org/10.1145/3650212.3652126)
+- **[SOTA]** Mengxiao Zhang, Zhenyang Xu, et al.. *Toward a Better Understanding of Probabilistic Delta Debugging.* 2025. — [DOI](https://doi.org/10.1109/icse55347.2025.00117)
 
 ## 10. Worked Example
 

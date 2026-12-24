@@ -4,11 +4,11 @@ title: "Elastic operator rescaling with state migration"
 topic: 18-streaming-queries
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Elastic operator rescaling with state migration
@@ -38,8 +38,10 @@ Minimum-transfer rebalancing under a hard load-balance constraint is **NP-hard**
 ## 6. The Gap
 Movement-minimization and snapshot-correctness are individually well-understood; the **empirically-open** gap is the *joint* objective: provably minimizing latency disruption **and** moved bytes **and** preserving exactly-once, **online**, under live (non-stop) migration of very large (multi-GB) state. Megaphone shows latency control is achievable but does not give global optimality; auto-scaling controllers (DS2/Dhalion) decide *when/how much* to scale but treat migration cost as a black box. Closing it needs a unified model coupling the scaling controller, the partition-assignment optimizer, and the migration scheduler with end-to-end SLO guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: serverless/cloud-native elastic streaming with disaggregated state stores enabling cheaper rescaling (state in remote KV / object storage so migration becomes re-pointing rather than copying) *(frontier — verify)*; learned/predictive auto-scaling controllers extending DS2; incremental, SLO-aware live migration for windowed-join state. Groups: ETH Zürich (Megaphone / Timely lineage, Roscoe/Hoffmann), KTH/Edinburgh (Kalavri — DS2), TU Berlin DIMA, and the Flink community (adaptive scheduler, disaggregated state).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Psarakis et al. (2025) on *Styx: Transactional Stateful Functions on Streaming Dataflows* ([DOI](https://doi.org/10.1145/3725363)).
 
 ## 8. Future Work
 - A single optimizer jointly minimizing moved bytes, latency spike, and reconfiguration time with SLO guarantees.
@@ -53,6 +55,7 @@ Active: serverless/cloud-native elastic streaming with disaggregated state store
 - **[SOTA]** A. Floratou, A. Agrawal, B. Graham, S. Rao, K. Ramasamy. *Dhalion: Self-Regulating Stream Processing in Heron.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3137765.3137786)
 - **[Foundational]** K. M. Chandy, L. Lamport. *Distributed Snapshots: Determining Global States of Distributed Systems.* ACM TOCS, 1985. — [DOI](https://doi.org/10.1145/214451.214456)
 - **[Foundational]** P. Carbone, S. Ewen, G. Fóra, S. Haridi, et al. *State Management in Apache Flink: Consistent Stateful Distributed Stream Processing.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3137765.3137777)
+- **[SOTA]** Kyriakos Psarakis, George Christodoulou, et al.. *Styx: Transactional Stateful Functions on Streaming Dataflows.* 2025. — [DOI](https://doi.org/10.1145/3725363)
 
 ## 10. Worked Example
 

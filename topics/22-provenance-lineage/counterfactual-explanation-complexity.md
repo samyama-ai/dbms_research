@@ -4,11 +4,11 @@ title: "Counterfactual Explanation Complexity"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Counterfactual Explanation Complexity
@@ -51,9 +51,11 @@ For non-hierarchical self-join-free CQs, responsibility is **NP-hard**, and as i
 
 The **decision/exact dichotomy for self-join-free CQs is closed**. Open gaps: (1) queries **with self-joins** — no full dichotomy; (2) **approximability of responsibility** on the hard side — the exact inapproximability constant is not pinned down; (3) **UCQs, aggregation, and negation**; (4) tight FPRAS-vs-inapproximability boundary for Shapley contribution beyond the hierarchical class. So the problem is genuinely *partially solved*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Hot directions: **Shapley- and Banzhaf-value** measures of tuple importance and their fine-grained complexity (Kimelfeld, Livshits, Bertossi groups), and **causality for ML and fairness over databases**. *(frontier — verify)* 2024–2025 work tightens **FPRAS / approximation** results for Banzhaf values and explores **knowledge-compilation (d-DNNF)** to make responsibility/Shapley tractable on circuit-bounded instances. Connections to **SHAP explanations** for tabular ML and to **database repairs under denial constraints** are active.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 
@@ -69,6 +71,7 @@ Hot directions: **Shapley- and Banzhaf-value** measures of tuple importance and 
 - **[SOTA]** Livshits, Bertossi, Kimelfeld, Sebag. *The Shapley Value of Tuples in Query Answering.* ICDT, 2020 (LMCS, 2021). — [arXiv](https://arxiv.org/abs/1904.08679) · [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2020.20)
 - **[Foundational]** Dalvi, Suciu. *Efficient Query Evaluation on Probabilistic Databases.* VLDB Journal, 2007. — [DOI](https://doi.org/10.1007/s00778-006-0004-3)
 - **[Survey]** Bertossi, Salimi. *From Causes for Database Queries to Repairs and Model-Based Diagnosis and Back.* Theory of Computing Systems, 2017. — [arXiv](https://arxiv.org/abs/1507.00257) · [DOI](https://doi.org/10.1007/s00224-016-9718-9)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

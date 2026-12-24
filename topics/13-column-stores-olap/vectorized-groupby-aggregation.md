@@ -4,11 +4,11 @@ title: "Group-By Aggregation on Columns"
 topic: 13-column-stores-olap
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Group-By Aggregation on Columns
@@ -46,8 +46,10 @@ Any aggregation reads all input: $\Omega(n/B)$ I/Os and $\Omega(n)$ time uncondi
 ## 6. The Gap
 Asymptotically the problem is "closed" ($\Theta(n)$ for distributive aggregates). The real gap is **constant-factor and robustness**: no single operator provably dominates across $(g,\text{skew},\text{key-width},\text{hardware})$, and the hash/sort crossover is hardware- and data-dependent. Closing it means either a proven instance-optimal adaptive operator or a tight cost model that picks the winner without trial execution.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) *unified adaptive aggregation* that morphs between hashing, radix-partitioning, and sorting based on runtime cardinality/skew samples (DuckDB, Umbra teams); (ii) SIMD/AVX-512 and ARM SVE group-by kernels with conflict-detection for in-register accumulation; (iii) learned cardinality feedback to pre-size tables and choose fan-out; (iv) skew-aware "heavy-hitter offloading" where a few hot groups get dedicated accumulators. Frontier: *near-bandwidth-saturating, fully skew-robust single-operator aggregation across CPU+GPU with no plan-time strategy choice* remains unachieved *(frontier — verify)*. Groups: Neumann (TUM), Boncz/CWI, Ross (Columbia), the DuckDB Labs and Velox communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)).
 
 ## 8. Future Work
 - A provably instance-optimal aggregation operator parameterized by the group-size distribution.
@@ -56,11 +58,12 @@ Directions: (i) *unified adaptive aggregation* that morphs between hashing, radi
 - Co-design with columnar compression so aggregation runs on encoded data (RLE/dictionary) without full decode.
 
 ## 9. Key References
-- **[Foundational]** Gray, Chaudhuri, Bosworth, Layman, et al. *Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals.* ICDE 1996. — [arXiv](https://arxiv.org/abs/cs/0701155)
+- **[Foundational]** Gray, Chaudhuri, Bosworth, Layman, et al. *Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals.* ICDE 1996. — [arXiv](https://arxiv.org/abs/cs/0701155) — [DOI](https://doi.org/10.1023/a:1009726021843)
 - **[Foundational]** Boncz, Zukowski, Nes. *MonetDB/X100: Hyper-Pipelining Query Execution.* CIDR 2005. — [PDF](https://www.cidrdb.org/cidr2005/papers/P19.pdf)
 - **[SOTA]** Leis, Boncz, Kemper, Neumann. *Morsel-Driven Parallelism: A NUMA-Aware Query Evaluation Framework for the Many-Core Age.* SIGMOD 2014. — [DOI](https://doi.org/10.1145/2588555.2610507)
 - **[SOTA]** Polychroniou, Raghavan, Ross. *Rethinking SIMD Vectorization for In-Memory Databases.* SIGMOD 2015. — [DOI](https://doi.org/10.1145/2723372.2747645)
-- **[SOTA]** Balkesen, Teubner, Alonso, Özsu. *Main-Memory Hash Joins on Modern Processor Architectures.* IEEE TKDE / VLDB lineage, 2014. — [DBLP](https://dblp.org/rec/journals/tkde/BalkesenTAO15.html)
+- **[SOTA]** Balkesen, Teubner, Alonso, Özsu. *Main-Memory Hash Joins on Modern Processor Architectures.* IEEE TKDE / VLDB lineage, 2014. — [DBLP](https://dblp.org/rec/journals/tkde/BalkesenTAO15.html) — [DOI](https://doi.org/10.1109/tkde.2014.2313874)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
 
 ## 10. Worked Example
 

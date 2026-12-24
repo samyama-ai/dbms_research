@@ -4,11 +4,11 @@ title: "Conditional FD Implication Theory"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Conditional FD Implication Theory
@@ -59,12 +59,14 @@ CFD implication is decidable in **coNP** and satisfiability in **NP** (Fan et al
 
 The **classical decision questions are essentially closed**: tight NP/coNP completeness with a complete axiomatization for CFDs and CINDs. The open frontier is on the **approximate / probabilistic** side: a clean, unified implication theory and axiomatization for AFDs under various error measures ($g_3$, mutual-information, $\tau$), tight sample-complexity bounds for PAC-style discovery, and complexity of *discovering minimal-error* CFDs rather than exact ones. Bridging the entropic-relaxation view (Kenig–Suciu) to a practical proof system is the gap whose closure is sought.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Entropic / information-theoretic implication** unifying exact, approximate, and conditional dependencies (Kenig, Suciu, Albarghouthi). *(frontier — verify)* Recent work tightens "exact implies approximate" relaxation bounds and extends to differential-privacy-aware dependency reasoning.
 - **ML-assisted dependency discovery** and integration with **HoloClean**-style probabilistic cleaning; denial-constraint discovery (Pena, Naumann, *VLDB* 2019+) subsumes many CFDs.
 - *(frontier — verify)* Use of CFD/denial-constraint reasoning to validate and repair LLM-extracted or synthetic tabular data is an emerging applied direction.
 - Fine-grained complexity of approximate-FD discovery via sampling and sketching.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yan et al. (2024) on *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models* ([DOI](https://doi.org/10.1145/3698811)); and Ni et al. (2024) on *Automatic Data Repair: Are We Ready to Deploy?* ([DOI](https://doi.org/10.14778/3675034.3675051)).
 
 ## 8. Future Work
 
@@ -77,10 +79,12 @@ The **classical decision questions are essentially closed**: tight NP/coNP compl
 
 - **[Foundational]** W. Fan, F. Geerts, X. Jia, A. Kementsietsidis. *Conditional functional dependencies for capturing data inconsistencies.* ACM TODS, 2008. — [DOI](https://doi.org/10.1145/1366102.1366103)
 - **[SOTA]** W. Fan, F. Geerts, J. Li, M. Xiong. *Discovering conditional functional dependencies.* IEEE TKDE, 2011. — [DOI](https://doi.org/10.1109/TKDE.2010.154)
-- **[SOTA]** B. Kenig, D. Suciu. *Integrity constraints revisited: from exact to approximate implication.* ICDT / Logical Methods in Computer Science, 2020–2022. — [arXiv](https://arxiv.org/abs/1812.09987)
+- **[SOTA]** B. Kenig, D. Suciu. *Integrity constraints revisited: from exact to approximate implication.* ICDT / Logical Methods in Computer Science, 2020–2022. — [arXiv](https://arxiv.org/abs/1812.09987) — [DOI](https://doi.org/10.46298/lmcs-18(1:5)2022)
 - **[Survey]** T. Papenbrock, F. Naumann, et al. *Functional dependency discovery: an experimental evaluation of seven algorithms.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2794367.2794377)
 - **[SOTA]** T. Rekatsinas, X. Chu, I. F. Ilyas, C. Ré. *HoloClean: holistic data repairs with probabilistic inference.* PVLDB, 2017. — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[Foundational]** H. Mannila, K.-J. Räihä. *Algorithms for inferring functional dependencies from relations.* Data & Knowledge Engineering, 1994. — [DOI](https://doi.org/10.1016/0169-023X(94)90023-X)
+- **[SOTA]** Mengyi Yan, Yaoshu Wang, et al.. *GIDCL: A Graph-Enhanced Interpretable Data Cleaning Framework with Large Language Models.* 2024. — [DOI](https://doi.org/10.1145/3698811)
+- **[SOTA]** Wei Ni, Xiaoye Miao, et al.. *Automatic Data Repair: Are We Ready to Deploy?.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675051)
 
 ## 10. Worked Example
 

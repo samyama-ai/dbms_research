@@ -4,11 +4,11 @@ title: "Learned Indexes Under Updates"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned Indexes Under Updates
@@ -43,11 +43,13 @@ Any dynamic predecessor structure inherits the **Pătrașcu–Thorup / Pătrașc
 ## 6. The Gap
 Open. Theory gives worst-case-optimal-within-model-class (PGM) and a generic dynamic predecessor floor; systems give strong average-case structures with no robustness proof. The gap: a structure that **simultaneously** (a) matches the dynamic cell-probe floor in the worst case and (b) provably exploits benign/slowly-drifting distributions to do better, with a regret bound on staleness. No construction or impossibility currently spans both.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Drift-aware** learned indexes with online model updates and regret guarantees against an always-retraining oracle *(frontier — verify)*.
 - **Concurrency**: lock-free / latch-free updatable learned indexes for multicore and persistent memory *(frontier — verify)*.
 - Hybrid fallback (B-tree on hot adversarial regions, model elsewhere) with worst-case safety nets.
 - Groups: Kraska/DSAIL (MIT) and Microsoft Research (ALEX); Ferragina–Vinciguerra (Pisa); HKUST/CUHK (LIPP, APEX).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 - Prove amortized bounds for gapped-array learned indexes matching PMA lower bounds.
@@ -55,12 +57,14 @@ Open. Theory gives worst-case-optimal-within-model-class (PGM) and a generic dyn
 - Multidimensional and string-key dynamic learned indexes.
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
-- **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898)
+- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
+- **[SOTA]** J. Ding, et al. *ALEX: An Updatable Adaptive Learned Index.* SIGMOD, 2020. — [arXiv](https://arxiv.org/abs/1905.08898) — [DOI](https://doi.org/10.1145/3318464.3389711)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-Index: A Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
-- **[SOTA]** J. Wu, et al. *Updatable Learned Index with Precise Positions (LIPP).* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2104.05520)
-- **[Foundational]** M. Pătrașcu, E. Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Computing, 2006. — [arXiv](https://arxiv.org/abs/cs/0502041)
+- **[SOTA]** J. Wu, et al. *Updatable Learned Index with Precise Positions (LIPP).* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2104.05520) — [DOI](https://doi.org/10.14778/3457390.3457393)
+- **[Foundational]** M. Pătrașcu, E. Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Computing, 2006. — [arXiv](https://arxiv.org/abs/cs/0502041) — [DOI](https://doi.org/10.1137/s0097539705447256)
 - **[Foundational]** J. L. Bentley, J. B. Saxe. *Decomposable Searching Problems I: Static-to-Dynamic Transformation.* J. Algorithms, 1980. — [DOI](https://doi.org/10.1016/0196-6774(80)90015-2)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

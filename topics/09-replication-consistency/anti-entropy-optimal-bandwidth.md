@@ -4,11 +4,11 @@ title: "Optimal anti-entropy reconciliation bandwidth"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal anti-entropy reconciliation bandwidth
@@ -48,9 +48,11 @@ Information-theoretic (one-way communication complexity): exact reconciliation r
 
 In bits, the gap is essentially **closed** in the order sense: lower bound $\Omega(d\log(u/d))$ matched by rateless/CPISync schemes up to $(1+o(1))$ constants. What remains genuinely open: (a) the exact *constant* and the tradeoff between communication, decode time, and round complexity; (b) **robust** order-optimal reconciliation that is simultaneously partition-tolerant, streaming, and worst-case (not just w.h.p.); (c) optimal **multi-party** gossip bandwidth — minimizing *total* network traffic to converge $N$ replicas is not tightly characterized; (d) reconciliation over *structured/keyed* state with updates (not pure sets).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Rateless IBLT (MIT/Hebrew U. — Yang, Gilad, Alizadeh; SIGCOMM 2024) and its extensions to structured and weighted reconciliation are active *(frontier — verify)*. Prolly-tree / range-based reconciliation for content-addressed and "local-first" sync (Dolt, Willow protocol, Iroh) is a fast-moving systems frontier *(frontier — verify)*. Blockchain/mempool relay (Erlay successors) drives practical IBLT tuning. Multi-party gossip-bandwidth optimization and reconciliation-aware sketches remain open theoretically.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jia et al. (2024) on *A Compact and Accurate Sketch for Estimating a Large Range of Set Difference Cardinalities* ([DOI](https://doi.org/10.1109/icde60146.2024.00110)).
 
 ## 8. Future Work
 
@@ -62,9 +64,10 @@ Rateless IBLT (MIT/Hebrew U. — Yang, Gilad, Alizadeh; SIGCOMM 2024) and its ex
 
 - **[Foundational]** Y. Minsky, A. Trachtenberg, R. Zippel. *Set Reconciliation with Nearly Optimal Communication Complexity.* IEEE Trans. Information Theory, 2003. — [DOI](https://doi.org/10.1109/TIT.2003.815784)
 - **[Foundational]** D. Eppstein, M. Goodrich, F. Uyeda, G. Varghese. *What's the Difference? Efficient Set Reconciliation without Prior Context (IBLT).* SIGCOMM, 2011. — [DOI](https://doi.org/10.1145/2018436.2018462)
-- **[SOTA]** L. Yang, Y. Gilad, M. Alizadeh. *Practical Rateless Set Reconciliation.* ACM SIGCOMM, 2024. — [arXiv](https://arxiv.org/abs/2402.02668)
+- **[SOTA]** L. Yang, Y. Gilad, M. Alizadeh. *Practical Rateless Set Reconciliation.* ACM SIGCOMM, 2024. — [arXiv](https://arxiv.org/abs/2402.02668) — [DOI](https://doi.org/10.1145/3651890.3672219)
 - **[SOTA]** G. Naumenko, et al. *Erlay: Efficient Transaction Relay for Bitcoin.* ACM CCS, 2019. — [DOI](https://doi.org/10.1145/3319535.3354237)
 - **[Foundational]** A. Demers, et al. *Epidemic Algorithms for Replicated Database Maintenance.* PODC, 1987. — [DOI](https://doi.org/10.1145/41840.41841)
+- **[SOTA]** Peng Jia, Pinghui Wang, et al.. *A Compact and Accurate Sketch for Estimating a Large Range of Set Difference Cardinalities.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00110)
 
 ## 10. Worked Example
 

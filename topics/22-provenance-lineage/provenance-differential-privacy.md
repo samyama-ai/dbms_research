@@ -4,11 +4,11 @@ title: "Provenance for Differential Privacy"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance for Differential Privacy
@@ -60,12 +60,14 @@ Releasing exact how-provenance is impossible under any nontrivial DP guarantee: 
 
 The gap is wide and structural, not merely constant-factor. We have tight bounds for *scalar* numeric provenance, but the central open question — **a finitely representable, semiring-correct provenance object releasable under DP** — has neither a positive construction nor a clean impossibility characterizing *which* lineage fragments are DP-releasable. Closing it likely requires a new "DP-stable" abstraction of provenance (perhaps coarsened polynomials, or lineage over $k$-anonymous super-tuples) plus matching lower bounds via fingerprinting codes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - DP explanation systems extending Scorpion/Smart-drilldown ideas with budget-aware predicate search *(frontier — verify)*.
 - "Provenance-aware sensitivity analysis" connecting Green–Tannen semirings to elastic sensitivity (groups around Tannen at Penn, Near at U. Vermont, Machanavajjhala at Duke).
 - Causal-DP overlap: using DP causality (Cuong/Salimi-style causal provenance) to release *why-not* explanations with formal guarantees *(frontier — verify)*.
 - Tropical-semiring summaries as DP-friendly lineage sketches.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gadotti et al. (2024) on *Anonymization: The imperfect science of using data while preserving privacy* ([DOI](https://doi.org/10.1126/sciadv.adn7053)).
 
 ## 8. Future Work
 
@@ -83,6 +85,7 @@ The gap is wide and structural, not merely constant-factor. We have tight bounds
 - **[SOTA]** Johnson, Near, Song. *Towards Practical Differential Privacy for SQL Queries.* VLDB 2018 (elastic sensitivity). — [DOI](https://doi.org/10.1145/3187009.3177733), [arXiv](https://arxiv.org/abs/1706.09479)
 - **[SOTA]** Kotsogiannis et al. *PrivateSQL: A Differentially Private SQL Query Engine.* VLDB 2019. — [DOI](https://doi.org/10.14778/3342263.3342274)
 - **[Survey]** Bun, Ullman, Vadhan. *Fingerprinting Codes and the Price of Approximate Differential Privacy.* SIAM J. Comput., 2018. — [DOI](https://doi.org/10.1137/15M1033587), [arXiv](https://arxiv.org/abs/1311.3158)
+- **[SOTA]** Andrea Gadotti, Luc Rocher, et al.. *Anonymization: The imperfect science of using data while preserving privacy.* 2024. — [DOI](https://doi.org/10.1126/sciadv.adn7053)
 
 ## 10. Worked Example
 

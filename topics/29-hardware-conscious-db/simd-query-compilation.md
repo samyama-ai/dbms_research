@@ -4,11 +4,11 @@ title: "SIMD-vectorizable query compilation"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # SIMD-vectorizable query compilation
@@ -35,8 +35,10 @@ Lower bounds here are about **inherent divergence**, not asymptotics. Some opera
 ## 6. The Gap
 The math gap is small (constant factors); the gap that keeps it **empirically open** is the *automation* gap: hand-written intrinsics still beat compiler auto-vectorization on real operator code, especially across data types and with NULLs/strings. We lack a compiler that, from declarative operator specs, reliably emits divergence-managed vector code matching expert intrinsics on AVX-512 *and* SVE *and* SIMT. Closing it needs cost-modeled lowering choices (mask vs. compact vs. scalar-fallback) and portable abstractions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: portable SIMD abstractions (std::simd, Google Highway, ISPC-style SPMD) integrated into query compilers; **Voila/auto-vectorizing IRs** for DBs *(frontier — verify)*; SVE/RVV (scale-vector) length-agnostic codegen for ARM/RISC-V servers *(frontier — verify)*; LLM/auto-tuning-assisted intrinsic synthesis. Groups: TUM (Neumann/Leis/Kersten), CMU (Pavlo/Menon), Columbia (Ross), Databricks (Photon), and the DuckDB/Velox communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Grulich et al. (2024) on *Query Compilation Without Regrets* ([DOI](https://doi.org/10.1145/3654968)).
 
 ## 8. Future Work
 A retargetable, cost-driven vectorizing operator compiler with provable lane-utilization guarantees per selectivity; first-class divergence/compaction cost models; unified handling of variable-length and mixed-type columns; auto-tuning across AVX-512/SVE/RVV/SIMT from one source.
@@ -47,6 +49,8 @@ A retargetable, cost-driven vectorizing operator compiler with provable lane-uti
 - **[SOTA]** O. Polychroniou, A. Raghavan, K. A. Ross. *Rethinking SIMD Vectorization for In-Memory Databases.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2747645)
 - **[SOTA]** P. Menon, T. C. Mowry, A. Pavlo. *Relaxed Operator Fusion for In-Memory Databases.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3151113.3151114)
 - **[Survey]** T. Kersten, V. Leis, A. Kemper, T. Neumann, A. Pavlo, P. Boncz. *Everything You Always Wanted to Know About Compiled and Vectorized Queries But Were Afraid to Ask.* VLDB, 2018. — [DOI](https://doi.org/10.14778/3275366.3284966)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Philipp Marian Grulich, Aljoscha Lepping, et al.. *Query Compilation Without Regrets.* 2024. — [DOI](https://doi.org/10.1145/3654968)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Cache-Coherence-Aware Synchronization"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cache-Coherence-Aware Synchronization
@@ -55,7 +55,7 @@ Threads: delegation/combining generalized to arbitrary structures; NUMA- and CXL
 - **[SOTA]** Hendler, D., Incze, I., Shavit, N., Tzafrir, M. *Flat Combining and the Synchronization-Parallelism Tradeoff.* SPAA, 2010. — [DOI](https://doi.org/10.1145/1810479.1810540)
 - **[SOTA]** Dice, D., Marathe, V., Shavit, N. *Lock Cohorting: A General Technique for Designing NUMA Locks.* PPoPP, 2012. — [DOI](https://doi.org/10.1145/2370036.2145848)
 - **[SOTA]** Leis, V., Scheibner, F., Kemper, A., Neumann, T. *The ART of Practical Synchronization (Optimistic Lock Coupling).* DaMoN, 2016. — [DBLP](https://dblp.org/rec/conf/damon/LeisSK016.html)
-- **[Survey]** Herlihy, M., Shavit, N. *The Art of Multiprocessor Programming.* Morgan Kaufmann, 2nd ed., 2020. — [Publisher](https://www.sciencedirect.com/book/9780124159501/the-art-of-multiprocessor-programming)
+- **[Survey]** Herlihy, M., Shavit, N. *The Art of Multiprocessor Programming.* Morgan Kaufmann, 2nd ed., 2020. — [Publisher](https://www.sciencedirect.com/book/9780124159501/the-art-of-multiprocessor-programming) — [DOI](https://doi.org/10.1016/c2011-0-06993-4)
 
 ## 10. Worked Example
 

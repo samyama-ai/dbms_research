@@ -4,11 +4,11 @@ title: "Irregular and event-driven sampling storage"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Irregular and event-driven sampling storage
@@ -70,9 +70,9 @@ For **near-regular** data the gap is essentially closed (delta-of-delta + XOR ne
 ## 9. Key References
 
 - **[Foundational]** T. Pelkonen et al. *Gorilla: A Fast, Scalable, In-Memory Time Series Database.* VLDB, 2015. — [DOI](https://doi.org/10.14778/2824032.2824078) — [DBLP](https://dblp.org/rec/journals/pvldb/PelkonenFCHMTV15.html)
-- **[SOTA]** D. Blalock, S. Madden, J. Guttag. *Sprintz: Time Series Compression for the Internet of Things.* IMWUT/UbiComp, 2018. — [arXiv](https://arxiv.org/abs/1808.02515) — [DBLP](https://dblp.org/rec/journals/imwut/BlalockMG18.html)
+- **[SOTA]** D. Blalock, S. Madden, J. Guttag. *Sprintz: Time Series Compression for the Internet of Things.* IMWUT/UbiComp, 2018. — [arXiv](https://arxiv.org/abs/1808.02515) — [DBLP](https://dblp.org/rec/journals/imwut/BlalockMG18.html) — [DOI](https://doi.org/10.1145/3264903)
 - **[SOTA]** C. Wang et al. *Apache IoTDB: A Time Series Database for IoT.* (TsFile / IoTDB), VLDB/SIGMOD, 2020–2023. — [DOI](https://doi.org/10.14778/3415478.3415504) — [DBLP](https://dblp.org/rec/journals/pvldb/WangHSXSKSZK20.html)
-- **[Foundational]** M. Pătraşcu, M. Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DBLP](https://dblp.org/rec/conf/stoc/PatrascuT06.html)
+- **[Foundational]** M. Pătraşcu, M. Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DBLP](https://dblp.org/rec/conf/stoc/PatrascuT06.html) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Foundational]** T. Cover, J. Thomas. *Elements of Information Theory.* Wiley, 2006. — [DOI](https://doi.org/10.1002/047174882X)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "Cost-based optimization for TSDB query plans"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost-based optimization for TSDB query plans
@@ -41,8 +41,10 @@ Choosing the optimal set of rollups/views to materialize is **NP-hard** (view se
 ## 6. The Gap
 **Genuinely open.** There is no published cost model that unifies codec-aware scan cost, rollup rewrite choice, index path, and tier I/O in one optimizer for TSDBs; systems make these decisions in disconnected rule-based layers. The gap between the tractable per-chunk plan choice (Section 4) and the NP-hard global physical design (Section 5) is real and unbridged: nobody has shown a principled approximation for the *joint* online problem (query-plan optimization co-designed with rollup/tier physical design) with end-to-end guarantees. Closing it needs (i) a validated telemetry cost model, (ii) high-cardinality, time-correlated cardinality estimation, and (iii) an optimizer coupling plan choice to adaptive physical design.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: DataFusion-based cost-based optimization maturing inside InfluxDB IOx and other Arrow engines *(frontier — verify)*; learned cardinality estimation for high-cardinality label spaces; auto-rollup / projection selection (ClickHouse, Mimir) driven by observed query mix *(frontier — verify)*; tier-aware (object-store) cost modeling for "data lakehouse for metrics" designs. Groups: CMU DB (learned optimizers, Pavlo/Marcus lineage), MIT (Madden/Kraska, learned components), TSDB vendors (InfluxData, Grafana Labs, ClickHouse, Timescale).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)); and Weng et al. (2024) on *Eraser: Eliminating Performance Regression on Learned Query Optimizer* ([DOI](https://doi.org/10.14778/3641204.3641205)).
 
 ## 8. Future Work
 - A published, benchmarked TSDB cost model spanning codec, rollup, index, and tier.
@@ -51,12 +53,14 @@ Directions: DataFusion-based cost-based optimization maturing inside InfluxDB IO
 - Cost models that price object-store latency/$ and decompression CPU together.
 
 ## 9. Key References
-- **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.uni-trier.de/rec/conf/sigmod/SelingerACLP79.html)
+- **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.uni-trier.de/rec/conf/sigmod/SelingerACLP79.html) — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Harinarayan, Rajaraman, Ullman. *Implementing Data Cubes Efficiently.* SIGMOD, 1996. — [DOI](https://doi.org/10.1145/235968.233333)
 - **[SOTA]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594)
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** Kipf, Kipf, Radke, Leis, Boncz, Kemper. *Learned Cardinalities (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[Survey]** Jensen, Pedersen, Thomsen. *Time Series Management Systems: A Survey.* IEEE TKDE, 2017. — [DOI](https://doi.org/10.1109/TKDE.2017.2740932)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
+- **[SOTA]** Lianggui Weng, Rong Zhu, et al.. *Eraser: Eliminating Performance Regression on Learned Query Optimizer.* 2024. — [DOI](https://doi.org/10.14778/3641204.3641205)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Cross-model join algorithms and bounds"
 topic: 32-multimodel-document-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-model join algorithms and bounds
@@ -63,12 +63,14 @@ For the *finite, non-recursive* fragment (graph atoms pre-materialized to edge r
 
 For the **finite, fully-materialized** fragment the gap is essentially **closed** (Generic Join/PANDA meet AGM/polymatroid bounds). It is **genuinely open** for: (1) interleaving RPQ fixpoint with WCO join so graph atoms are explored *on demand* with a matching bound; (2) WCO enumeration with array/multiplicity semantics and per-path FDs combined; (3) output bounds that account for transitive-closure atoms (AGM ignores recursion). Closing it needs a unified bound over the entropic cone *plus* fixpoint, and an algorithm meeting it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Free-join and factorized-execution extensions to graph + document atoms (Suciu, Olteanu groups).
 - Compact WCO graph indices (Ring family) being combined with relational columns *(frontier — verify)*.
 - Degree-aware (PANDA) optimizers shipping ideas into DuckDB-PGQ / Umbra / RelationalAI *(frontier — verify)*.
 - Groups: UW (Suciu, Ré-lineage), Oxford (Olteanu), Chile/IMFD (Arroyuelo, Hogan, Navarro), TUM (Neumann).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -82,9 +84,11 @@ For the **finite, fully-materialized** fragment the gap is essentially **closed*
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 / SICOMP, 2013. — [DOI](https://doi.org/10.1137/110859440)
 - **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [DOI](https://doi.org/10.1145/3180143)
 - **[SOTA]** Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA).* PODS, 2017. — [DOI](https://doi.org/10.1145/3034786.3056105)
-- **[SOTA]** Wang, Willsey, Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2301.10841)
+- **[SOTA]** Wang, Willsey, Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2301.10841) — [DOI](https://doi.org/10.1145/3589295)
 - **[SOTA]** Arroyuelo, Hogan, Navarro, et al. *Worst-case Optimal Graph Joins in Almost No Space (The Ring).* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/ArroyueloHNRRS21.html)
 - **[Foundational]** Abboud, Williams. *Popular Conjectures Imply Strong Lower Bounds for Dynamic Problems.* FOCS, 2014. — [DOI](https://doi.org/10.1109/FOCS.2014.53)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

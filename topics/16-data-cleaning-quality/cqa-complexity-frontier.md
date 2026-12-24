@@ -4,11 +4,11 @@ title: "Consistent Query Answering Complexity Frontier"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consistent Query Answering Complexity Frontier
@@ -59,12 +59,14 @@ Core machinery:
 
 The frontier is **closed** for self-join-free conjunctive queries under exactly one primary key per relation (trichotomy, decidable case-distinction). It is **genuinely open** for: (i) CQs **with self-joins**; (ii) **unions of CQs** and queries with negation/aggregation; (iii) constraints beyond primary keys (general FDs, **denial constraints**, inclusion dependencies) where even a P-vs-$\mathsf{coNP}$ dichotomy is unproven. Closing the gap requires new structural invariants generalizing attack graphs to self-joins and richer dependency classes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending the trichotomy to **self-joins** and to **set-of-FDs** constraints (Wijsen, Koutris, and collaborators). *(frontier — verify)*
 - **Approximate / probabilistic CQA** and CQA over **uncertain and streaming** data.
 - **CQA at scale** via portfolio SAT/ILP solvers and incremental maintenance (Kolaitis, Dixit). *(frontier — verify)*
 - Connections to **bag semantics** CQA and to **operational reasoning** with LLMs for repair-aware querying. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kolaitis et al. (2025) on *Rewriting Consistent Answers On Annotated Data* ([DOI](https://doi.org/10.1145/3725247)); and Koutris et al. (2024) on *Consistent Query Answering for Primary Keys on Rooted Tree Queries* ([DOI](https://doi.org/10.1145/3651139)).
 
 ## 8. Future Work
 
@@ -81,6 +83,8 @@ The frontier is **closed** for self-join-free conjunctive queries under exactly 
 - **[SOTA]** Koutris, Wijsen. *The Data Complexity of Consistent Query Answering for Self-Join-Free Conjunctive Queries Under Primary Key Constraints.* PODS, 2015; ACM TODS, 2017. — [DOI](https://doi.org/10.1145/3068334)
 - **[SOTA]** Dixit, Kolaitis. *A SAT-Based System for Consistent Query Answering (CAvSAT).* SAT, 2019. — [arXiv](https://arxiv.org/abs/1905.02828)
 - **[Survey]** Bertossi. *Database Repairing and Consistent Query Answering.* Morgan & Claypool, 2011. — [DOI](https://doi.org/10.2200/S00379ED1V01Y201108DTM020)
+- **[SOTA]** Phokion G. Kolaitis, Nina Pardal, et al.. *Rewriting Consistent Answers On Annotated Data.* 2025. — [DOI](https://doi.org/10.1145/3725247)
+- **[SOTA]** Paraschos Koutris, Xiating Ouyang, Jef Wijsen. *Consistent Query Answering for Primary Keys on Rooted Tree Queries.* 2024. — [DOI](https://doi.org/10.1145/3651139)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Information-Theoretic Limits of Page Compression"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Information-Theoretic Limits of Page Compression
@@ -70,8 +70,8 @@ For the canonical `access/rank/select` operations the gap is **essentially close
 ## 9. Key References
 
 - **[Foundational]** Claude E. Shannon. *A Mathematical Theory of Communication.* Bell System Technical Journal, 1948. — [DOI](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x)
-- **[Foundational]** Rajeev Raman, Venkatesh Raman, S. Srinivasa Rao. *Succinct Indexable Dictionaries with Applications to Encoding k-ary Trees and Multisets.* SODA, 2002. — [DBLP](https://dblp.org/rec/conf/soda/RamanRR02.html)
-- **[SOTA]** Mihai Pătrașcu. *Succincter.* FOCS, 2008. — [PDF](https://people.csail.mit.edu/mip/papers/succinct/succinct.pdf)
+- **[Foundational]** Rajeev Raman, Venkatesh Raman, S. Srinivasa Rao. *Succinct Indexable Dictionaries with Applications to Encoding k-ary Trees and Multisets.* SODA, 2002. — [DBLP](https://dblp.org/rec/conf/soda/RamanRR02.html) — [DOI](https://doi.org/10.5555/545381.545411)
+- **[SOTA]** Mihai Pătrașcu. *Succincter.* FOCS, 2008. — [PDF](https://people.csail.mit.edu/mip/papers/succinct/succinct.pdf) — [DOI](https://doi.org/10.1109/focs.2008.83)
 - **[Lower Bound]** Anna Gál, Peter Bro Miltersen. *The Cell Probe Complexity of Succinct Data Structures.* ICALP, 2003. — [DOI](https://doi.org/10.1007/3-540-45061-0_28)
 - **[SOTA]** Peter Boncz, Thomas Neumann, Viktor Leis. *FSST: Fast Random Access String Compression.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407851)
 - **[SOTA]** Maximilian Kuschewski, David Sauerwein, Adnan Alhomssi, Viktor Leis. *BtrBlocks: Efficient Columnar Compression for Data Lakes.* SIGMOD, 2023. — [DOI](https://doi.org/10.1145/3589263)

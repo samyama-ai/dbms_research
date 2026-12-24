@@ -4,11 +4,11 @@ title: "Learned Query Optimizer Convergence"
 topic: 27-learned-db-components
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned Query Optimizer Convergence
@@ -53,11 +53,13 @@ Relevant theory: tabular RL gives sample complexity $\tilde O(|S||A|H^2/\epsilon
 
 Genuinely open and **wide**. Upper bounds either assume a realizability property no one has established for plan encodings, or restrict the action space until the problem becomes a bandit. Lower bounds say worst-case convergence is exponential. Closing the gap needs either (a) a structural theorem that optimal plan value functions are low-rank under a concrete encoding (linking to **plan-featurization-expressiveness**), or (b) a hardness result that learned plan search cannot beat classical DP in samples without such structure.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Action-space restriction (Bao/LEON hint sets) as the pragmatic convergence guarantee; learned components as *re-rankers* over a sound optimizer rather than replacements (MIT Marcus/Kraska; Tianzheng Wang group).
 - Offline / off-policy RL and simulation pre-training (Balsa) to cut online exploration cost, with value-net bootstrapping from a learned cost model *(frontier — verify)*.
 - Convergence diagnostics and "experience reuse" across workloads to amortize the exploration budget (TUM, CMU) *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wu et al. (2024) on *Stage: Query Execution Time Prediction in Amazon Redshift* ([DOI](https://doi.org/10.1145/3626246.3653391)); and Tan et al. (2025) on *Can Large Language Models Be Query Optimizer for Relational Databases?* ([DOI](https://doi.org/10.1145/3769771)).
 
 ## 8. Future Work
 
@@ -67,12 +69,14 @@ Genuinely open and **wide**. Upper bounds either assume a realizability property
 
 ## 9. Key References
 
-- **[SOTA]** Marcus, Negi, Mao, et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711)
+- **[SOTA]** Marcus, Negi, Mao, et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711) — [DOI](https://doi.org/10.14778/3342263.3342644)
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
-- **[SOTA]** Yang, Chiang, Luan, et al. *Balsa: Learning a Query Optimizer Without Expert Demonstrations.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2201.01441)
+- **[SOTA]** Yang, Chiang, Luan, et al. *Balsa: Learning a Query Optimizer Without Expert Demonstrations.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2201.01441) — [DOI](https://doi.org/10.1145/3514221.3517885)
 - **[Foundational]** Jin, Yang, Wang, Jordan. *Provably Efficient Reinforcement Learning with Linear Function Approximation.* COLT, 2020. — [arXiv](https://arxiv.org/abs/1907.05388)
 - **[Foundational]** Azar, Osband, Munos. *Minimax Regret Bounds for Reinforcement Learning.* ICML, 2017. — [arXiv](https://arxiv.org/abs/1703.05449)
 - **[Foundational]** Ibaraki, Kameda. *On the Optimal Nesting Order for Computing N-Relational Joins.* ACM TODS, 1984. — [DOI](https://doi.org/10.1145/1270.1498)
+- **[SOTA]** Ziniu Wu, Ryan C. Marcus, et al.. *Stage: Query Execution Time Prediction in Amazon Redshift.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653391)
+- **[SOTA]** Jie Tan, Kangfei Zhao, et al.. *Can Large Language Models Be Query Optimizer for Relational Databases?.* 2025. — [DOI](https://doi.org/10.1145/3769771)
 
 ## 10. Worked Example
 

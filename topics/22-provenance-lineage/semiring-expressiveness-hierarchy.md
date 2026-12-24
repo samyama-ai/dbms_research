@@ -4,11 +4,11 @@ title: "Semiring Expressiveness Hierarchy"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Semiring Expressiveness Hierarchy
@@ -37,8 +37,10 @@ CQ containment over $K$-relations is **NP-hard** in query size (it generalizes c
 ## 6. The Gap
 The endpoints and a handful of named strata are understood, but the **interior lattice is genuinely open**: there is no complete classification of which uniform congruences on $\mathbb{N}[X]$ are realizable, no general separating-witness theorem, and the bag-semantics containment question that underpins comparing $\mathbb{N}$-relations remains undecided in full generality. Closing the gap would require either a decidability result (or undecidability proof) for $\mathbb{N}$-containment and a structural theorem classifying provenance-preserving homomorphisms.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Tannen's group (Penn) and the ProvSQL group (Senellart, Inria/ENS) continue mapping semirings useful for security and probability. Work on *semiring provenance for logic* (Grädel–Tannen, "Semiring Provenance for First-Order Model Checking") has pushed the framework into model theory and reopened expressiveness questions via games and absorptive/$\omega$-continuous semirings. Active threads: (i) provenance semirings for fixed-point logics and their congruence lattices; (ii) *(frontier — verify)* claimed partial classifications of finite commutative-semiring varieties by provenance-distinguishability; (iii) connections to weighted automata expressiveness. Grädel, Tannen, Dannert, and Naaf are central names.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 Articulated directions: a Galois-connection-style "which provenance question ↔ which semiring quotient" duality; a decidability resolution for $\mathbb{N}$-containment; an effective procedure that, given a provenance question expressed in a logic, returns the *coarsest* sufficient semiring; and lifting the hierarchy to recursive/aggregate settings where $\omega$-continuity and monus interact.
@@ -49,6 +51,7 @@ Articulated directions: a Galois-connection-style "which provenance question ↔
 - **[Survey]** T. J. Green, V. Tannen. *The Semiring Framework for Database Provenance.* PODS (tutorial), 2017. — [DOI](https://doi.org/10.1145/3034786.3056125)
 - **[SOTA]** E. Grädel, V. Tannen. *Semiring Provenance for First-Order Model Checking.* arXiv:1712.01980, 2017. — [arXiv](https://arxiv.org/abs/1712.01980)
 - **[SOTA]** P. Senellart, L. Jachiet, S. Maniu, Y. Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* VLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

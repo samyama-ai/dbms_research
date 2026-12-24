@@ -4,11 +4,11 @@ title: "Optimal dynamic-programming join enumeration scaling"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal dynamic-programming join enumeration scaling
@@ -50,12 +50,14 @@ Any DP that explores all bushy plans must evaluate every csg-cmp-pair, so $\\#\t
 
 For the bushy-DP model the bounds are **matched** — DPccp/DPhyp hit the $\\#\text{ccp}$ lower bound exactly; this part is *closed*. The genuinely open part is **whether a smaller exact algorithm exists for structured-but-dense graphs**: e.g., is there an exact join-ordering algorithm running in $c^n$ with $c<3$ for cliques, or parameterized algorithms in $f(\text{treewidth})\cdot\mathrm{poly}(n)$ that beat naive DP across all shapes? The space side is also open: can optimality be preserved with $\mathrm{poly}(n)\cdot 2^{o(n)}$ memory? Practical scaling to "dozens of relations" currently relies on heuristics that *abandon* optimality, so the gap is between provable optimality and the $n$ achievable in interactive time.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Parameterized / treewidth-aware DP** to make the dense-graph cases tractable when the query graph has bounded width (Neumann/TUM; theory side connecting to submodular width). *(frontier — verify)*
 - **Hybrid exact-then-heuristic** switching with provable optimality gaps (adaptive optimization in Umbra; *Linearized DP*, *IDP$_2$* lineage of Kossmann–Stocker).
 - **Vectorized / parallel / GPU enumeration** of csg-cmp-pairs and lock-free memo tables to lower the constant factor. *(frontier — verify)*
 - Integrating **worst-case-optimal multiway joins** into the DP cost space so the enumerator chooses between binary and multiway sub-plans (see *wcoj-vs-binary-plans*).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2025) on *Hybrid Quantum-Classical Optimization for Bushy Join Trees* ([DOI](https://doi.org/10.1145/3736393.3736695)); and Fejza et al. (2024) on *Efficient Enumeration of Recursive Plans in Transformation-Based Query Optimizers* ([DOI](https://doi.org/10.14778/3681954.3681986)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ For the bushy-DP model the bounds are **matched** — DPccp/DPhyp hit the $\\#\t
 - **[Foundational]** Cluet, Moerkotte. *On the Complexity of Generating Optimal Left-Deep Processing Trees with Cross Products.* ICDT, 1995. — [DOI](https://doi.org/10.1007/3-540-58907-4_6)
 - **[Survey]** Moerkotte. *Building Query Compilers.* (manuscript / lecture notes), ongoing. — [PDF](https://pi3.informatik.uni-mannheim.de/~moer/querycompiler.pdf)
 - **[SOTA]** Neumann, Radke. *Adaptive Optimization of Very Large Join Queries.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3183733)
+- **[SOTA]** Hanwen Liu, Abhishek Kumar, et al.. *Hybrid Quantum-Classical Optimization for Bushy Join Trees.* 2025. — [DOI](https://doi.org/10.1145/3736393.3736695)
+- **[SOTA]** Amela Fejza, Pierre Genevès, Nabil Layaïda. *Efficient Enumeration of Recursive Plans in Transformation-Based Query Optimizers.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681986)
 
 ## 10. Worked Example
 

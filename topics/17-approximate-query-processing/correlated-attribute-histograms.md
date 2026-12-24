@@ -4,11 +4,11 @@ title: "Histograms Under Attribute Correlation"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Histograms Under Attribute Correlation
@@ -50,8 +50,10 @@ Let the data live in a $d$-dimensional grid $[n]^d$ with joint frequency tensor 
 ## 6. The Gap
 For *structured* correlation (low treewidth, low mutual information, low rank) the gap is essentially **closed**: factorized synopses match the information-theoretic floor. For *general* correlation the gap is **genuinely open and largely fundamental** — the $\Omega(n^d)$ lower bound says no compact synopsis can be both general and worst-case accurate, so progress means characterizing *which realistic correlation structures* admit compact, provably-bounded synopses. Learned models close the empirical gap but lack the error certificates that the theory side demands; bridging "good in practice" to "provably bounded" is the live frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (1) **learned cardinality estimation with guarantees** — calibrating deep density models (Naru/NeuroCard descendants) to emit confidence intervals rather than point estimates *(frontier — verify)*; (2) factorized / sum-product synopses (DeepDB lineage) extended to updates and joins; (3) hybrid sketch-plus-model estimators that fall back to AGMS/Count-Min bounds when the model is out-of-distribution; (4) robustness and *worst-case q-error* training objectives. Groups: the Markl/Kipf lineage on learned estimation, the Stanford/Berkeley density-model groups (Yang, Kipf), the data-summarization/streaming community (Cormode, Muthukrishnan), and PostgreSQL/MS-SQL optimizer teams on extended statistics.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)); and Kurmanji et al. (2024) on *Machine Unlearning in Learned Databases: An Experimental Analysis* ([DOI](https://doi.org/10.1145/3639304)).
 
 ## 8. Future Work
 - Provable error bounds for learned multidimensional estimators (distribution-free or assumption-light).
@@ -63,10 +65,12 @@ Active directions: (1) **learned cardinality estimation with guarantees** — ca
 - **[Foundational]** H. V. Jagadish, N. Koudas, S. Muthukrishnan, V. Poosala, K. Sevcik, T. Suel. *Optimal Histograms with Quality Guarantees.* VLDB, 1998. — [ACM](https://dl.acm.org/doi/10.5555/645924.671191)
 - **[Foundational]** C. K. Chow, C. N. Liu. *Approximating Discrete Probability Distributions with Dependence Trees.* IEEE Trans. Information Theory, 1968. — [DOI](https://doi.org/10.1109/TIT.1968.1054142)
 - **[Foundational]** N. Bruno, S. Chaudhuri, L. Gravano. *STHoles: A Multidimensional Workload-Aware Histogram.* SIGMOD, 2001. — [ACM](https://dl.acm.org/doi/10.1145/375663.375686)
-- **[SOTA]** Z. Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019; and *NeuroCard: One Cardinality Estimator for All Tables.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1905.04278)
-- **[SOTA]** B. Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607)
+- **[SOTA]** Z. Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019; and *NeuroCard: One Cardinality Estimator for All Tables.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1905.04278) — [DOI](https://doi.org/10.14778/3368289.3368294)
+- **[SOTA]** B. Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607) — [DOI](https://doi.org/10.14778/3384345.3384349)
 - **[SOTA]** A. Kipf et al. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[Survey]** G. Cormode, M. Garofalakis, P. Haas, C. Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
+- **[SOTA]** Meghdad Kurmanji, Eleni Triantafillou, Peter Triantafillou. *Machine Unlearning in Learned Databases: An Experimental Analysis.* 2024. — [DOI](https://doi.org/10.1145/3639304)
 
 ## 10. Worked Example
 

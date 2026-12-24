@@ -4,11 +4,11 @@ title: "Provably good cost-model-robust join orders"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provably good cost-model-robust join orders
@@ -82,13 +82,15 @@ high-dimensional uncertainty sets. Open: polynomial or FPT robust ordering for s
 $\mathcal{U}$, approximation algorithms for minimax-regret ordering, and guarantees that scale beyond
 2–3 uncertain selectivity dimensions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Scaling PlanBouquet/SpillBound guarantees to higher-dimensional selectivity spaces and to learned
   estimators' uncertainty. *(frontier — verify)*
 - Distributionally-robust and learned-uncertainty plans (MIT, TUM, IISc) combining cardinality-error
   models with DRO. *(frontier — verify)*
 - Robustness as a first-class objective in learned optimizers (Balsa, Bao) with worst-case guards.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Xiu et al. (2024) on *PARQO: Penalty-Aware Robust Plan Selection in Query Optimization* ([DOI](https://doi.org/10.14778/3704965.3704971)); and Haritsa (2024) on *Robust Query Processing: A Survey* ([DOI](https://doi.org/10.1561/1900000089)).
 
 ## 8. Future Work
 
@@ -103,6 +105,8 @@ $\mathcal{U}$, approximation algorithms for minimax-regret ordering, and guarant
 - **[SOTA]** Dutt, Haritsa. *Plan Bouquets: Query Processing without Selectivity Estimation.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2588566)
 - **[SOTA]** Karthik, Haritsa, et al. *Platform-independent Robust Query Processing (SpillBound).* ICDE, 2016 / TKDE. — [DOI](https://doi.org/10.1109/ICDE.2016.7498251)
 - **[Survey]** Aissi, Bazgan, Vanderpooten. *Min-max and Min-max Regret Versions of Combinatorial Optimization Problems: A Survey.* EJOR, 2009. — [DOI](https://doi.org/10.1016/j.ejor.2008.09.012)
+- **[SOTA]** Haibo Xiu, Pankaj Kumar Agarwal, Jun Yang. *PARQO: Penalty-Aware Robust Plan Selection in Query Optimization.* 2024. — [DOI](https://doi.org/10.14778/3704965.3704971)
+- **[SOTA]** Jayant R. Haritsa. *Robust Query Processing: A Survey.* 2024. — [DOI](https://doi.org/10.1561/1900000089)
 
 ## 10. Worked Example
 

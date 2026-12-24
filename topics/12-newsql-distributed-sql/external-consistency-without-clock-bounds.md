@@ -4,11 +4,11 @@ title: "Clock-uncertainty-free external consistency"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Clock-uncertainty-free external consistency
@@ -59,7 +59,7 @@ The gap separates two regimes: (a) **clock-based** schemes pay local commit-wait
 ## 9. Key References
 - **[Foundational]** L. Lamport. *Time, Clocks, and the Ordering of Events in a Distributed System.* CACM, 1978. — [DOI](https://doi.org/10.1145/359545.359563)
 - **[Foundational]** H. Attiya, J. Welch. *Sequential Consistency versus Linearizability.* ACM TOCS, 1994. — [DOI](https://doi.org/10.1145/176575.176576)
-- **[SOTA]** J. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** J. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** J. Du, S. Elnikety, W. Zwaenepoel. *Clock-SI: Snapshot Isolation for Partitioned Data Stores Using Loosely Synchronized Clocks.* SRDS, 2013. — [DOI](https://doi.org/10.1109/SRDS.2013.26)
 - **[SOTA]** H. Mahmoud et al. *MaaT: Effective and Scalable Coordination of Distributed Transactions in the Cloud.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732269.2732270)
 - **[Survey]** P. Viotti, M. Vukolić. *Consistency in Non-Transactional Distributed Storage Systems.* ACM Computing Surveys, 2016. — [DOI](https://doi.org/10.1145/2926965)

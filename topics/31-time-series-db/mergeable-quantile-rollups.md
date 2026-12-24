@@ -4,11 +4,11 @@ title: "Mergeable sketches for rollup percentiles"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Mergeable sketches for rollup percentiles
@@ -53,8 +53,10 @@ A summary is **mergeable** (Agarwal et al.) if a single $\oplus$ produces a summ
 ## 6. The Gap
 For uniform-error quantiles the gap is **nearly closed**: KLL matches the lower bound up to $\log\log\frac1\delta$, and whether that factor is removable is the residual open question. The deterministic side is closed to within the $\log\frac1\varepsilon$ exponent. The genuinely **open** practical gaps are: (1) t-digest's lack of a worst-case bound vs. its empirical dominance on real tails; (2) jointly optimal sketches for *correlated* multi-series rollups where the same value range must serve heterogeneous series; (3) sketches that are simultaneously rank-optimal *and* relative-error-optimal.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Prometheus **native histograms** are maturing toward GA, making mergeable relative-error quantiles a first-class ingest-time primitive *(frontier — verify exact GA status)*. Work on **ReqSketch** (relative-error KLL variant) and on SIMD/GPU-vectorized merge of DataSketches is active. Research on differentially private mergeable quantiles (combining Dwork-style DP with KLL) and on learned/optimized bucket boundaries continues. Groups: Apache DataSketches (Lee Rhodes), Liberty/Karnin (KLL), Masson/Rim/Ye (DDSketch, Datadog), Cormode's group (mergeable summaries, lower bounds).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gupta et al. (2024) on *Optimal Quantile Estimation: Beyond the Comparison Model* ([DOI](https://doi.org/10.1109/focs61266.2024.00075)); and Zhu et al. (2025) on *Approximation-First Timeseries Query At Scale* ([DOI](https://doi.org/10.14778/3742728.3742732)).
 
 ## 8. Future Work
 - Remove the $\log\log\frac1\delta$ gap in mergeable randomized quantiles.
@@ -70,6 +72,8 @@ Prometheus **native histograms** are maturing toward GA, making mergeable relati
 - **[SOTA]** Masson, Rim, Lee. *DDSketch: A Fast and Fully-Mergeable Quantile Sketch with Relative-Error Guarantees.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3352063.3352135) — [arXiv](https://arxiv.org/abs/1908.10693)
 - **[SOTA]** Cormode, Veselý. *A Tight Lower Bound for Comparison-Based Quantile Summaries.* PODS, 2020. — [DOI](https://doi.org/10.1145/3375395.3387650) — [arXiv](https://arxiv.org/abs/1905.03838)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data.* Foundations and Trends in Databases, 2012. — [DOI](https://doi.org/10.1561/1900000004)
+- **[SOTA]** Meghal Gupta, Mihir Singhal, Hongxun Wu. *Optimal Quantile Estimation: Beyond the Comparison Model.* 2024. — [DOI](https://doi.org/10.1109/focs61266.2024.00075)
+- **[SOTA]** Zeying Zhu, Jonathan Chamberlain, et al.. *Approximation-First Timeseries Query At Scale.* 2025. — [DOI](https://doi.org/10.14778/3742728.3742732)
 
 ## 10. Worked Example
 

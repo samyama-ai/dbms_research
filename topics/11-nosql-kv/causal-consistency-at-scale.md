@@ -4,11 +4,11 @@ title: "Causal Consistency at Scale"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Causal Consistency at Scale
@@ -58,12 +58,14 @@ The strongest scaling results bound metadata **independent of clients and keys**
 
 **Partially solved:** the metadata-size goal is *achievable* (GentleRain $O(1)$, Cure $O(\\#DC)$), so the headline is met. The remaining **open** gap is the **precision–latency–metadata three-way frontier**: minimizing **false dependencies** (and hence visibility latency / staleness) for a *given* metadata budget, especially under skewed/partial replication and client mobility (a client moving between DCs breaks coarse tracking). No tight characterization of the optimal staleness for fixed metadata $m < n$ exists. Closing it needs a quantitative theory of "how much causality precision per bit of metadata," and protocols robust to client migration without per-client state.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Mergeable/partial replication causal stores and CRDT advances (Shapiro — Sorbonne/Inria; Preguiça — NOVA Lisbon) *(frontier — verify)*.
 - Causal consistency for edge / geo-mobile clients without per-client metadata; convergence with bounded staleness SLOs *(frontier — verify)*.
 - Verified causal protocols (formal/TLA+/Coq) and causal+ transactions with stronger isolation (e.g., transactional causal consistency, TCC+).
 - Integration with serverless/edge KV (Cloudflare Durable Objects-style) consistency.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)); and Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)).
 
 ## 8. Future Work
 
@@ -81,6 +83,8 @@ The strongest scaling results bound metadata **independent of clients and keys**
 - **[SOTA]** Akkoorath, D., et al. *Cure: Strong Semantics Meets High Availability and Low Latency.* ICDCS, 2016. — [DOI](https://doi.org/10.1109/ICDCS.2016.98)
 - **[Foundational]** Shapiro, M., Preguiça, N., Baquero, C., Zawirski, M. *Conflict-Free Replicated Data Types.* SSS, 2011. — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
 - **[SOTA]** Mehdi, S., et al. *I Can't Believe It's Not Causal! Scalable Causal Consistency with No Slowdown Cascades (Occult).* NSDI, 2017. — [USENIX](https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/mehdi)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
 
 ## 10. Worked Example
 

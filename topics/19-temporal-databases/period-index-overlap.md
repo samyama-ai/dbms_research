@@ -4,11 +4,11 @@ title: "Period Indexing for Overlap Queries"
 topic: 19-temporal-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Period Indexing for Overlap Queries
@@ -49,11 +49,13 @@ These bounds make the *static* problem essentially closed.
 ## 6. The Gap
 For static and standard dynamic settings in both internal and external memory, **upper and lower bounds match** — the problem is solved asymptotically. The remaining gaps are practical and in harder settings: (i) **cache-/SSD-aware** constants and write amplification on LSM/columnar stores; (ii) **highly dynamic, versioned** workloads (insert-heavy temporal streams) where update cost vs. query cost tradeoffs are not tight; (iii) **approximate / learned** period indexes with provable error and space bounds; (iv) multi-attribute (period + key + value) combined queries where optimal multidimensional bounds re-open. Hence: partially-solved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Duration-aware and grid-based period indexes (Bozen-Bolzano group: Behrend, Dignós, Gamper) refining the Period Index for overlap+duration predicates.
 - **Learned / ML-augmented** interval and range indexes; recursive-model-index analogues for periods, with attention to worst-case guarantees.
 - Period indexing inside lakehouse/columnar formats (Iceberg/Parquet zone maps, min/max skipping for `validfrom/validto`) — *(frontier — verify)* "time-travel pruning" indexes co-designed with version metadata.
 - GPU/SIMD interval-stabbing and compressed succinct interval structures.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2025) on *TIDE: Indexing Time Intervals by Duration and Endpoint* ([DOI](https://doi.org/10.1145/3748777.3748785)); and Simatis et al. (2026) on *Scalable lighting-fast temporal indexing* ([DOI](https://doi.org/10.1007/s00778-026-00968-6)).
 
 ## 8. Future Work
 - Provably good **dynamic** period indexes optimized for LSM/SSD write amplification.
@@ -68,6 +70,8 @@ For static and standard dynamic settings in both internal and external memory, *
 - **[SOTA]** Behrend, A., Dignós, A., Gamper, J., et al. *Period Index: A Learned 2D Hash Index for Range and Duration Queries.* SSTD, 2019. — [DOI](https://doi.org/10.1145/3340964.3340965)
 - **[SOTA]** Kaufmann, M. et al. *Timeline Index.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2465293)
 - **[Foundational]** Chazelle, B. *Filtering Search: A New Approach to Query-Answering.* SIAM J. Computing, 1986. (range-reporting lower/upper bounds) — [DOI](https://doi.org/10.1137/0215051)
+- **[SOTA]** K.L. Wang, Moin Hussain Moti, Dimitris Papadias. *TIDE: Indexing Time Intervals by Duration and Endpoint.* 2025. — [DOI](https://doi.org/10.1145/3748777.3748785)
+- **[SOTA]** Panagiotis Simatis, George Christodoulou, et al.. *Scalable lighting-fast temporal indexing.* 2026. — [DOI](https://doi.org/10.1007/s00778-026-00968-6)
 
 ## 10. Worked Example
 

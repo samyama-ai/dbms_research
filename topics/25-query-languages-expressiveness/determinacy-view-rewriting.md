@@ -4,11 +4,11 @@ title: "Decidable Query Determinacy and View Rewriting"
 topic: 25-query-languages-expressiveness
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Decidable Query Determinacy and View Rewriting
@@ -45,8 +45,10 @@ For monadic and certain path/tree-pattern view classes, determinacy is decidable
 ## 6. The Gap
 This is a genuinely **open** problem area. We lack: (i) a clean syntactic characterization of which view/query pairs admit a complete rewriting language; (ii) decidability for natural fragments between monadic and full CQ; (iii) understanding of determinacy under **integrity constraints** (TGDs), where the chase changes determinacy nontrivially; (iv) the relationship to **lossless join** and information theory. Closing the gap likely requires a finite-model interpolation theory tailored to relational fragments.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: determinacy and rewriting for **graph/path queries** (UCRPQ views) driven by GQL; **information-theoretic** characterizations linking determinacy to entropy/lossless decomposition; and **constraint-aware** determinacy under existential rules. Researchers include Vianu, Segoufin, Marcinkowski, Barceló, Figueira, Romero, and Pieris. *(frontier — verify)* Recent papers connect "**semantic determinacy**" to the existence of homomorphism-closed rewritings and study determinacy for **Datalog views** and for queries with limited recursion. Work on **certain-answer rewritings** under OWA bridges this page with maximally-contained rewriting.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lemaitre et al. (2024) on *Disclosure-Compliant Query Answering* ([DOI](https://doi.org/10.1145/3698808)).
 
 ## 8. Future Work
 - Decidability of determinacy for explicit fragments (e.g., acyclic CQs, two-way path views).
@@ -56,10 +58,11 @@ Active directions: determinacy and rewriting for **graph/path queries** (UCRPQ v
 
 ## 9. Key References
 - **[Foundational]** A. Nash, L. Segoufin, V. Vianu. *Views and queries: Determinacy and rewriting.* ACM TODS, 2010. — [DOI](https://doi.org/10.1145/1806907.1806913)
-- **[SOTA]** T. Gogacz, J. Marcinkowski. *The hunt for a red spider: Conjunctive query determinacy is undecidable.* LICS, 2015. — [arXiv](https://arxiv.org/abs/1501.01817)
+- **[SOTA]** T. Gogacz, J. Marcinkowski. *The hunt for a red spider: Conjunctive query determinacy is undecidable.* LICS, 2015. — [arXiv](https://arxiv.org/abs/1501.01817) — [DOI](https://doi.org/10.1109/lics.2015.35)
 - **[Foundational]** A. Halevy. *Answering queries using views: A survey.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100054)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
 - **[SOTA]** D. Calvanese, G. De Giacomo, M. Lenzerini, M. Vardi. *View-based query processing: On the relationship between rewriting, answering and losslessness.* ICDT, 2005. — [DOI](https://doi.org/10.1007/978-3-540-30570-5_22)
+- **[SOTA]** Rudi Poepsel Lemaitre, Kaustubh Beedkar, Volker Markl. *Disclosure-Compliant Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3698808)
 
 ## 10. Worked Example
 

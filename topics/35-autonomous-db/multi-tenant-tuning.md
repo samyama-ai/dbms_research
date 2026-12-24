@@ -4,11 +4,11 @@ title: "Multi-Tenant Shared-Resource Tuning"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Tenant Shared-Resource Tuning
@@ -64,7 +64,7 @@ Sub-problems:
 ## 9. Key References
 - **[Foundational]** E. Koutsoupias, C. Papadimitriou. *Worst-Case Equilibria.* STACS, 1999. — [DOI](https://doi.org/10.1007/3-540-49116-3_38)
 - **[Foundational]** T. Roughgarden. *Intrinsic Robustness of the Price of Anarchy.* JACM, 2015 (STOC, 2009). — [DOI](https://doi.org/10.1145/2806883)
-- **[Foundational]** A. Ghodsi, M. Zaharia, B. Hindman, A. Konwinski, S. Shenker, I. Stoica. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [DBLP](https://dblp.org/rec/conf/nsdi/GhodsiZHKSS10.html)
+- **[Foundational]** A. Ghodsi, M. Zaharia, B. Hindman, A. Konwinski, S. Shenker, I. Stoica. *Dominant Resource Fairness: Fair Allocation of Multiple Resource Types.* NSDI, 2011. — [DBLP](https://dblp.org/rec/conf/nsdi/GhodsiZHKSS10.html) — [DOI](https://doi.org/10.5555/1972457.1972490)
 - **[Foundational]** R. Myerson, M. Satterthwaite. *Efficient Mechanisms for Bilateral Trading.* J. Economic Theory, 1983. — [DOI](https://doi.org/10.1016/0022-0531(83)90048-0)
 - **[SOTA]** V. Narasayya et al. *SQLVM: Performance Isolation in Multi-Tenant Relational Database-as-a-Service.* CIDR, 2013. — [Microsoft Research](https://www.microsoft.com/en-us/research/publication/sqlvm-performance-isolation-in-multi-tenant-relational-database-as-a-service/)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [PDF](https://www.cidrdb.org/cidr2017/papers/p42-pavlo-cidr17.pdf)

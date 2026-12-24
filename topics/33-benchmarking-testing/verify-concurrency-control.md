@@ -4,11 +4,11 @@ title: "Formal Verification of Concurrency Control"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Formal Verification of Concurrency Control
@@ -46,8 +46,10 @@ Verifying weak-isolation properties is hard in general. **Testing/deciding seria
 ## 6. The Gap
 Spec-level verification (TLA+) and theory-grounded designs (SSI) are mature, but there is a real gap to **machine-checked correctness of the actual deployed code** (millions of lines, optimized latching, version-chain management) for production isolation levels. Bounded model checking refutes bugs but cannot *prove* all-interleaving safety; unbounded proofs are blocked by undecidability of parameterized verification, demanding hand-crafted inductive invariants. Closing it means scalable refinement proofs from optimized implementations to the abstract isolation spec, or sound abstractions that make the parameterized problem decidable for real protocols.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (1) Iris/separation-logic mechanized proofs of MVCC/SI implementations and transactional libraries *(frontier — verify)*; (2) automated reductions that make parameterized weak-isolation verification decidable via *small-model* theorems (bounding the number of transactions needed to expose any anomaly) *(frontier — verify)*; (3) coupling Elle-style history checking with model checkers (MonkeyDB) to verify *clients* against weak isolation; (4) TLA+/Apalache models of deterministic and distributed CC (Calvin/Percolator-style). Groups: the Jepsen/Elle effort (Kingsbury), Enea/Bouajjani et al. (weak-isolation decidability), the Iris/concurrency-logic community, and TLA+-based verification at MongoDB/CockroachLabs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Clark et al. (2024) on *Validating Database System Isolation Level Implementations with Version Certificate Recovery* ([DOI](https://doi.org/10.1145/3627703.3650080)).
 
 ## 8. Future Work
 - Mechanized refinement proofs from *optimized* MVCC/SI implementations to abstract isolation specs.
@@ -58,10 +60,11 @@ Directions: (1) Iris/separation-logic mechanized proofs of MVCC/SI implementatio
 ## 9. Key References
 - **[Foundational]** Bernstein, Hadzilacos, Goodman. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/rec/books/dbtext/bernstein87.html)
 - **[Foundational]** Papadimitriou. *The Serializability of Concurrent Database Updates.* JACM, 1979. — [DOI](https://doi.org/10.1145/322154.322158)
-- **[Foundational]** Adya, Liskov, O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html)
+- **[Foundational]** Adya, Liskov, O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html) — [DOI](https://doi.org/10.1109/icde.2000.839388)
 - **[Foundational]** Fekete, Liarokapis, O'Neil, O'Neil, Shasha. *Making Snapshot Isolation Serializable.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1071610.1071615)
 - **[SOTA]** Ports, Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [DOI](https://doi.org/10.14778/2367502.2367523)
 - **[SOTA]** Hawblitzel, Howell, et al. *IronFleet: Proving Practical Distributed Systems Correct.* SOSP, 2015. — [DOI](https://doi.org/10.1145/2815400.2815428)
+- **[SOTA]** Jack Clark, Alastair F. Donaldson, et al.. *Validating Database System Isolation Level Implementations with Version Certificate Recovery.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650080)
 
 ## 10. Worked Example
 

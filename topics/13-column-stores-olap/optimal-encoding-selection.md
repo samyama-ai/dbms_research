@@ -4,11 +4,11 @@ title: "Optimal Lightweight Encoding Selection"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Lightweight Encoding Selection
@@ -53,12 +53,14 @@ The general workload-aware variant with **shared dictionaries across blocks** is
 
 The per-block constant-depth problem is **closed** (poly DP). The **global, shared-state, workload-aware** problem is open: we have NP-hardness on one side and only heuristics/greedy with no matching approximation guarantee on the other. Closing it requires either a constant-factor approximation for the shared-dictionary facility structure or a proof that no such ratio exists under realistic constraints.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Learned, **distribution-aware** selectors that jointly optimize storage and vectorized-scan latency *(frontier — verify)*, building on BtrBlocks and FSST string compression (Boncz, Neumann et al.).
 - GPU-decode-aware cascade selection for analytics on accelerators *(frontier — verify)*.
 - Integration with **direct-on-compressed** execution so that the decode-cost term reflects operators that never decompress (links to the compressed-operator problem).
 - Groups: CWI Database Architecture (Boncz), TUM (Neumann/Kuschewski), CMU (Pavlo) on format auto-tuning.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *LeCo: Lightweight Compression via Learning Serial Correlations* ([DOI](https://doi.org/10.1145/3639320)); and Afroozeh et al. (2025) on *The FastLanes File Format* ([DOI](https://doi.org/10.14778/3749646.3749718)).
 
 ## 8. Future Work
 
@@ -74,6 +76,8 @@ The per-block constant-depth problem is **closed** (poly DP). The **global, shar
 - **[Foundational]** Zukowski, Heman, Nes, Boncz. *Super-Scalar RAM-CPU Cache Compression.* ICDE, 2006. — [DOI](https://doi.org/10.1109/ICDE.2006.150)
 - **[SOTA]** Boncz, Neumann, Leis. *FSST: Fast Random Access String Compression.* PVLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407851)
 - **[Survey]** Abadi, Boncz, Harizopoulos, Idreos, Madden. *The Design and Implementation of Modern Column-Oriented Database Systems.* Foundations and Trends in Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
+- **[SOTA]** Yihao Liu, Xinyu Zeng, Huanchen Zhang. *LeCo: Lightweight Compression via Learning Serial Correlations.* 2024. — [DOI](https://doi.org/10.1145/3639320)
+- **[SOTA]** Azim Afroozeh, Peter A. Boncz. *The FastLanes File Format.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749718)
 
 ## 10. Worked Example
 

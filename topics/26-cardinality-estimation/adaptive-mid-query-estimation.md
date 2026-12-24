@@ -4,11 +4,11 @@ title: "Online / Adaptive Re-Estimation During Execution"
 topic: 26-cardinality-estimation
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Online / Adaptive Re-Estimation During Execution
@@ -61,12 +61,14 @@ Foundations:
 
 Status is **partially-solved**: the *mechanism* (checkpoints, validity ranges, AQE) is mature and deployed, but the *policy* — when to re-optimize, how to avoid oscillation, how to credit runtime feedback to the right downstream estimates, and how to do this for deep pipelines without cheap materialization boundaries — lacks guarantees. Closing the remaining gap needs competitive/regret-bounded adaptive policies and tighter integration of runtime feedback with learned estimators.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Learned, feedback-driven re-optimization: RL/bandit policies deciding when to switch plans, combined with learned CE updates *(frontier — verify)*.
 - Tighter, lower-overhead validity ranges and pipeline-friendly checkpoints for vectorized/columnar engines.
 - Coupling within-query feedback with persistent statistics learning (LEO-style) and drift handling.
 - Active groups: Berkeley (Hellerstein lineage), IBM/POP-LEO heritage, TUM/MIT learned-optimizer groups, and cloud-engine teams (Spark AQE, Snowflake/Redshift adaptive features) *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhu et al. (2024) on *PilotScope: Steering Databases with Machine Learning Drivers* ([DOI](https://doi.org/10.14778/3641204.3641209)); and Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 
@@ -83,6 +85,8 @@ Status is **partially-solved**: the *mechanism* (checkpoints, validity ranges, A
 - **[Foundational]** Stillger, Lohman, Markl, Kandil. *LEO – DB2's LEarning Optimizer.* VLDB, 2001. — [DBLP](https://dblp.org/rec/conf/vldb/StillgerLMK01.html)
 - **[Survey]** Deshpande, Ives, Raman. *Adaptive Query Processing.* Foundations and Trends in Databases, 2007. — [DOI](https://doi.org/10.1561/1900000001)
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
+- **[SOTA]** Rong Zhu, Lianggui Weng, et al.. *PilotScope: Steering Databases with Machine Learning Drivers.* 2024. — [DOI](https://doi.org/10.14778/3641204.3641209)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

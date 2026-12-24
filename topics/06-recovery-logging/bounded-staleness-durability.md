@@ -4,11 +4,11 @@ title: "Bounded staleness durability tradeoff"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bounded staleness durability tradeoff
@@ -54,7 +54,7 @@ Active threads: disaggregated/log-as-a-service durability (continuations of Auro
 ## 9. Key References
 - **[Foundational]** Gray, J., Reuter, A. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (CAP).* ACM SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
-- **[SOTA]** Bailis, P., Venkataraman, S., Franklin, M., Hellerstein, J., Stoica, I. *Probabilistically Bounded Staleness for Practical Partial Quorums.* PVLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[SOTA]** Bailis, P., Venkataraman, S., Franklin, M., Hellerstein, J., Stoica, I. *Probabilistically Bounded Staleness for Practical Partial Quorums.* PVLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[SOTA]** Verbitski, A. et al. *Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056101)
 - **[SOTA]** Zheng, W., Tu, S., Kohler, E., Liskov, B. *Fast Databases with Fast Durability and Recovery through Multicore Parallelism (SiloR).* OSDI, 2014. — [DBLP](https://dblp.org/rec/conf/osdi/ZhengTKL14.html)
 - **[Survey]** Abadi, D. *Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)

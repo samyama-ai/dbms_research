@@ -4,11 +4,11 @@ title: "Schema-Mapping Composition Closure"
 topic: 15-data-integration
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema-Mapping Composition Closure
@@ -61,7 +61,7 @@ Directions: **composition with target dependencies** and with **mappings beyond 
 
 - **[Foundational]** R. Fagin, P. Kolaitis, L. Popa, W.-C. Tan. *Composing Schema Mappings: Second-Order Dependencies to the Rescue.* PODS 2004 / TODS, 2005. — [DOI](https://doi.org/10.1145/1114244.1114249)
 - **[Foundational]** A. Nash, P. Bernstein, S. Melnik. *Composition of mappings given by embedded dependencies.* PODS 2005 / TODS, 2007. — [DOI](https://doi.org/10.1145/1206049.1206053)
-- **[SOTA]** M. Arenas, J. Pérez, J. Reutter, C. Riveros. *Foundations of Schema Mapping Management.* PODS, 2010. — [DBLP](https://dblp.org/rec/conf/pods/ArenasPRR10.html)
+- **[SOTA]** M. Arenas, J. Pérez, J. Reutter, C. Riveros. *Foundations of Schema Mapping Management.* PODS, 2010. — [DBLP](https://dblp.org/rec/conf/pods/ArenasPRR10.html) — [DOI](https://doi.org/10.1145/1807085.1807116)
 - **[SOTA]** I. Feinerer, R. Pichler, E. Sallinger, V. Savenkov. *On the Undecidability of the Equivalence of Second-Order Tuple Generating Dependencies.* Information Systems, 2015. — [DOI](https://doi.org/10.1016/j.is.2014.09.003)
 - **[Survey]** P. A. Bernstein, S. Melnik. *Model Management 2.0: Manipulating Richer Mappings.* SIGMOD, 2007. — [DOI](https://doi.org/10.1145/1247480.1247482)
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data exchange: semantics and query answering.* TCS, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)

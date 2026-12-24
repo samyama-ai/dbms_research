@@ -4,11 +4,11 @@ title: "Recovery-time SLO guarantees"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Recovery-time SLO guarantees
@@ -43,8 +43,10 @@ For single-node redo-based recovery, $T_{\text{rec}} \ge R_{\text{redo}}/\beta_{
 ## 6. The Gap
 The gap is between **empirical** RTO (engines *usually* recover in time) and **provable worst-case** RTO treated as a scheduled, enforced resource. No mainstream engine offers a feasibility test guaranteeing $T_{\text{rec}}\le T_{\text{SLO}}$ under all admissible workloads, nor multi-tenant recovery-budget scheduling with isolation. It is genuinely open whether, for characterized (bounded-burst) workloads, an admission-control + flush-scheduling mechanism gives a *provable* RTO with near-optimal throughput. Closing it needs a faithful recovery-cost model, a schedulability theory mapping flush capacity to the deadline, and enforcement that throttles only when necessary.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: constant-time / instant recovery extended to more engines; cloud providers tightening RTO via faster failover and storage-side redo; learned recovery-time predictors feeding admission control *(frontier — verify)*; recovery-time-as-a-resource framing in serverless/multi-tenant databases where many tenants share flush/replay capacity *(frontier — verify)*. Groups: Microsoft (Constant Time Recovery, SQL Server team), SAP HANA recovery team, AWS Aurora, and academic real-time/database crossovers. Connections to self-tuning recovery and epoch durability are increasingly explicit.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dong et al. (2024) on *Cloud-Native Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3397508)).
 
 ## 8. Future Work
 (i) A schedulability theory for recovery time (EDF/utilization-bound analogue for flushing vs. RTO deadline). (ii) Multi-tenant recovery-budget isolation and reservation. (iii) Provable RTO under bounded-burst adversaries with throughput near-optimality. (iv) Composing single-node bounds with replica-failover RTO into an end-to-end guarantee. (v) Recovery-time SLO as a first-class field in the query optimizer / admission controller.
@@ -56,6 +58,7 @@ Active: constant-time / instant recovery extended to more engines; cloud provide
 - **[Foundational]** Liu, C.L., Layland, J. *Scheduling Algorithms for Multiprogramming in a Hard-Real-Time Environment.* JACM, 1973. — [DOI](https://doi.org/10.1145/321738.321743)
 - **[Foundational]** Fischer, M., Lynch, N., Paterson, M. *Impossibility of Distributed Consensus with One Faulty Process (FLP).* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[Survey]** Härder, T., Reuter, A. *Principles of Transaction-Oriented Database Recovery.* ACM Computing Surveys, 1983. — [DOI](https://doi.org/10.1145/289.291)
+- **[SOTA]** Haowen Dong, Chao Zhang, et al.. *Cloud-Native Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3397508)
 
 ## 10. Worked Example
 

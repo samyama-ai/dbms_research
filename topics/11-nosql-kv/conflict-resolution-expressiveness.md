@@ -4,11 +4,11 @@ title: "Conflict Resolution Expressiveness"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Conflict Resolution Expressiveness
@@ -40,8 +40,10 @@ The Attiya et al. (POPL 2016) results give matching lower bounds: an optimized l
 ## 6. The Gap
 **Open.** There is no complete classification theorem of the form "semantic $f$ is realizable by mechanism $M$ with metadata $\Theta(g(n))$" across the full LWW $\subsetneq$ CRDT $\subsetneq$ custom-merge hierarchy. Specific data types have tight bounds, but a *general* decision procedure — given an arbitrary specified merge semantics, decide the minimal mechanism and its optimal metadata — is missing. The interaction with **partial coordination** (mixing coordination-free CRDT ops with occasional consensus, as in RedBlue/explicit consistency) is even less understood.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: **verified/synthesized CRDTs** — tools that take a sequential data-type spec and synthesize a correct convergent merge with minimal metadata (the VeriFx, Katara, and "Hamsaz/Hampa" lineages) *(frontier — verify)*; **list/text CRDT optimality** (Fugue, "interleaving anomaly" elimination, Weidner et al.); **mixed consistency** (RedBlue, Quelea/CISE static analysis assigning ops to consistency levels). Groups/people: Marc Shapiro & Carlos Baquero & Nuno Preguiça (CRDT founders), Sebastian Burckhardt (Microsoft, semantics), Hagit Attiya & Alexey Gotsman (lower bounds), Joseph Hellerstein & Peter Alvaro (CALM/Bloom), Martin Kleppmann & Matthew Weidner (collaborative-editing CRDTs).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)); and Ignat et al. (2024) on *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints* ([DOI](https://doi.org/10.1007/978-3-031-62638-8_2)).
 
 ## 8. Future Work
 - A general realizability/decidability theory mapping merge specifications to minimal mechanism + metadata.
@@ -50,13 +52,15 @@ Active directions: **verified/synthesized CRDTs** — tools that take a sequenti
 - Synthesis tools producing provably metadata-optimal CRDTs from sequential specs.
 
 ## 9. Key References
-- **[Foundational]** Shapiro, Preguiça, Baquero, Zawirski. *Conflict-free Replicated Data Types.* SSS, 2011 (and INRIA TR 7687). — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html)
+- **[Foundational]** Shapiro, Preguiça, Baquero, Zawirski. *Conflict-free Replicated Data Types.* SSS, 2011 (and INRIA TR 7687). — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html) — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
 - **[Foundational]** DeCandia et al. *Dynamo: Amazon's Highly Available Key-Value Store.* SOSP, 2007. — [DOI](https://doi.org/10.1145/1294261.1294281)
 - **[SOTA]** Attiya, Burckhardt, Gotsman, Morrison, Yang, Zawirski. *Specification and Complexity of Collaborative Text Editing.* PODC, 2016 / related POPL 2016 metadata bounds. — [DOI](https://doi.org/10.1145/2933057.2933090)
 - **[Survey]** Burckhardt. *Principles of Eventual Consistency.* Foundations and Trends in Programming Languages, 2014. — [DOI](https://doi.org/10.1561/2500000011)
 - **[SOTA]** Hellerstein, Alvaro. *Keeping CALM: When Distributed Consistency is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
-- **[SOTA]** Almeida, Shoker, Baquero. *Delta State Replicated Data Types.* JPDC, 2018. — [arXiv](https://arxiv.org/abs/1603.01529)
+- **[SOTA]** Almeida, Shoker, Baquero. *Delta State Replicated Data Types.* JPDC, 2018. — [arXiv](https://arxiv.org/abs/1603.01529) — [DOI](https://doi.org/10.1016/j.jpdc.2017.08.003)
 - **[Foundational]** Charron-Bost. *Concerning the Size of Logical Clocks in Distributed Systems.* Information Processing Letters, 1991. — [DOI](https://doi.org/10.1016/0020-0190(91)90055-M)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
+- **[SOTA]** Claudia‐Lavinia Ignat, Victorien Elvinger, Habibatou Ba. *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-62638-8_2)
 
 ## 10. Worked Example
 

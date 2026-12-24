@@ -4,11 +4,11 @@ title: "Label-constrained and approximate shortest paths"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Label-constrained and approximate shortest paths
@@ -49,11 +49,13 @@ LCR is a *monotone* special case (label *sets*, no order): the answer is monoton
 ## 6. The Gap
 For **walk / arbitrary-path (homomorphism) semantics** — the GQL default for reachability — the problem is tractable and largely solved in theory, with strong practical indexes (P2H+) for moderate $|\Sigma|$. For **simple-path / counting** semantics it is NP-/#P-hard, so the gap is between hardness and useful restricted-class or approximate algorithms. Genuinely open: index structures that are *simultaneously* sublinear in space, robust to large alphabets, and fully dynamic — current methods pay $2^{|\Sigma|}$ in the worst case. Closing it needs alphabet-parameterized lower bounds matched by adaptive indexes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Scalable dynamic LCR/LCSP labeling on billion-edge graphs *(frontier — verify)*.
 - GQL/SQL-PGQ-aligned **bounded-path-pattern** semantics and their tractable enumeration (Martens, Bonifati, Vrgoč) *(frontier — verify)*.
 - WCOJ + automaton fusion in MillenniumDB/Avantgraph for path patterns.
 - Groups: TU Eindhoven (Fletcher), Bayreuth/Dortmund (Martens), Lyon (Bonifati), PUC Chile/IMFD (Vrgoč, Arenas), HKUST (Qin, Lin).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mhedhbi et al. (2024) on *Modern Techniques For Querying Graph-structured Databases* ([DOI](https://doi.org/10.1561/1900000090)).
 
 ## 8. Future Work
 - Alphabet- and language-parameterized space lower bounds for LCR/RPQ indexes.
@@ -66,9 +68,10 @@ For **walk / arbitrary-path (homomorphism) semantics** — the GQL default for r
 - **[Foundational]** Abiteboul, S., Hull, R., Vianu, V. *Foundations of Databases.* Addison-Wesley, 1995 (RPQ / datalog navigation). — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
 - **[SOTA]** Valstar, L., Fletcher, G., Yoshida, Y. *Landmark Indexing for Evaluation of Label-Constrained Reachability Queries.* SIGMOD 2017. — [DOI](https://doi.org/10.1145/3035918.3035955)
 - **[SOTA]** Peng, Y., Zhang, Y., Lin, X., Qin, L., Zhang, W. *Answering Billion-Scale Label-Constrained Reachability Queries within Microsecond.* VLDB 2020. — [DOI](https://doi.org/10.14778/3380750.3380753)
-- **[SOTA]** Bagan, G., Bonifati, A., Groz, B. *A Trichotomy for Regular Simple Path Queries on Graphs.* PODS 2013 / JCSS. — [arXiv](https://arxiv.org/abs/1212.6857)
-- **[Survey]** Angles, R., Arenas, M., Barceló, P., Hogan, A., Reutter, J., Vrgoč, D. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [arXiv](https://arxiv.org/abs/1610.06264)
-- **[SOTA]** Vrgoč, D. et al. *MillenniumDB: A Persistent, Open-Source, Graph Database.* 2021. — [arXiv](https://arxiv.org/abs/2111.01540)
+- **[SOTA]** Bagan, G., Bonifati, A., Groz, B. *A Trichotomy for Regular Simple Path Queries on Graphs.* PODS 2013 / JCSS. — [arXiv](https://arxiv.org/abs/1212.6857) — [DOI](https://doi.org/10.1145/2463664.2467795)
+- **[Survey]** Angles, R., Arenas, M., Barceló, P., Hogan, A., Reutter, J., Vrgoč, D. *Foundations of Modern Query Languages for Graph Databases.* ACM Computing Surveys, 2017. — [arXiv](https://arxiv.org/abs/1610.06264) — [DOI](https://doi.org/10.1145/3104031)
+- **[SOTA]** Vrgoč, D. et al. *MillenniumDB: A Persistent, Open-Source, Graph Database.* 2021. — [arXiv](https://arxiv.org/abs/2111.01540) — [DOI](https://doi.org/10.1162/dint_a_00209)
+- **[SOTA]** Amine Mhedhbi, Amol Deshpande, Semih Salihoğlu. *Modern Techniques For Querying Graph-structured Databases.* 2024. — [DOI](https://doi.org/10.1561/1900000090)
 
 ## 10. Worked Example
 

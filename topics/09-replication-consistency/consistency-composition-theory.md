@@ -4,11 +4,11 @@ title: "Formal composition of consistency guarantees"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Formal composition of consistency guarantees
@@ -50,12 +50,14 @@ For *checking* whether a finite observed history satisfies a fixed model, comple
 
 There is a clean positive result (linearizability composes) and clean negative results (almost nothing else does, and checking is NP-hard), but **no general predictive calculus** sits between them: given an arbitrary heterogeneous stack we cannot yet *mechanically derive a tight* end-to-end label, only over-approximate or test. Gaps: (1) an algebra of "consistency × wiring" with proven soundness *and* completeness; (2) handling async/lagging propagation and caches as first-class composition operators; (3) tool support that scales to real microservice graphs. Genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending the Cerone–Gotsman axiomatic lattice with **composition operators** and mechanized (Coq/Isabelle) soundness proofs *(frontier — verify)* (IMDEA Software / MPI-SWS lineage).
 - **Consistency types / session-typed** APIs that track per-call guarantees through a service mesh and reject unsafe compositions at compile time *(frontier — verify)*.
 - Observability-driven inference: learning the *effective* composite model of a deployed microservice graph from traces, extending Elle-style anomaly detection across services.
 - Application of CISE-style invariant proofs to multi-store stacks rather than single stores.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)); and Ghasemirad et al. (2025) on *VerIso: Verifiable Isolation Guarantees for Database Transactions* ([DOI](https://doi.org/10.14778/3718057.3718065)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ There is a clean positive result (linearizability composes) and clean negative r
 - **[SOTA]** Gotsman, A., Yang, H., Ferreira, C., Najafzadeh, M., Shapiro, M. *'Cause I'm strong enough: reasoning about consistency choices in distributed systems (CISE).* POPL, 2016. — [DOI](https://doi.org/10.1145/2837614.2837625)
 - **[Foundational]** Papadimitriou, C. H. *The serializability of concurrent database updates.* JACM, 1979. — [DOI](https://doi.org/10.1145/322154.322158)
 - **[SOTA]** Kingsbury, K., Alvaro, P. *Elle: inferring isolation anomalies from experimental observations.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3430915.3430918)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
+- **[SOTA]** Shabnam Ghasemirad, Si Liu, et al.. *VerIso: Verifiable Isolation Guarantees for Database Transactions.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718065)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Distribution shift in learned embeddings"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distribution shift in learned embeddings
@@ -65,8 +65,8 @@ The gap is between **proxy metrics** (distortion, alignment residual, drift dive
 ## 9. Key References
 
 - **[Foundational]** Shai Ben-David, John Blitzer, Koby Crammer, Alex Kulesza, Fernando Pereira, Jennifer Wortman Vaughan. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
-- **[SOTA]** Yantao Shen, Yuanjun Xiong, Wei Xia, Stefano Soatto. *Towards Backward-Compatible Representation Learning (BCT).* CVPR, 2020. — [arXiv](https://arxiv.org/abs/2003.11942)
-- **[SOTA]** Aditya Kusupati et al. *Matryoshka Representation Learning.* NeurIPS, 2022. — [arXiv](https://arxiv.org/abs/2205.13147)
+- **[SOTA]** Yantao Shen, Yuanjun Xiong, Wei Xia, Stefano Soatto. *Towards Backward-Compatible Representation Learning (BCT).* CVPR, 2020. — [arXiv](https://arxiv.org/abs/2003.11942) — [DOI](https://doi.org/10.1109/cvpr42600.2020.00640)
+- **[SOTA]** Aditya Kusupati et al. *Matryoshka Representation Learning.* NeurIPS, 2022. — [arXiv](https://arxiv.org/abs/2205.13147) — [DOI](https://doi.org/10.52202/068431-2192)
 - **[SOTA]** Shikhar Jaiswal, Ravishankar Krishnaswamy, Ankit Garg, Harsha Vardhan Simhadri, Sheshansh Agrawal. *OOD-DiskANN: Efficient and Scalable Graph ANNS for Out-of-Distribution Queries.* arXiv:2211.12850, 2022. — [arXiv](https://arxiv.org/abs/2211.12850)
 - **[Survey]** Jie Lu, Anjin Liu, Fan Dong, Feng Gu, João Gama, Guangquan Zhang. *Learning under Concept Drift: A Review.* IEEE TKDE, 2019. — [DOI](https://doi.org/10.1109/TKDE.2018.2876857)
 

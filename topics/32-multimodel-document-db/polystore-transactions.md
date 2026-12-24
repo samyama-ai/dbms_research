@@ -4,11 +4,11 @@ title: "Consistent transactions across polystores"
 topic: 32-multimodel-document-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consistent transactions across polystores
@@ -74,7 +74,7 @@ If every store guarantees **local serializability** and supports a *probe transa
 - **[Foundational]** Fischer, Lynch, Paterson. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
 - **[Foundational]** Breitbart, Garcia-Molina, Silberschatz. *Overview of Multidatabase Transaction Management.* VLDB Journal, 1992. — [DOI](https://doi.org/10.1007/BF01231700)
 - **[Foundational]** Gilbert, Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
-- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html)
+- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Bailis, Fekete, Ghodsi, Hellerstein, Stoica. *Coordination Avoidance in Database Systems (Invariant Confluence) / RAMP Transactions.* VLDB, 2014. — [DOI](https://doi.org/10.14778/2735508.2735509), [arXiv](https://arxiv.org/abs/1402.2237)
 - **[SOTA]** Cahill, Röhm, Fekete. *Serializable Isolation for Snapshot Databases.* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376690)
 

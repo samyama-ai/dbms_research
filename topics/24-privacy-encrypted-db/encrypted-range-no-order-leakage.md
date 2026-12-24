@@ -4,11 +4,11 @@ title: "Encrypted Range Queries Without Order Leakage"
 topic: 24-privacy-encrypted-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Encrypted Range Queries Without Order Leakage
@@ -37,8 +37,10 @@ Tree-decomposition range SSE: each range → $O(\log n)$ encrypted tokens, searc
 ## 6. The Gap
 **Partially solved.** We *know how* to avoid order/distribution leakage — tree-SSE + ORAM + volume hiding, or garbled comparison trees, or TEE+ORAM — and these have proofs. The residual gap is **cost vs. completeness of hiding**: schemes that fully hide order, access, *and* volume pay ORAM + padding overheads (often $\Omega(\log^2 n)$ bandwidth and large storage), while cheaper schemes still leak volume or access patterns enough for approximate reconstruction. No construction yet hits "OPE-like efficiency with proven order- and distribution-leakage-freedom." Closing it means tighter **volume-hiding + access-hiding** range structures, or DP guarantees with practical constants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: **DP range query** structures bounding volume/access leakage with tunable $\varepsilon$ (Demertzis, Papadopoulos, Papamanthou line) *(frontier — verify)*; **volume-hiding range and multi-map encryption** with sub-quadratic storage (Kamara–Moataz successors, Patel–Persiano); **TEE + ORAM range engines** (Oblix/ObliDB descendants) pushing throughput on confidential-computing hardware; and renewed **reconstruction-attack lower bounds** that calibrate exactly how much hiding is "enough." Groups: Papamanthou & Papadopoulos (Yale/George Mason), Kamara–Moataz (Brown/MongoDB Queryable Encryption — which deliberately avoids range/order in favor of equality), Demertzis (UC Santa Cruz), Grubbs (Chicago). A 2025–2026 frontier item: practical range queries in MongoDB-style **Queryable Encryption** without OPE-style order leakage *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Fang et al. (2024) on *SecretFlow-SCQL: A Secure Collaborative Query Platform* ([DOI](https://doi.org/10.14778/3685800.3685821)).
 
 ## 8. Future Work
 - Order- and distribution-leakage-free range schemes at near-OPE efficiency.
@@ -54,6 +56,8 @@ Active: **DP range query** structures bounding volume/access leakage with tunabl
 - **[SOTA]** Grubbs, Lacharité, Minaud, Paterson. *Pump up the Volume: Practical Database Reconstruction from Volume Leakage on Range Queries.* CCS, 2018. — [DOI](https://doi.org/10.1145/3243734.3243864)
 - **[SOTA]** Demertzis, Papadopoulos, Papamanthou, et al. *Practical Private Range Search Revisited.* SIGMOD, 2016. — [DOI](https://doi.org/10.1145/2882903.2882911)
 - **[SOTA]** Poddar, Boelter, Popa. *Arx: An Encrypted Database using Semantically Secure Encryption.* PVLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342641)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Wenjing Fang, Shunde Cao, et al.. *SecretFlow-SCQL: A Secure Collaborative Query Platform.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685821)
 
 ## 10. Worked Example
 

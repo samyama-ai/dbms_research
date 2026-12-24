@@ -4,11 +4,11 @@ title: "Multi-vector and late-interaction search"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-vector and late-interaction search
@@ -70,7 +70,7 @@ The reduction-to-MIPS approach (MUVERA) gives the first principled bridge, but t
 - **[Foundational]** Omar Khattab, Matei Zaharia. *ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT.* SIGIR, 2020. — [arXiv](https://arxiv.org/abs/2004.12832)
 - **[SOTA]** Keshav Santhanam, Omar Khattab, Christopher Potts, Matei Zaharia. *PLAID: An Efficient Engine for Late Interaction Retrieval.* CIKM, 2022. — [arXiv](https://arxiv.org/abs/2205.09707)
 - **[SOTA]** Laxman Dhulipala, Majid Hadian, Rajesh Jayaram, Jason Lee, Vahab Mirrokni. *MUVERA: Multi-Vector Retrieval via Fixed Dimensional Encodings.* arXiv:2405.19504, 2024. — [arXiv](https://arxiv.org/abs/2405.19504)
-- **[SOTA]** Jinhyuk Lee et al. *Rethinking the Role of Token Retrieval in Multi-Vector Retrieval (XTR).* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2304.01982)
+- **[SOTA]** Jinhyuk Lee et al. *Rethinking the Role of Token Retrieval in Multi-Vector Retrieval (XTR).* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2304.01982) — [DOI](https://doi.org/10.52202/075280-0677)
 - **[Foundational]** Ronald Fagin, Amnon Lotem, Moni Naor. *Optimal Aggregation Algorithms for Middleware.* JCSS / PODS, 2003. — [DOI](https://doi.org/10.1016/S0022-0000(03)00026-6)
 - **[Foundational]** Ryan Williams. *A New Algorithm for Optimal 2-Constraint Satisfaction and Its Implications.* Theoretical Computer Science, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2005.09.023)
 

@@ -4,11 +4,11 @@ title: "Provably Minimal-Movement Rebalancing"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provably Minimal-Movement Rebalancing
@@ -51,9 +51,11 @@ The $\Omega(N/n)$ per-change movement bound is information-theoretic and tight: 
 
 For the canonical unweighted single-event case the gap is **closed** (matching $\Theta(N/n)$). Genuinely open: (1) **weighted/heterogeneous** rebalancing with simultaneously optimal movement *and* balance; (2) **constrained** placement (replication factor + rack/fault-domain + minimal movement) where the trade-off lower bounds are not tight; (3) amortized optimality over adversarial churn sequences.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work on weighted consistent hashing with tight bounds and on *constrained* rebalancing for erasure-coded / geo-replicated stores. AnchorHash/DxHash-style $O(1)$-memory hashers are being extended to weighted and fault-domain-aware settings *(frontier — verify)*. Interest in rebalancing for disaggregated and serverless storage where "nodes" churn rapidly, and in coupling rebalancing with data-movement *cost* models (network/egress \$) rather than key counts. Groups: Mirrokni/Thorup (Google Research), and systems teams at AWS/Meta for production sharders.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Coluzzi et al. (2024) on *MementoHash: A Stateful, Minimal Memory, Best Performing Consistent Hash Algorithm* ([DOI](https://doi.org/10.1109/tnet.2024.3393476)); and Dong et al. (2024) on *DxHash: A Memory-saving Consistent Hashing Algorithm* ([DOI](https://doi.org/10.1145/3631708)).
 
 ## 8. Future Work
 
@@ -70,6 +72,8 @@ Active work on weighted consistent hashing with tight bounds and on *constrained
 - **[SOTA]** Daniel E. Eisenbud et al. *Maglev: A Fast and Reliable Software Network Load Balancer.* NSDI 2016. — [USENIX](https://www.usenix.org/conference/nsdi16/technical-sessions/presentation/eisenbud)
 - **[SOTA]** Gal Mendelson, Shay Vargaftik, Katherine Barabash, et al. *AnchorHash: A Scalable Consistent Hash.* IEEE/ACM Transactions on Networking, 2021. — [DOI](https://doi.org/10.1109/TNET.2020.3039547)
 - **[Foundational]** David Thaler, Chinya Ravishankar. *Using Name-Based Mappings to Increase Hit Rates (HRW / Rendezvous Hashing).* IEEE/ACM ToN, 1998. — [DOI](https://doi.org/10.1109/90.663936)
+- **[SOTA]** Massimo Coluzzi, Amos Brocco, et al.. *MementoHash: A Stateful, Minimal Memory, Best Performing Consistent Hash Algorithm.* 2024. — [DOI](https://doi.org/10.1109/tnet.2024.3393476)
+- **[SOTA]** Chao Dong, Fang Wang, Dan Feng. *DxHash: A Memory-saving Consistent Hashing Algorithm.* 2024. — [DOI](https://doi.org/10.1145/3631708)
 
 ## 10. Worked Example
 

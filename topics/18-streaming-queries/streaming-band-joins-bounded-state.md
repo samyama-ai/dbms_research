@@ -4,11 +4,11 @@ title: "Streaming theta/band joins with bounded state"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Streaming theta/band joins with bounded state
@@ -38,8 +38,10 @@ In the **one-pass sliding-window model**, exact band-join emptiness/cardinality 
 ## 6. The Gap
 For 1-D bands the gap is essentially **closed** ($O(n)$ state is necessary and sufficient). The genuinely open territory is: (a) general multi-attribute theta predicates with *simultaneous* state and latency guarantees; (b) tight bounds for *approximate* band joins with bounded relative error per output; and (c) whether adaptive eviction can guarantee a target completeness under a sub-linear memory cap when the workload is skewed but not adversarial. Closing it likely needs new lower bounds for conjunctive-band sliding windows and matching adaptive-index data structures.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: event-time **interval-join** state minimization and TTL tuning in Flink/Spark; learned/​adaptive indexes for range-predicate probing inside streaming operators *(frontier — verify)*; sketch-based approximate theta joins extending ECM-sketches to disorder. Groups at EPFL (data-systems lab, descendants of the theta-join-matrix work), TU Berlin / DIMA, and the Flink/Databricks engineering communities are most active.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *Low-Latency Adaptive Distributed Stream Join System Based on a Flexible Join Model* ([DOI](https://doi.org/10.1145/3654953)).
 
 ## 8. Future Work
 - Provable joint (state, latency) trade-off curves for conjunctive band predicates.
@@ -53,6 +55,7 @@ Active threads: event-time **interval-join** state minimization and TTL tuning i
 - **[SOTA]** K. Elseidy, A. Elguindy, A. Vitorovic, C. Koch. *Scalable and Adaptive Online Joins (theta-join matrix).* VLDB, 2014. — [DOI](https://doi.org/10.14778/2732279.2732281)
 - **[Foundational]** A. Okcan, M. Riedewald. *Processing Theta-Joins using MapReduce.* SIGMOD, 2011. — [DOI](https://doi.org/10.1145/1989323.1989423)
 - **[Survey]** L. Golab, M. T. Özsu. *Issues in Data Stream Management.* SIGMOD Record, 2003. — [DOI](https://doi.org/10.1145/776985.776986)
+- **[SOTA]** Qihang Wang, Decheng Zuo, et al.. *Low-Latency Adaptive Distributed Stream Join System Based on a Flexible Join Model.* 2024. — [DOI](https://doi.org/10.1145/3654953)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Worst-case-optimal joins over nested data"
 topic: 32-multimodel-document-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal joins over nested data
@@ -43,8 +43,10 @@ The flat AGM bound is *tight* (matching instances exist), giving an unconditiona
 ## 6. The Gap
 Flat WCO is essentially closed (matching $N^{\rho^*}$). The nested case is open on *both* ends: (i) no agreed-upon AGM analogue/output-size bound for queries mixing equality and unnest/containment, and (ii) no algorithm proven optimal for the *factorized nested output* measure. Closing it needs a cover/entropy LP over typed nested hypergraphs plus a matching enumeration algorithm with provable delay.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: extending PANDA/polymatroid bounds to nested and degree-constrained array data; factorized evaluation of SQL/JSON and GQL queries; *(frontier — verify)* groups around Suciu (UW), Ngo/Abo Khamis (RelationalAI), Olteanu (Zurich), and Toruńczyk are pushing entropy-LP techniques toward semistructured and graph patterns. Work on *constant-delay enumeration* for nested results and on WCO joins inside lakehouse engines is active 2025–2026.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Khamis et al. (2025) on *Fast Matrix Multiplication meets the Submodular Width* ([DOI](https://doi.org/10.1145/3725235)); and Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 A clean nested-AGM theorem; WCO algorithms whose cost is the factorized output size including re-nesting; degree/FD-aware bounds for array containment; integration with property-graph pattern matching (GQL) so multi-model joins share one optimality theory; practical WCO operators in document engines.
@@ -55,6 +57,8 @@ A clean nested-AGM theorem; WCO algorithms whose cost is the factorized output s
 - **[SOTA]** Abo Khamis, Ngo, Suciu. *What Do Shannon-type Inequalities, Submodular Width, and Disjunctive Datalog Have to Do with One Another? (PANDA).* PODS, 2017. — [arXiv](https://arxiv.org/abs/1612.02503) · [DOI](https://doi.org/10.1145/3034786.3056105)
 - **[SOTA]** Abo Khamis, Ngo, Rudra. *FAQ: Questions Asked Frequently.* PODS, 2016. — [arXiv](https://arxiv.org/abs/1504.04044) · [DOI](https://doi.org/10.1145/2902251.2902280)
 - **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) · [DOI](https://doi.org/10.1145/2590989.2590991)
+- **[SOTA]** Mahmoud Abo Khamis, Xiao Hu, Dan Mircea Suciu. *Fast Matrix Multiplication meets the Submodular Width.* 2025. — [DOI](https://doi.org/10.1145/3725235)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

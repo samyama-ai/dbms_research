@@ -4,11 +4,11 @@ title: "Distributed iterative analytics communication bounds"
 topic: 21-graph-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed iterative analytics communication bounds
@@ -61,11 +61,11 @@ Active groups: Ghaffari (MIT), Czumaj, Assadi (Waterloo), Behnezhad (Northeaster
 - Bridge theory bounds to systems: communication-optimal vertex/edge partitioning with provable guarantees.
 
 ## 9. Key References
-- **[Foundational]** Das Sarma, Holzer, Kor, Korman, Nanongkai, Pandurangan, Peleg, Wattenhofer. *Distributed verification and hardness of distributed approximation.* STOC, 2011. — [arXiv](https://arxiv.org/abs/1011.3049)
-- **[SOTA]** Andoni, Song, Stein, Wang, Zhong. *Parallel graph connectivity in log diameter rounds.* FOCS, 2018. — [arXiv](https://arxiv.org/abs/1805.03055)
-- **[SOTA]** Czumaj, Łącki, Mądry, Mitrović, Onak, Sankowski. *Round compression for parallel matching algorithms.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1707.03478)
+- **[Foundational]** Das Sarma, Holzer, Kor, Korman, Nanongkai, Pandurangan, Peleg, Wattenhofer. *Distributed verification and hardness of distributed approximation.* STOC, 2011. — [arXiv](https://arxiv.org/abs/1011.3049) — [DOI](https://doi.org/10.1137/11085178x)
+- **[SOTA]** Andoni, Song, Stein, Wang, Zhong. *Parallel graph connectivity in log diameter rounds.* FOCS, 2018. — [arXiv](https://arxiv.org/abs/1805.03055) — [DOI](https://doi.org/10.1109/focs.2018.00070)
+- **[SOTA]** Czumaj, Łącki, Mądry, Mitrović, Onak, Sankowski. *Round compression for parallel matching algorithms.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1707.03478) — [DOI](https://doi.org/10.1137/18m1197655)
 - **[SOTA]** Ghaffari, Kuhn, Uitto. *Conditional hardness results for massively parallel computation.* FOCS, 2019. — [DBLP](https://dblp.org/rec/conf/focs/GhaffariKU19.html)
-- **[Foundational]** Gonzalez, Low, Gu, Bickson, Guestrin. *PowerGraph: Distributed graph-parallel computation on natural graphs.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/gonzalez)
+- **[Foundational]** Gonzalez, Low, Gu, Bickson, Guestrin. *PowerGraph: Distributed graph-parallel computation on natural graphs.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/gonzalez) — [DOI](https://doi.org/10.5555/2387880.2387883)
 - **[Survey]** Karloff, Suri, Vassilvitskii. *A model of computation for MapReduce.* SODA, 2010. — [DOI](https://doi.org/10.1137/1.9781611973075.76)
 
 ## 10. Worked Example

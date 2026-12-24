@@ -4,11 +4,11 @@ title: "Cross-series alignment and join semantics"
 topic: 31-time-series-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-series alignment and join semantics
@@ -57,8 +57,8 @@ Directions: native worst-case-optimal temporal joins in columnar engines (DataFu
 - Cost/cardinality estimation for band joins feeding the TSDB optimizer.
 
 ## 9. Key References
-- **[Foundational]** Snodgrass et al. *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP search](https://dblp.org/search?q=The%20TSQL2%20Temporal%20Query%20Language)
-- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS, 2012 (JACM 2018). — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** Snodgrass et al. *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP search](https://dblp.org/search?q=The%20TSQL2%20Temporal%20Query%20Language) — [DOI](https://doi.org/10.1007/978-1-4615-2289-8)
+- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS, 2012 (JACM 2018). — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
 - **[SOTA]** Veldhuizen. *Leapfrog Triejoin: A Simple, Worst-Case Optimal Join Algorithm.* ICDT, 2014. — [arXiv](https://arxiv.org/abs/1210.0481)
 - **[Foundational]** Atallah, Tsotras et al.; and DeWitt, Naughton, Schneider. *An Evaluation of Non-Equijoin (Band Join) Algorithms.* VLDB, 1991. — [VLDB PDF](https://www.vldb.org/conf/1991/P443.PDF)
 - **[Docs]** Whitehouse (kdb+/q). *As-of Joins (`aj`).* Kx documentation. (canonical systems reference) — [Kx docs](https://code.kx.com/q/ref/aj/)

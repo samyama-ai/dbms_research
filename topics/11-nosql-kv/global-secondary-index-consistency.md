@@ -4,11 +4,11 @@ title: "Global Secondary Index Consistency"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Global Secondary Index Consistency
@@ -57,9 +57,9 @@ Active directions: *mixed-consistency* indexes that classify each update as mono
 - **[Foundational]** A. Gupta, I. S. Mumick. *Maintenance of Materialized Views: Problems, Techniques, and Applications.* IEEE Data Eng. Bull., 1995. — [DBLP](https://dblp.org/rec/journals/debu/GuptaM95.html)
 - **[Foundational]** S. Gilbert, N. Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (CAP).* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[SOTA]** J. M. Hellerstein, P. Alvaro. *Keeping CALM: When Distributed Consistency is Easy.* CACM, 2020. — [arXiv](https://arxiv.org/abs/1901.01930)
-- **[SOTA]** P. Bailis, A. Fekete, M. J. Franklin, A. Ghodsi, J. M. Hellerstein, I. Stoica. *Coordination Avoidance in Database Systems (I-confluence).* VLDB, 2014. — [arXiv](https://arxiv.org/abs/1402.2237)
-- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
-- **[Survey]** M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski. *Conflict-free Replicated Data Types.* SSS, 2011. — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html)
+- **[SOTA]** P. Bailis, A. Fekete, M. J. Franklin, A. Ghodsi, J. M. Hellerstein, I. Stoica. *Coordination Avoidance in Database Systems (I-confluence).* VLDB, 2014. — [arXiv](https://arxiv.org/abs/1402.2237) — [DOI](https://doi.org/10.14778/2735508.2735509)
+- **[SOTA]** J. C. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
+- **[Survey]** M. Shapiro, N. Preguiça, C. Baquero, M. Zawirski. *Conflict-free Replicated Data Types.* SSS, 2011. — [DBLP](https://dblp.org/rec/conf/sss/ShapiroPBZ11.html) — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
 
 ## 10. Worked Example
 

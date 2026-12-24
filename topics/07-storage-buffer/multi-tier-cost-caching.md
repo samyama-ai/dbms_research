@@ -4,11 +4,11 @@ title: "Cost-Aware Caching Across DRAM/SSD/Object Tiers"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost-Aware Caching Across DRAM/SSD/Object Tiers
@@ -62,7 +62,7 @@ The single-tier and idealized multi-tier theory is closed up to constants; the *
 A competitive theory for monetized multi-tier caching with write-amplification; online Pareto-frontier tracking for hit-rate vs. \$; endurance-aware demotion guarantees; integration with the disaggregated/CXL tier (see `disaggregated-buffer-pool`); benchmark suites with real object-store pricing.
 
 ## 9. Key References
-- **[Foundational]** N. Young. *On-Line File Caching (Landlord).* SODA 1998 / Algorithmica. — [arXiv](https://arxiv.org/abs/cs/0205033)
+- **[Foundational]** N. Young. *On-Line File Caching (Landlord).* SODA 1998 / Algorithmica. — [arXiv](https://arxiv.org/abs/cs/0205033) — [DOI](https://doi.org/10.1007/s00453-001-0124-5)
 - **[Foundational]** P. Cao, S. Irani. *Cost-Aware WWW Proxy Caching Algorithms (GreedyDual-Size).* USENIX Symp. Internet Tech., 1997. — [USENIX](https://www.usenix.org/conference/usits-97/cost-aware-www-proxy-caching-algorithms)
 - **[SOTA]** B. Berg, D. S. Berger, S. McAllister, et al. *The CacheLib Caching Engine: Design and Experiences at Scale.* USENIX OSDI 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/berg)
 - **[SOTA]** D. Berger, R. Sitaraman, M. Harchol-Balter. *AdaptSize: Orchestrating the Hot Object Memory Cache in a Content Delivery Network.* USENIX NSDI 2017. — [USENIX](https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/berger)

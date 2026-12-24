@@ -4,11 +4,11 @@ title: "AQP Cost-Accuracy Plan Optimization"
 topic: 17-approximate-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # AQP Cost-Accuracy Plan Optimization
@@ -50,9 +50,11 @@ The hardness is inherited from **cardinality/error estimation**: predicting $\ma
 
 The gap is **open and structural**, not merely quantitative. (1) Plan *selection* is easy *given* accurate per-plan error predictions, but those predictions are the unsolved part — error/cardinality estimation under predicates and joins has no tight bound, so optimizers either over-provision (waste cost) or violate the SLO. (2) Workload synopsis selection is NP-hard with a known $(1-1/e)$ ceiling, but real optimizers don't even reach it under realistic query drift. (3) No system gives *end-to-end provable* SLO satisfaction across the full menu (samples + sketches + learned + exact). Closing it needs trustworthy *a-priori* error models — exactly the hard estimation problem — plus a planner that hedges under estimation uncertainty (e.g. robust/distributionally-robust plan choice).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: **learned query optimizers extended with accuracy SLOs** — routing among synopses using learned error predictors with calibrated uncertainty *(frontier — verify)*; **robust plan selection** that accounts for error-model uncertainty rather than trusting a point estimate; **progressive / anytime AQP** with always-valid confidence sequences as the stopping oracle; co-optimization with DP budgets (links to *Error-Bounded AQP Under DP Noise*). Groups: Mozafari (VerdictDB), Chaudhuri/Narasayya (Microsoft Research, self-tuning), Kraska (MIT, learned systems), Stoica/Berkeley lineage (BlinkDB), Triantafillou (Warwick). The explicit "single optimizer, full plan menu, provable SLO at minimum cost" formulation is recognized as open *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jo et al. (2024) on *ThalamusDB: Approximate Query Processing on Multi-Modal Data* ([DOI](https://doi.org/10.1145/3654989)); and Xue et al. (2024) on *Adaptive and Robust Query Execution for Lakehouses at Scale* ([DOI](https://doi.org/10.14778/3685800.3685818)).
 
 ## 8. Future Work
 
@@ -70,6 +72,8 @@ Active: **learned query optimizers extended with accuracy SLOs** — routing amo
 - **[SOTA]** Y. Park, B. Mozafari, J. Sorenson, J. Wang. *VerdictDB: Universalizing Approximate Query Processing.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196905)
 - **[Foundational]** A. Atserias, M. Grohe, D. Marx. *Size Bounds and Query Plans for Relational Joins (the AGM bound).* FOCS, 2008 / SICOMP, 2013. — [DOI](https://doi.org/10.1137/110859440)
 - **[Survey]** S. Chaudhuri, B. Ding, S. Kandula. *Approximate Query Processing: No Silver Bullet.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056097)
+- **[SOTA]** Saehan Jo, Immanuel Trummer. *ThalamusDB: Approximate Query Processing on Multi-Modal Data.* 2024. — [DOI](https://doi.org/10.1145/3654989)
+- **[SOTA]** Maryann Xue, Yingyi Bu, et al.. *Adaptive and Robust Query Execution for Lakehouses at Scale.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685818)
 
 ## 10. Worked Example
 

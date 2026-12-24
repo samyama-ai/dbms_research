@@ -4,11 +4,11 @@ title: "Buffer Management for Log-Structured / LSM Stores"
 topic: 07-storage-buffer
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Buffer Management for Log-Structured / LSM Stores
@@ -41,9 +41,11 @@ Online paging has a tight $k$-competitive lower bound for deterministic policies
 
 The *filter-allocation* slice is essentially closed (Monkey is optimal in its model). The genuinely **open** gap is the **joint, online** problem: there is no tight competitive analysis that integrates (a) the convex memory split, (b) compaction-driven non-stationarity, and (c) the block-cache eviction decision. Practice uses decoupled heuristics (allocate filters by Monkey, then run LRU/Clock on the remainder), but no proof says this decoupling is within a constant factor of the joint optimum. Closing it requires a model of compaction churn that yields a competitive ratio (or a hardness result showing constant-factor is impossible online).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (1) **compaction-aware caching** that pins or pre-warms blocks the compactor is about to produce, amortizing the forced-miss floor *(frontier — verify)*; (2) **learned/ML-guided memory split** that adapts the memtable/filter/cache partition online to a drifting MRC (Idreos group at Harvard DASlab; Athanassoulis at BU); (3) **robust tuning** under workload uncertainty (Endure line, BU); (4) **disaggregated/CXL-memory LSM** where the cache spans local DRAM and remote memory, changing the cost model *(frontier — verify)*. RocksDB and SplinterDB teams continue engineering HyperClockCache scalability and secondary-cache (NVM/SSD) tiers.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Huynh et al. (2024) on *Towards flexibility and robustness of LSM trees* ([DOI](https://doi.org/10.1007/s00778-023-00826-9)); and Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)).
 
 ## 8. Future Work
 
@@ -58,9 +60,11 @@ Active directions: (1) **compaction-aware caching** that pins or pre-warms block
 - **[Foundational]** Patrick O'Neil, Edward Cheng, Dieter Gawlick, Elizabeth O'Neil. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DOI](https://doi.org/10.1007/s002360050048)
 - **[SOTA]** Niv Dayan, Manos Athanassoulis, Stratos Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** Niv Dayan, Stratos Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores via Adaptive Removal of Superfluous Merging.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
-- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, Evimaria Terzi, Manos Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees Under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801)
+- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, Evimaria Terzi, Manos Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees Under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801) — [DOI](https://doi.org/10.14778/3529337.3529345)
 - **[Foundational]** Daniel Sleator, Robert Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
 - **[Survey]** Chen Luo, Michael J. Carey. *LSM-based Storage Techniques: A Survey.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00555-y)
+- **[SOTA]** Andy Huynh, Harshal A. Chaudhari, et al.. *Towards flexibility and robustness of LSM trees.* 2024. — [DOI](https://doi.org/10.1007/s00778-023-00826-9)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
 
 ## 10. Worked Example
 

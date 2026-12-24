@@ -4,11 +4,11 @@ title: "Incremental Cube Maintenance"
 topic: 13-column-stores-olap
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Incremental Cube Maintenance
@@ -44,8 +44,10 @@ For distributive/algebraic measures, maintenance is $O(|\Delta R| \cdot d \cdot 
 ## 6. The Gap
 A clean dichotomy exists for *which conjunctive aggregate views* are maintainable in $O(\mathrm{polylog})$ vs. OMv-hard (Berkholz et al.), but for **iceberg cubes**, **holistic measures**, and **arbitrary cuboid selections** the precise maintainable/non-maintainable boundary is open. The gap between the $O(1)$-amortized HO-IVM upper bound and OMv-conditional lower bounds is partly closed for restricted query classes but open for the full data-cube workload.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 DBSP-based engines (Feldera/Materialize) are pushing incremental SQL to richer aggregates; active work on **incremental sketches** (mergeable/deletable HyperLogLog, KLL quantiles) for holistic cube measures. *(frontier — verify)* Recent efforts combine HO-IVM with vectorized columnar execution and explore incremental maintenance of *approximate* iceberg cubes with bounded false-positive/negative rates.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Power et al. (2024) on *Wrapping Rings in Lattices: An Algebraic Symbiosis of Incremental View Maintenance and Eventual Consistency* ([DOI](https://doi.org/10.1145/3642976.3653031)); and Olteanu (2024) on *Recent Increments in Incremental View Maintenance* ([DOI](https://doi.org/10.1145/3635138.3654763)).
 
 ## 8. Future Work
 - A maintainability dichotomy for iceberg cubes and holistic measures.
@@ -57,9 +59,11 @@ DBSP-based engines (Feldera/Materialize) are pushing incremental SQL to richer a
 - **[Foundational]** Gupta, Mumick (eds.). *Maintenance of Materialized Views: Problems, Techniques, and Applications.* IEEE Data Engineering Bulletin, 1995. — [DBLP](https://dblp.org/search?q=Maintenance+of+Materialized+Views+Problems+Techniques+and+Applications) [DBLP search]
 - **[Foundational]** Gupta, Mumick, Subrahmanian. *Maintaining Views Incrementally.* SIGMOD, 1993. — [DOI](https://doi.org/10.1145/170035.170066)
 - **[SOTA]** Koch, Ahmad, Kennedy, Nikolic, et al. *DBToaster: Higher-Order Delta Processing for Dynamic, Frequently Fresh Views.* VLDB Journal, 2014. — [DOI](https://doi.org/10.1007/s00778-013-0348-4)
-- **[SOTA]** Budiu, McSherry, et al. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* VLDB, 2023. — [arXiv](https://arxiv.org/abs/2203.16684)
+- **[SOTA]** Budiu, McSherry, et al. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* VLDB, 2023. — [arXiv](https://arxiv.org/abs/2203.16684) — [DOI](https://doi.org/10.14778/3587136.3587137)
 - **[SOTA]** Berkholz, Keppeler, Schweikardt. *Answering Conjunctive Queries under Updates.* PODS, 2017. — [arXiv](https://arxiv.org/abs/1702.06370)
 - **[Survey]** Chirkova, Yang. *Materialized Views.* Foundations and Trends in Databases, 2012. — [DOI](https://doi.org/10.1561/1900000020)
+- **[SOTA]** Conor Power, Saikrishna Achalla, et al.. *Wrapping Rings in Lattices: An Algebraic Symbiosis of Incremental View Maintenance and Eventual Consistency.* 2024. — [DOI](https://doi.org/10.1145/3642976.3653031)
+- **[SOTA]** Dan Olteanu. *Recent Increments in Incremental View Maintenance.* 2024. — [DOI](https://doi.org/10.1145/3635138.3654763)
 
 ## 10. Worked Example
 

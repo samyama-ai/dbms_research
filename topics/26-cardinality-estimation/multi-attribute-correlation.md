@@ -4,11 +4,11 @@ title: "Multi-Attribute Correlation Without Independence"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-Attribute Correlation Without Independence
@@ -35,8 +35,10 @@ There is no free lunch: representing an arbitrary joint distribution to within m
 ## 6. The Gap
 The gap is between **practical accuracy on benign real data** (learned models achieve median q-error near 1 on benchmarks) and **worst-case guarantees** (none of the compact models bound q-error against adversarial correlation). No model simultaneously offers: small space, fast updates, *and* certified per-query error. Closing it likely requires hybrid models (compact factorization plus a residual/sampling correction with a tail bound) and a principled, data-adaptive choice of which correlations to capture under a space budget — an open optimization problem.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) **update-friendly learned estimators** — retraining cost and drift remain the Achilles heel; incremental/online updates and concept-drift detection are active *(frontier — verify)*; (ii) **density models with error bars** (normalizing flows, diffusion-style density) that emit calibrated uncertainty (Stanford, TUM, MIT groups); (iii) **structure learning under space budgets** combining mutual-information screening with bucketization. Robustness studies (Wang et al., "Are We Ready for Learned Cardinality Estimation?", VLDB 2021) keep pressure on generalization and update behavior.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zeng et al. (2024) on *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation* ([DOI](https://doi.org/10.14778/3712221.3712231)); and Ba et al. (2024) on *CERT: Finding Performance Issues in Database Systems Through the Lens of Cardinality Estimation* ([DOI](https://doi.org/10.1145/3597503.3639076)).
 
 ## 8. Future Work
 Certified-error compact joint models; automatic column-group/correlation discovery integrated with the optimizer; lightweight maintenance under inserts/deletes; unifying single-table joint models with join estimation; and benchmarks that stress adversarial and shifting correlations rather than static snapshots.
@@ -44,10 +46,12 @@ Certified-error compact joint models; automatic column-group/correlation discove
 ## 9. Key References
 - **[Foundational]** Poosala, Ioannidis. *Selectivity Estimation Without the Attribute Value Independence Assumption.* VLDB, 1997. — [ACM](https://dl.acm.org/doi/10.5555/645923.673638)
 - **[Foundational]** Bruno, Chaudhuri, Gravano. *STHoles: A Multidimensional Workload-Aware Histogram.* SIGMOD, 2001. — [DOI](https://doi.org/10.1145/375663.375686)
-- **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019; *NeuroCard.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1905.04278)
-- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries!* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607)
+- **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2019; *NeuroCard.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1905.04278) — [DOI](https://doi.org/10.14778/3368289.3368294)
+- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries!* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607) — [DOI](https://doi.org/10.14778/3384345.3384349)
 - **[SOTA]** Wu, Shaikhha, Zhu, Zeng, Han, Zhou. *BayesCard: Revitilizing Bayesian Frameworks for Cardinality Estimation.* 2020/2021. — [arXiv](https://arxiv.org/abs/2012.14743)
-- **[Survey]** Wang et al. *Are We Ready for Learned Cardinality Estimation?* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2012.06743)
+- **[Survey]** Wang et al. *Are We Ready for Learned Cardinality Estimation?* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
+- **[SOTA]** Tianjing Zeng, Junwei Lan, et al.. *PRICE: A Pretrained Model for Cross-Database Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.14778/3712221.3712231)
+- **[SOTA]** Jinsheng Ba, Manuel Rigger. *CERT: Finding Performance Issues in Database Systems Through the Lens of Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.1145/3597503.3639076)
 
 ## 10. Worked Example
 

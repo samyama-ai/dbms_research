@@ -4,11 +4,11 @@ title: "The Test Oracle Problem for SQL"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # The Test Oracle Problem for SQL
@@ -59,12 +59,14 @@ For the partial-oracle family, checking one metamorphic invariant costs $O(\text
 
 The gap is qualitative, not a constant factor: between **partial sound oracles** (coverage well below 100%, no false positives) and the **impossible** sound-complete-total exact oracle. Closing it is not achievable in general; the realistic frontier is *increasing coverage* of partial oracles toward the full SQL surface (window functions, recursive CTEs, JSON, time-zone/collation-dependent operators) while preserving provable soundness.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending metamorphic oracles to **window functions, recursive CTEs, and JSON/array** semantics, where soundness proofs are subtle *(frontier — verify)*.
 - **LLM-assisted oracle synthesis** proposing candidate invariants later machine-checked against a formal SQL semantics *(frontier — verify)*.
 - Mechanized SQL semantics for oracle soundness proofs, building on HoTTSQL / "A Formal Semantics of SQL" lines of work.
 - Groups: Manuel Rigger (NUS, SQLancer), Alvin Cheung / Shumo Chu (formal SQL semantics), TU Darmstadt / ETH testing groups.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *Constant Optimization Driven Database System Testing* ([DOI](https://doi.org/10.1145/3709674)); and Clark et al. (2024) on *Validating Database System Isolation Level Implementations with Version Certificate Recovery* ([DOI](https://doi.org/10.1145/3627703.3650080)).
 
 ## 8. Future Work
 
@@ -77,10 +79,12 @@ The gap is qualitative, not a constant factor: between **partial sound oracles**
 
 - **[Foundational]** A. K. Chandra, P. M. Merlin. *Optimal Implementation of Conjunctive Queries in Relational Data Bases.* STOC, 1977. — [DOI](https://doi.org/10.1145/800105.803397)
 - **[Foundational]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [book site](http://webdam.inria.fr/Alice/)
-- **[SOTA]** M. Rigger, Z. Su. *Testing Database Engines via Pivoted Query Synthesis.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/rigger)
+- **[SOTA]** M. Rigger, Z. Su. *Testing Database Engines via Pivoted Query Synthesis.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/rigger) — [arXiv:2001.04174](https://arxiv.org/abs/2001.04174)
 - **[SOTA]** M. Rigger, Z. Su. *Finding Bugs in Database Systems via Query Partitioning (TLP).* OOPSLA, 2020. — [DOI](https://doi.org/10.1145/3428279)
 - **[SOTA]** M. Rigger, Z. Su. *Detecting Optimization Bugs via Non-optimizing Reference Engine Construction (NoREC).* ESEC/FSE, 2020. — [DOI](https://doi.org/10.1145/3368089.3409710) · [arXiv](https://arxiv.org/abs/2007.08292)
 - **[Foundational]** S. Chu, K. Weitz, A. Cheung, D. Suciu. *HoTTSQL: Proving Query Rewrites with Univalent SQL Semantics.* PLDI, 2017. — [DOI](https://doi.org/10.1145/3062341.3062348) · [arXiv](https://arxiv.org/abs/1607.04822)
+- **[SOTA]** Chi Zhang, Manuel Rigger. *Constant Optimization Driven Database System Testing.* 2025. — [DOI](https://doi.org/10.1145/3709674)
+- **[SOTA]** Jack Clark, Alastair F. Donaldson, et al.. *Validating Database System Isolation Level Implementations with Version Certificate Recovery.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650080)
 
 ## 10. Worked Example
 

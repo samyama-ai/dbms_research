@@ -4,11 +4,11 @@ title: "Optimistic vs Pessimistic Crossover Prediction"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimistic vs Pessimistic Crossover Prediction
@@ -45,8 +45,10 @@ Online protocol switching with switching cost is at least as hard as **metrical 
 ## 6. The Gap
 The gap is between rich *offline* analytic crossover models (need stationary, known parameters) and *online reality* (bursty, skewed, shifting hotspots). It is genuinely open: we lack (a) a workload-portable predictor with regret/competitive guarantees, and (b) agreement on the right feature set (conflict rate, abort rate, lock-wait time, hotspot entropy) that suffices to predict $p^\*$. Closing it needs an online-learning formulation with proven regret under bounded distribution drift plus a validated lightweight estimator.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: RL/contextual-bandit concurrency control (Polyjuice lineage), per-record/per-partition adaptive escalation, and ML cost models feeding the optimizer. *(frontier — verify)* 2025–2026 work on transformer/feature-based contention forecasters and on "self-driving" DBMS (CMU NoisePage successors, Peloton lineage) selecting CC online, and theoretical regret analyses of CC selection as a switching-cost online problem, appear to be emerging frontiers.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Pan et al. (2026) on *Modeling Concurrency Control as a Learnable Function* ([DOI](https://doi.org/10.1145/3802088)); and Hong et al. (2025) on *A Hybrid Approach to Integrating Deterministic and Non-Deterministic Concurrency Control in Database Systems* ([DOI](https://doi.org/10.14778/3718057.3718066)).
 
 ## 8. Future Work
 - A regret-bounded online selector robust to hotspot drift.
@@ -60,6 +62,8 @@ Active: RL/contextual-bandit concurrency control (Polyjuice lineage), per-record
 - **[SOTA]** Wang, Kimura. *Mostly-Optimistic Concurrency Control for Highly Contended Dynamic Workloads (MOCC).* VLDB, 2016. — [DOI](https://doi.org/10.14778/3015274.3015276)
 - **[SOTA]** Wang, Ding, Wang, Christensen, Wang, Chen, Li. *Polyjuice: High-Performance Transactions via Learned Concurrency Control.* OSDI, 2021. — [arXiv](https://arxiv.org/abs/2105.10329)
 - **[Survey]** Thomasian. *Concurrency Control: Methods, Performance, and Analysis.* ACM Computing Surveys, 1998. — [DOI](https://doi.org/10.1145/274440.274443)
+- **[SOTA]** Hexiang Pan, Shaofeng Cai, et al.. *Modeling Concurrency Control as a Learnable Function.* 2026. — [DOI](https://doi.org/10.1145/3802088)
+- **[SOTA]** Yinhao Hong, Hongyao Zhao, et al.. *A Hybrid Approach to Integrating Deterministic and Non-Deterministic Concurrency Control in Database Systems.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718066)
 
 ## 10. Worked Example
 

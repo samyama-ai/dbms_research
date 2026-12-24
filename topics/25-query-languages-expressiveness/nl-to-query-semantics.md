@@ -4,11 +4,11 @@ title: "Translating Natural Language to Formal Queries"
 topic: 25-query-languages-expressiveness
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Translating Natural Language to Formal Queries
@@ -42,10 +42,13 @@ Faithfulness has **no general algorithmic guarantee**: deciding equivalence of t
 ## 6. The Gap
 The gap is between **strong empirical generation** (high execution accuracy on simple/seen schemas) and the **absence of correctness guarantees** on realistic, ambiguous, large-schema queries. We can guarantee *form* (grammar) but not *meaning* (denotation) in general. Closing it requires either (a) restricting to decidable query fragments with equivalence certificates, (b) interactive disambiguation that provably resolves intent, or (c) calibrated abstention with bounded error — none of which is yet a complete solution.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Agentic Text-to-SQL** with execution feedback, schema-exploration tools, and self-repair; multi-candidate generation + verification/selection.
 - **Equivalence-aware evaluation** and verifiers (e.g., bounded-model query equivalence via solvers like Cosette/SQLSolver) used to score or filter candidates *(frontier — adoption of formal equivalence checking in NL2SQL is nascent; verify)*.
 - **Ambiguity-aware** and **clarification** models; uncertainty calibration and selective prediction; cross-dialect and enterprise (Spider 2.0) generalization.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Shi et al. (2025) on *A Survey on Employing Large Language Models for Text-to-SQL Tasks* ([DOI](https://doi.org/10.1145/3737873)); and Liu et al. (2025) on *A Survey of Text-to-SQL in the Era of LLMs: Where Are We, and Where Are We Going?* ([DOI](https://doi.org/10.1109/tkde.2025.3592032)).
+- **Schema-constrained NL-to-GPML & cost-gated dispatch (2026):** Mandarapu and Kunkunuru ([arXiv:2611.39540](https://arxiv.org/abs/2611.39540); [arXiv:2612.07061](https://arxiv.org/abs/2612.07061)) study BPE-prefix schema-lexer logit masking and five-mode MCP/NLQ dispatch across relational, columnar, and property-graph schemas.
 
 ## 8. Future Work
 - Translators that emit a *certificate* (proof or counterexample) of faithfulness for a decidable fragment.
@@ -54,11 +57,14 @@ The gap is between **strong empirical generation** (high execution accuracy on s
 
 ## 9. Key References
 - **[Foundational]** A. Chandra, P. Merlin. *Optimal Implementation of Conjunctive Queries in Relational Data Bases.* STOC, 1977 (query equivalence/containment). — [DOI](https://doi.org/10.1145/800105.803397)
-- **[Foundational]** P. Liang, M. Jordan, D. Klein. *Learning Dependency-Based Compositional Semantics.* ACL, 2011 ($\lambda$-DCS semantic parsing). — [ACL](https://aclanthology.org/P11-1060/) — [arXiv](https://arxiv.org/abs/1109.6841)
-- **[SOTA]** T. Scholak, N. Schucher, D. Bahdanau. *PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models.* EMNLP, 2021. — [arXiv](https://arxiv.org/abs/2109.05093) — [ACL](https://aclanthology.org/2021.emnlp-main.779/)
-- **[SOTA]** J. Li et al. *Can LLM Already Serve as a Database Interface? A Big Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD).* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2305.03111)
+- **[Foundational]** P. Liang, M. Jordan, D. Klein. *Learning Dependency-Based Compositional Semantics.* ACL, 2011 ($\lambda$-DCS semantic parsing). — [ACL](https://aclanthology.org/P11-1060/) — [arXiv](https://arxiv.org/abs/1109.6841) — [DOI](https://doi.org/10.1162/coli_a_00127)
+- **[SOTA]** T. Scholak, N. Schucher, D. Bahdanau. *PICARD: Parsing Incrementally for Constrained Auto-Regressive Decoding from Language Models.* EMNLP, 2021. — [arXiv](https://arxiv.org/abs/2109.05093) — [ACL](https://aclanthology.org/2021.emnlp-main.779/) — [DOI](https://doi.org/10.18653/v1/2021.emnlp-main.779)
+- **[SOTA]** J. Li et al. *Can LLM Already Serve as a Database Interface? A Big Bench for Large-Scale Database Grounded Text-to-SQLs (BIRD).* NeurIPS, 2023. — [arXiv](https://arxiv.org/abs/2305.03111) — [DOI](https://doi.org/10.52202/075280-1835)
 - **[Survey]** T. Yu et al. *Spider: A Large-Scale Human-Labeled Dataset for Complex and Cross-Domain Semantic Parsing and Text-to-SQL.* EMNLP, 2018. — [arXiv](https://arxiv.org/abs/1809.08887) — [ACL](https://aclanthology.org/D18-1425/)
 - **[SOTA]** F. Lei et al. *Spider 2.0: Evaluating Language Models on Real-World Enterprise Text-to-SQL Workflows.* 2024. — [arXiv](https://arxiv.org/abs/2411.07763)
+- **[SOTA]** Liang Shi, Zhengju Tang, et al.. *A Survey on Employing Large Language Models for Text-to-SQL Tasks.* 2025. — [DOI](https://doi.org/10.1145/3737873)
+- **[SOTA]** Xinyu Liu, Shuyu Shen, et al.. *A Survey of Text-to-SQL in the Era of LLMs: Where Are We, and Where Are We Going?.* 2025. — [DOI](https://doi.org/10.1109/tkde.2025.3592032)
+- **[Recent]** Mandarapu, M., Kunkunuru, S. *Natural-Language-to-GPML: Dual-Oracle Witness Synthesis, Orthogonal Subspace Merging, and Live Schema-Constrained Decoding for ISO/IEC 39075 Graph Queries.* arXiv, 2026. — [arXiv](https://arxiv.org/abs/2611.39540)
 
 ## 10. Worked Example
 

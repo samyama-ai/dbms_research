@@ -4,11 +4,11 @@ title: "Provable Tamper-Evident Audit Logs"
 topic: 23-database-security
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provable Tamper-Evident Audit Logs
@@ -67,7 +67,7 @@ Active directions: **verifiable ledger databases** (research around QLDB/SQL Led
 - **[Foundational]** Schneier, B., Kelsey, J. *Secure Audit Logs to Support Computer Forensics.* ACM TISSEC, 1999. — [DOI](https://doi.org/10.1145/317087.317089)
 - **[Foundational]** Crosby, S.A., Wallach, D.S. *Efficient Data Structures for Tamper-Evident Logging.* USENIX Security, 2009. — [USENIX](https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident)
 - **[Foundational]** Bellare, M., Yee, B. *Forward-Security in Private-Key Cryptography.* CT-RSA, 2003. — [DOI](https://doi.org/10.1007/3-540-36563-X_1)
-- **[SOTA]** Laurie, B., Langley, A., Kasper, E. *Certificate Transparency.* RFC 6962, IETF, 2013. — [RFC](https://www.rfc-editor.org/rfc/rfc6962)
+- **[SOTA]** Laurie, B., Langley, A., Kasper, E. *Certificate Transparency.* RFC 6962, IETF, 2013. — [RFC](https://www.rfc-editor.org/rfc/rfc6962) — [DOI](https://doi.org/10.17487/rfc6962)
 - **[SOTA]** Yang, X., Zhang, Y., Wang, S., et al. *LedgerDB: A Centralized Ledger Database for Universal Audit and Verification.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3415478.3415540)
 - **[Survey]** Ma, D., Tsudik, G. *A New Approach to Secure Logging.* ACM TOS, 2009. — [DOI](https://doi.org/10.1145/1502777.1502779)
 

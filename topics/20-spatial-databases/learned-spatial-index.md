@@ -4,11 +4,11 @@ title: "Learned spatial indexes with guarantees"
 topic: 20-spatial-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned spatial indexes with guarantees
@@ -49,12 +49,14 @@ The central tension: models give good *expected* performance under the assumed d
 ## 6. The Gap
 In 1-D the gap is largely **closed** (PGM matches B-tree worst case with better constants). In $\ge 2$D it is **genuinely open**: there is no learned spatial index with worst-case query/update bounds provably competitive with R-trees that *also* delivers the empirical wins on real data. Closing it requires either (a) a multidimensional analogue of the $\epsilon$-PLA guarantee that survives the SFC locality loss, or (b) a hybrid that provably falls back to R-tree bounds while keeping learned fast paths — with a clean characterization of when learning helps (data "learnability" / smoothness of $F$).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Updatable learned spatial indexes** combining ALEX-style gapped arrays with learned grids (overlaps the high-churn problem).
 - **Distribution-shift-robust** models with online retraining and bounded staleness *(frontier — verify the worst-case guarantees claimed by 2025 systems)*.
 - **Theory of learnability** for indexes: characterizing when a smooth CDF yields provable speedups (Vinciguerra–Ferragina; Kraska/MIT DSAIL lineage).
 - **GPU/accelerator** learned spatial indexes and integration into DuckDB/PostGIS-style engines.
 Groups: MIT DSAIL (Kraska), Pisa (Ferragina–Vinciguerra), TU Munich, RMIT (Qi/Tanin), and the Flood/Tsunami authors.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Ming-xin et al. (2024) on *A Survey of Multi-Dimensional Indexes: Past and Future Trends* ([DOI](https://doi.org/10.1109/tkde.2024.3364183)).
 
 ## 8. Future Work
 - A provable worst-case-competitive multidimensional learned index, or a cell-probe lower bound showing learning cannot help beyond constants for adversarial workloads.
@@ -69,6 +71,8 @@ Groups: MIT DSAIL (Kraska), Pisa (Ferragina–Vinciguerra), TU Munich, RMIT (Qi/
 - **[SOTA]** J. Ding et al. *Tsunami: a learned multi-dimensional index for correlated data and skewed workloads.* PVLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.13282), [DOI](https://doi.org/10.14778/3425879.3425880)
 - **[SOTA]** P. Li, H. Lu, Q. Zheng, L. Yang, G. Pan. *LISA: A learned index structure for spatial data.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3389703)
 - **[Survey]** A. Al-Mamun, H. Wu, W. G. Aref. *A tutorial on learned multi-dimensional indexes.* SIGSPATIAL, 2020. — [DOI](https://doi.org/10.1145/3397536.3426358)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Li Ming-xin, Hancheng Wang, et al.. *A Survey of Multi-Dimensional Indexes: Past and Future Trends.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3364183)
 
 ## 10. Worked Example
 

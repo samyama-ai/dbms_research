@@ -4,11 +4,11 @@ title: "Chase Termination for Arbitrary TGDs"
 topic: 01-relational-theory
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Chase Termination for Arbitrary TGDs
@@ -48,8 +48,10 @@ The core obstruction is **undecidability**: CT$_\forall$ for the standard chase 
 ## 6. The Gap
 The gap is not between matching bounds but between **undecidability** and an ever-growing tower of *sufficient* conditions, none complete. The open question is how far decidable sufficient classes can be pushed and whether a *natural maximal* decidable class exists for restricted-chase termination. For specific subclasses (e.g. single-head TGDs, guarded/sticky fragments) sharper characterizations remain only partially settled.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active work characterizes **restricted (standard) chase** termination, which is subtler than the oblivious case because firing order matters; recent results give decidability for single-head and linear fragments *(frontier — verify)*. Groups around Marcinkowski, Pieris, Gottlob, Krötzsch, and the existential-rules / OBDA community continue refining acyclicity hierarchies and connecting them to **bounded treewidth of the chase**. Combinations with EGDs and equality constraints, and termination *modulo* a query, are active *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Krötzsch (2025) on *Modern Datalog: Concepts, Methods, Applications (Invited Paper)* ([DOI](https://doi.org/10.4230/oasics.rw.2024/2025.7)); and Hanisch et al. (2024) on *Chase Termination Beyond Polynomial Time* ([DOI](https://doi.org/10.1145/3651594)).
 
 ## 8. Future Work
 - Tight characterizations of restricted-chase termination for guarded and frontier-guarded TGDs.
@@ -61,9 +63,11 @@ Active work characterizes **restricted (standard) chase** termination, which is 
 - **[Foundational]** R. Fagin, P. Kolaitis, R. Miller, L. Popa. *Data Exchange: Semantics and Query Answering.* TCS / ICDT, 2005. — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
 - **[Foundational]** A. Deutsch, A. Nash, J. Remmel. *The Chase Revisited.* PODS, 2008. — [ACM](https://dl.acm.org/doi/10.1145/1376916.1376938)
 - **[SOTA]** B. Marnette. *Generalized Schema-Mappings: From Termination to Tractability.* PODS, 2009. — [ACM](https://dl.acm.org/doi/10.1145/1559795.1559799)
-- **[SOTA]** B. Cuenca Grau, I. Horrocks, M. Krötzsch, C. Kupke, D. Magka, B. Motik, Z. Wang. *Acyclicity Notions for Existential Rules and Their Application to Query Answering in Ontologies.* JAIR, 2013. — [arXiv](https://arxiv.org/abs/1406.4110)
+- **[SOTA]** B. Cuenca Grau, I. Horrocks, M. Krötzsch, C. Kupke, D. Magka, B. Motik, Z. Wang. *Acyclicity Notions for Existential Rules and Their Application to Query Answering in Ontologies.* JAIR, 2013. — [arXiv](https://arxiv.org/abs/1406.4110) — [DOI](https://doi.org/10.1613/jair.3949)
 - **[SOTA]** T. Gogacz, J. Marcinkowski. *All-Instances Termination of Chase is Undecidable.* ICALP, 2014. — [DOI](https://doi.org/10.1007/978-3-662-43951-7_25)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (Ch. 8–10, chase and dependencies). — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
+- **[SOTA]** Markus Krötzsch. *Modern Datalog: Concepts, Methods, Applications (Invited Paper).* 2025. — [DOI](https://doi.org/10.4230/oasics.rw.2024/2025.7)
+- **[SOTA]** Philipp T. Hanisch, Markus Krötzsch. *Chase Termination Beyond Polynomial Time.* 2024. — [DOI](https://doi.org/10.1145/3651594)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Single-pass vs multi-pass recovery"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Single-pass vs multi-pass recovery
@@ -57,7 +57,7 @@ The gap is the absence of a **general theory** linking (a) the guarantees a reco
 - **[Foundational]** Gray, J. & Reuter, A. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)
 - **[SOTA]** Diaconu, C. et al. *Hekaton: SQL Server's Memory-Optimized OLTP Engine.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2463710)
 - **[SOTA]** Graefe, G. *Instant Recovery for Data Center Savings.* ACM SIGMOD Record, 2015. — [DOI](https://doi.org/10.1145/2814710.2814716)
-- **[SOTA]** Sauer, C., Graefe, G. & Härder, T. *Instant Restore After a Media Failure.* ADBIS 2017 / VLDB Journal, 2018. — [arXiv](https://arxiv.org/abs/1702.08042)
+- **[SOTA]** Sauer, C., Graefe, G. & Härder, T. *Instant Restore After a Media Failure.* ADBIS 2017 / VLDB Journal, 2018. — [arXiv](https://arxiv.org/abs/1702.08042) — [DOI](https://doi.org/10.1007/978-3-319-66917-5_21)
 - **[Survey]** Härder, T. & Reuter, A. *Principles of Transaction-Oriented Database Recovery.* ACM Computing Surveys, 1983. — [DOI](https://doi.org/10.1145/289.291)
 
 ## 10. Worked Example

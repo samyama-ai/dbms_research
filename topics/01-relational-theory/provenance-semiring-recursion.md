@@ -4,11 +4,11 @@ title: "Provenance Semirings for Recursive Queries"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance Semirings for Recursive Queries
@@ -61,12 +61,14 @@ where $T_P$ is the immediate-consequence operator. Finiteness is recovered in **
 
 The positive-RA and *absorptive-recursion* corners are **closed**: provenance is well-defined and PTIME. The open frontier is **non-absorptive recursive provenance** (full counting/polynomial semirings), where exact provenance is infinite or #P-hard — there is no finite, faithful, polynomial representation, only truncations, $k$-bounded ($\mathrm{Sorp}_k$) approximations, or circuit encodings whose *size–faithfulness* trade-off is not fully characterized. Aggregation $\times$ recursion (recursive aggregates, e.g. shortest-path Datalog with SUM) lacks a complete compositional theory. Hence *partially-solved*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Senellart, Ramusat, Maniu**: a unifying view of provenance for recursive queries via **semiring shortest-path / fixpoint algorithms**, with practical convergence bounds. *(frontier — verify)*
 - **Tannen, Deutch, Khamis–Ngo–Pichler–Suciu**: connections between provenance, **FAQ/semiring aggregation**, and worst-case-optimal evaluation.
 - **Khamis, Ngo, Rudra et al.**: semiring-based query evaluation (FAQ, AJAR) blurring the line between provenance and aggregation.
 - ProvSQL extensions to recursion and probabilistic/where-provenance.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 
@@ -81,8 +83,9 @@ The positive-RA and *absorptive-recursion* corners are **closed**: provenance is
 - **[Foundational]** Amsterdamer, Y., Deutch, D., Tannen, V. *Provenance for Aggregate Queries.* PODS, 2011. — [arXiv](https://arxiv.org/abs/1101.1110)
 - **[SOTA]** Karvounarakis, G., Green, T.J. *Semiring-Annotated Data: Queries and Provenance.* SIGMOD Record, 2012. — [DOI](https://doi.org/10.1145/2380776.2380778)
 - **[SOTA]** Senellart, P., Jachiet, L., Maniu, S., Ramusat, Y. *ProvSQL: Provenance and Probability Management in PostgreSQL.* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
-- **[SOTA]** Ramusat, Y., Maniu, S., Senellart, P. *Provenance-Based Algorithms for Rich Queries over Graph Databases.* EDBT, 2021. — [HAL](https://inria.hal.science/hal-03140067)
+- **[SOTA]** Ramusat, Y., Maniu, S., Senellart, P. *Provenance-Based Algorithms for Rich Queries over Graph Databases.* EDBT, 2021. — [HAL](https://inria.hal.science/hal-03140067) — [DOI](https://doi.org/10.5441/002/edbt.2021.08)
 - **[Survey]** Green, T.J., Tannen, V. *The Semiring Framework for Database Provenance.* PODS (tutorial), 2017. — [DOI](https://doi.org/10.1145/3034786.3056125)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

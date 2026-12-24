@@ -4,11 +4,11 @@ title: "Exactly-once semantics at minimal coordination cost"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Exactly-once semantics at minimal coordination cost
@@ -61,13 +61,15 @@ Idempotency lets us replace 2PC with **deduplication keys** $(\text{partition}, 
 
 **Partially solved.** For idempotent/transactional sinks, modern systems get exactly-once at near-minimal (per-epoch) coordination, and CALM tells us *when* coordination is unavoidable. The open gap: **minimizing coordination for the non-monotone / non-idempotent case** — current designs use heavyweight 2PC with epoch-granularity barriers. We lack (a) tight lower bounds on *barrier/commit frequency* as a function of topology and recovery-time objective, and (b) protocols that localize recovery (avoid global rollback) with provable minimal extra logging. Whether per-operator *local* exactly-once recovery can match global-snapshot guarantees at strictly lower coordination cost is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Coordination-free / CALM-guided pipelines:** pushing monotone fragments to need no checkpoints, isolating coordination to non-monotone sinks *(frontier — verify)*.
 - **Local recovery & causal logging** (Clonos-style) to avoid global rollback in large stateful jobs; productionization is ongoing *(frontier — verify)*.
 - **Unaligned + generic log-based checkpoints** (Flink's changelog state backend) to decouple checkpoint latency from state size.
 - **Exactly-once across heterogeneous sinks / lakehouse tables** (Iceberg/Delta transactional commits as the sink atomic-commit substrate) *(frontier — verify)*.
 - Active groups: TU Berlin/Flink lineage (Carbone, Markl), Google streaming team (Akidau et al.), Berkeley (Hellerstein, coordination-avoidance), ETH/Systems.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Business et al. (2024) on *ADVANCED COMPUTING APPLICATIONS IN BI DASHBOARDS: IMPROVING REAL-TIME DECISION SUPPORT FOR GLOBAL ENTERPRISES* ([DOI](https://doi.org/10.63125/3x6vpb92)).
 
 ## 8. Future Work
 
@@ -86,6 +88,7 @@ Idempotency lets us replace 2PC with **deduplication keys** $(\text{partition}, 
 - **[SOTA]** Armbrust et al. *Structured Streaming: A Declarative API for Real-Time Applications in Apache Spark.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3190664)
 - **[Foundational]** Hellerstein, Alvaro. *Keeping CALM: When Distributed Consistency Is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
 - **[Foundational]** Gilbert, Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
+- **[SOTA]** MBA in International Business, Omar Muhammad Faruk. *ADVANCED COMPUTING APPLICATIONS IN BI DASHBOARDS: IMPROVING REAL-TIME DECISION SUPPORT FOR GLOBAL ENTERPRISES.* 2024. — [DOI](https://doi.org/10.63125/3x6vpb92)
 
 ## 10. Worked Example
 

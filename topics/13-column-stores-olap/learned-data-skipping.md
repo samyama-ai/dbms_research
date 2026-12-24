@@ -4,11 +4,11 @@ title: "Learned Data Skipping Indexes"
 topic: 13-column-stores-olap
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned Data Skipping Indexes
@@ -54,11 +54,13 @@ Any sound membership filter inherits the **Bloom information lower bound** $\ge 
 
 The gap is **wide and open**. Empirically, learned skipping wins big on real, skewed, low-entropy data; theoretically, no structure offers *simultaneously* (i) soundness, (ii) distribution-free bounded false-positive scan amplification, (iii) sub-linear update cost under drift. Closing it likely requires either accepting distributional assumptions with verified-at-runtime fallback, or new lower bounds proving the trade-off is fundamental.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Robustness to **data/query drift**: online retraining and drift detection for learned layouts; incremental Flood/Tsunami successors *(frontier — verify)*.
 - **Workload-aware multi-dimensional skipping** combining Qd-tree layouts with learned per-block filters under a unified byte-scanned objective *(frontier — verify)*.
 - Theoretical work on *adversarially robust* learned Bloom variants and on calibrated survival-count estimation for the optimizer.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 
@@ -68,11 +70,13 @@ The gap is **wide and open**. Empirically, learned skipping wins big on real, sk
 
 ## 9. Key References
 
-- **[Foundational]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
-- **[Foundational]** M. Mitzenmacher. *A Model for Learned Bloom Filters and Optimizing by Sandwiching.* NeurIPS, 2018. — [NeurIPS](https://proceedings.neurips.cc/paper/2018/hash/0f49c89d1e7298bb9930789c8ed59d48-Abstract.html)
+- **[Foundational]** T. Kraska, A. Beutel, E. H. Chi, J. Dean, N. Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
+- **[Foundational]** M. Mitzenmacher. *A Model for Learned Bloom Filters and Optimizing by Sandwiching.* NeurIPS, 2018. — [NeurIPS](https://proceedings.neurips.cc/paper/2018/hash/0f49c89d1e7298bb9930789c8ed59d48-Abstract.html) — [arXiv:1901.00902](https://arxiv.org/abs/1901.00902)
 - **[SOTA]** V. Nathan, J. Ding, M. Alizadeh, T. Kraska. *Learning Multi-dimensional Indexes (Flood).* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3380579)
 - **[SOTA]** J. Ding et al. *Tsunami: A Learned Multi-dimensional Index for Correlated Data and Skewed Workloads.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3425879.3425880)
 - **[SOTA]** P. Ferragina, G. Vinciguerra. *The PGM-index.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

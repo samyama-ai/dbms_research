@@ -4,11 +4,11 @@ title: "RDMA-Accelerated Consensus Limits"
 topic: 10-consensus-coordination
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # RDMA-Accelerated Consensus Limits
@@ -58,7 +58,7 @@ There is no proven round-complexity *separation* between two-sided and one-sided
 - **[Foundational]** Leslie Lamport. *Lower Bounds for Asynchronous Consensus.* Distributed Computing, 2006. — [DOI](https://doi.org/10.1007/s00446-006-0155-x)
 - **[SOTA]** Marius Poke, Torsten Hoefler. *DARE: High-Performance State Machine Replication on RDMA Networks.* HPDC, 2015. — [DOI](https://doi.org/10.1145/2749246.2749267)
 - **[SOTA]** Marcos K. Aguilera et al. *Microsecond Consensus for Microsecond Applications (Mu).* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/aguilera)
-- **[SOTA]** Aleksandar Dragojević et al. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87)
+- **[SOTA]** Aleksandar Dragojević et al. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/conference/nsdi14/technical-sessions/dragojevi%C4%87) — [DOI](https://doi.org/10.5555/2616448.2616486)
 
 ## 10. Worked Example
 

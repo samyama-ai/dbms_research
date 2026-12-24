@@ -4,11 +4,11 @@ title: "Theory of When Learning Helps"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Theory of When Learning Helps
@@ -55,9 +55,11 @@ The **no-free-lunch** theorem (Wolpert; Shalev-Shwartz–Ben-David formulation) 
 
 The gap is **qualitative**: we have (a) impossibility (no-free-lunch, cell-probe) and (b) point successes (PGM, learned Bloom, a handful of consistency/robustness results), but **no general theory** mapping a measurable workload statistic to a guaranteed learned-vs-classical speedup for the components that matter most — the *query optimizer* and *cardinality estimator*, which lack clean structural parameters. Closing it requires defining the right complexity measure (CDF smoothness generalizes only to indexes) and proving matching upper/lower bounds in it. Genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: extending algorithms-with-predictions to join ordering and cardinality estimation with consistency/robustness guarantees; data-dependent complexity measures (CDF complexity, query-template entropy, drift/Littlestone-style measures) predicting wins; PAC-style analyses of when learned estimators reduce optimizer regret *(frontier — verify)*. Groups: Vassilvitskii/Mitzenmacher (algorithms with predictions), Ferragina–Vinciguerra (provable learned indexes, Pisa), Indyk/Vakilian (learned data structures, MIT). Interest is growing in *instance-optimality* statements for learned components.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Angelopoulos et al. (2024) on *Online computation with untrusted advice* ([DOI](https://doi.org/10.1016/j.jcss.2024.103545)); and Brand et al. (2024) on *On Dynamic Graph Algorithms with Predictions* ([DOI](https://doi.org/10.1137/1.9781611977912.126)).
 
 ## 8. Future Work
 
@@ -75,6 +77,8 @@ Directions: extending algorithms-with-predictions to join ordering and cardinali
 - **[Foundational]** Wolpert. *The Lack of A Priori Distinctions Between Learning Algorithms (No Free Lunch).* Neural Computation, 1996. — [DOI](https://doi.org/10.1162/neco.1996.8.7.1341)
 - **[Foundational]** Pătrașcu, Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Survey]** Mitzenmacher, Vassilvitskii. *Algorithms with Predictions.* CACM, 2022. — [arXiv](https://arxiv.org/abs/2006.09123) — [DOI](https://doi.org/10.1145/3528087)
+- **[SOTA]** Spyros P. Angelopoulos, Christoph Dürr, et al.. *Online computation with untrusted advice.* 2024. — [DOI](https://doi.org/10.1016/j.jcss.2024.103545)
+- **[SOTA]** Jan van den Brand, Sebastian Forster, et al.. *On Dynamic Graph Algorithms with Predictions.* 2024. — [DOI](https://doi.org/10.1137/1.9781611977912.126)
 
 ## 10. Worked Example
 

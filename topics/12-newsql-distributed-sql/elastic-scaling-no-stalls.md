@@ -4,11 +4,11 @@ title: "Elastic scaling without transaction stalls"
 topic: 12-newsql-distributed-sql
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Elastic scaling without transaction stalls
@@ -44,8 +44,10 @@ Reconfiguration inherits consensus lower bounds: a safe configuration change can
 ## 6. The Gap
 Systems demonstrate *empirically* low disruption, but there is no protocol with a *proof* of zero forced aborts plus bounded tail latency for arbitrary workloads and topology changes. The gap is between "rarely stalls in benchmarks" and "provably never stalls in-flight transactions." Closing it likely requires an ownership-handoff primitive with formal non-blocking guarantees (perhaps via transaction forwarding or deterministic re-routing) plus a tight online placement competitive ratio.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: disaggregated/shared-storage architectures (Aurora, Neon, AlloyDB) that decouple compute scaling from data movement, sidestepping range handoff *(frontier — verify)*; learned and workload-driven autosharding; serverless elastic OLTP with sub-second cold-add. The CMU (Pavlo) and Elmore (UChicago) lineage, and the CockroachDB/TiDB engineering teams are active. *(frontier — verify)* recent VLDB/SIGMOD 2025 papers report "stall-free rebalancing" via lease pipelining, but formal zero-abort guarantees remain unpublished.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zheng et al. (2024) on *Lion: Minimizing Distributed Transactions Through Adaptive Replica Provision* ([DOI](https://doi.org/10.1109/icde60146.2024.00161)).
 
 ## 8. Future Work
 - A non-blocking ownership-transfer primitive with a machine-checked zero-abort proof.
@@ -58,6 +60,7 @@ Directions: disaggregated/shared-storage architectures (Aurora, Neon, AlloyDB) t
 - **[SOTA]** Elmore, Das, Agrawal, El Abbadi. *Zephyr: Live Migration in Shared Nothing Databases for Elastic Cloud Platforms.* SIGMOD, 2011. — [DOI](https://doi.org/10.1145/1989323.1989356)
 - **[SOTA]** Taft et al. *CockroachDB: The Resilient Geo-Distributed SQL Database.* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3386134)
 - **[Foundational]** Curino, Jones, Zhang, Madden. *Schism: a Workload-Driven Approach to Database Replication and Partitioning.* VLDB, 2010. — [DOI](https://doi.org/10.14778/1920841.1920853)
+- **[SOTA]** Qiushi Zheng, Zhanhao Zhao, et al.. *Lion: Minimizing Distributed Transactions Through Adaptive Replica Provision.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00161)
 
 ## 10. Worked Example
 

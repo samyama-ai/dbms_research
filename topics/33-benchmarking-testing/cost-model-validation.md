@@ -4,11 +4,11 @@ title: "Cost-Model Validation and Calibration"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost-Model Validation and Calibration
@@ -50,12 +50,14 @@ The obstacles are statistical/empirical, not a single complexity theorem. (1) **
 
 Open. The validation *methodology* exists (Leis et al., Picasso) and shows the dominant error is cardinality, not the cost constants — yet there is **no standard, falsifiable validation suite** that (a) spans hardware regimes (NVMe vs. spinning, cache hierarchy, parallelism), (b) separates the three error sources quantitatively, and (c) yields *actionable* recalibration. Learned models improve average accuracy but are not interpretable as validations of the analytic model and have their own robustness/falsifiability problems. Closing the gap means a reproducible cross-hardware benchmark + an identifiable calibration procedure that flags *model-form* defects (where no $\theta$ fits), not just refits constants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Robust/learned cost models with uncertainty quantification and out-of-distribution detection (Bao/Neo lineage; Marcus, Kraska groups) *(frontier — verify)*.
 - Hardware-aware calibration auto-tuning per-operator constants via micro-benchmarks on the deployment machine *(frontier — verify)*.
 - Disentangling cardinality vs. cost error with counterfactual "true-cardinality" execution at scale, extending the Leis methodology to cloud and columnar/vectorized engines.
 - Cost-model validation for vectorized/JIT engines (DuckDB, Velox) where classic page-based assumptions break down *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)); and Weng et al. (2024) on *Eraser: Eliminating Performance Regression on Learned Query Optimizer* ([DOI](https://doi.org/10.14778/3641204.3641205)).
 
 ## 8. Future Work
 
@@ -72,6 +74,8 @@ Open. The validation *methodology* exists (Leis et al., Picasso) and shows the d
 - **[Foundational]** T. Ibaraki, T. Kameda. *On the Optimal Nesting Order for Computing N-Relational Joins.* ACM TODS, 1984. — [DOI](https://doi.org/10.1145/1270.1498)
 - **[SOTA]** R. Marcus, P. Negi, H. Mao, N. Tatbul, M. Alizadeh, T. Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[SOTA]** A. Kipf, T. Kipf, B. Radke, V. Leis, P. Boncz, A. Kemper. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning.* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677) · [DBLP](https://dblp.org/rec/conf/cidr/KipfKRLBK19.html)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
+- **[SOTA]** Lianggui Weng, Rong Zhu, et al.. *Eraser: Eliminating Performance Regression on Learned Query Optimizer.* 2024. — [DOI](https://doi.org/10.14778/3641204.3641205)
 
 ## 10. Worked Example
 

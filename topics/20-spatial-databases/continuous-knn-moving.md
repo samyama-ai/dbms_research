@@ -4,11 +4,11 @@ title: "Continuous kNN over moving queries"
 topic: 20-spatial-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Continuous kNN over moving queries
@@ -55,11 +55,11 @@ Active directions: learned / index-assisted continuous monitors that predict inv
 
 ## 9. Key References
 - **[Foundational]** Basch, Guibas, Hershberger. *Data Structures for Mobile Data.* Journal of Algorithms / SODA, 1997/1999. — [DOI](https://doi.org/10.1006/jagm.1998.0988)
-- **[Foundational]** Tao, Papadias, Shen. *Continuous Nearest Neighbor Search.* VLDB, 2002. — [DBLP](https://dblp.org/rec/conf/vldb/TaoPS02.html)
+- **[Foundational]** Tao, Papadias, Shen. *Continuous Nearest Neighbor Search.* VLDB, 2002. — [DBLP](https://dblp.org/rec/conf/vldb/TaoPS02.html) — [DOI](https://doi.org/10.1016/b978-155860869-6/50033-0)
 - **[SOTA]** Mouratidis, Papadias, Hadjieleftheriou. *Conceptual Partitioning: An Efficient Method for Continuous Nearest Neighbor Monitoring (CPM).* SIGMOD, 2005. — [DOI](https://doi.org/10.1145/1066157.1066230)
 - **[SOTA]** Xiong, Mokbel, Aref. *SEA-CNN: Scalable Processing of Continuous K-Nearest Neighbor Queries in Spatio-Temporal Databases.* ICDE, 2005. — [DOI](https://doi.org/10.1109/ICDE.2005.128)
 - **[Foundational]** Aurenhammer. *Voronoi Diagrams — A Survey of a Fundamental Geometric Data Structure.* ACM Computing Surveys, 1991. — [DOI](https://doi.org/10.1145/116873.116880)
-- **[Survey]** Guibas. *Kinetic Data Structures.* In *Handbook of Data Structures and Applications*, 2004. — [DBLP](https://dblp.org/db/reference/crc/dsa2004.html)
+- **[Survey]** Guibas. *Kinetic Data Structures.* In *Handbook of Data Structures and Applications*, 2004. — [DBLP](https://dblp.org/db/reference/crc/dsa2004.html) — [DOI](https://doi.org/10.1201/9781420035179.ch23)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Recovery correctness under weak memory"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Recovery correctness under weak memory
@@ -42,11 +42,13 @@ Reachability under relaxed memory is **undecidable** for unbounded executions un
 ## 6. The Gap
 The gap is between (a) push-button verification that is *sound and complete but only bounded* and (b) *unbounded* proofs that need human-guided separation logic. No tool today gives unbounded, automatic, model-parametric ("verify against any of {strict, epoch, buffered, eADR}") crash-consistency proofs for full-scale storage engines. Closing it needs either decidable fragments capturing real WAL/redo protocols, or compositional proof rules that reduce engine-scale verification to per-record obligations. The problem is genuinely **open**: even the *right specification* of durability under buffered persistency is contested.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Extending persistency semantics and verification from x86 to **CXL memory pooling and disaggregated persistence**, where the persistence domain spans a fabric *(frontier — verify)*.
 - **eADR / "whole-system persistence"** hardware shifts the model: flushes become no-ops but fences/ordering still matter; re-proving protocols under eADR is active (Vafeiadis/MPI-SWS, Wenisch/Michigan lineage) *(frontier — verify)*.
 - Persistency-aware model checking scaling to KV-store-sized code via symmetry/commutativity reductions (Kokologiannakis, Raad) *(frontier — verify)*.
 - Formal connection between **durable linearizability** (Izraelevitz, Mendes, Scott, DISC 2016) and engine-level recovery specs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Assa et al. (2026) on *A Programming Model for Disaggregated Memory over CXL* ([DOI](https://doi.org/10.1145/3779212.3790121)); and Stefanesco et al. (2024) on *Specifying and Verifying Persistent Libraries* ([DOI](https://doi.org/10.1007/978-3-031-57267-8_8)).
 
 ## 8. Future Work
 - Decidable fragments of persistent WAL protocols; a "persistency-robustness" checker analogous to TSO-robustness.
@@ -55,12 +57,14 @@ The gap is between (a) push-button verification that is *sound and complete but 
 - Synthesis of minimum-cost persist barriers with end-to-end correctness certificates.
 
 ## 9. Key References
-- **[Foundational]** Pelley, S., Chen, P. M. & Wenisch, T. F. *Memory Persistency.* ISCA, 2014. — [DBLP](https://dblp.org/rec/conf/isca/PelleyCW14.html)
+- **[Foundational]** Pelley, S., Chen, P. M. & Wenisch, T. F. *Memory Persistency.* ISCA, 2014. — [DBLP](https://dblp.org/rec/conf/isca/PelleyCW14.html) — [DOI](https://doi.org/10.1109/isca.2014.6853222)
 - **[Foundational]** Izraelevitz, J., Mendes, H. & Scott, M. L. *Linearizability of Persistent Memory Objects under a Full-System-Crash Failure Model (durable linearizability).* DISC, 2016. — [DOI](https://doi.org/10.1007/978-3-662-53426-7_23)
 - **[SOTA]** Raad, A., Wickerson, J., Neiger, G. & Vafeiadis, V. *Persistency Semantics of the Intel-x86 Architecture (Px86).* POPL, 2020. — [DOI](https://doi.org/10.1145/3371079)
 - **[SOTA]** Kokologiannakis, M., Kaysin, I., Raad, A. & Vafeiadis, V. *PerSeVerE: Persistency Semantics for Verification under Ext4.* POPL, 2021. — [DOI](https://doi.org/10.1145/3434324)
 - **[SOTA]** Gorjiara, H., Xu, G. H. & Demsky, B. *Jaaru: Efficiently Model Checking Persistent Memory Programs.* ASPLOS, 2021. — [DOI](https://doi.org/10.1145/3445814.3446735)
 - **[Survey]** Alglave, J., Maranget, L. & Tautschnig, M. *Herding Cats: Modelling, Simulation, Testing, and Data Mining for Weak Memory.* ACM TOPLAS, 2014. — [DOI](https://doi.org/10.1145/2627752)
+- **[SOTA]** Gal Assa, Moritz Lumme, et al.. *A Programming Model for Disaggregated Memory over CXL.* 2026. — [DOI](https://doi.org/10.1145/3779212.3790121)
+- **[SOTA]** Léo Stefanesco, Azalea Raad, Viktor Vafeiadis. *Specifying and Verifying Persistent Libraries.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-57267-8_8)
 
 ## 10. Worked Example
 

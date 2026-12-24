@@ -4,11 +4,11 @@ title: "Unbiased Sampling Over Joins"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Unbiased Sampling Over Joins
@@ -36,8 +36,10 @@ Any uniform sampler must spend $\Omega(\text{AGM}/\text{OUT})$ expected time in 
 ## 6. The Gap
 For **acyclic** queries the gap is essentially **closed** (matching AGM-relative upper and lower bounds). The genuinely open frontier: (a) tight per-sample cost for **cyclic** queries below AGM under realistic degree constraints; (b) samplers that achieve *minimum-variance* (not just unbiased) under skew without full degree indexes; (c) maintaining sampler validity under **updates** without rebuilding indexes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: variance-optimal measure-biased walks; join sampling under differential privacy; GPU/vectorized Wander-Join; samplers for queries with projections and self-joins. Groups: Ke Yi (HKUST), Hung Ngo / Dan Olteanu / Dan Suciu (relational learning + sampling), Zhuoyue Zhao / Feifei Li / Jeffrey Naughton. *(frontier — verify)* learned-cardinality-guided importance sampling claiming near-optimal variance on TPC-DS-scale cyclic joins.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ding et al. (2024) on *Learned Query Optimizers* ([DOI](https://doi.org/10.1561/1900000082)); and Agarwal et al. (2024) on *Computing A Well-Representative Summary of Conjunctive Query Results* ([DOI](https://doi.org/10.1145/3695835)).
 
 ## 8. Future Work
 Unify worst-case-optimal sampling with cost-model-aware optimization; dynamic samplers with $\tilde O(1)$ amortized update; tight variance theory for general CQs; sampling over join-aggregate-groupby pipelines with composable error; private and secure join sampling.
@@ -49,6 +51,8 @@ Unify worst-case-optimal sampling with cost-model-aware optimization; dynamic sa
 - **[SOTA]** Chen, Yi. *Random Sampling and Size Estimation Over Cyclic Joins.* ICDT 2020. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2020.7)
 - **[SOTA]** Zhao, Christensen, Li, Yi, Wu. *Random Sampling over Joins Revisited.* SIGMOD 2018. — [ACM](https://dl.acm.org/doi/10.1145/3183713.3183739)
 - **[Survey]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [DOI](https://doi.org/10.1145/2590989.2590991) · [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Bolin Ding, Rong Zhu, Jingren Zhou. *Learned Query Optimizers.* 2024. — [DOI](https://doi.org/10.1561/1900000082)
+- **[SOTA]** Pankaj Kumar Agarwal, Aryan Esmailpour, et al.. *Computing A Well-Representative Summary of Conjunctive Query Results.* 2024. — [DOI](https://doi.org/10.1145/3695835)
 
 ## 10. Worked Example
 

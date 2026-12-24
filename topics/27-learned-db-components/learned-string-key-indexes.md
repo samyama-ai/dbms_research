@@ -4,11 +4,11 @@ title: "Learned String / Variable-Length Key Indexes"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned String / Variable-Length Key Indexes
@@ -40,11 +40,13 @@ Any string dictionary must read $\Omega(\text{plen})$ characters to confirm a ma
 ## 6. The Gap
 Wide open. Unlike numeric learned indexes (where PGM gives clean worst-case results), string learning lacks even a settled formal model: no canonical order-preserving embedding with guarantees, no two-sided bound relating model size to comparison+search cost on variable-length keys. Closing it requires (i) a principled embedding theory and (ii) bounds parameterized by prefix-entropy that certify or refute beating ART's constants.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Prefix-aware / hierarchical** learned models that factor shared prefixes out before fitting *(frontier — verify)*.
 - Learned **order-preserving embeddings** (possibly neural) for high-entropy keys with monotonicity guarantees *(frontier — verify)*.
 - Hybrid trie + learned-leaf structures (learned models inside ART leaves) for cache-efficiency.
 - Groups: MIT DSAIL (RSS); systems groups at TUM (ART/HOT lineage, Leis, Neumann) on baselines; CMU on string-key index benchmarking.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yang et al. (2024) on *LITS: An Optimized Learned Index for Strings* ([DOI](https://doi.org/10.14778/3681954.3682010)); and Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)).
 
 ## 8. Future Work
 - A formal order-preserving embedding theory for variable-length keys with provable model-fit bounds.
@@ -52,11 +54,13 @@ Wide open. Unlike numeric learned indexes (where PGM gives clean worst-case resu
 - Updatable learned string indexes and range-query support with bounds.
 
 ## 9. Key References
-- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** T. Kraska, et al. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[Foundational]** V. Leis, A. Kemper, T. Neumann. *The Adaptive Radix Tree (ART).* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544812)
 - **[SOTA]** R. Binna, et al. *HOT: A Height Optimized Trie Index for Main-Memory Database Systems.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196896)
 - **[SOTA]** B. Spector, A. Kipf, K. Vaidya, et al. *Bounding the Last Mile: Efficient Learned String Indexing (RadixStringSpline).* AIDB @ VLDB, 2021. — [arXiv](https://arxiv.org/abs/2111.14905)
 - **[SOTA]** Y. Wang, et al. *SIndex: A Scalable Learned Index for String Keys.* APSys, 2020. — [DOI](https://doi.org/10.1145/3409963.3410496)
+- **[SOTA]** Yifan Yang, Shimin Chen. *LITS: An Optimized Learned Index for Strings.* 2024. — [DOI](https://doi.org/10.14778/3681954.3682010)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
 
 ## 10. Worked Example
 

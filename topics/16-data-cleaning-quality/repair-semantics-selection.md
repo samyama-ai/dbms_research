@@ -4,11 +4,11 @@ title: "Optimal Repair Semantics Selection"
 topic: 16-data-cleaning-quality
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Repair Semantics Selection
@@ -83,7 +83,7 @@ This is **genuinely open** as a principled problem: there is no formal framework
 - **[Foundational]** Wijsen. *Database Repairing Using Updates.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1093382.1093385)
 - **[Foundational]** Afrati, Kolaitis. *Repair Checking in Inconsistent Databases: Algorithms and Complexity.* ICDT, 2009. — [DOI](https://doi.org/10.1145/1514894.1514899)
 - **[SOTA]** Lopatenko, Bertossi. *Complexity of Consistent Query Answering... under Cardinality-Based and Incremental Repair Semantics.* ICDT, 2007. — [DOI](https://doi.org/10.1007/11965893_13)
-- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
+- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[Survey]** Bertossi. *Database Repairing and Consistent Query Answering.* Morgan & Claypool, 2011. — [DOI](https://doi.org/10.2200/S00379ED1V01Y201108DTM020)
 - **[Survey]** Ilyas, Chu. *Data Cleaning.* ACM Books, 2019. — [DOI](https://doi.org/10.1145/3310205)
 

@@ -4,11 +4,11 @@ title: "Compaction-Aware Read Cost Bounds"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compaction-Aware Read Cost Bounds
@@ -42,8 +42,10 @@ The read/write/space tradeoff is governed by an inherent tension: in the **exter
 ## 6. The Gap
 **Partially solved.** Point-lookup cost is essentially *closed*: Monkey allocation matches the information-theoretic filter bound up to the $1.44\times$ Bloom slack, and the leveling/tiering frontier is characterized. The genuine gaps: (1) **range queries** have no point-lookup-style optimal filter, so worst-case range bounds are loose and distribution-dependent (see *Range Query Filters for LSM*); (2) bounds are **expected-case under uniform/independent assumptions** — tight *worst-case* bounds under adversarial or skewed key/query distributions, and under *concurrent compaction* changing the run structure mid-query, are open; (3) the joint optimum over read+write+space+memory for *mixed* workloads with correlated keys is not in closed form.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: learned/ML cost models and *learned compaction* policies that adapt size ratio per-level to observed skew; *Endure*-style robust optimization under workload drift; integrating learned indexes (RMI/PGM) with LSM levels to cut the per-run search term. The Harvard DASlab (Idreos), Boston U (Athanassoulis), and RocksDB/Meta teams remain central. Frontier: tight worst-case range-read bounds with mergeable range filters (SuRF/Rosetta successors) and analysis under concurrent compaction *(frontier — verify)*; reinforcement-learning compaction schedulers with provable competitive ratios *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)); and Liu et al. (2024) on *Structural Designs Meet Optimality: Exploring Optimized LSM-tree Structures in a Colossal Configuration Space* ([DOI](https://doi.org/10.1145/3654978)).
 
 ## 8. Future Work
 - Closed-form *worst-case* range-read bounds parameterized by query selectivity and key skew.
@@ -53,11 +55,13 @@ Active: learned/ML cost models and *learned compaction* policies that adapt size
 
 ## 9. Key References
 - **[Foundational]** P. O'Neil, E. Cheng, D. Gawlick, E. O'Neil. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DOI](https://doi.org/10.1007/s002360050048)
-- **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/DayanAI17.html)
+- **[SOTA]** N. Dayan, M. Athanassoulis, S. Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://dblp.org/rec/conf/sigmod/DayanAI17.html) — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** N. Dayan, S. Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
-- **[SOTA]** A. Huynh, H. Chaudhari, E. Terzi, M. Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801)
-- **[Foundational]** G. S. Brodal, R. Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html)
+- **[SOTA]** A. Huynh, H. Chaudhari, E. Terzi, M. Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees under Workload Uncertainty.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2110.13801) — [DOI](https://doi.org/10.14778/3529337.3529345)
+- **[Foundational]** G. S. Brodal, R. Fagerberg. *Lower Bounds for External Memory Dictionaries.* SODA, 2003. — [DBLP](https://dblp.org/rec/conf/soda/BrodalF03.html) — [DOI](https://doi.org/10.5555/644108.644201)
 - **[Foundational]** L. Arge. *The Buffer Tree: A Technique for Designing Batched External Data Structures.* Algorithmica, 2003. — [DOI](https://doi.org/10.1007/s00453-003-1021-x)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
+- **[SOTA]** Junfeng Liu, Fan Wang, et al.. *Structural Designs Meet Optimality: Exploring Optimized LSM-tree Structures in a Colossal Configuration Space.* 2024. — [DOI](https://doi.org/10.1145/3654978)
 
 ## 10. Worked Example
 

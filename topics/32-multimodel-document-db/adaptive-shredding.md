@@ -4,11 +4,11 @@ title: "Adaptive shredding of nested data"
 topic: 32-multimodel-document-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive shredding of nested data
@@ -55,9 +55,9 @@ Active directions: learned cost models for variant access, reinforcement-learnin
 
 ## 9. Key References
 - **[Foundational]** G. Nemhauser, L. Wolsey, M. Fisher. *An analysis of approximations for maximizing submodular set functions—I.* Mathematical Programming, 1978. — [DOI](https://doi.org/10.1007/BF01588971)
-- **[Foundational]** S. Melnik et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010. — [DBLP](https://dblp.org/rec/journals/pvldb/MelnikGLRSTV10.html)
+- **[Foundational]** S. Melnik et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010. — [DBLP](https://dblp.org/rec/journals/pvldb/MelnikGLRSTV10.html) — [DOI](https://doi.org/10.14778/1920841.1920886)
 - **[SOTA]** D. Tahara, T. Diamond, D. Abadi. *Sinew: A SQL System for Multi-Structured Data.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2612183)
-- **[SOTA]** D. Durner, V. Leis, T. Neumann. *JSON Tiles: Fast Analytics on Semi-Structured Data.* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/DurnerL021.html)
+- **[SOTA]** D. Durner, V. Leis, T. Neumann. *JSON Tiles: Fast Analytics on Semi-Structured Data.* SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/DurnerL021.html) — [DOI](https://doi.org/10.1145/3448016.3452809)
 - **[Foundational]** N. Bansal, N. Buchbinder, J. Naor. *A Primal-Dual Randomized Algorithm for Weighted Paging.* JACM, 2012. — [DOI](https://doi.org/10.1145/2339123.2339126)
 - **[Survey]** S. Chaudhuri, V. Narasayya. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
 

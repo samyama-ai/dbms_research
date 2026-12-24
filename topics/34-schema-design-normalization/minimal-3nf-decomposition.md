@@ -4,11 +4,11 @@ title: "Approximate-Optimal 3NF Decomposition"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate-Optimal 3NF Decomposition
@@ -53,11 +53,13 @@ Bernstein synthesis: group FDs of $\Sigma_c$ by determinant into groups $G_X$; e
 
 Feasibility is fully solved (PTIME). The open gap is between the **NP-hardness of exact optimality** and the **best provable approximation ratio** for min-tables / min-redundancy. No tight approximation lower bound (APX-hardness with a specific constant) is established alongside a matching algorithm. Closing it requires either an inapproximability result or a constant-factor approximation with proof.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Re-examination of 3NF optimality through the lens of **redundancy measures** (information-theoretic, see the IT normal-forms problem) rather than table count, which may give a cleaner objective.
 - ILP/SMT formulations of min-table 3NF for small-to-medium schemas, exploiting that real schemas have modest $|\Sigma|$.
 - **Learned / LLM-assisted** schema normalization proposing cover choices, validated against Bernstein correctness *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2025) on *Synthesizing Third Normal Form Schemata that Minimize Integrity Maintenance and Update Overheads: Parameterizing 3NF by the Numbers of Minimal Keys and Functional Dependencies* ([DOI](https://doi.org/10.1145/3725362)).
 
 ## 8. Future Work
 
@@ -71,7 +73,8 @@ Feasibility is fully solved (PTIME). The open gap is between the **NP-hardness o
 - **[Foundational]** J. Biskup, U. Dayal, P. A. Bernstein. *Synthesizing Independent Database Schemas.* ACM SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582118)
 - **[Foundational]** C. L. Lucchesi, S. L. Osborn. *Candidate Keys for Relations.* JCSS, 1978. — [DOI](https://doi.org/10.1016/0022-0000(78)90009-0)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [full text](http://webdam.inria.fr/Alice/)
-- **[Foundational]** D. Maier. *The Theory of Relational Databases.* Computer Science Press, 1983. — [full text](https://web.cecs.pdx.edu/~maier/TheoryBook/TRD.html)
+- **[Foundational]** D. Maier. *The Theory of Relational Databases.* Computer Science Press, 1983. — [full text](https://web.cecs.pdx.edu/~maier/TheoryBook/TRD.html) — [DOI](https://doi.org/10.1016/0167-6423(84)90013-3)
+- **[SOTA]** Zhuoxing Zhang, Sebastian Link. *Synthesizing Third Normal Form Schemata that Minimize Integrity Maintenance and Update Overheads: Parameterizing 3NF by the Numbers of Minimal Keys and Functional Dependencies.* 2025. — [DOI](https://doi.org/10.1145/3725362)
 
 ## 10. Worked Example
 

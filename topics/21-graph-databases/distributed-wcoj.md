@@ -4,11 +4,11 @@ title: "Distributed worst-case-optimal graph joins"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed worst-case-optimal graph joins
@@ -34,8 +34,10 @@ One-round MPC load is **$\Omega(|E|/p^{1/\psi^*})$** for any algorithm (Beame–
 ## 6. The Gap
 The **one-round, skew-free** case is tight (closed). The **open** problem is **communication-optimal multi-round** evaluation under **adversarial skew** for general cyclic patterns: there is a gap between the best multi-round algorithms (output-optimal for restricted classes) and the absence of strong multi-round lower bounds. We lack (1) a distributed analog of the AGM bound that accounts for rounds and skew jointly, (2) tight bounds beyond Shares/HyperCube for arbitrary CQs, and (3) load-balancing guarantees under power-law degree distributions. Whether $O(1)$-round, $\tilde O(|E|/p^{1/\rho^*})$-load WCOJ is universally achievable is **open**.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Parallel-join theory by **Koutris, Suciu, Beame** (Washington), **Hu, Yi, Tao** (HKUST/CUHK) on instance- and output-optimal MPC joins; systems work integrating WCOJ into distributed engines (**Salihoglu, Özsu** Waterloo; RelationalAI). *(frontier — verify)* 2025–2026 directions: skew-resilient multi-round WCOJ with provable load under power-law inputs, **adaptive** round/shuffle planning, and bridging WCOJ with **free-join / factorized** representations to cut communication; GPU-cluster WCOJ engines. A unified "rounds $\times$ load $\times$ skew" lower-bound framework remains the headline open target.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 - A distributed AGM-style bound parameterized by rounds and skew.
@@ -44,11 +46,12 @@ Parallel-join theory by **Koutris, Suciu, Beame** (Washington), **Hu, Yi, Tao** 
 - Factorized/compressed output to reduce shuffle for high-AGM patterns.
 
 ## 9. Key References
-- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS 2012 / J. ACM 2018. — [arXiv](https://arxiv.org/abs/1203.1952)
-- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM Bound).* FOCS 2008 / SIAM J. Comput. 2013. — [arXiv](https://arxiv.org/abs/1711.03860)
+- **[Foundational]** Ngo, Porat, Ré, Rudra. *Worst-Case Optimal Join Algorithms.* PODS 2012 / J. ACM 2018. — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
+- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM Bound).* FOCS 2008 / SIAM J. Comput. 2013. — [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
 - **[SOTA]** Beame, Koutris, Suciu. *Communication Steps for Parallel Query Processing (HyperCube/Shares).* PODS 2013 / J. ACM 2017. — [arXiv](https://arxiv.org/abs/1306.5972)
-- **[SOTA]** Koutris, Beame, Suciu. *Worst-Case Optimal Algorithms for Parallel Query Processing.* ICDT 2016. — [arXiv](https://arxiv.org/abs/1604.01848)
-- **[SOTA]** Hu, Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS 2019. — [arXiv](https://arxiv.org/abs/1903.09717)
+- **[SOTA]** Koutris, Beame, Suciu. *Worst-Case Optimal Algorithms for Parallel Query Processing.* ICDT 2016. — [arXiv](https://arxiv.org/abs/1604.01848) — [DOI](https://doi.org/10.4230/lipics.icdt.2016.8)
+- **[SOTA]** Hu, Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS 2019. — [arXiv](https://arxiv.org/abs/1903.09717) — [DOI](https://doi.org/10.1145/3294052.3319698)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

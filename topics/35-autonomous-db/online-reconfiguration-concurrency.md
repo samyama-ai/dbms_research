@@ -4,11 +4,11 @@ title: "Concurrency Control for Online Reconfiguration"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Concurrency Control for Online Reconfiguration
@@ -68,7 +68,7 @@ For *single-table, single-version-step* changes, the F1 staged protocol gives a 
 - **[Foundational]** K. Eswaran, J. Gray, R. Lorie, I. Traiger. *The Notions of Consistency and Predicate Locks in a Database System.* CACM, 1976. — [DOI](https://doi.org/10.1145/360363.360369)
 - **[SOTA]** I. Rae, E. Rollins, J. Shute, S. Sodhi, R. Vingralek. *Online, Asynchronous Schema Change in F1.* PVLDB / VLDB, 2013. — [DOI](https://doi.org/10.14778/2536222.2536230)
 - **[Foundational]** M. Herlihy, J. Wing. *Linearizability: A Correctness Condition for Concurrent Objects.* ACM TOPLAS, 1990. — [DOI](https://doi.org/10.1145/78969.78972)
-- **[SOTA]** N. Bruno, S. Chaudhuri. *An Online Approach to Physical Design Tuning.* ICDE, 2007. — [DBLP](https://dblp.org/rec/conf/icde/BrunoC07.html)
+- **[SOTA]** N. Bruno, S. Chaudhuri. *An Online Approach to Physical Design Tuning.* ICDE, 2007. — [DBLP](https://dblp.org/rec/conf/icde/BrunoC07.html) — [DOI](https://doi.org/10.1109/icde.2007.367928)
 - **[Survey]** A. Pavlo et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 
 ## 10. Worked Example

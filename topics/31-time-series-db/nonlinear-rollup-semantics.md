@@ -4,11 +4,11 @@ title: "Semantically correct non-linear rollups"
 topic: 31-time-series-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Semantically correct non-linear rollups
@@ -44,8 +44,10 @@ Exact holistic aggregates admit a **communication / information-theoretic** lowe
 ## 6. The Gap
 For decomposable and rate aggregates the gap is **closed**: tight $O(1)$ exact rollups exist. For holistic aggregates the gap is **provably unbridgeable exactly** (the $\Omega(n)$ bound), so the open frontier is entirely about the approximate regime: closing the residual $\log\frac{1}{\varepsilon}$ factor between KLL and the comparison lower bound, and extending exactness/mergeability to *correlated* finalizers (e.g. ratios of two holistic aggregates, p99-of-p50) where error compounds non-trivially.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active work targets (a) *error-bounded* continuous aggregates where the planner picks raw-vs-rollup based on the requested error, (b) UDDSketch-style relative-error sketches as first-class rollup state in TimescaleDB and Apache DataSketches, and (c) PromQL semantic-correctness formalization for `rate`/`increase` extrapolation, with proposals to replace heuristic boundary extrapolation by exact reset-tracking *(frontier — verify)*. Groups: Timescale (hyperfunctions team), Apache DataSketches (Yahoo/Verizon lineage, Lee Rhodes), Cormode's group on mergeable summaries.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gupta et al. (2024) on *Optimal Quantile Estimation: Beyond the Comparison Model* ([DOI](https://doi.org/10.1109/focs61266.2024.00075)).
 
 ## 8. Future Work
 - A complete algebra of which *compositions* of holistic aggregates remain finalizable with bounded error.
@@ -56,9 +58,10 @@ Active work targets (a) *error-bounded* continuous aggregates where the planner 
 ## 9. Key References
 - **[Foundational]** Gray, Chaudhuri, Bosworth, Layman, Reichart, Venkatrao, Pellow, Pirahesh. *Data Cube: A Relational Aggregation Operator Generalizing Group-By, Cross-Tab, and Sub-Totals.* Data Mining and Knowledge Discovery / VLDB Journal, 1997. — [DOI](https://doi.org/10.1023/A:1009726021843)
 - **[Foundational]** Agarwal, Cormode, Huang, Phillips, Wei, Yi. *Mergeable Summaries.* ACM TODS, 2013. — [DOI](https://doi.org/10.1145/2500128), [DBLP](https://dblp.org/rec/journals/tods/AgarwalCHPWY13.html)
-- **[SOTA]** Karnin, Lang, Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[SOTA]** Karnin, Lang, Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[SOTA]** Cormode, Veselý. *A Tight Lower Bound for Comparison-Based Quantile Summaries.* PODS, 2020. — [arXiv](https://arxiv.org/abs/1905.03838), [DOI](https://doi.org/10.1145/3375395.3387650)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2012. — [DOI](https://doi.org/10.1561/1900000004)
+- **[SOTA]** Meghal Gupta, Mihir Singhal, Hongxun Wu. *Optimal Quantile Estimation: Beyond the Comparison Model.* 2024. — [DOI](https://doi.org/10.1109/focs61266.2024.00075)
 
 ## 10. Worked Example
 

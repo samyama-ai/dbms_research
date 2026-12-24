@@ -4,11 +4,11 @@ title: "Holistic Aggregates in MPC"
 topic: 08-distributed-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Holistic Aggregates in MPC
@@ -54,12 +54,14 @@ Exactness is the barrier. **Communication complexity:** exact COUNT DISTINCT and
 
 **Genuinely open** on the exact side. Approximate holistic aggregation is essentially closed (mergeable summaries are space/round optimal). The gap is: (1) **exact** holistic aggregates have an $\Omega(N)$ communication lower bound but no matching low-round protocol that meets it gracefully under **per-group skew** (one heavy group still funnels $\Omega(|g|)$ to one machine); (2) the **rounds-vs-load Pareto frontier** for exact selection/distinctness is not tight — we lack unconditional super-constant round lower bounds, blocked by the broader MPC lower-bound barrier; (3) no characterization couples *exact-vs-approximate error* with the *rounds × load* product. Closing (2) likely requires resolving central MPC conjectures.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Mergeable-summary theory pushed to relative-error quantiles and to **private** holistic aggregates (DP medians/distinct-counts), with optimal error–space tradeoffs *(frontier — verify)*.
 - MPC lower-bound program (Roughgarden–Vassilvitskii–Wang conditional bounds; Ghaffari, Charikar, Im) continues attacking round complexity for selection/connectivity-like primitives *(frontier — verify)*.
 - Sketch-accelerated exact engines: ClickHouse/DuckDB-style vectorized exact distinct under skew, and GPU quantile selection, motivated by hot-group bottlenecks *(frontier — verify)*.
 - Overlap with secure computation: holistic aggregates under **cryptographic MPC** (secret-sharing) where rounds are also the cost metric, linking this to private-query systems.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sanford et al. (2024) on *Understanding Transformer Reasoning Capabilities via Graph Algorithms* ([DOI](https://doi.org/10.52202/079017-2490)); and Jayaram et al. (2024) on *Massively Parallel Algorithms for High-Dimensional Euclidean Minimum Spanning Tree* ([DOI](https://doi.org/10.1137/1.9781611977912.139)).
 
 ## 8. Future Work
 
@@ -73,10 +75,12 @@ Exactness is the barrier. **Communication complexity:** exact COUNT DISTINCT and
 - **[Foundational]** Jim Gray, Surajit Chaudhuri, Adam Bosworth, et al. *Data Cube: A Relational Aggregation Operator (distributive/algebraic/holistic taxonomy).* Data Mining and Knowledge Discovery, 1997. — [DOI](https://doi.org/10.1023/A:1009726021843)
 - **[Foundational]** Paul Beame, Paraschos Koutris, Dan Suciu. *Communication Steps for Parallel Query Processing.* JACM, 2017 (PODS 2013). — [DOI](https://doi.org/10.1145/3125644)
 - **[Foundational]** Howard Karloff, Siddharth Suri, Sergei Vassilvitskii. *A Model of Computation for MapReduce.* SODA, 2010. — [DOI](https://doi.org/10.1137/1.9781611973075.76)
-- **[SOTA]** Pankaj K. Agarwal, Graham Cormode, Zengfeng Huang, Jeff M. Phillips, Zhewei Wei, Ke Yi. *Mergeable Summaries.* ACM TODS, 2013 (PODS 2012). — [DBLP](https://dblp.org/rec/journals/tods/AgarwalCHPWY13.html)
+- **[SOTA]** Pankaj K. Agarwal, Graham Cormode, Zengfeng Huang, Jeff M. Phillips, Zhewei Wei, Ke Yi. *Mergeable Summaries.* ACM TODS, 2013 (PODS 2012). — [DBLP](https://dblp.org/rec/journals/tods/AgarwalCHPWY13.html) — [DOI](https://doi.org/10.1145/2500128)
 - **[Foundational]** J. Ian Munro, Mike S. Paterson. *Selection and Sorting with Limited Storage.* Theoretical Computer Science, 1980. — [DOI](https://doi.org/10.1016/0304-3975(80)90061-4)
-- **[SOTA]** Zohar Karnin, Kevin Lang, Edo Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[SOTA]** Zohar Karnin, Kevin Lang, Edo Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[SOTA]** Tim Roughgarden, Sergei Vassilvitskii, Joshua R. Wang. *Shuffles and Circuits: On Lower Bounds for Modern Parallel Computation.* JACM, 2018 (SPAA 2016). — [DOI](https://doi.org/10.1145/3232536)
+- **[SOTA]** Clayton Sanford, Bahare Fatemi, et al.. *Understanding Transformer Reasoning Capabilities via Graph Algorithms.* 2024. — [DOI](https://doi.org/10.52202/079017-2490)
+- **[SOTA]** Rajesh Jayaram, Vahab Mirrokni, et al.. *Massively Parallel Algorithms for High-Dimensional Euclidean Minimum Spanning Tree.* 2024. — [DOI](https://doi.org/10.1137/1.9781611977912.139)
 
 ## 10. Worked Example
 

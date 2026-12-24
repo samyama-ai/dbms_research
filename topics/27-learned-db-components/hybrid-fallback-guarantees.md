@@ -4,11 +4,11 @@ title: "Guaranteed Fallback and Hybrid Designs"
 topic: 27-learned-db-components
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Guaranteed Fallback and Hybrid Designs
@@ -47,8 +47,10 @@ Lower bounds come from the underlying classical problem: predecessor search in t
 ## 6. The Gap
 For **static learned indexes**, the gap is essentially closed: PGM matches cell-probe lower bounds while delivering learned speedups. The open part is **dynamic / multi-component** settings: under inserts, deletes, and adversarial drift, no construction simultaneously guarantees (i) worst-case update cost, (ii) worst-case query cost, and (iii) graceful learned speedup — current systems (ALEX/LIPP) give strong empirical results but weaker worst-case update guarantees. Extending consistency–robustness Pareto-optimality to *learned cardinality estimation* and *learned schedulers* remains genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: (a) provably-safe learned indexes under adversarial updates, extending PGM with deamortized rebuild; (b) applying algorithms-with-predictions to query optimization so a bad learned plan can never exceed a classical plan by more than a constant (*frontier — verify*); (c) "safe-by-construction" wrappers that monitor realized error online and switch to fallback when a confidence bound is violated. Groups: Ferragina–Vinciguerra (Pisa); Vassilvitskii / Mitzenmacher (predictions theory); Kraska / Alizadeh (MIT, learned systems).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 - Unified theory of hybrid bounds across *all* learned components, not just indexes.
@@ -63,6 +65,8 @@ Active directions: (a) provably-safe learned indexes under adversarial updates, 
 - **[Foundational]** T. Lykouris, S. Vassilvitskii. *Competitive Caching with Machine Learned Advice.* JACM, 2021 (ICML 2018). — [DOI](https://doi.org/10.1145/3447579) · [arXiv](https://arxiv.org/abs/1802.05399)
 - **[Survey]** M. Mitzenmacher, S. Vassilvitskii. *Algorithms with Predictions.* CACM / Beyond the Worst-Case Analysis book chapter, 2020–2022. — [DOI](https://doi.org/10.1145/3528087) · [arXiv](https://arxiv.org/abs/2006.09123)
 - **[Foundational]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [DOI](https://doi.org/10.1145/1132516.1132551) · [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

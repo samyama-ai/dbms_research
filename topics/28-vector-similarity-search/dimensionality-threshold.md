@@ -4,11 +4,11 @@ title: "Curse of dimensionality threshold for ANN"
 topic: 28-vector-similarity-search
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Curse of dimensionality threshold for ANN
@@ -54,11 +54,11 @@ Directions: local intrinsic dimensionality estimators and their link to ANN diff
 - Instance-optimal ANN with guarantees tracking measured LID.
 
 ## 9. Key References
-- **[Foundational]** K. Beyer, J. Goldstein, R. Ramakrishnan, U. Shaft. *When Is "Nearest Neighbor" Meaningful?* ICDT, 1999. — [DBLP](https://dblp.org/rec/conf/icdt/BeyerGRS99.html)
+- **[Foundational]** K. Beyer, J. Goldstein, R. Ramakrishnan, U. Shaft. *When Is "Nearest Neighbor" Meaningful?* ICDT, 1999. — [DBLP](https://dblp.org/rec/conf/icdt/BeyerGRS99.html) — [DOI](https://doi.org/10.1007/3-540-49257-7_15)
 - **[Foundational]** R. Krauthgamer, J. R. Lee. *Navigating Nets: Simple Algorithms for Proximity Search.* SODA, 2004. — [ACM DL](https://dl.acm.org/doi/10.5555/982792.982913)
 - **[Foundational]** A. Beygelzimer, S. Kakade, J. Langford. *Cover Trees for Nearest Neighbor.* ICML, 2006. — [DOI](https://doi.org/10.1145/1143844.1143857) · [PDF](https://hunch.net/~jl/projects/cover_tree/cover_tree.html)
 - **[SOTA]** A. Rubinstein. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904) · [DOI](https://doi.org/10.1145/3188745.3188916)
-- **[Foundational]** A. Andoni, P. Indyk, M. Pătraşcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [PDF](https://www.mit.edu/~andoni/papers/eps2n.pdf) · [DBLP search](https://dblp.org/search?q=On+the+Optimality+of+the+Dimensionality+Reduction+Method)
+- **[Foundational]** A. Andoni, P. Indyk, M. Pătraşcu. *On the Optimality of the Dimensionality Reduction Method.* FOCS, 2006. — [PDF](https://www.mit.edu/~andoni/papers/eps2n.pdf) · [DBLP search](https://dblp.org/search?q=On+the+Optimality+of+the+Dimensionality+Reduction+Method) — [DOI](https://doi.org/10.1109/focs.2006.56)
 - **[Survey]** M. E. Houle. *Local Intrinsic Dimensionality.* SISAP, 2017. — [DOI](https://doi.org/10.1007/978-3-319-68474-1_5)
 
 ## 10. Worked Example

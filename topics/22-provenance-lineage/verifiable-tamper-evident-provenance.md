@@ -4,11 +4,11 @@ title: "Tamper-Evident Verifiable Provenance"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tamper-Evident Verifiable Provenance
@@ -71,9 +71,9 @@ Detection and append-only consistency are essentially closed (matching upper bou
 
 ## 9. Key References
 
-- **[Foundational]** Merkle. *A Digital Signature Based on a Conventional Encryption Function.* CRYPTO 1987. — [DBLP](https://dblp.org/rec/conf/crypto/Merkle87.html)
+- **[Foundational]** Merkle. *A Digital Signature Based on a Conventional Encryption Function.* CRYPTO 1987. — [DBLP](https://dblp.org/rec/conf/crypto/Merkle87.html) — [DOI](https://doi.org/10.1007/3-540-48184-2_32)
 - **[Foundational]** Crosby, Wallach. *Efficient Data Structures for Tamper-Evident Logging.* USENIX Security 2009. — [USENIX](https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident)
-- **[Foundational]** Laurie, Langley, Kasper. *Certificate Transparency.* RFC 6962, 2013. — [RFC](https://www.rfc-editor.org/rfc/rfc6962)
+- **[Foundational]** Laurie, Langley, Kasper. *Certificate Transparency.* RFC 6962, 2013. — [RFC](https://www.rfc-editor.org/rfc/rfc6962) — [DOI](https://doi.org/10.17487/rfc6962)
 - **[SOTA]** Torres-Arias, Afzali, Kuppusamy, Curtmola, Cappos. *in-toto: Providing Farm-to-Table Guarantees for Bits and Bytes.* USENIX Security 2019. — [USENIX](https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias)
 - **[SOTA]** Liang et al. *ProvChain: A Blockchain-based Data Provenance Architecture in Cloud.* CCGrid 2017. — [DBLP](https://dblp.org/rec/conf/ccgrid/LiangSTKKN17.html)
 - **[Survey]** Hasan, Sion, Winslett. *The Case of the Fake Picasso: Preventing History Forgery with Secure Provenance.* FAST 2009. — [USENIX](https://www.usenix.org/conference/fast09/technical-sessions/presentation/hasan)

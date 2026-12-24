@@ -4,11 +4,11 @@ title: "Commit protocol for heterogeneous replica clocks"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Commit protocol for heterogeneous replica clocks
@@ -48,9 +48,11 @@ Any externally-consistent protocol that commits without inter-node communication
 
 The honest-clock upper bound ($O(\varepsilon_{\text{coord}})$) and the per-node lower bound nearly match *when bounds are trusted*. The genuinely open gap is **robustness**: there is no protocol that simultaneously (a) exploits heterogeneity for low latency and (b) tolerates an adversarial or silently-faulty clock with provable, tight inconsistency bounds, without degrading to either global worst-case wait or HLC-style restart amplification. Closing it requires a fault model bridging probabilistic skew and Byzantine clocks.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Aurora DSQL's clock architecture and the broader ClockBound ecosystem are pushing application-exposed heterogeneous bounds into production *(frontier — verify)*. Academic work studies probabilistic external consistency and clock-fault detection via cross-checking (gossiped uncertainty + outlier rejection). Groups at MIT/CMU on deterministic databases (SLOG/Calvin lineage, Abadi) and the CockroachDB/Cockroach Labs research arm on uncertainty-interval minimization are active. There is renewed interest in attested/secure time and PTP-grade fleet sync as commodity *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Memarzia et al. (2024) on *GaussDB-Global: A Geographically Distributed Database System* ([DOI](https://doi.org/10.1109/icde60146.2024.00383)).
 
 ## 8. Future Work
 
@@ -61,12 +63,13 @@ Aurora DSQL's clock architecture and the broader ClockBound ecosystem are pushin
 
 ## 9. Key References
 
-- **[Foundational]** Corbett, Dean, et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** Corbett, Dean, et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Kulkarni, Demirbas, et al. *Logical Physical Clocks (HLC).* OPODIS, 2014. — [DOI](https://doi.org/10.1007/978-3-319-14472-6_2)
 - **[Foundational]** Srikanth, Toueg. *Optimal Clock Synchronization.* JACM, 1987. — [DOI](https://doi.org/10.1145/28869.28876)
 - **[SOTA]** Ren, Li, Abadi. *SLOG: Serializable, Low-latency, Geo-replicated Transactions.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342647)
 - **[Artifact]** Demirbas et al. *ClockBound and bounded-error time for distributed databases.* (AWS TimeSync ecosystem), 2021–. — [GitHub](https://github.com/aws/clock-bound)
 - **[Survey]** Lamport, Melliar-Smith. *Synchronizing Clocks in the Presence of Faults.* JACM, 1985. — [DOI](https://doi.org/10.1145/2455.2457)
+- **[SOTA]** Puya Memarzia, Huaxin Zhang, et al.. *GaussDB-Global: A Geographically Distributed Database System.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00383)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Buffer Replacement for Index vs Heap Pages"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Buffer Replacement for Index vs Heap Pages
@@ -64,7 +64,7 @@ The gap is unusual: it is **not** a missing upper-vs-lower bound (generic weight
 - **[Foundational]** Pei Cao, Sandy Irani. *Cost-Aware WWW Proxy Caching Algorithms (GreedyDual-Size).* USENIX Symposium on Internet Technologies and Systems, 1997. — [USENIX](https://www.usenix.org/conference/usits-97/cost-aware-www-proxy-caching-algorithms)
 - **[Foundational]** Neal E. Young. *On-Line File Caching (Landlord).* Algorithmica, 2002. — [DOI](https://doi.org/10.1007/s00453-001-0124-5)
 - **[Foundational]** Elizabeth J. O'Neil, Patrick E. O'Neil, Gerhard Weikum. *The LRU-K Page Replacement Algorithm for Database Disk Buffering.* SIGMOD, 1993. — [DOI](https://doi.org/10.1145/170035.170081)
-- **[SOTA]** Viktor Leis, Michael Haubenschild, Alfons Kemper, Thomas Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DBLP](https://dblp.org/rec/conf/icde/LeisHK018.html)
+- **[SOTA]** Viktor Leis, Michael Haubenschild, Alfons Kemper, Thomas Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DBLP](https://dblp.org/rec/conf/icde/LeisHK018.html) — [DOI](https://doi.org/10.1109/icde.2018.00026)
 - **[SOTA]** Nimrod Megiddo, Dharmendra S. Modha. *ARC: A Self-Tuning, Low Overhead Replacement Cache.* FAST, 2003. — [USENIX](https://www.usenix.org/conference/fast-03/arc-self-tuning-low-overhead-replacement-cache)
 - **[Foundational]** Daniel Sleator, Robert Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
 - **[Survey]** Goetz Graefe. *Modern B-Tree Techniques.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000028)

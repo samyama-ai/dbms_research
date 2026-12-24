@@ -4,11 +4,11 @@ title: "Concurrent B-tree with optimal contention"
 topic: 04-indexing-access-methods
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Concurrent B-tree with optimal contention
@@ -45,11 +45,13 @@ General contention lower bounds: any linearizable implementation of a strongly-n
 ## 6. The Gap
 Partially open. Practice strongly suggests synchronization can be made proportional to actual conflict; the **gap** is the missing two-sided theorem in a realistic contention/cache model: (i) an upper bound proving a specific design pays $O(\text{conflicts})$ for *all* workloads including adversarial split cascades, and (ii) a matching lower bound on structural-modification contention. Root/internal-node updates during rebalancing are the crux.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Optimistic, latch-free** ordered indexes pushed to disaggregated/RDMA and persistent memory; contention under remote memory *(frontier — verify)*.
 - **Hardware transactional memory (HTM)** and RCU-based B-trees; analysis of abort rates as a contention proxy *(frontier — verify)*.
 - Renewed theory on **contention-adaptive** data structures and the cost of rebalancing under concurrency.
 - Groups: CMU DB (Pavlo), Microsoft Research (Bw-tree lineage), TUM (Leis/Neumann, OLC/ART), MIT (Masstree lineage).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deng et al. (2024) on *Accelerating Merkle Patricia Trie with GPU* ([DOI](https://doi.org/10.14778/3659437.3659443)).
 
 ## 8. Future Work
 - A provable contention-optimal concurrent ordered dictionary with worst-case (including adversarial split) bounds.
@@ -63,6 +65,7 @@ Partially open. Practice strongly suggests synchronization can be made proportio
 - **[SOTA]** J. Levandoski, D. Lomet, S. Sengupta. *The Bw-Tree: A B-tree for New Hardware Platforms.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544834)
 - **[SOTA]** V. Leis, M. Haubenschild, T. Neumann. *Optimistic Lock Coupling.* IEEE Data Eng. Bull., 2019. — [PDF](http://sites.computer.org/debull/A19mar/p73.pdf)
 - **[SOTA]** Y. Mao, E. Kohler, R. Morris. *Cache Craftiness for Fast Multicore Key-Value Storage (Masstree).* EuroSys, 2012. — [DOI](https://doi.org/10.1145/2168836.2168855)
+- **[SOTA]** Yangshen Deng, Muxi Yan, Bo Tang. *Accelerating Merkle Patricia Trie with GPU.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659443)
 
 ## 10. Worked Example
 

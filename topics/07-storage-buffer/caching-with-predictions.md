@@ -4,11 +4,11 @@ title: "Caching with Predictions: Robustness vs Consistency"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Caching with Predictions: Robustness vs Consistency
@@ -52,13 +52,15 @@ Classical paging lower bounds are inherited as the **robustness floor**: no poli
 
 For **unweighted paging** the gap is **essentially closed**: matching upper/lower error-dependent bounds and a characterized consistency/robustness Pareto frontier — hence the *partially-solved* status. What remains open: (1) **weighted and metric caching** with predictions, where robustness upper bounds are polylog and not tight; (2) the right **error measure** — $\ell_1$ on next-access times is analytically convenient but may not match what real learned predictors get wrong (popularity vs timing errors); (3) **multiple/feature predictions** (predicting reuse *distribution*, not a point) and how their error composes; (4) the **theory–systems gap**: LRB/Parrot-style systems lack the proven robustness cap, and the provably robust algorithms have not been shown to match them empirically at CDN/buffer-pool scale.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Beyond worst-case error models:** distributional / smoothed prediction error and per-request confidence, so the policy trusts the oracle adaptively *(frontier — verify)*.
 - **Weighted & metric learning-augmented caching** closing the robustness gap (Coester, Antoniadis, Polak and collaborators).
 - **Learned-Belady at scale** in real buffer pools and CDNs with built-in fallbacks (Meta/Akamai; Stanford/MIT systems groups) *(frontier — verify)*.
 - **Multi-prediction and untrusted-oracle composition** — combining several imperfect predictors with provable guarantees.
 - Predictions for **write-back / admission** (not just eviction), extending the paradigm across the buffer manager.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Eliáš et al. (2024) on *Learning-Augmented Algorithms with Explicit Predictors* ([DOI](https://doi.org/10.52202/079017-3109)); and Angelopoulos et al. (2024) on *Online computation with untrusted advice* ([DOI](https://doi.org/10.1016/j.jcss.2024.103545)).
 
 ## 8. Future Work
 
@@ -73,10 +75,12 @@ For **unweighted paging** the gap is **essentially closed**: matching upper/lowe
 - **[Foundational]** László A. Bélády. *A Study of Replacement Algorithms for a Virtual-Storage Computer.* IBM Systems Journal, 1966. — [DOI](https://doi.org/10.1147/sj.52.0078)
 - **[Foundational]** Daniel Sleator, Robert Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
 - **[Foundational]** Thodoris Lykouris, Sergei Vassilvitskii. *Competitive Caching with Machine Learned Advice.* ICML 2018 / JACM, 2021. — [DOI](https://doi.org/10.1145/3447579)
-- **[SOTA]** Dhruv Rohatgi. *Near-Optimal Bounds for Online Caching with Machine Learned Advice.* SODA, 2020. — [arXiv](https://arxiv.org/abs/1910.12172)
-- **[SOTA]** Alexander Wei. *Better and Simpler Learning-Augmented Online Caching.* APPROX, 2020. — [arXiv](https://arxiv.org/abs/2005.13716)
+- **[SOTA]** Dhruv Rohatgi. *Near-Optimal Bounds for Online Caching with Machine Learned Advice.* SODA, 2020. — [arXiv](https://arxiv.org/abs/1910.12172) — [DOI](https://doi.org/10.1137/1.9781611975994.112)
+- **[SOTA]** Alexander Wei. *Better and Simpler Learning-Augmented Online Caching.* APPROX, 2020. — [arXiv](https://arxiv.org/abs/2005.13716) — [DOI](https://doi.org/10.4230/lipics.approx/random.2020.60)
 - **[SOTA]** Zhenyu Song, Daniel S. Berger, Kai Li, Wyatt Lloyd. *Learning Relaxed Belady for Content Distribution Network Caching.* NSDI, 2020. — [USENIX](https://www.usenix.org/conference/nsdi20/presentation/song)
 - **[Survey]** Michael Mitzenmacher, Sergei Vassilvitskii. *Algorithms with Predictions.* CACM, 2022. — [DOI](https://doi.org/10.1145/3528087)
+- **[SOTA]** Marek Eliáš, Haim Y. Kaplan, et al.. *Learning-Augmented Algorithms with Explicit Predictors.* 2024. — [DOI](https://doi.org/10.52202/079017-3109)
+- **[SOTA]** Spyros P. Angelopoulos, Christoph Dürr, et al.. *Online computation with untrusted advice.* 2024. — [DOI](https://doi.org/10.1016/j.jcss.2024.103545)
 
 ## 10. Worked Example
 

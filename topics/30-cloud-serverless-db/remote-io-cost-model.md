@@ -4,11 +4,11 @@ title: "Disaggregated-storage I/O cost models"
 topic: 30-cloud-serverless-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Disaggregated-storage I/O cost models
@@ -49,9 +49,11 @@ Join-order optimization (the search the cost model feeds) is **NP-hard** even fo
 
 The **modeling** is partially solved: queueing/roofline models predict the latency-vs-bandwidth crossover and dollar cost reasonably, and S3-characterization papers calibrate them. The open gaps: (1) **tail-latency** and stochastic-variance modeling — current models use means and mispredict $p99$; (2) **prefetch effectiveness** $h$ is hard to predict a priori and depends on access pattern and cache state; (3) **joint time-and-dollar** optimization is rarely implemented — most optimizers still minimize a single scalar; (4) robustness of plan choice to cost-model error (the classic optimizer-robustness problem, now amplified by pricing). Closing it needs calibrated stochastic models with plan-robustness guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: learned cost models (Bao, learned optimizers from MIT DSAIL / Tim Kraska's group) retargeted to remote-storage features *(frontier — verify)*; empirical S3/object-store throughput characterization (TU Munich / Thomas Neumann, Durner et al.) feeding analytical models; budget-aware/cost-of-cloud optimizers in lakehouse engines (Databricks Photon, Velox) *(frontier — verify)*; multi-objective (time-vs-dollar) plan selection. The "FORWARD/Cloud cost" line and serverless-warehouse pricing transparency are active in industry.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tan et al. (2025) on *Can Large Language Models Be Query Optimizer for Relational Databases?* ([DOI](https://doi.org/10.1145/3769771)); and Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)).
 
 ## 8. Future Work
 
@@ -66,8 +68,10 @@ Directions: learned cost models (Bao, learned optimizers from MIT DSAIL / Tim Kr
 - **[Foundational]** P. G. Selinger et al. *Access Path Selection in a Relational DBMS.* ACM SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** A. Aggarwal, J. S. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[SOTA]** D. Durner, V. Leis, T. Neumann. *Exploiting Cloud Object Storage for High-Performance Analytics.* PVLDB, 2023. — [DOI](https://doi.org/10.14778/3611479.3611486)
-- **[SOTA]** R. Marcus et al. *Bao: Making Learned Query Optimization Practical.* ACM SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html)
-- **[Survey]** V. Leis et al. *How Good Are Query Optimizers, Really?* PVLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html)
+- **[SOTA]** R. Marcus et al. *Bao: Making Learned Query Optimization Practical.* ACM SIGMOD, 2021. — [DBLP](https://dblp.org/rec/conf/sigmod/MarcusNMTAK21.html) — [DOI](https://doi.org/10.1145/3448016.3452838)
+- **[Survey]** V. Leis et al. *How Good Are Query Optimizers, Really?* PVLDB, 2015. — [DBLP](https://dblp.org/rec/journals/pvldb/LeisGMBK015.html) — [DOI](https://doi.org/10.14778/2850583.2850594)
+- **[SOTA]** Jie Tan, Kangfei Zhao, et al.. *Can Large Language Models Be Query Optimizer for Relational Databases?.* 2025. — [DOI](https://doi.org/10.1145/3769771)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
 
 ## 10. Worked Example
 

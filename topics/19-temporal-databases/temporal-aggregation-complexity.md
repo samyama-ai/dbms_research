@@ -4,11 +4,11 @@ title: "Temporal Aggregation Complexity"
 topic: 19-temporal-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Temporal Aggregation Complexity
@@ -46,11 +46,13 @@ Formally, with start-events $+v$ and end-events $-v$, $\textsf{SUM}(t) = \sum_{e
 ## 6. The Gap
 **Closed** for batch instantaneous aggregation ($\Theta(n \log n)$) and for in-order FIFO associative window aggregation ($\Theta(1)$ per element, matched by DABA). **Open / partially solved:** (i) out-of-order and *multi-window / multi-resolution* aggregation with tight per-update bounds; (ii) holistic aggregates (median, distinct-count) over moving windows with optimal space–accuracy tradeoffs; (iii) bitemporal aggregation (aggregating over both time axes) where the 2D structure may force super-linearithmic cost; (iv) parallel/distributed temporal aggregation lower bounds. These keep the topic partially-solved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Sliding-window aggregation theory (Tangwongsan, Hirzel, Schneider): general-monoid, out-of-order, and shared multi-window algorithms; *(frontier — verify)* recent work on coarse-grained / multi-resolution window sharing with worst-case guarantees.
 - Approximate holistic temporal aggregation (distinct counting, quantiles over windows) building on sketches (HyperLogLog, KLL, DDSketch) with temporal decay.
 - Bitemporal and interval-grouped aggregation in columnar/vectorized engines; GPU temporal aggregation.
 - Aggregation pushdown in versioned lakehouse formats over `validfrom/validto` ranges.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ceccarello et al. (2025) on *Indexing temporal relations for range-duration queries* ([DOI](https://doi.org/10.1007/s10619-024-07452-6)).
 
 ## 8. Future Work
 - Tight bounds for **out-of-order** and multi-window streaming aggregation.
@@ -65,6 +67,7 @@ Formally, with start-events $+v$ and end-events $-v$, $\textsf{SUM}(t) = \sum_{e
 - **[SOTA]** Tangwongsan, K., Hirzel, M., Schneider, S. *Low-Latency Sliding-Window Aggregation in Worst-Case Constant Time.* DEBS, 2017. (DABA) — [DOI](https://doi.org/10.1145/3093742.3093925)
 - **[Foundational]** Datar, M., Gionis, A., Indyk, P., Motwani, R. *Maintaining Stream Statistics over Sliding Windows.* SIAM J. Computing, 2002. — [DOI](https://doi.org/10.1137/S0097539701398363)
 - **[Survey]** Böhlen, M., Gamper, J., Jensen, C. S. *Multi-Dimensional Aggregation for Temporal Data.* EDBT, 2006. — [DOI](https://doi.org/10.1007/11687238_18)
+- **[SOTA]** Matteo Ceccarello, Anton Dignös, et al.. *Indexing temporal relations for range-duration queries.* 2025. — [DOI](https://doi.org/10.1007/s10619-024-07452-6)
 
 ## 10. Worked Example
 

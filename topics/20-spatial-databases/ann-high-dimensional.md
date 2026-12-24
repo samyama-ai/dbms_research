@@ -4,11 +4,11 @@ title: "Approximate nearest neighbor in high dimensions"
 topic: 20-spatial-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate nearest neighbor in high dimensions
@@ -50,10 +50,10 @@ Heavy activity driven by **vector databases for RAG/embeddings**: theoretical an
 ## 9. Key References
 - **[Foundational]** P. Indyk, R. Motwani. *Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality.* STOC, 1998. — [DBLP](https://dblp.org/rec/conf/stoc/IndykM98.html)
 - **[SOTA]** A. Andoni, I. Razenshteyn. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)
-- **[SOTA]** A. Andoni, T. Laarhoven, I. Razenshteyn, E. Waingarten. *Optimal Hashing-Based Time–Space Trade-offs for Approximate Near Neighbors.* SODA, 2017. — [arXiv](https://arxiv.org/abs/1608.03580)
+- **[SOTA]** A. Andoni, T. Laarhoven, I. Razenshteyn, E. Waingarten. *Optimal Hashing-Based Time–Space Trade-offs for Approximate Near Neighbors.* SODA, 2017. — [arXiv](https://arxiv.org/abs/1608.03580) — [DOI](https://doi.org/10.1137/1.9781611974782.4)
 - **[SOTA]** Y. Malkov, D. Yashunin. *Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs (HNSW).* IEEE TPAMI, 2018. — [arXiv](https://arxiv.org/abs/1603.09320)
 - **[SOTA]** S. J. Subramanya, et al. *DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node.* NeurIPS, 2019. — [NeurIPS](https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html)
-- **[Survey]** A. Andoni, P. Indyk, I. Razenshteyn. *Approximate Nearest Neighbor Search in High Dimensions.* Proc. ICM, 2018. — [arXiv](https://arxiv.org/abs/1806.09823)
+- **[Survey]** A. Andoni, P. Indyk, I. Razenshteyn. *Approximate Nearest Neighbor Search in High Dimensions.* Proc. ICM, 2018. — [arXiv](https://arxiv.org/abs/1806.09823) — [DOI](https://doi.org/10.1142/9789813272880_0182)
 
 ## 10. Worked Example
 

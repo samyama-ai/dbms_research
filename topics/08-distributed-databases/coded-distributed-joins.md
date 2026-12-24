@@ -4,11 +4,11 @@ title: "Coded Computing for Relational Operators"
 topic: 08-distributed-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Coded Computing for Relational Operators
@@ -71,7 +71,7 @@ Genuinely **open**. The gap is qualitative: optimal coded schemes exist for *lin
 - **[SOTA]** Songze Li, Mohammad Ali Maddah-Ali, Qian Yu, A. Salman Avestimehr. *A Fundamental Tradeoff Between Computation and Communication in Distributed Computing.* IEEE Trans. Information Theory, 2018. — [arXiv](https://arxiv.org/abs/1604.07086) · [DOI](https://doi.org/10.1109/TIT.2017.2756959)
 - **[Foundational]** Hung Q. Ngo, Ely Porat, Christopher Ré, Atri Rudra. *Worst-Case Optimal Join Algorithms.* JACM, 2018 (PODS 2012). — [DOI](https://doi.org/10.1145/3180143)
 - **[Foundational]** Albert Atserias, Martin Grohe, Dániel Marx. *Size Bounds and Query Plans for Relational Joins (the AGM bound).* SIAM J. Computing, 2013 (FOCS 2008). — [DOI](https://doi.org/10.1137/110859440)
-- **[SOTA]** Kangwook Lee et al. *Speeding Up Distributed Machine Learning Using Codes.* IEEE Trans. Information Theory, 2018. — [arXiv](https://arxiv.org/abs/1512.02673)
+- **[SOTA]** Kangwook Lee et al. *Speeding Up Distributed Machine Learning Using Codes.* IEEE Trans. Information Theory, 2018. — [arXiv](https://arxiv.org/abs/1512.02673) — [DOI](https://doi.org/10.1109/tit.2017.2736066)
 - **[Survey]** A. Salman Avestimehr, Sanghamitra Dutta, et al. *Coded Computing.* Foundations and Trends in Communications and Information Theory, 2020. — [DBLP search](https://dblp.org/search?q=Coded+Computing+Mitigating+Fundamental+Bottlenecks)
 
 ## 10. Worked Example

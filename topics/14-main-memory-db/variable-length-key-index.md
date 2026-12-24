@@ -4,11 +4,11 @@ title: "In-Memory Index for Variable-Length Keys"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # In-Memory Index for Variable-Length Keys
@@ -53,8 +53,10 @@ In the **cell-probe / word-RAM** model, **Pătrașcu–Thorup** (STOC 2006; *Tim
 ## 6. The Gap
 Practical structures (ART, HOT, Wormhole, Masstree) achieve excellent empirical performance but each makes a different tradeoff and none is *simultaneously* worst-case optimal in time, space-optimal to the information-theoretic bound, fully concurrent, and provably cache-optimal for prefix/range queries. The theoretical optima (Pătrașcu–Thorup, String B-tree) are not realized by a single deployed structure. The gap — closing the distance between the $O(L)$/$O(\log L)$ practical bounds and the $\Omega(L/w + \log_w n)$ cell-probe floor while supporting dynamic updates, concurrency, and prefix scans — is **genuinely open**.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: succinct/compressed tries that approach the information-theoretic space bound while keeping $O(L)$ traversal; SIMD- and GPU-accelerated radix structures; learned indexes (RMI/ALEX/PGM-index) extended to string keys with worst-case fallbacks; and concurrency (ROWEX, optimistic lock coupling) for ART/HOT. Groups: TU Munich (Neumann, Leis, Kemper), Innsbruck (Binna/HOT), MIT (learned indexes — Kraska), CWI/DuckDB Labs. Learned string indexes with provable worst-case guarantees are an active 2025-2026 frontier *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lu et al. (2024) on *DEX: Scalable Range Indexing on Disaggregated Memory* ([DOI](https://doi.org/10.14778/3675034.3675050)); and Zhang et al. (2024) on *Hyper: A High-Performance and Memory-Efficient Learned Index via Hybrid Construction* ([DOI](https://doi.org/10.1145/3654948)).
 
 ## 8. Future Work
 - A single dynamic structure matching Pătrașcu–Thorup time with succinct space and prefix support.
@@ -67,8 +69,10 @@ Directions: succinct/compressed tries that approach the information-theoretic sp
 - **[SOTA]** Binna, Zangerle, Pichl, Specht, Leis. *HOT: A Height Optimized Trie Index for Main-Memory Database Systems.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196896)
 - **[SOTA]** Mao, Kohler, Morris. *Cache Craftiness for Fast Multicore Key-Value Storage (Masstree).* EuroSys, 2012. — [DOI](https://doi.org/10.1145/2168836.2168855)
 - **[Foundational]** Ferragina, Grossi. *The String B-tree: A New Data Structure for String Search in External Memory and Its Applications.* JACM, 1999. — [DOI](https://doi.org/10.1145/301970.301973)
-- **[Foundational]** Pătrașcu, Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[Foundational]** Pătrașcu, Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[SOTA]** Wu, Ni, Jiang. *Wormhole: A Fast Ordered Index for In-Memory Data Management.* EuroSys, 2019. — [arXiv](https://arxiv.org/abs/1805.02200)
+- **[SOTA]** Baotong Lu, Kaisong Huang, et al.. *DEX: Scalable Range Indexing on Disaggregated Memory.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675050)
+- **[SOTA]** Shunkang Zhang, Ji Qi, et al.. *Hyper: A High-Performance and Memory-Efficient Learned Index via Hybrid Construction.* 2024. — [DOI](https://doi.org/10.1145/3654948)
 
 ## 10. Worked Example
 

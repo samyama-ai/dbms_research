@@ -4,11 +4,11 @@ title: "Self-Tuning Page Size Selection"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Self-Tuning Page Size Selection
@@ -62,11 +62,13 @@ Here $\alpha$ is fixed per-I/O latency, $\beta$ per-byte transfer. The point-rea
 
 For a *fixed, known* workload the static optimum is computable exactly, so the gap is not in the offline problem. The genuine, **empirically-open** gap is the **online** case: there is no policy with a proven competitive ratio for adapting $B$ under drift with bounded reorganization cost, and no matching lower bound beyond the generic metrical-task switching penalty. Production systems pick $B$ by rule-of-thumb or one-shot calibration; whether an online self-tuner can provably approach the best dynamic page-size schedule is unresolved. Closing it needs (i) a faithful convex/quasi-convex cost model validated on real devices and (ii) a competitive online algorithm with matching impossibility.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Variable-size and decoupled-page engines:** LeanStore/Umbra and Bw-tree lineage explore per-object granularity; extending this to *workload-driven, key-range-local* page sizing. *(frontier — verify)*
 - **Zoned/ZNS SSD and CXL:** device write-unit (zone) and CXL line sizes reshape the $\alpha/\beta$ break-even, reopening optimal $B$ for new hardware. *(frontier — verify)*
 - **Auto-tuning / self-driving DBs:** RL and Bayesian-optimization knob tuners (OtterTune, CMU self-driving) include page/block size among tuned parameters, but without guarantees. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)); and Hao et al. (2024) on *Bf-Tree: A Modern Read-Write-Optimized Concurrent Larger-Than-Memory Range Index* ([DOI](https://doi.org/10.14778/3681954.3682012)).
 
 ## 8. Future Work
 
@@ -78,11 +80,13 @@ For a *fixed, known* workload the static optimum is computable exactly, so the g
 ## 9. Key References
 
 - **[Foundational]** Aggarwal, Vitter. *The Input/Output Complexity of Sorting and Related Problems (External-Memory / DAM model).* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
+- **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
 - **[SOTA]** Leis, Haubenschild, Kemper, Neumann. *LeanStore: In-Memory Data Management Beyond Main Memory.* ICDE, 2018. — [DOI](https://doi.org/10.1109/ICDE.2018.00026)
 - **[SOTA]** Levandoski, Lomet, Sengupta. *The Bw-Tree: A B-tree for New Hardware Platforms.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544834)
 - **[SOTA]** Dayan, Athanassoulis, Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[Survey]** Graefe. *Modern B-Tree Techniques.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000028)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
+- **[SOTA]** Xiangpeng Hao, Badrish Chandramouli. *Bf-Tree: A Modern Read-Write-Optimized Concurrent Larger-Than-Memory Range Index.* 2024. — [DOI](https://doi.org/10.14778/3681954.3682012)
 
 ## 10. Worked Example
 

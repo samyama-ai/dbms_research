@@ -8,7 +8,7 @@ last_reviewed: 2026-06
 last_substantive_update: 2026-06
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -74,7 +74,7 @@ This is **genuinely open**. Systems exploit only *exact-match* exchange reuse; *
 - **[Foundational]** Roy, Seshadri, Sudarshan, Bhobe. *Efficient and Extensible Algorithms for Multi-Query Optimization.* SIGMOD, 2000. — [DOI](https://doi.org/10.1145/342009.335419), [arXiv](https://arxiv.org/abs/cs/9910021)
 - **[SOTA]** Giannikis, Alonso, Kossmann. *SharedDB: Killing One Thousand Queries with One Stone.* VLDB, 2012. — [DOI](https://doi.org/10.14778/2168651.2168654), [arXiv](https://arxiv.org/abs/1203.0056)
 - **[SOTA]** Makreshanski, Giannikis, Alonso, Kossmann. *MQJoin: Efficient Shared Execution of Main-Memory Joins.* VLDB, 2016. — [PDF](https://www.vldb.org/pvldb/vol9/p480-makreshanski.pdf)
-- **[Survey]** Halim, Idreos, Karras, Yap. *Stochastic Database Cracking / shared-work directions* — see also Qiao et al. *Main-Memory Scan Sharing for Multi-Core CPUs.* VLDB, 2008. — [DOI](https://doi.org/10.14778/1453856.1453924)
+- **[Survey]** Qiao, Raman, Reiss, Haas, Lohman. *Main-Memory Scan Sharing for Multi-Core CPUs.* PVLDB, 2008 — [DOI](https://doi.org/10.14778/1453856.1453924); see also Halim, Idreos, Karras, Yap, *Stochastic Database Cracking*, PVLDB, 2012 — [DOI](https://doi.org/10.14778/2168651.2168652)
 
 ## 10. Worked Example
 

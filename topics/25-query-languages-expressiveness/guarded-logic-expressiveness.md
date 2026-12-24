@@ -4,11 +4,11 @@ title: "Two-Variable and Guarded Logic Query Power"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Two-Variable and Guarded Logic Query Power
@@ -50,8 +50,10 @@ $\mathrm{FO}^2$ has the **finite-model property** (Mortimer); $\mathrm{C}^2$ (tw
 ## 6. The Gap
 The "pure" satisfiability/expressiveness cells are largely **closed** with tight bounds. The open frontier is at the **interactions**: guardedness **plus counting** (guarded $\mathrm{C}^2$ / counting in GNFO) for CQ answering; **transitivity / functionality** combined with guards; precise containment/Beth-definability for **frontier-guarded** classes; and the exact boundary of **FO-rewritability** for expressive DLs and existential-rule fragments. Tight combined complexity for CQ answering under several rich fragments, and finite-model reasoning with counting, remain only partially resolved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active themes: **GNFO/UNFO** as a unifying decidable host for OBDA, interpolation-based **rewriting**, and **separability**; guarded logics with **counting and arithmetic**; **finite-model** and **finite-controllability** results for existential rules; and connections to **graph querying** (guarded fragments capturing navigational cores). *(frontier — verify)* Recent work extends GNFO with **transitive relations** and **counting** while preserving decidability of CQ answering, and refines the **chase-termination / bounded-tree-width** toolbox. People/groups: Otto, Grädel, ten Cate, Segoufin, Bárány, Pratt-Hartmann, Benedikt, Bourhis, Pieris, Mugnier, Lutz, Bienvenu.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lutz et al. (2024) on *Adding Circumscription to Decidable Fragments of First-Order Logic: A Complexity Rollercoaster* ([DOI](https://doi.org/10.24963/kr.2024/50)); and Feller et al. (2025) on *Decidability of Querying First-Order Theories via Countermodels of Finite Width* ([DOI](https://doi.org/10.46298/lmcs-21(2:7)2025)).
 
 ## 8. Future Work
 - Decidability/complexity of CQ answering for **guarded + counting + transitivity** combinations.
@@ -66,6 +68,8 @@ Active themes: **GNFO/UNFO** as a unifying decidable host for OBDA, interpolatio
 - **[SOTA]** V. Bárány, B. ten Cate, L. Segoufin. *Guarded negation.* JACM, 2015. — [DOI](https://doi.org/10.1145/2701414)
 - **[SOTA]** J.-F. Baget, M. Leclère, M.-L. Mugnier, E. Salvat. *On rules with existential variables: Walking the decidability line.* Artificial Intelligence, 2011. — [DOI](https://doi.org/10.1016/j.artint.2011.03.002)
 - **[Survey]** M. Bienvenu, M. Ortiz. *Ontology-mediated query answering with data-tractable description logics.* Reasoning Web, 2015. — [DOI](https://doi.org/10.1007/978-3-319-21768-0_9)
+- **[SOTA]** Carsten Lutz, Quentin Manière. *Adding Circumscription to Decidable Fragments of First-Order Logic: A Complexity Rollercoaster.* 2024. — [DOI](https://doi.org/10.24963/kr.2024/50)
+- **[SOTA]** Thomas Feller, Tim S. Lyon, et al.. *Decidability of Querying First-Order Theories via Countermodels of Finite Width.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:7)2025)
 
 ## 10. Worked Example
 

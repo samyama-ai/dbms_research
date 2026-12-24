@@ -4,11 +4,11 @@ title: "Recursive-Datalog Provenance Convergence"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Recursive-Datalog Provenance Convergence
@@ -35,18 +35,22 @@ Over non-absorptive semirings like $\mathbb{N}[X]$, the *explicit* provenance po
 ## 6. The Gap
 For **absorptive / idempotent** semirings the convergence problem is essentially **solved**: finite least fixpoints, $O(n^3)$ algebraic-path algorithms, Newton acceleration. For the **non-absorptive free semiring** $\mathbb{N}[X]$, we have finite *implicit* (circuit/grammar) representations, but the gap is between this implicit object and any usefully *queryable* explicit form — and tight bounds on circuit size, plus efficient incremental maintenance of recursive provenance under updates, are open. Whether every $\omega$-continuous-semiring recursive provenance admits a polynomial-size circuit for all programs is not fully settled.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Senellart's group (Inria/ENS) and Ramusat continue the algebraic-path view, optimizing provenance over absorptive semirings on large graphs. Glavic (IIT) and the Soufflé/DDlog communities push scalable proof provenance and incremental recursive evaluation. *(frontier — verify)* active work targets **incremental maintenance of recursive provenance circuits** under fact insertion/deletion (DRed-style with provenance), and provenance for **recursive aggregation** (e.g., shortest-path Datalog with aggregate selection), where convergence and aggregation interact subtly. Grädel–Tannen's fixed-point-logic provenance (CSL 2021) supplies the model-theoretic backbone.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2024) on *Evaluating Datalog over Semirings: A Grounding-based Approach* ([DOI](https://doi.org/10.1145/3651591)); and Grädel et al. (2025) on *Provenance Analysis and Semiring Semantics for First-Order Logic* ([DOI](https://doi.org/10.1007/978-3-031-86319-6_21)).
 
 ## 8. Future Work
 Open directions: tight circuit-size bounds for recursive provenance; efficient incremental maintenance of cyclic provenance circuits; provenance for recursive *aggregate* Datalog with guaranteed convergence; approximate/top-$k$ provenance with error bounds on huge graphs; and unifying Newtonian program analysis with database provenance tooling.
 
 ## 9. Key References
 - **[Foundational]** T. J. Green, G. Karvounarakis, V. Tannen. *Provenance Semirings.* PODS, 2007. — [DOI](https://doi.org/10.1145/1265530.1265535)
-- **[Foundational]** D. Deutch, T. Milo, S. Roy, V. Tannen. *Circuits for Datalog Provenance.* ICDT, 2014. — [DBLP](https://dblp.org/rec/conf/icdt/DeutchMRT14.html)
+- **[Foundational]** D. Deutch, T. Milo, S. Roy, V. Tannen. *Circuits for Datalog Provenance.* ICDT, 2014. — [DBLP](https://dblp.org/rec/conf/icdt/DeutchMRT14.html) — [DOI](https://doi.org/10.5441/002/icdt.2014.22)
 - **[SOTA]** Y. Ramusat, S. Maniu, P. Senellart. *Provenance-Based Algorithms for Rich Queries over Graph Databases.* EDBT, 2021. — [DOI](https://doi.org/10.5441/002/edbt.2021.08)
 - **[SOTA]** J. Esparza, S. Kiefer, M. Luttenberger. *Newtonian Program Analysis.* J. ACM, 2010. — [DOI](https://doi.org/10.1145/1857914.1857917)
 - **[Survey]** B. Glavic. *Data Provenance: Origins, Applications, Algorithms, and Models.* Foundations and Trends in Databases, 2021. — [DOI](https://doi.org/10.1561/1900000068)
+- **[SOTA]** Hangdong Zhao, Shaleen Deep, et al.. *Evaluating Datalog over Semirings: A Grounding-based Approach.* 2024. — [DOI](https://doi.org/10.1145/3651591)
+- **[SOTA]** Erich Grädel, Val Tannen. *Provenance Analysis and Semiring Semantics for First-Order Logic.* 2025. — [DOI](https://doi.org/10.1007/978-3-031-86319-6_21)
 
 ## 10. Worked Example
 

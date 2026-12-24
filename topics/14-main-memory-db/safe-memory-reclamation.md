@@ -4,11 +4,11 @@ title: "Optimal Memory Reclamation Scheme"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal Memory Reclamation Scheme
@@ -105,7 +105,7 @@ achieving it. Closing it requires either an impossibility theorem in an agreed m
 new primitive (possibly hardware-assisted, e.g., load-link/store-conditional or
 transactional reads) that breaks the trade-off.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: **wait-free** reclamation with bounded garbage (Petrank's group, Technion —
 VBR/Crystalline lineage) *(frontier — verify)*; hardware-assisted SMR using HTM or
@@ -114,6 +114,8 @@ footprint, not just retired-object count; reclamation for **persistent**-memory 
 where "freed" must also be crash-consistent. Groups: Technion (Petrank), Virginia Tech
 (Ravindran/Nikolaev), MIT/Brown (Scott lineage), DB engine teams (CMU-DB, TUM) adopting
 fast EBR variants.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Singh et al. (2025) on *Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures* ([DOI](https://doi.org/10.1145/3710848.3710890)); and Kim et al. (2024) on *Are Your Epochs Too Epic? Batch Free Can Be Harmful* ([DOI](https://doi.org/10.1145/3627535.3638491)).
 
 ## 8. Future Work
 
@@ -125,10 +127,12 @@ fast EBR variants.
 ## 9. Key References
 
 - **[Foundational]** M. Michael. *Hazard Pointers: Safe Memory Reclamation for Lock-Free Objects.* IEEE TPDS, 2004. — [DOI](https://doi.org/10.1109/TPDS.2004.8)
-- **[Foundational]** K. Fraser. *Practical Lock-Freedom.* PhD thesis / RCU lineage (McKenney), 2004. — [Cambridge TR](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-579.html)
+- **[Foundational]** K. Fraser. *Practical Lock-Freedom.* PhD thesis / RCU lineage (McKenney), 2004. — [Cambridge TR](https://www.cl.cam.ac.uk/techreports/UCAM-CL-TR-579.html) — [DOI](https://doi.org/10.48456/tr-579)
 - **[SOTA]** R. Nikolaev, B. Ravindran. *Hyaline: Fast and Transparent Lock-Free Memory Reclamation.* PODC / DISC, 2019. — [DOI](https://doi.org/10.1145/3293611.3331575)
 - **[SOTA]** G. Sheffi, M. Herlihy, E. Petrank. *VBR: Version Based Reclamation.* SPAA, 2021. — [DOI](https://doi.org/10.1145/3409964.3461817)
 - **[Survey]** P. Singh, T. A. Brown, et al. *A Survey of Concurrent Memory Reclamation Techniques.* (comparative study), 2020s. *(unverified)*
+- **[SOTA]** Ajay Singh, Trevor Alexander Brown. *Publish on Ping: A Better Way to Publish Reservations in Memory Reclamation for Concurrent Data Structures.* 2025. — [DOI](https://doi.org/10.1145/3710848.3710890)
+- **[SOTA]** Daewoo Kim, Trevor Alexander Brown, Ajay Singh. *Are Your Epochs Too Epic? Batch Free Can Be Harmful.* 2024. — [DOI](https://doi.org/10.1145/3627535.3638491)
 
 ## 10. Worked Example
 

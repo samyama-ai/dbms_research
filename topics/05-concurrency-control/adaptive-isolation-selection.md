@@ -4,11 +4,11 @@ title: "Adaptive Isolation Level Selection"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive Isolation Level Selection
@@ -50,10 +50,12 @@ For the **static robustness-against-SI** test, the dangerous-structure detection
 ## 6. The Gap
 The gap is between (a) *sufficient* static safety tests (robustness, $\mathcal{I}$-confluence) that are conservative — they may force serializable when a weaker level would actually preserve $\Phi$ — and (b) the *exact* weakest-safe-level frontier, which is undecidable for general programs and only sharply characterized for restricted invariant classes (equality, per-key, monotone). Closing it requires either richer decidable invariant logics with tight complexity, or sound-and-near-complete heuristics with quantified false-promotion rates. Genuinely **open**.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Verification-driven selection:** tools that take SQL + declared invariants and synthesize per-transaction isolation (extending CLOTHO / IsoDiff / Cobra-style checking). *(frontier — verify)*
 - **Learned/RL adaptive isolation** that switches levels online under contention with safety guards derived from static robustness, blending Polyjuice-style learning with $\mathcal{I}$-confluence guardrails. *(frontier — verify)*
 - Groups: Bailis/Hellerstein lineage (Berkeley), Gotsman–Cerone (weak-consistency semantics), Kemper/Neumann (HyPer/Umbra) on practical isolation tuning.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Shioi et al. (2024) on *Read-safe snapshots: An abort/wait-free serializable read method for read-only transactions on mixed OLTP/OLAP workloads* ([DOI](https://doi.org/10.1016/j.is.2024.102385)).
 
 ## 8. Future Work
 - Decidable invariant fragments (e.g., GSO / first-order with restricted quantifier alternation) with tight complexity for weakest-safe-level.
@@ -61,11 +63,12 @@ The gap is between (a) *sufficient* static safety tests (robustness, $\mathcal{I
 - Online algorithms with provable regret against the best static safe assignment under shifting workloads.
 
 ## 9. Key References
-- **[Foundational]** A. Adya, B. Liskov, P. O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html)
+- **[Foundational]** A. Adya, B. Liskov, P. O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.org/rec/conf/icde/AdyaLO00.html) — [DOI](https://doi.org/10.1109/icde.2000.839388)
 - **[Foundational]** A. Fekete, D. Liarokapis, E. O'Neil, P. O'Neil, D. Shasha. *Making Snapshot Isolation Serializable.* ACM TODS, 2005. — [DOI](https://doi.org/10.1145/1071610.1071615)
 - **[SOTA]** P. Bailis, A. Fekete, M. J. Franklin, A. Ghodsi, J. M. Hellerstein, I. Stoica. *Coordination Avoidance in Database Systems.* VLDB, 2015. — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[SOTA]** D. R. K. Ports, K. Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [DOI](https://doi.org/10.14778/2367502.2367523)
 - **[Survey]** A. Cerone, A. Gotsman. *Analysing Snapshot Isolation.* JACM, 2018. — [DOI](https://doi.org/10.1145/3152396)
+- **[SOTA]** Takamitsu Shioi, Takashi Kambayashi, et al.. *Read-safe snapshots: An abort/wait-free serializable read method for read-only transactions on mixed OLTP/OLAP workloads.* 2024. — [DOI](https://doi.org/10.1016/j.is.2024.102385)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Exact Functional-Dependency Discovery at Scale"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Exact Functional-Dependency Discovery at Scale
@@ -52,12 +52,14 @@ Two algorithmic families, benchmarked in Papenbrock et al.'s *Functional Depende
 
 The gap is between **practical near-linear row scaling** (HyFD/Pyro) and the **absence of any polynomial-delay guarantee in the number of columns**. Whether minimal FDs can be enumerated with polynomial delay reduces to the open status of hypergraph transversal enumeration (best known: quasi-polynomial, Fredman–Khachiyan). So the gap is genuinely open and tied to a famous enumeration-complexity question, not merely an engineering matter.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Incremental / streaming FD discovery** (maintaining $\Sigma$ under inserts/deletes) — e.g., DynFD-style approaches.
 - **GPU- and distributed-memory** FD discovery for very wide tables *(frontier — verify)*.
 - Tight links to **enumeration complexity**: polynomial-delay results for restricted lattices, and instance-parameterized analyses.
 - Active groups: Naumann's group (HPI), and the data-profiling community broadly.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bleifuß et al. (2024) on *Discovering Functional Dependencies through Hitting Set Enumeration* ([DOI](https://doi.org/10.1145/3639298)); and Parciak et al. (2024) on *Measuring Approximate Functional Dependencies: A Comparative Study* ([DOI](https://doi.org/10.1109/icde60146.2024.00270)).
 
 ## 8. Future Work
 
@@ -73,6 +75,8 @@ The gap is between **practical near-linear row scaling** (HyFD/Pyro) and the **a
 - **[SOTA]** S. Kruse, F. Naumann. *Efficient Discovery of Approximate Dependencies (Pyro).* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3192965.3192968)
 - **[Foundational]** H. Mannila, K.-J. Räihä. *Algorithms for Inferring Functional Dependencies from Relations.* Data & Knowledge Engineering, 1994. — [DOI](https://doi.org/10.1016/0169-023X(94)90023-X)
 - **[Foundational]** M. Fredman, L. Khachiyan. *On the Complexity of Dualization of Monotone Disjunctive Normal Forms.* Journal of Algorithms, 1996. — [DOI](https://doi.org/10.1006/jagm.1996.0062)
+- **[SOTA]** Tobias Bleifuß, Thorsten Papenbrock, et al.. *Discovering Functional Dependencies through Hitting Set Enumeration.* 2024. — [DOI](https://doi.org/10.1145/3639298)
+- **[SOTA]** Marcel Parciak, Sebastiaan Weytjens, et al.. *Measuring Approximate Functional Dependencies: A Comparative Study.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00270)
 
 ## 10. Worked Example
 

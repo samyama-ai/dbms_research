@@ -4,11 +4,11 @@ title: "Snapshot Isolation Without Version Explosion"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Snapshot Isolation Without Version Explosion
@@ -45,8 +45,10 @@ There is an **information-theoretic / adversarial lower bound**: to serve a read
 ## 6. The Gap
 Practical GC (Steam, Cicada, HyPer fork-snapshots) handles realistic workloads well, but the **adversarial long-reader bound** shows version-store growth cannot be bounded below the reader's reachable footprint times its duration. The open gap: is there a scheme that achieves a **provable** bound — e.g., $O(n + W\cdot\delta)$ live versions *regardless* of long readers by offloading them to bounded-cost separate snapshots — *without* paying $\Omega(n)$ per snapshot or degrading throughput, and while staying serializable? No design simultaneously proves bounded version-store size, serializability, and high throughput under arbitrary long readers. It is **genuinely open**.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: interval/epoch-based and "two-version" GC that decouples long readers; learned/predictive GC scheduling; delta-compressed and columnar version stores reducing the per-version cost; offloading long analytical readers to HTAP snapshot replicas (SAP HANA, Umbra, TUM lines) so OLTP version stores stay bounded; and formal verification of GC safety. Groups: TU Munich (Neumann, Kemper, Leis — Steam, Umbra), CMU (Pavlo, Andersen — Cicada), Microsoft Research (Hekaton), and the isolation-theory community (Fekete, Adya lineage). Provably bounded version stores under HTAP snapshot offloading are an active 2025-2026 frontier *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Blelloch et al. (2024) on *VERLIB: Concurrent Versioned Pointers* ([DOI](https://doi.org/10.1145/3627535.3638501)); and Leis (2024) on *LeanStore: A High-Performance Storage Engine for NVMe SSDs* ([DOI](https://doi.org/10.14778/3685800.3685915)).
 
 ## 8. Future Work
 - A serializable MVCC scheme with a *proven* version-store bound independent of long-reader duration (via bounded-cost snapshot offload).
@@ -61,6 +63,8 @@ Directions: interval/epoch-based and "two-version" GC that decouples long reader
 - **[SOTA]** Lim, Kaminsky, Andersen. *Cicada: Dependably Fast Multi-Core In-Memory Transactions.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064015)
 - **[SOTA]** Diaconu, Freedman, Ismert, Larson, Mittal, Stonecipher, Verma, Zwilling. *Hekaton: SQL Server's Memory-Optimized OLTP Engine.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2463710)
 - **[Foundational]** Berenson, Bernstein, Gray, Melton, O'Neil, O'Neil. *A Critique of ANSI SQL Isolation Levels.* SIGMOD, 1995. — [DOI](https://doi.org/10.1145/223784.223785)
+- **[SOTA]** Guy E. Blelloch, Yuanhao Wei. *VERLIB: Concurrent Versioned Pointers.* 2024. — [DOI](https://doi.org/10.1145/3627535.3638501)
+- **[SOTA]** Viktor Leis. *LeanStore: A High-Performance Storage Engine for NVMe SSDs.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685915)
 
 ## 10. Worked Example
 

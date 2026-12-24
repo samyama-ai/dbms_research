@@ -4,11 +4,11 @@ title: "Skew Detection vs Mitigation Latency"
 topic: 08-distributed-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Skew Detection vs Mitigation Latency
@@ -66,8 +66,8 @@ Runtime/adaptive query execution with finer-grained, mid-stage statistics (Datab
 - **[Foundational]** G. Cormode, S. Muthukrishnan. *An Improved Data Stream Summary: The Count-Min Sketch and its Applications.* J. Algorithms / LATIN 2004. — [DOI](https://doi.org/10.1016/j.jalgor.2003.12.001)
 - **[Foundational]** J. Misra, D. Gries. *Finding Repeated Elements.* Science of Computer Programming, 1982. — [DOI](https://doi.org/10.1016/0167-6423(82)90012-0)
 - **[Foundational]** A. Metwally, D. Agrawal, A. El Abbadi. *Efficient Computation of Frequent and Top-k Elements in Data Streams.* ICDT 2005. — [DOI](https://doi.org/10.1007/978-3-540-30570-5_27)
-- **[SOTA]** P. Beame, P. Koutris, D. Suciu. *Skew in Parallel Query Processing.* PODS 2014. — [arXiv](https://arxiv.org/abs/1401.1872)
-- **[Survey]** G. Cormode, K. Yi. *Small Summaries for Big Data.* Cambridge University Press, 2020. — [Cambridge](https://www.cambridge.org/core/books/small-summaries-for-big-data/B41310C236A3D3574C273C42B71F35A4)
+- **[SOTA]** P. Beame, P. Koutris, D. Suciu. *Skew in Parallel Query Processing.* PODS 2014. — [arXiv](https://arxiv.org/abs/1401.1872) — [DOI](https://doi.org/10.1145/2594538.2594558)
+- **[Survey]** G. Cormode, K. Yi. *Small Summaries for Big Data.* Cambridge University Press, 2020. — [Cambridge](https://www.cambridge.org/core/books/small-summaries-for-big-data/B41310C236A3D3574C273C42B71F35A4) — [DOI](https://doi.org/10.1017/9781108769938)
 
 ## 10. Worked Example
 

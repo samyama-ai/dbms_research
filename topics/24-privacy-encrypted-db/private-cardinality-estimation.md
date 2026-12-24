@@ -4,11 +4,11 @@ title: "Private Cardinality and Selectivity Estimation"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Private Cardinality and Selectivity Estimation
@@ -51,7 +51,7 @@ Active: **DP-mergeable sketches** with tight privacy/accuracy (Desfontaines, Pag
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS/SIAM J. Comput., 2008/2013. — [DOI](https://doi.org/10.1137/110859440) — [arXiv](https://arxiv.org/abs/1711.03860)
 - **[Foundational]** Dwork, McSherry, Nissim, Smith. *Calibrating Noise to Sensitivity.* TCC, 2006. — [DOI](https://doi.org/10.1007/11681878_14)
 - **[SOTA]** McKenna, Sheldon, Miklau. *Graphical-model based estimation and inference for differential privacy (Private-PGM).* ICML, 2019. — [arXiv](https://arxiv.org/abs/1901.09136)
-- **[SOTA]** Desfontaines, Lochbihler, Basin. *Cardinality Estimators do not Preserve Privacy.* PoPETs, 2019. — [arXiv](https://arxiv.org/abs/1808.05879)
+- **[SOTA]** Desfontaines, Lochbihler, Basin. *Cardinality Estimators do not Preserve Privacy.* PoPETs, 2019. — [arXiv](https://arxiv.org/abs/1808.05879) — [DOI](https://doi.org/10.2478/popets-2019-0018)
 - **[SOTA]** Pagh, Stausholm. *Efficient Differentially Private $F_0$ Linear Sketching / Mergeable Sketches.* ICDT/PODS line, 2021–2022. — [arXiv](https://arxiv.org/abs/2001.11932) — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2021.18)
 - **[Survey]** Cormode, Jha, Kulkarni, Li, Srivastava, Wang. *Privacy at Scale: Local Differential Privacy in Practice.* SIGMOD tutorial, 2018. — [DOI](https://doi.org/10.1145/3183713.3197390)
 

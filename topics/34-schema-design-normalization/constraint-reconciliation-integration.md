@@ -4,11 +4,11 @@ title: "Cross-Schema Constraint Reconciliation in Integration"
 topic: 34-schema-design-normalization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-Schema Constraint Reconciliation in Integration
@@ -60,7 +60,7 @@ Active threads: (1) **denial-constraint and approximate-FD discovery** feeding r
 - **[Foundational]** Fagin, R., Kolaitis, P., Popa, L., Tan, W.C. *Composing Schema Mappings: Second-Order Dependencies to the Rescue.* PODS 2004 / TODS, 2005. — [DOI](https://doi.org/10.1145/1114244.1114249)
 - **[SOTA]** Geerts, F., Mecca, G., Papotti, P., Santoro, D. *That's All Folks! LLUNATIC Goes Open Source.* PVLDB, 2014. — [DOI](https://doi.org/10.14778/2733004.2733031)
 - **[SOTA]** Rekatsinas, T., Chu, X., Ilyas, I., Ré, C. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* PVLDB, 2017. — [DOI](https://doi.org/10.14778/3137628.3137631), [arXiv](https://arxiv.org/abs/1702.00820)
-- **[Survey]** Doan, A., Halevy, A., Ives, Z. *Principles of Data Integration.* Morgan Kaufmann, 2012. — [DBLP](https://dblp.org/rec/books/daglib/0029346.html)
+- **[Survey]** Doan, A., Halevy, A., Ives, Z. *Principles of Data Integration.* Morgan Kaufmann, 2012. — [DBLP](https://dblp.org/rec/books/daglib/0029346.html) — [DOI](https://doi.org/10.1016/c2011-0-06130-6)
 
 ## 10. Worked Example
 

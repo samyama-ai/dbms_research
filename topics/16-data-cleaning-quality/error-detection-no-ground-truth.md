@@ -4,11 +4,11 @@ title: "Error Detection Without Ground Truth"
 topic: 16-data-cleaning-quality
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Error Detection Without Ground Truth
@@ -56,12 +56,14 @@ No algorithm-independent upper bound on F1 exists, because the achievable error 
 
 This is **empirically open**: there is no theory predicting achievable precision/recall for a given dataset and detector portfolio, and no certificate that a chosen flagged set is near-optimal. The gap between (a) what minimal supervision provably buys (identifiability under independence) and (b) what real heterogeneous detectors achieve is unquantified. Closing it requires either a measurable proxy for detection quality without labels, or provable detectability conditions tied to dataset statistics. Currently SOTA systems are compared only on benchmark datasets with synthetic-or-curated ground truth — which itself biases conclusions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - LLM-as-detector with retrieval-augmented context and self-consistency voting; calibration of LLM error probabilities *(frontier — verify)*.
 - Theory connecting weak-supervision aggregation guarantees to the data-cleaning setting where detectors are correlated by shared constraints.
 - Benchmarks beyond curated datasets (e.g., realistic injected-error suites, REIN benchmark) and label-free evaluation metrics.
 - Active groups: Rekatsinas (Wisconsin→ETH/Apple), Ilyas/Chu (Waterloo), Abedjan (Hannover, Raha/REIN), Stoyanovich (NYU, responsible data).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Côté et al. (2024) on *Data cleaning and machine learning: a systematic literature review* ([DOI](https://doi.org/10.1007/s10515-024-00453-w)); and Guha et al. (2024) on *Automated Data Cleaning can Hurt Fairness in Machine Learning-Based Decision Making* ([DOI](https://doi.org/10.1109/tkde.2024.3365524)).
 
 ## 8. Future Work
 
@@ -78,6 +80,8 @@ This is **empirically open**: there is no theory predicting achievable precision
 - **[Foundational]** Dawid, Skene. *Maximum Likelihood Estimation of Observer Error-Rates Using the EM Algorithm.* Applied Statistics, 1979. — [DOI](https://doi.org/10.2307/2346806)
 - **[Foundational]** Ratner, Bach, Ehrenberg, Fries, Wu, Ré. *Snorkel: Rapid Training Data Creation with Weak Supervision.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3157794.3157797)
 - **[Survey]** Abedjan, Chu, Deng, Fernandez, Ilyas, Ouzzani, Papotti, Stonebraker, Tang. *Detecting Data Errors: Where Are We and What Needs to Be Done?* PVLDB, 2016. — [DOI](https://doi.org/10.14778/2994509.2994518)
+- **[SOTA]** Pierre-Olivier Côté, Amin Nikanjam, et al.. *Data cleaning and machine learning: a systematic literature review.* 2024. — [DOI](https://doi.org/10.1007/s10515-024-00453-w)
+- **[SOTA]** Shubha Guha, Falaah Arif Khan, et al.. *Automated Data Cleaning can Hurt Fairness in Machine Learning-Based Decision Making.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3365524)
 
 ## 10. Worked Example
 

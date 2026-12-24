@@ -4,11 +4,11 @@ title: "Range and threshold similarity search"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Range and threshold similarity search
@@ -41,9 +41,11 @@ For exact range reporting in high dimension, the **curse of dimensionality** bit
 
 **Approximate** range reporting is essentially solved up to the LSH-optimal $\rho$ — this is why the status is *partially-solved*. The open gaps: (i) **exact** high-dimensional range search has no subquadratic batch algorithm and matching unconditional lower bounds are absent; (ii) reporting cost truly **independent of result-set size** is impossible for reporting (must pay $|\mathrm{out}|$) but the *search overhead* additive term's optimal dependence on $\rho$ and dimension is not tightly pinned; (iii) graph-index range search lacks recall guarantees — an empirical/theoretical gap.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (i) graph indices with provable range-recall via radius-adaptive beam widths *(frontier — verify)*; (ii) GPU-resident range search saturating bandwidth on IVF-PQ cells; (iii) range-filtered ANN combining radius predicates with attribute filters (the "filtered ANN" line, e.g. ACORN, 2024). Pagh's group (Copenhagen) and Razenshteyn's lineage continue LSH-optimality work; the FAISS team (Meta) and Milvus/Zilliz drive systems-side radius search.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gao et al. (2024) on *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3654970)); and Pan et al. (2024) on *Survey of vector database management systems* ([DOI](https://doi.org/10.1007/s00778-024-00864-x)).
 
 ## 8. Future Work
 
@@ -57,8 +59,10 @@ Directions: (i) graph indices with provable range-recall via radius-adaptive bea
 - **[Foundational]** Indyk, P., Motwani, R. *Approximate Nearest Neighbors: Towards Removing the Curse of Dimensionality.* STOC, 1998. — [DOI](https://doi.org/10.1145/276698.276876)
 - **[SOTA]** Andoni, A., Razenshteyn, I. *Optimal Data-Dependent Hashing for Approximate Near Neighbors.* STOC, 2015. — [arXiv](https://arxiv.org/abs/1501.01062)
 - **[Foundational]** Beygelzimer, A., Kakade, S., Langford, J. *Cover Trees for Nearest Neighbor.* ICML, 2006. — [DOI](https://doi.org/10.1145/1143844.1143857)
-- **[Lower bound]** Rubinstein, A. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904)
-- **[SOTA]** Johnson, J., Douze, M., Jégou, H. *Billion-Scale Similarity Search with GPUs (FAISS).* IEEE Trans. Big Data, 2021. — [arXiv](https://arxiv.org/abs/1702.08734)
+- **[Lower bound]** Rubinstein, A. *Hardness of Approximate Nearest Neighbor Search.* STOC, 2018. — [arXiv](https://arxiv.org/abs/1803.00904) — [DOI](https://doi.org/10.1145/3188745.3188916)
+- **[SOTA]** Johnson, J., Douze, M., Jégou, H. *Billion-Scale Similarity Search with GPUs (FAISS).* IEEE Trans. Big Data, 2021. — [arXiv](https://arxiv.org/abs/1702.08734) — [DOI](https://doi.org/10.1109/tbdata.2019.2921572)
+- **[SOTA]** Jianyang Gao, Cheng Long. *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search.* 2024. — [DOI](https://doi.org/10.1145/3654970)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Survey of vector database management systems.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00864-x)
 
 ## 10. Worked Example
 

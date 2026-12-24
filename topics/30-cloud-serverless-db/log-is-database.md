@@ -4,11 +4,11 @@ title: "Log-as-the-database durability bounds"
 topic: 30-cloud-serverless-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Log-as-the-database durability bounds
@@ -45,11 +45,13 @@ Durability requires $V_w$ acks, so commit latency is **lower-bounded** by the $V
 ## 6. The Gap
 For pure **durability latency**, upper and lower bounds *match* (the $V_w$-order-statistic) — closed. The open residue is on the **read/materialization side**: there is no tight characterization of the optimal trade-off between page-materialization eagerness (replay backlog), storage CPU cost, and read tail latency, especially for analytical scans that touch cold pages whose redo backlog is long. Also open: provably optimal log placement under heterogeneous, asymmetrically priced storage. Hence "partially solved."
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Neon's separation of *safekeepers* (WAL durability via Paxos) from *pageservers* (materialization) is an active open-source testbed; work on multi-tenant pageserver sharding and on-demand redo replay. *(frontier — verify)*
 - Disaggregated WAL on RDMA/CXL fabrics to push commit latency toward hardware floors. *(frontier — verify)*
 - "Computational storage" pushing redo replay into the storage node to cut read amplification.
 - Groups: Aurora/Socrates/Neon engineering teams; academic disaggregated-storage work at MIT, CMU, Wisconsin.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dong et al. (2024) on *Cloud-Native Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3397508)); and Li et al. (2024) on *GaussDB: A Cloud-Native Multi-Primary Database with Compute-Memory-Storage Disaggregation* ([DOI](https://doi.org/10.14778/3685800.3685806)).
 
 ## 8. Future Work
 - A formal read-latency lower bound tying replay backlog, checkpoint frequency, and storage CPU into one optimum.
@@ -62,6 +64,8 @@ For pure **durability latency**, upper and lower bounds *match* (the $V_w$-order
 - **[SOTA]** Antonopoulos, P. et al. *Socrates: The New SQL Server in the Cloud.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3314047) · [DBLP](https://dblp.org/rec/conf/sigmod/AntonopoulosBDS19.html)
 - **[Foundational]** Gifford, D. *Weighted Voting for Replicated Data.* SOSP, 1979. — [DOI](https://doi.org/10.1145/800215.806583) · [DBLP](https://dblp.org/rec/conf/sosp/Gifford79.html)
 - **[Foundational]** Fischer, M., Lynch, N., Paterson, M. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121) · [DBLP](https://dblp.org/rec/journals/jacm/FischerLP85.html)
+- **[SOTA]** Haowen Dong, Chao Zhang, et al.. *Cloud-Native Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3397508)
+- **[SOTA]** Guoliang Li, Wengang Tian, et al.. *GaussDB: A Cloud-Native Multi-Primary Database with Compute-Memory-Storage Disaggregation.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685806)
 
 ## 10. Worked Example
 

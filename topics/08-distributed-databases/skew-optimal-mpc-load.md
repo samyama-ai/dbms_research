@@ -4,11 +4,11 @@ title: "Load Balancing for Skewed Multi-way Joins"
 topic: 08-distributed-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Load Balancing for Skewed Multi-way Joins
@@ -53,7 +53,7 @@ Hu and Yi (HKUST) push instance-optimal skewed joins; Suciu/Koutris continue the
 ## 9. Key References
 - **[Foundational]** Beame, Koutris, Suciu. *Communication Steps for Parallel Query Processing.* JACM, 2017. — [arXiv](https://arxiv.org/abs/1306.5972)
 - **[SOTA]** Koutris, Beame, Suciu. *Worst-Case Optimal Algorithms for Parallel Query Processing.* ICDT, 2016. — [DOI](https://doi.org/10.4230/LIPIcs.ICDT.2016.8)
-- **[SOTA]** Hu, Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS, 2019. — [arXiv](https://arxiv.org/abs/1903.09717)
+- **[SOTA]** Hu, Yi. *Instance and Output Optimal Parallel Algorithms for Acyclic Joins.* PODS, 2019. — [arXiv](https://arxiv.org/abs/1903.09717) — [DOI](https://doi.org/10.1145/3294052.3319698)
 - **[Foundational]** Xu, Kostamaa, Zhou, Chen. *Handling Data Skew in Parallel Joins in Shared-Nothing Systems (PRPD).* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376720)
 - **[Survey]** Koutris, Suciu. *A Guide to Formal Analysis of Join Processing in MPP Systems.* SIGMOD Record, 2016. — [DBLP](https://dblp.org/rec/journals/sigmod/KoutrisS16.html)
 

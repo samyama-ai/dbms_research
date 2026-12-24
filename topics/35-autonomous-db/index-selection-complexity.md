@@ -4,11 +4,11 @@ title: "Index Selection Complexity & Approximability"
 topic: 35-autonomous-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Index Selection Complexity & Approximability
@@ -50,10 +50,12 @@ ISP is **NP-hard** (reduction from Knapsack / Set Cover; established in the earl
 ## 6. The Gap
 For the **non-interacting** model the gap is essentially **closed**: $(1-1/e)$ upper meets Feige's $(1-1/e)$ lower. The genuinely **open** gap is the *interacting* model: between the trivial constant-factor results that require submodularity and the (suspected, unproven) super-constant inapproximability of the general interaction-aware problem. Closing it requires either a structural characterization of "how non-submodular" real optimizer cost functions can be, or a hardness reduction calibrated to that structure.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Bridging learned cost models with approximation theory: when a learned $\hat{c}_S$ is $\epsilon$-accurate, can greedy's ratio be preserved? *(frontier — verify)*
 - Parameterized/FPT analyses by number of relations or by *interaction degree* of the workload.
 - Microsoft Gray Systems Lab and the DTA lineage continue empirical work; academic groups (CWI, TU Darmstadt, the "DB-BERT"/learned-advisor community) probe RL advisors against optimal small instances. Theoretical tightening of interaction-aware bounds is pursued in the submodular-optimization community (Buchbinder, Feldman). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Buchbinder et al. (2024) on *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions* ([DOI](https://doi.org/10.1145/3618260.3649630)).
 
 ## 8. Future Work
 - A dichotomy theorem: which classes of optimizer cost functions admit constant-factor approximation.
@@ -68,6 +70,7 @@ For the **non-interacting** model the gap is essentially **closed**: $(1-1/e)$ u
 - **[SOTA]** M. Sviridenko. *A note on maximizing a submodular set function subject to a knapsack constraint.* Operations Research Letters, 2004. — [DOI](https://doi.org/10.1016/S0167-6377(03)00062-2)
 - **[SOTA]** S. Chaudhuri, V. Narasayya. *Anytime Algorithm of Database Tuning Advisor for Microsoft SQL Server.* (DTA), Microsoft, 2020. — [Microsoft Research](https://www.microsoft.com/en-us/research/publication/anytime-algorithm-of-database-tuning-advisor-for-microsoft-sql-server/)
 - **[Survey]** S. Chaudhuri, V. Narasayya. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
+- **[SOTA]** Niv Buchbinder, Moran Feldman. *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649630)
 
 ## 10. Worked Example
 

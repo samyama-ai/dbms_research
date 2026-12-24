@@ -4,11 +4,11 @@ title: "Online Index Selection with Regret Bounds"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Online Index Selection with Regret Bounds
@@ -66,7 +66,7 @@ Best provable: a $(1 - 1/e)$-competitive guarantee against the best *fixed* feas
 - Joint online selection of indexes *and* views (couples with *joint-physical-design*).
 
 ## 9. Key References
-- **[Foundational]** N. Bruno, S. Chaudhuri. *An Online Approach to Physical Design Tuning.* ICDE, 2007. — [DBLP](https://dblp.org/rec/conf/icde/BrunoC07.html)
+- **[Foundational]** N. Bruno, S. Chaudhuri. *An Online Approach to Physical Design Tuning.* ICDE, 2007. — [DBLP](https://dblp.org/rec/conf/icde/BrunoC07.html) — [DOI](https://doi.org/10.1109/icde.2007.367928)
 - **[Foundational]** M. Streeter, D. Golovin. *An Online Algorithm for Maximizing Submodular Functions.* NeurIPS, 2008. — [NeurIPS](https://proceedings.neurips.cc/paper/2008/hash/5751ec3e9a4feab575962e78e006250d-Abstract.html)
 - **[Foundational]** A. Borodin, R. El-Yaniv. *Online Computation and Competitive Analysis.* Cambridge University Press, 1998. — [DBLP](https://dblp.org/rec/books/daglib/0097598.html)
 - **[SOTA]** N. Bansal, N. Buchbinder, J. Naor. *A Primal-Dual Randomized Algorithm for Weighted Paging.* JACM, 2012. — [DOI](https://doi.org/10.1145/2339123.2339126)

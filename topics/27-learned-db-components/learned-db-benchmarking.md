@@ -4,11 +4,11 @@ title: "Benchmarks and Reproducibility for Learned DB"
 topic: 27-learned-db-components
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Benchmarks and Reproducibility for Learned DB
@@ -68,8 +68,8 @@ Directions: out-of-distribution and *workload-drift* benchmarks (redbench-style)
 ## 9. Key References
 
 - **[Foundational]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really? (Join Order Benchmark).* PVLDB 2015. — [DOI](https://doi.org/10.14778/2850583.2850594)
-- **[SOTA]** Wang, Qu, Li, et al. *Are We Ready for Learned Cardinality Estimation?* PVLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743)
-- **[SOTA]** Negi, Marcus, Kipf, et al. *Flow-Loss / CEB: Cardinality Estimation Benchmark.* PVLDB 2021. — [arXiv](https://arxiv.org/abs/2101.04964)
+- **[SOTA]** Wang, Qu, Li, et al. *Are We Ready for Learned Cardinality Estimation?* PVLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
+- **[SOTA]** Negi, Marcus, Kipf, et al. *Flow-Loss / CEB: Cardinality Estimation Benchmark.* PVLDB 2021. — [arXiv](https://arxiv.org/abs/2101.04964) — [DOI](https://doi.org/10.14778/3476249.3476259)
 - **[Foundational]** Ben-David, Blitzer, Crammer, Kulesza, Pereira, Vaughan. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
 - **[Foundational]** Vapnik, Chervonenkis. *On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities.* 1971. — [DOI](https://doi.org/10.1137/1116025)
 - **[Survey]** Sun, Zhang, Sun, Li, Tang. *Learned Cardinality Estimation: A Design Space Exploration and a Comparative Evaluation.* PVLDB 2022 (experiments & analysis). — [DOI](https://doi.org/10.14778/3485450.3485459)

@@ -4,11 +4,11 @@ title: "Self-tuning recovery parameters"
 topic: 06-recovery-logging
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Self-tuning recovery parameters
@@ -41,8 +41,10 @@ No controller can guarantee the SLA under fully adversarial, unforecastable load
 ## 6. The Gap
 The gap is between (a) heuristic/learned controllers that *empirically* hold SLAs on observed workloads and (b) controllers with *provable* SLA-satisfaction guarantees under characterized workload classes. It is open whether, for realistic bounded-burst workloads, a tuner with worst-case SLA guarantees and near-optimal throughput exists. Closing it needs a faithful, identifiable recovery-cost model plus a controller with matching regret/competitive guarantees — currently absent end-to-end in any production engine.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: RL- and Bayesian-optimization-based DBMS tuners increasingly incorporate recovery/availability objectives; cloud providers expose RTO/RPO targets and tune replication+checkpoint behind them. Learned forecasting of workload drift feeding MPC controllers for flushing is an active line *(frontier — verify)*. Self-driving-DBMS research (CMU — Andy Pavlo's group), learned-systems efforts, and OtterTune's commercial lineage continue. LLM-driven knob recommendation is emerging but unvalidated for hard recovery constraints *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Lao et al. (2024) on *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization* ([DOI](https://doi.org/10.14778/3659437.3659449)); and Dong et al. (2024) on *Cloud-Native Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3397508)).
 
 ## 8. Future Work
 (i) Recovery-time as an explicit, verifiable constraint in autotuners (not just an aggregate-metric term). (ii) Provable SLA guarantees under bounded-burst workload models. (iii) Co-tuning durability lag and recovery time jointly. (iv) Safe exploration that never violates the SLA during learning. (v) Transfer/meta-learning so a tuner adapts across engines and hardware.
@@ -53,6 +55,8 @@ Active: RL- and Bayesian-optimization-based DBMS tuners increasingly incorporate
 - **[SOTA]** Zhang, J. et al. *An End-to-End Automatic Cloud Database Tuning System Using Deep Reinforcement Learning (CDBTune).* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3300085)
 - **[SOTA]** Pavlo, A. et al. *Self-Driving Database Management Systems.* CIDR, 2017. — [DBLP](https://dblp.org/rec/conf/cidr/PavloAALLMMMPQS17.html)
 - **[Survey]** Chaudhuri, S., Narasayya, V. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
+- **[SOTA]** Jiale Lao, Yibo Wang, et al.. *GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659449)
+- **[SOTA]** Haowen Dong, Chao Zhang, et al.. *Cloud-Native Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3397508)
 
 ## 10. Worked Example
 

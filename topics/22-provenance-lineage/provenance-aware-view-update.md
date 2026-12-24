@@ -4,11 +4,11 @@ title: "Provenance-Aware View Update"
 topic: 22-provenance-lineage
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Provenance-Aware View Update
@@ -40,10 +40,12 @@ The general side-effect-free deletion problem is **NP-hard**: minimum-witness de
 ## 6. The Gap
 Closed for restricted classes (lenses, single-monomial SPJ): tight PTIME up/down. Genuinely **open** in the middle: for views with bounded provenance width $w$, is side-effect-free deletion FPT in $w$, or W[1]-hard? The boundary between "provenance makes the translation unique" and "irreducibly ambiguous" is not sharply characterized for aggregation and recursive (Datalog) views, where the semiring is $\mathbb{N}[[X]]$ (formal power series) and minimality is undefined.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Extending verified bidirectional lenses to **aggregation and grouping** with provenance-justified update policies (Cheney, Hu groups).
 - **GProM**-style reenactment to *simulate* a proposed translation and detect side effects before committing (Glavic). *(frontier — verify)* Work coupling provenance polynomials with SMT to synthesize minimal side-effect-free translations.
 - Provenance for **differential / incremental view maintenance** repurposed to *invert* the maintenance delta, treating view update as "run IVM backwards" *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)).
 
 ## 8. Future Work
 Characterize updatability via a provenance-width parameter; FPT/W[1] dichotomy. Trust- and cost-weighted minimal translations (which base source to edit when several witness a tuple). Update translation under integrity constraints via the chase. Interactive translation that surfaces the ambiguity to a human when no unique side-effect-free choice exists.
@@ -55,6 +57,7 @@ Characterize updatability via a provenance-width parameter; FPT/W[1] dichotomy. 
 - **[SOTA]** Aaron Bohannon, Benjamin C. Pierce, Jeffrey A. Vaughan. *Relational Lenses: A Language for Updatable Views.* PODS, 2006. — [DOI](https://doi.org/10.1145/1142351.1142399)
 - **[SOTA]** Pierre Senellart, et al. *ProvSQL: Provenance and Probability Management in PostgreSQL.* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3229863.3236253) · [DBLP](https://dblp.org/rec/journals/pvldb/SenellartJMR18.html)
 - **[Survey]** James Cheney, Laura Chiticariu, Wang-Chiew Tan. *Provenance in Databases: Why, How, and Where.* Foundations and Trends in Databases, 2009. — [DOI](https://doi.org/10.1561/1900000006)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
 
 ## 10. Worked Example
 

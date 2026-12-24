@@ -4,11 +4,11 @@ title: "Invariant-preserving eventual consistency"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Invariant-preserving eventual consistency
@@ -60,13 +60,15 @@ Deciding invariant preservation under arbitrary concurrent updates is **undecida
 
 Sound, automated analyses exist, so the problem is partially solved; the gap is **completeness and expressiveness**. (1) Tools are conservative — they may impose coordination that a tighter analysis would prove unnecessary, and lack completeness theorems (do they reject *only* genuinely unsafe programs?). (2) Supported invariant logics are limited: aggregates (SUM/COUNT thresholds), referential integrity over unbounded relations, quantifier alternation, and recursive invariants are poorly handled. (3) Analyses target *objects/transactions*, not whole applications with derived/joined invariants and foreign keys. (4) Synthesis of *provably minimal* coordination for these rich invariants is open. Closing the gap needs decidable-yet-expressive invariant fragments, completeness results, and integration with partial replication where visibility is itself partial.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending CISE-style reasoning to aggregates, referential integrity, and richer first-order fragments with decidability or completeness guarantees *(frontier — verify)*.
 - Optimal coordination synthesis beyond Hamsaz, including reservation/escrow auto-provisioning under workload-skew models *(frontier — verify)*.
 - Mechanized (Coq/Iris) soundness proofs for explicit-consistency analyses.
 - LLM-assisted invariant and annotation inference to lower programmer burden *(frontier — verify)*.
 - Groups: Shapiro/Gotsman/Najafzadeh lineage (IMDEA Software, Sorbonne), Lesani (UC Riverside), Sivaramakrishnan (IIT Madras), Hellerstein/Bloom lineage (Berkeley).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ma et al. (2024) on *Noctua: Towards Automated and Practical Fine-grained Consistency Analysis* ([DOI](https://doi.org/10.1145/3627703.3629570)); and Haas et al. (2024) on *LoRe: A Programming Model for Verifiably Safe Local-first Software* ([DOI](https://doi.org/10.1145/3633769)).
 
 ## 8. Future Work
 
@@ -84,6 +86,8 @@ Sound, automated analyses exist, so the problem is partially solved; the gap is 
 - **[SOTA]** Houshmand, F., Lesani, M. *Hamsaz: Replication Coordination Analysis and Synthesis.* POPL, 2019. — [DOI](https://doi.org/10.1145/3290387)
 - **[Foundational]** Ameloot, T., Neven, F., Van den Bussche, J. *Relational Transducers for Declarative Networking (CALM).* PODS, 2011. — [DBLP](https://dblp.org/rec/conf/pods/AmelootNB11.html)
 - **[Foundational]** Burckhardt, S. *Principles of Eventual Consistency.* Foundations and Trends in Programming Languages, 2014. — [DOI](https://doi.org/10.1561/2500000011)
+- **[SOTA]** Kai Ma, Cheng Li, et al.. *Noctua: Towards Automated and Practical Fine-grained Consistency Analysis.* 2024. — [DOI](https://doi.org/10.1145/3627703.3629570)
+- **[SOTA]** Julian Haas, Ragnar Mogk, et al.. *LoRe: A Programming Model for Verifiably Safe Local-first Software.* 2024. — [DOI](https://doi.org/10.1145/3633769)
 
 ## 10. Worked Example
 

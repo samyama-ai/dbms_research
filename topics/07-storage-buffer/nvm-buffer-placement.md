@@ -4,11 +4,11 @@ title: "NVM-Aware Buffer Management and Page Placement"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # NVM-Aware Buffer Management and Page Placement
@@ -57,7 +57,7 @@ For the *single* NVM-cache tier the $\Theta(\log k)$ randomized bound is essenti
 - Benchmarks that separate placement quality from raw device latency, so policies generalize across NVM/CXL/future media.
 
 ## 9. Key References
-- **[Foundational]** Blelloch, Fineman, Gibbons, Gu, Shun. *Sorting with Asymmetric Read and Write Costs.* SPAA, 2015 (journal 2018). — [arXiv](https://arxiv.org/abs/1603.03505)
+- **[Foundational]** Blelloch, Fineman, Gibbons, Gu, Shun. *Sorting with Asymmetric Read and Write Costs.* SPAA, 2015 (journal 2018). — [arXiv](https://arxiv.org/abs/1603.03505) — [DOI](https://doi.org/10.1145/2755573.2755604)
 - **[Foundational]** Bansal, Buchbinder, Naor. *A Primal-Dual Randomized Algorithm for Weighted Paging.* JACM, 2012. — [DOI](https://doi.org/10.1145/2339123.2339126)
 - **[SOTA]** Zhou, Arulraj, Pavlo, Cohen. *Spitfire: A Three-Tier Buffer Manager for Volatile and Non-Volatile Memory.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452819)
 - **[SOTA]** Kimura. *FOEDUS: OLTP Engine for a Thousand Cores and NVRAM.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2746480)

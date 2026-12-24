@@ -4,11 +4,11 @@ title: "Materialized View Selection Bounds"
 topic: 35-autonomous-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Materialized View Selection Bounds
@@ -69,7 +69,7 @@ Maintenance changes the picture: maintenance cost is a function of *update frequ
 - **[Foundational]** G. L. Nemhauser, L. A. Wolsey, M. L. Fisher. *An analysis of approximations for maximizing submodular set functions—I.* Math. Programming, 1978. — [DOI](https://doi.org/10.1007/BF01588971)
 - **[SOTA]** S. Agrawal, S. Chaudhuri, V. Narasayya. *Automated Selection of Materialized Views and Indexes for SQL Databases.* VLDB, 2000. — [PDF](https://www.vldb.org/conf/2000/P496.pdf)
 - **[SOTA]** M. Sviridenko. *A note on maximizing a submodular set function subject to a knapsack constraint.* OR Letters, 2004. — [DOI](https://doi.org/10.1016/S0167-6377(03)00062-2)
-- **[Survey]** R. Chirkova, J. Yang. *Materialized Views.* Foundations and Trends in Databases, 2012. — [PDF](https://dsf.berkeley.edu/cs286/papers/mv-fntdb2012.pdf)
+- **[Survey]** R. Chirkova, J. Yang. *Materialized Views.* Foundations and Trends in Databases, 2012. — [PDF](https://dsf.berkeley.edu/cs286/papers/mv-fntdb2012.pdf) — [DOI](https://doi.org/10.1561/1900000020)
 
 ## 10. Worked Example
 

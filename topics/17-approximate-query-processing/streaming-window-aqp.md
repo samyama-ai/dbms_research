@@ -4,11 +4,11 @@ title: "AQP Over Streaming and Sliding Windows"
 topic: 17-approximate-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # AQP Over Streaming and Sliding Windows
@@ -51,7 +51,7 @@ Active directions: robust/adversarial streaming so windowed sketches survive inp
 - **[Foundational]** Braverman, V., Ostrovsky, R. *Smooth Histograms for Sliding Windows.* FOCS, 2007. — [DOI](https://doi.org/10.1109/FOCS.2007.55)
 - **[Foundational]** Gibbons, P., Tirthapura, S. *Distributed Streams Algorithms for Sliding Windows.* SPAA, 2002. — [DOI](https://doi.org/10.1145/564870.564880)
 - **[SOTA]** Cormode, G., Shkapenyuk, V., Srivastava, D., Xu, B. *Forward Decay: A Practical Time Decay Model for Streaming Systems.* ICDE, 2009. — [DOI](https://doi.org/10.1109/ICDE.2009.65)
-- **[SOTA]** Karnin, Z., Lang, K., Liberty, E. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[SOTA]** Karnin, Z., Lang, K., Liberty, E. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[Survey]** Cormode, G., Garofalakis, M., Haas, P., Jermaine, C. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
 
 ## 10. Worked Example

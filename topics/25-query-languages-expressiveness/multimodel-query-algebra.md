@@ -8,7 +8,7 @@ last_reviewed: 2026-06
 last_substantive_update: 2026-06
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -57,7 +57,7 @@ No existing algebra is **proven** to (i) be closed and compositional across rela
 - Cost models with AGM-style optimality for genuinely cross-model joins and a unified provenance/semiring semantics.
 
 ## 9. Key References
-- **[Foundational]** P. Buneman, L. Libkin, D. Suciu, V. Tannen, L. Wong. *Comprehension Syntax / Principles of Programming with Complex Objects and Collection Types.* (and Fegaras–Maier, *Optimizing Object Queries Using an Effective Calculus*, ACM TODS, 2000). — [DOI](https://doi.org/10.1145/377674.377676) — [DBLP](https://dblp.org/rec/journals/tods/FegarasM00.html)
+- **[Foundational]** P. Buneman, L. Libkin, D. Suciu, V. Tannen, L. Wong. *Comprehension Syntax.* SIGMOD Record 23(1), 1994 — [DOI](https://doi.org/10.1145/181550.181564) (and L. Fegaras, D. Maier, *Optimizing Object Queries Using an Effective Calculus*, ACM TODS, 2000 — [DOI](https://doi.org/10.1145/377674.377676))
 - **[Foundational]** E. F. Codd. *A Relational Model of Data for Large Shared Data Banks.* CACM, 1970. — [DOI](https://doi.org/10.1145/362384.362685)
 - **[SOTA]** K. W. Ong, Y. Papakonstantinou, R. Vernoux. *The SQL++ Query Language: Configurable, Unifying and Semi-Structured.* arXiv:1405.3631, 2014 (AsterixDB). — [arXiv](https://arxiv.org/abs/1405.3631)
 - **[SOTA]** J. Duggan et al. *The BigDAWG Polystore System.* SIGMOD Record / VLDB, 2015. — [DOI](https://doi.org/10.1145/2814710.2814713) — [DBLP](https://dblp.org/rec/journals/sigmod/DugganESBHKMMMZ15.html)

@@ -4,11 +4,11 @@ title: "Locality and Lower Bounds for FO Queries"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Locality and Lower Bounds for FO Queries
@@ -43,8 +43,10 @@ Inexpressibility is the lower bound here: connectivity, acyclicity, parity, EVEN
 ## 6. The Gap
 For **plain FO over arbitrary structures** the expressiveness picture is essentially closed (locality is a complete obstruction). The genuine open gaps are: (1) optimal **quantitative** locality radii for specific fragments and the exact trade-off between quantifier rank, variable count, and locality radius; (2) locality theory for FO **with aggregates/arithmetic** (interpreted functions break neighborhood isomorphism — see the aggregation page); (3) sharp separations inside the $\mathrm{FO}^k$ hierarchy and for FO with modular counting quantifiers on restricted classes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: **algorithmic meta-theorems** beyond nowhere-dense — monadic stability/dependence (NIP) classes for FO model checking and enumeration (Dreier, Mählmann, Siebertz, Toruńczyk; Pilipczuk) *(frontier — verify the latest "structurally nowhere dense" enumeration results)*. Bonnet–Kim–Thomassé–Watrigant **twin-width** gives FPT FO model checking on bounded twin-width classes, reshaping where locality-style tractability ends *(frontier — verify 2025–2026 extensions to first-order transductions)*. Segoufin's group continues constant-delay enumeration via locality; Grohe's group on logic-meets-learning uses locality for VC/Littlestone-dimension bounds.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dreier et al. (2024) on *Flip-Breakability: A Combinatorial Dichotomy for Monadically Dependent Graph Classes* ([DOI](https://doi.org/10.1145/3618260.3649739)); and Schirrmacher et al. (2024) on *Model Checking Disjoint-Paths Logic on Topological-Minor-Free Graph Classes* ([DOI](https://doi.org/10.1145/3661814.3662089)).
 
 ## 8. Future Work
 Unify locality with the twin-width / monadic-NIP program to get a single tractability boundary for FO; develop a robust locality theory for FO+aggregation and for FO over data values (infinite alphabets); obtain matching upper/lower bounds on enumeration delay as a function of structural sparsity; mechanize EF/locality arguments for automated inexpressibility proofs.
@@ -56,6 +58,8 @@ Unify locality with the twin-width / monadic-NIP program to get a single tractab
 - **[SOTA]** M. Grohe, S. Kreutzer, S. Siebertz. *Deciding First-Order Properties of Nowhere Dense Graphs.* J. ACM 64(3), 2017 (FOCS 2014). — [DOI](https://doi.org/10.1145/3051095)
 - **[SOTA]** W. Kazana, L. Segoufin. *Enumeration of First-Order Queries on Classes of Structures with Bounded Expansion.* PODS 2013. — [ACM](https://doi.org/10.1145/2463664.2463667)
 - **[SOTA]** É. Bonnet, E. Kim, S. Thomassé, R. Watrigant. *Twin-width I: Tractable FO Model Checking.* J. ACM 69(1), 2022. — [DOI](https://doi.org/10.1145/3486655)
+- **[SOTA]** Jan Dreier, Nikolas Mählmann, Szymon Toruńczyk. *Flip-Breakability: A Combinatorial Dichotomy for Monadically Dependent Graph Classes.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649739)
+- **[SOTA]** Nicole Schirrmacher, Sebastian Siebertz, et al.. *Model Checking Disjoint-Paths Logic on Topological-Minor-Free Graph Classes.* 2024. — [DOI](https://doi.org/10.1145/3661814.3662089)
 
 ## 10. Worked Example
 

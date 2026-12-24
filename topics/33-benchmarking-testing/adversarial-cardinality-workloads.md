@@ -4,11 +4,11 @@ title: "Generating Adversarial Cardinality Workloads"
 topic: 33-benchmarking-testing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Generating Adversarial Cardinality Workloads
@@ -49,11 +49,13 @@ Finding the *global* worst case is hard: maximizing plan regret is a **bilevel c
 ## 6. The Gap
 Open and wide. We have effective *local* attacks and hard-workload generators, but **no scalable method that provably finds (or bounds) the worst-case plan regret** for a given optimizer, and no certified-robustness counterpart. The gap separates "we found a bad case" from "this is the worst case / no worse case exists," which NP/#P-hardness make unattainable exactly. Closing it practically means strong-but-incomplete search (RL/BO/chase-guided) plus *certified* robustness for restricted estimator/query classes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **RL- and LLM-guided adversarial query synthesis** targeting plan regret rather than raw error *(frontier — verify)*.
 - Chase/AGM-guided **data poisoning** generators that drive product-form estimators to maximal true cardinality.
 - Coupling adversarial generators with optimizer hardening loops (generate → retrain/guard → regenerate) — adversarial training for estimators *(frontier — verify)*.
 - Groups: Rigger (NUS), Leis/Neumann ecosystem (TUM), Binnig (Darmstadt, learned CE), Chaudhuri/Ding (Microsoft, DSB), and the WCOJ/chase theory community (Ngo, Ré, Yi).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)).
 
 ## 8. Future Work
 - A *plan-regret* benchmark generated adversarially per-optimizer, replacing fixed benchmarks.
@@ -63,11 +65,12 @@ Open and wide. We have effective *local* attacks and hard-workload generators, b
 
 ## 9. Key References
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Comput., 2013. — [DOI](https://doi.org/10.1137/110859440)
-- **[Foundational]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[Foundational]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2013. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[SOTA]** Ding, Chaudhuri, et al. *DSB: A Decision Support Benchmark for Workload-Driven and Traditional Database Systems.* VLDB 2021. — [DOI](https://doi.org/10.14778/3484224.3484234)
 - **[SOTA]** Rigger, Su. *Finding Bugs in Database Systems via Query Synthesis (SQLancer / NoREC / TLP).* OSDI & ESEC/FSE 2020. — [arXiv](https://arxiv.org/abs/2001.04174)
 - **[Foundational]** Katz, Barrett, Dill, Julian, Kochenderfer. *Reluplex: Verifying Deep Neural Networks (robustness NP-hardness).* CAV 2017. — [arXiv](https://arxiv.org/abs/1702.01135)
-- **[Survey]** Wang, Qu, Wu, Wang, Zhou. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743)
+- **[Survey]** Wang, Qu, Wu, Wang, Zhou. *Are We Ready for Learned Cardinality Estimation?* VLDB 2021. — [arXiv](https://arxiv.org/abs/2012.06743) — [DOI](https://doi.org/10.14778/3461535.3461552)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
 
 ## 10. Worked Example
 

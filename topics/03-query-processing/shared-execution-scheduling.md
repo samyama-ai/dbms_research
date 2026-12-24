@@ -4,11 +4,11 @@ title: "Multi-query / shared execution scheduling"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-query / shared execution scheduling
@@ -105,7 +105,7 @@ schedule under SLA and memory constraints — especially online, with imperfect 
 estimates. Closing it requires approximation algorithms with tighter, instance-dependent
 guarantees and competitive online schedulers for the streaming case.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Cloud CSE reuse** at scale: Microsoft (Jindal et al., *CloudViews / computation reuse in
   SCOPE*), and analogous recurring-workload reuse in Snowflake/Databricks
@@ -117,6 +117,8 @@ guarantees and competitive online schedulers for the streaming case.
   ML serving *(frontier — verify)*.
 - **Shared execution for streaming** (sub-expression sharing in Flink/Trill-style engines)
   and multi-tenant resource-aware scheduling.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gurumurthy et al. (2024) on *Exploiting Shared Sub-Expression and Materialized View Reuse for Multi-Query Optimization* ([DOI](https://doi.org/10.1007/s10796-024-10506-w)).
 
 ## 8. Future Work
 
@@ -135,6 +137,7 @@ guarantees and competitive online schedulers for the streaming case.
 - **[SOTA]** G. Candea, N. Polyzotis, R. Vingralek. *A Scalable, Predictable Join Operator for Highly Concurrent Data Warehouses (CJOIN).* PVLDB, 2009. — [DBLP](https://dblp.org/rec/journals/pvldb/CandeaPV09.html)
 - **[SOTA]** G. Giannikis, G. Alonso, D. Kossmann. *SharedDB: Killing One Thousand Queries with One Stone.* PVLDB, 2012. — [DOI](https://doi.org/10.14778/2168651.2168654)
 - **[SOTA]** A. Jindal, K. Karanasos, S. Rao, H. Patel. *Selecting Subexpressions to Materialize at Datacenter Scale (CloudViews).* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3192965.3192971)
+- **[SOTA]** Bala Gurumurthy, Vasudev Raghavendra Bidarkar, et al.. *Exploiting Shared Sub-Expression and Materialized View Reuse for Multi-Query Optimization.* 2024. — [DOI](https://doi.org/10.1007/s10796-024-10506-w)
 
 ## 10. Worked Example
 

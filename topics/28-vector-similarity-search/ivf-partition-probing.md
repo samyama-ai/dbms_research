@@ -4,11 +4,11 @@ title: "Optimal IVF partitioning and probing"
 topic: 28-vector-similarity-search
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal IVF partitioning and probing
@@ -47,13 +47,15 @@ Unconstrained balanced minimum bisection is NP-hard and hard to approximate with
 
 This is **partially solved**: balanced assignment and certified adaptive probing have clean optimal/near-optimal results, and SCANN-style anisotropic partitioning is well understood. What remains open: a *joint* partition+probe optimizer with end-to-end guarantees that adapts to the query distribution, and tight instance-dependent bounds on the minimal probe count for a recall target (the constant in $p$). The gap between balanced-assignment guarantees and the NP-hardness of joint partitioning is the genuinely open piece.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Learned coarse quantizers and partitioners that directly optimize recall@scan (SCANN successors) *(frontier — verify)*.
 - Per-query adaptive `n_probe` via cheap learned predictors and certified early termination (Auncel/LAET line).
 - Boundary-point replication and closure clustering (SPANN) to reduce spillover without unbalancing.
 - Hybrid IVF+graph (e.g., IVF cells searched by mini-graphs) reducing scan within probed cells.
 - Groups: Google Research (SCANN), Meta FAISS, Microsoft (SPANN), academic ANN-benchmark community.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2024) on *Dense Text Retrieval Based on Pretrained Language Models: A Survey* ([DOI](https://doi.org/10.1145/3637870)); and Pan et al. (2024) on *Survey of vector database management systems* ([DOI](https://doi.org/10.1007/s00778-024-00864-x)).
 
 ## 8. Future Work
 
@@ -64,11 +66,13 @@ This is **partially solved**: balanced assignment and certified adaptive probing
 
 ## 9. Key References
 
-- **[SOTA]** Ruiqi Guo, Philip Sun, Erik Lindgren, Quan Geng, David Simcha, Felix Chern, Sanjiv Kumar. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (SCANN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396)
-- **[SOTA]** Jeff Johnson, Matthijs Douze, Hervé Jégou. *Billion-scale Similarity Search with GPUs (Faiss).* IEEE Big Data / arXiv:1702.08734, 2017. — [arXiv](https://arxiv.org/abs/1702.08734)
+- **[SOTA]** Ruiqi Guo, Philip Sun, Erik Lindgren, Quan Geng, David Simcha, Felix Chern, Sanjiv Kumar. *Accelerating Large-Scale Inference with Anisotropic Vector Quantization (SCANN).* ICML, 2020. — [arXiv](https://arxiv.org/abs/1908.10396) — [DOI](https://doi.org/10.4230/lipics.esa.2022.54)
+- **[SOTA]** Jeff Johnson, Matthijs Douze, Hervé Jégou. *Billion-scale Similarity Search with GPUs (Faiss).* IEEE Big Data / arXiv:1702.08734, 2017. — [arXiv](https://arxiv.org/abs/1702.08734) — [DOI](https://doi.org/10.1109/tbdata.2019.2921572)
 - **[Foundational]** Hervé Jégou, Matthijs Douze, Cordelia Schmid. *Product Quantization for Nearest Neighbor Search.* IEEE TPAMI, 2011. — [DOI](https://doi.org/10.1109/TPAMI.2010.57) · [HAL](https://inria.hal.science/inria-00514462)
 - **[Foundational]** Paul S. Bradley, Kristin P. Bennett, Ayhan Demiriz. *Constrained K-Means Clustering.* Microsoft Research TR, 2000. — [MSR TR-2000-65](https://www.microsoft.com/en-us/research/publication/constrained-k-means-clustering/)
 - **[SOTA]** Qi Chen et al. *SPANN: Highly-efficient Billion-scale Approximate Nearest Neighbor Search.* NeurIPS, 2021. — [arXiv](https://arxiv.org/abs/2111.08566)
+- **[SOTA]** Wayne Xin Zhao, Jing Liu, et al.. *Dense Text Retrieval Based on Pretrained Language Models: A Survey.* 2024. — [DOI](https://doi.org/10.1145/3637870)
+- **[SOTA]** James Jie Pan, Jianguo Wang, Guoliang Li. *Survey of vector database management systems.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00864-x)
 
 ## 10. Worked Example
 

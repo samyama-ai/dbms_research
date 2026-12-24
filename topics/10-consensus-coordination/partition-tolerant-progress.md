@@ -4,11 +4,11 @@ title: "Consensus Under Network Partitions"
 topic: 10-consensus-coordination
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consensus Under Network Partitions
@@ -45,11 +45,13 @@ CAP (Gilbert–Lynch): any operation that must be linearizable cannot be availab
 ## 6. The Gap
 The boundary is *characterized* (I-confluence is the exact line), which is why this is "partially-solved": we know precisely which operations are safe. The open part is (a) making the I-confluence/commutativity test *automatic, sound, and complete* for rich application invariants and SQL workloads (currently semi-automatic, conservative), and (b) handling operations near the boundary by *transforming* them (escrow, reservations, tokens) to push more of the workload into the available set — the optimization frontier of "how much red can be turned blue."
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Automated invariant-confluence analysis over SQL/ORM workloads and verified CRDT compilers. *(frontier — verify.)*
 - Reservation/escrow synthesis to mechanically convert coordinating operations into partition-available ones (Hydroflow/Anna lineage, Hellerstein group). *(frontier — verify.)*
 - Mixed-consistency type systems (MixT, IPA) and conflict-free transactional bundles.
 - Groups: UC Berkeley (Hellerstein, Bailis lineage), MPI-SWS (Rodrigues, CRDTs), Cornell (Myers, MixT), INRIA (Shapiro, Preguiça).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ignat et al. (2024) on *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints* ([DOI](https://doi.org/10.1007/978-3-031-62638-8_2)).
 
 ## 8. Future Work
 - Sound-and-complete static analyzers for invariant confluence on production schemas.
@@ -59,9 +61,10 @@ The boundary is *characterized* (I-confluence is the exact line), which is why t
 ## 9. Key References
 - **[Foundational]** Seth Gilbert, Nancy Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[Foundational]** Marc Shapiro, Nuno Preguiça, Carlos Baquero, Marek Zawirski. *Conflict-Free Replicated Data Types.* SSS, 2011. — [DOI](https://doi.org/10.1007/978-3-642-24550-3_29)
-- **[SOTA]** Peter Bailis et al. *Coordination Avoidance in Database Systems (Invariant Confluence).* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1402.2237)
+- **[SOTA]** Peter Bailis et al. *Coordination Avoidance in Database Systems (Invariant Confluence).* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1402.2237) — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[SOTA]** Cheng Li et al. *Making Geo-Replicated Systems Fast as Possible, Consistent when Necessary (RedBlue).* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/li)
 - **[Survey]** Daniel Abadi. *Consistency Tradeoffs in Modern Distributed Database System Design (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)
+- **[SOTA]** Claudia‐Lavinia Ignat, Victorien Elvinger, Habibatou Ba. *Synql: A CRDT-Based Approach for Replicated Relational Databases with Integrity Constraints.* 2024. — [DOI](https://doi.org/10.1007/978-3-031-62638-8_2)
 
 ## 10. Worked Example
 

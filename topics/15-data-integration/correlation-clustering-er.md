@@ -4,11 +4,11 @@ title: "Correlation Clustering for ER at Scale"
 topic: 15-data-integration
 status: solved-but-impractical
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Correlation Clustering for ER at Scale
@@ -47,11 +47,13 @@ CC MIN-DISAGREE on complete graphs is **APX-hard** (Charikar–Guruswami–Wirth
 
 The **theory is essentially closed**: complete-graph CC is APX-hard with sub-2 upper bounds nearly matching, and weighted CC is $\Theta(\log n)$ under UGC. The remaining gap is **practicality at $10^9$ scale**, not approximability: (i) constructing/storing the **signed similarity graph** is itself $O(n^2)$ absent blocking; (ii) the sub-2 algorithms rely on **LP / Sherali–Adams** rounding that does not scale; (iii) the fast PIVOT-style methods are **sequential in their pivot dependency**, and parallel versions trade approximation for rounds. Closing it means **constant-factor, few-round, near-linear-space CC integrated with blocking**, with stable (low-churn) outputs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Sublinear-round MPC and fully-dynamic CC** with worst-case $O(1)$-approx, poly-log update (Behnezhad, Cohen-Addad, Lattanzi). *(frontier — verify)*
 - **Breaking 2** further on complete CC via tighter cluster-LP / local-search hybrids. *(frontier — verify)*
 - ER-specific: feeding **deep/LLM matcher log-odds** as CC edge weights, then scalable weighted CC — bridging the weighted-graph $\Omega(\log n)$ barrier with **bounded-degree (blocked)** instances where better constants are provable. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cao et al. (2024) on *Understanding the Cluster Linear Program for Correlation Clustering* ([DOI](https://doi.org/10.1145/3618260.3649749)); and Cohen-Addad et al. (2024) on *Combinatorial Correlation Clustering* ([DOI](https://doi.org/10.1145/3618260.3649712)).
 
 ## 8. Future Work
 
@@ -65,9 +67,11 @@ The **theory is essentially closed**: complete-graph CC is APX-hard with sub-2 u
 - **[Foundational]** N. Bansal, A. Blum, S. Chawla. *Correlation Clustering.* Machine Learning / FOCS, 2004. — [DOI](https://doi.org/10.1023/B:MACH.0000033116.57574.95)
 - **[Foundational]** N. Ailon, M. Charikar, A. Newman. *Aggregating Inconsistent Information: Ranking and Clustering.* JACM, 2008. (PIVOT 3-approx, LP 2.5.) — [DOI](https://doi.org/10.1145/1411509.1411513)
 - **[Foundational]** M. Charikar, V. Guruswami, A. Wirth. *Clustering with Qualitative Information.* JCSS / FOCS, 2005. (APX-hardness, MultiCut equivalence.) — [DOI](https://doi.org/10.1016/j.jcss.2004.10.012)
-- **[SOTA]** V. Cohen-Addad, E. Lee, A. Newman, et al. *Correlation Clustering with Sherali–Adams / breaking the 2-approximation barrier.* FOCS, 2022–2023. — [arXiv](https://arxiv.org/abs/2207.10889)
+- **[SOTA]** V. Cohen-Addad, E. Lee, A. Newman, et al. *Correlation Clustering with Sherali–Adams / breaking the 2-approximation barrier.* FOCS, 2022–2023. — [arXiv](https://arxiv.org/abs/2207.10889) — [DOI](https://doi.org/10.1109/focs54457.2022.00068)
 - **[SOTA]** S. Lattanzi, et al. *Scalable Correlation Clustering with the PIVOT algorithm at scale.* NeurIPS, 2021. — [DBLP search](https://dblp.org/search?q=Lattanzi+scalable+correlation+clustering+pivot)
 - **[SOTA]** S. Behnezhad, M. Charikar, W. Ma, L.-Y. Tan. *Single-Pass Streaming Correlation Clustering.* SODA, 2023. — [DOI](https://doi.org/10.1137/1.9781611977554.ch33)
+- **[SOTA]** Nairen Cao, Vincent Cohen-Addad, et al.. *Understanding the Cluster Linear Program for Correlation Clustering.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649749)
+- **[SOTA]** Vincent Cohen-Addad, David Rasmussen Lolck, et al.. *Combinatorial Correlation Clustering.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649712)
 
 ## 10. Worked Example
 

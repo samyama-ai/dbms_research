@@ -4,11 +4,11 @@ title: "Compression of heterogeneous JSON columns"
 topic: 32-multimodel-document-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Compression of heterogeneous JSON columns
@@ -53,12 +53,14 @@ For *regular, homogeneously-typed* nested data, Dremel-style shredding + lightwe
 
 The gap is **empirical, not a clean theory gap**. Entropy gives a tight lower bound on size; NP-hardness rules out provably-optimal layout. What's open is *practical*: no method is known to be Pareto-dominant across compression ratio, scan speed, and reconstruction cost for arbitrary sparse/heterogeneous JSON, and there is **no standard benchmark** to even compare them. Closing it means (a) layout-selection algorithms with approximation guarantees under a workload, (b) encodings that beat def/rep-level overhead on extreme sparsity with proven bounds, and (c) a shared benchmark establishing the empirical frontier.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Open **shredded VARIANT** / Parquet-variant standardization and engine support (Spark, DuckDB, Snowflake, Databricks) *(frontier — verify)*.
 - Meta **Nimble (Alpha)** and **Vortex/Lance** next-gen formats with adaptive per-stripe encodings and learned layout *(frontier — verify)*.
 - Learned/adaptive layout selection that infers tiles from the workload online (Neumann/Leis lineage).
 - Groups: TUM (Neumann, Leis, Durner), CWI (Boncz, Afroozeh — FastLanes), Databricks/Snowflake engineering, Meta Velox/Nimble.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2025) on *Data formats in analytical DBMSs: performance trade-offs and future directions* ([DOI](https://doi.org/10.1007/s00778-025-00911-1)).
 
 ## 8. Future Work
 
@@ -69,12 +71,13 @@ The gap is **empirical, not a clean theory gap**. Entropy gives a tight lower bo
 
 ## 9. Key References
 
-- **[Foundational]** Melnik et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010. — [DBLP](https://dblp.uni-trier.de/rec/journals/pvldb/MelnikGLRSTV10.html)
+- **[Foundational]** Melnik et al. *Dremel: Interactive Analysis of Web-Scale Datasets.* VLDB, 2010. — [DBLP](https://dblp.uni-trier.de/rec/journals/pvldb/MelnikGLRSTV10.html) — [DOI](https://doi.org/10.14778/1920841.1920886)
 - **[Foundational]** Abadi, Boncz, Harizopoulos. *The Design and Implementation of Modern Column-Oriented Database Systems.* FnT Databases, 2013. — [DOI](https://doi.org/10.1561/1900000024)
 - **[SOTA]** Durner, Leis, Neumann. *JSON Tiles: Fast Analytics on Semi-Structured Data.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452809)
 - **[SOTA]** Afroozeh, Boncz. *The FastLanes Compression Layout: Decoding >100 Billion Integers per Second with Scalar Code.* VLDB, 2023. — [DOI](https://doi.org/10.14778/3598581.3598587)
 - **[SOTA]** Zukowski, Heman, Nes, Boncz. *Super-Scalar RAM-CPU Cache Compression.* ICDE, 2006. — [DOI](https://doi.org/10.1109/ICDE.2006.150)
 - **[Survey]** Boncz, Neumann, Leis. *Compression and analytics over semi-structured/columnar data.* (modern columnar systems overview), 2020–2023. — [DBLP search](https://dblp.org/search?q=Boncz%20Neumann%20Leis%20compression%20semi-structured%20columnar) *(unverified)*
+- **[SOTA]** Chunwei Liu, Anna Pavlenko, et al.. *Data formats in analytical DBMSs: performance trade-offs and future directions.* 2025. — [DOI](https://doi.org/10.1007/s00778-025-00911-1)
 
 ## 10. Worked Example
 

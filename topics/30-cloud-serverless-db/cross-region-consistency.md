@@ -4,11 +4,11 @@ title: "Cross-region replicated cloud-database consistency"
 topic: 30-cloud-serverless-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cross-region replicated cloud-database consistency
@@ -61,7 +61,7 @@ The *feasibility floor* (CAP/Attiya–Welch) is closed and tight — we know exa
 ## 9. Key References
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* ACM SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[Foundational]** Attiya, H., Welch, J. *Sequential Consistency versus Linearizability.* ACM TOCS, 1994. — [DOI](https://doi.org/10.1145/176575.176576)
-- **[SOTA]** Corbett, J. et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html)
+- **[SOTA]** Corbett, J. et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Bailis, P., Venkataraman, S., Franklin, M., Hellerstein, J., Stoica, I. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [DOI](https://doi.org/10.14778/2212351.2212359) · [arXiv](https://arxiv.org/abs/1204.6082)
 - **[Survey]** Abadi, D. *Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)
 

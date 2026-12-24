@@ -4,11 +4,11 @@ title: "Adaptive logging granularity"
 topic: 06-recovery-logging
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive logging granularity
@@ -67,7 +67,7 @@ Active directions: workload-aware and learned logging-mode selection in HTAP/in-
 ## 9. Key References
 
 - **[Foundational]** C. Mohan, Don Haderle, Bruce Lindsay, Hamid Pirahesh, Peter Schwarz. *ARIES: A Transaction Recovery Method...* ACM TODS, 1992. — [DOI](https://doi.org/10.1145/128765.128770)
-- **[SOTA]** Nirmesh Malviya, Ariel Weisberg, Samuel Madden, Michael Stonebraker. *Rethinking Main Memory OLTP Recovery.* ICDE, 2014. — [IEEE](https://ieeexplore.ieee.org/document/6816685/)
+- **[SOTA]** Nirmesh Malviya, Ariel Weisberg, Samuel Madden, Michael Stonebraker. *Rethinking Main Memory OLTP Recovery.* ICDE, 2014. — [IEEE](https://ieeexplore.ieee.org/document/6816685/) — [DOI](https://doi.org/10.1109/icde.2014.6816685)
 - **[SOTA]** Wenting Zheng, Stephen Tu, Eddie Kohler, Barbara Liskov. *Fast Databases with Fast Durability and Recovery Through Multicore Parallelism (SiloR).* OSDI, 2014. — [DBLP](https://dblp.org/rec/conf/osdi/ZhengTKL14.html)
 - **[Foundational]** Robert Kallman, Hideaki Kimura, Jonathan Natkins, et al. *H-Store: A High-Performance, Distributed Main Memory Transaction Processing System.* VLDB, 2008. — [DOI](https://doi.org/10.14778/1454159.1454211)
 - **[Foundational]** Jim Gray, Andreas Reuter. *Transaction Processing: Concepts and Techniques.* Morgan Kaufmann, 1993. — [DBLP](https://dblp.org/rec/books/mk/GrayR93.html)

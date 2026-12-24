@@ -4,11 +4,11 @@ title: "Incremental Provenance Maintenance"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Incremental Provenance Maintenance
@@ -56,12 +56,14 @@ Under the **OMv (Online Matrix-Vector) conjecture**, non-q-hierarchical CQs (e.g
 
 For positive CQs the dichotomy is essentially **tight** (q-hierarchical = $O(1)$, else hard under OMv) — closed up to fine-grained conjectures. The genuinely **open** territory: (1) **recursive / Datalog provenance** under deletion with bounded cost — no clean dichotomy; (2) provenance over **non-positive** queries (difference/aggregation) where the semiring lacks inverses; (3) maintaining *factorized* provenance circuits with edit cost provably proportional to circuit change rather than recomputation. No matching upper/lower bounds exist for these, and absorptive-semiring deletion may be inherently hard.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Incremental maintenance of semiring provenance circuits in ProvSQL and successors *(frontier — verify)*.
 - Differential-dataflow-style lineage for recursive analytics at scale (McSherry and collaborators).
 - Fine-grained dynamic complexity of provenance for recursive/aggregate queries (Schweikardt, Keppeler groups).
 - Provenance maintenance for streaming/temporal data and for ML feature pipelines *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Abramovich et al. (2024) on *Banzhaf Values for Facts in Query Answering* ([DOI](https://doi.org/10.1145/3654926)); and Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -73,13 +75,15 @@ For positive CQs the dichotomy is essentially **tight** (q-hierarchical = $O(1)$
 
 ## 9. Key References
 
-- **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html)
+- **[Foundational]** Green, Karvounarakis, Tannen. *Provenance Semirings.* PODS 2007. — [DBLP](https://dblp.org/rec/conf/pods/GreenKT07.html) — [DOI](https://doi.org/10.1145/1265530.1265535)
 - **[Foundational]** Gupta, Mumick, Subrahmanian. *Maintaining Views Incrementally.* SIGMOD 1993 (and DRed for recursion). — [DOI](https://doi.org/10.1145/170035.170066)
 - **[SOTA]** Koch et al. *DBToaster: Higher-Order Delta Processing for Dynamic, Frequently Fresh Views.* VLDB Journal, 2014. — [DOI](https://doi.org/10.1007/s00778-013-0348-4)
 - **[SOTA]** Berkholz, Keppeler, Schweikardt. *Answering Conjunctive Queries under Updates.* PODS 2017. — [DOI](https://doi.org/10.1145/3034786.3034789) · [arXiv](https://arxiv.org/abs/1702.06370)
 - **[SOTA]** Senellart, Jachiet, Maniu, Ramusat. *ProvSQL: Provenance and Probability Management in PostgreSQL.* VLDB 2018. — [DOI](https://doi.org/10.14778/3229863.3236253)
 - **[SOTA]** Olteanu, Závodný. *Size Bounds for Factorised Representations of Query Results.* ACM TODS, 2015. — [DOI](https://doi.org/10.1145/2656335)
 - **[Survey]** McSherry, Murray, Isaacs, Isard. *Differential Dataflow.* CIDR 2013. — [DBLP](https://dblp.org/rec/conf/cidr/McSherryMII13.html)
+- **[SOTA]** Omer Abramovich, Daniel Deutch, et al.. *Banzhaf Values for Facts in Query Answering.* 2024. — [DOI](https://doi.org/10.1145/3654926)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

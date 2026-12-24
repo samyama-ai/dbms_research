@@ -4,11 +4,11 @@ title: "Range-Predicate Selectivity in High Dimensions"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Range-Predicate Selectivity in High Dimensions
@@ -59,12 +59,14 @@ Multiplicative selectivity estimation under arbitrary correlations is informatio
 
 The **additive**, all-queries problem is essentially closed (VC upper bound matches lower bound up to logs). The genuinely **open** problem is **multiplicative** accuracy for selective (small-result) queries under correlation within a *sub-exponential-in-$d$* budget: learned models do well empirically but lack worst-case guarantees, and the worst-case lower bound is exponential. What would close it: a structural assumption (bounded statistical rank, sparse dependency graph) under which provable multiplicative bounds with polynomial-in-$d$ space are achievable, plus matching hardness for that structured class.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned cardinality estimators** under updates and distribution shift; robustness/uncertainty quantification for Naru-style models *(frontier — verify)*.
 - **Factorized / structured density models** bridging sum-product networks and autoregressive models with formal error bounds.
 - **Coreset and $\varepsilon$-approximation** refinements for streaming, high-velocity settings (Agarwal, Phillips, Matoušek lineage).
 - Benchmark-driven critiques (the "Are We Ready for Learned CE?" line, Wang et al.) pushing reproducibility and worst-case stress tests.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Ba et al. (2024) on *CERT: Finding Performance Issues in Database Systems Through the Lens of Cardinality Estimation* ([DOI](https://doi.org/10.1145/3597503.3639076)).
 
 ## 8. Future Work
 
@@ -78,9 +80,11 @@ The **additive**, all-queries problem is essentially closed (VC upper bound matc
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
 - **[Foundational]** Vapnik, Chervonenkis. *On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities.* 1971. — [DOI](https://doi.org/10.1137/1116025)
 - **[SOTA]** Bruno, Chaudhuri, Gravano. *STHoles: A Multidimensional Workload-Aware Histogram.* SIGMOD, 2001. — [DOI](https://doi.org/10.1145/375663.375686)
-- **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1905.04278)
-- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607)
+- **[SOTA]** Yang et al. *Deep Unsupervised Cardinality Estimation (Naru).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1905.04278) — [DOI](https://doi.org/10.14778/3368289.3368294)
+- **[SOTA]** Hilprecht et al. *DeepDB: Learn from Data, not from Queries.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/1909.00607) — [DOI](https://doi.org/10.14778/3384345.3384349)
 - **[Survey]** Cormode, Garofalakis, Haas, Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Jinsheng Ba, Manuel Rigger. *CERT: Finding Performance Issues in Database Systems Through the Lens of Cardinality Estimation.* 2024. — [DOI](https://doi.org/10.1145/3597503.3639076)
 
 ## 10. Worked Example
 

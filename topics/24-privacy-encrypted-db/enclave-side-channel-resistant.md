@@ -4,11 +4,11 @@ title: "Side-Channel-Resistant Enclave Query Execution"
 topic: 24-privacy-encrypted-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Side-Channel-Resistant Enclave Query Execution
@@ -43,8 +43,10 @@ Closing access-pattern + page channels for sort-based operators: $O((n+Z)\log^2(
 ## 6. The Gap
 For the *enumerated* software channels (access pattern, timing, page faults) the gap is the familiar $\log n$–$\log^2 n$ oblivious overhead and constant-factor constant-time tax — well understood, near-closed. The genuinely open gap is **microarchitectural and transient-execution channels**: each hardware generation introduces new leakage (Spectre/Foreshadow/MDS/Downfall), so "provably resistant at acceptable cost" cannot be claimed against the full attacker on commodity TEEs. The problem is *empirically-open* because resistance is demonstrated channel-by-channel, never closed-form against the whole class.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: formally verified constant-time operator compilers; **page-oblivious + cache-oblivious** co-design; next-gen TEEs with stronger isolation — **Intel TDX, AMD SEV-SNP, ARM CCA (Realms), RISC-V Keystone/Sanctum**, and **confidential GPUs (NVIDIA H100/Blackwell CC mode)** for in-enclave analytics *(frontier — verify)*. Speculation-aware obliviousness and hardware contracts (e.g., "constant-time programming = no leakage" hardware/software contracts) are an active frontier *(frontier — verify)*. Groups: Peinado/Costa (Microsoft Research), Zaharia/Eskandarian, Popa (Berkeley), Lee/Asanović (Keystone, Berkeley/MIT), Yarom/Genkin (microarchitectural attacks), Sadeghi (TU Darmstadt).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Gui et al. (2024) on *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption* ([DOI](https://doi.org/10.56553/popets-2024-0032)); and Mosier et al. (2024) on *Serberus: Protecting Cryptographic Code from Spectres at Compile-Time* ([DOI](https://doi.org/10.1109/sp54263.2024.00048)).
 
 ## 8. Future Work
 - Hardware/software contracts that *certify* absence of microarchitectural leakage, with compilers that target them.
@@ -60,6 +62,8 @@ Active: formally verified constant-time operator compilers; **page-oblivious + c
 - **[SOTA]** Mishra, Poddar, Chen, et al. *Oblix: An Efficient Oblivious Search Index.* IEEE S&P, 2018. — [DOI](https://doi.org/10.1109/SP.2018.00045)
 - **[SOTA]** Larsen, Nielsen. *Yes, There is an Oblivious RAM Lower Bound!* CRYPTO, 2018. — [DOI](https://doi.org/10.1007/978-3-319-96881-0_18)
 - **[Survey]** Van Bulck, Minkin, Weisse, et al. *Foreshadow: Extracting the Keys to the Intel SGX Kingdom.* USENIX Security, 2018. — [USENIX](https://www.usenix.org/conference/usenixsecurity18/presentation/bulck)
+- **[SOTA]** Zichen Gui, Kenneth G. Paterson, et al.. *SWiSSSE: System-Wide Security for Searchable Symmetric Encryption.* 2024. — [DOI](https://doi.org/10.56553/popets-2024-0032)
+- **[SOTA]** Nicholas Mosier, Hamed Nemati, et al.. *Serberus: Protecting Cryptographic Code from Spectres at Compile-Time.* 2024. — [DOI](https://doi.org/10.1109/sp54263.2024.00048)
 
 ## 10. Worked Example
 

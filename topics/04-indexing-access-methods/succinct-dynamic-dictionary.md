@@ -4,11 +4,11 @@ title: "Succinct dynamic ordered dictionaries"
 topic: 04-indexing-access-methods
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Succinct dynamic ordered dictionaries
@@ -57,9 +57,9 @@ Directions: learned + succinct hybrids (PGM-index/​RMI with succinct error-bou
 - Engineering: closing the constant-factor gap to compact-but-not-succinct indexes.
 
 ## 9. Key References
-- **[Foundational]** Raman, Raman, Rao. *Succinct Indexable Dictionaries with Applications to Encoding k-ary Trees and Multisets.* SODA, 2002 / ACM TALG. — [DBLP](https://dblp.org/rec/conf/soda/RamanRR02.html)
-- **[Foundational]** Pătraşcu, Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
-- **[Foundational]** Pătraşcu, Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Comput., 2006. — [arXiv](https://arxiv.org/abs/cs/0502041)
+- **[Foundational]** Raman, Raman, Rao. *Succinct Indexable Dictionaries with Applications to Encoding k-ary Trees and Multisets.* SODA, 2002 / ACM TALG. — [DBLP](https://dblp.org/rec/conf/soda/RamanRR02.html) — [DOI](https://doi.org/10.5555/545381.545411)
+- **[Foundational]** Pătraşcu, Thorup. *Time–Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
+- **[Foundational]** Pătraşcu, Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Comput., 2006. — [arXiv](https://arxiv.org/abs/cs/0502041) — [DOI](https://doi.org/10.1137/s0097539705447256)
 - **[SOTA]** Ferragina, Vinciguerra. *The PGM-index: a fully-dynamic compressed learned index.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
 - **[Survey]** Navarro. *Compact Data Structures: A Practical Approach.* Cambridge Univ. Press, 2016. — [DOI](https://doi.org/10.1017/CBO9781316588284)
 

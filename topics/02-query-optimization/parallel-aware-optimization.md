@@ -4,11 +4,11 @@ title: "Optimizing across the memory hierarchy and parallelism"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimizing across the memory hierarchy and parallelism
@@ -68,7 +68,7 @@ Wide open. We have (a) strong *execution-side* engineering (morsel-driven, cache
 - **[Foundational]** Graefe. *Encapsulation of Parallelism in the Volcano Query Processing System.* SIGMOD, 1990. — [DOI](https://doi.org/10.1145/93597.98720)
 - **[Foundational]** Aggarwal, Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[Foundational]** Manegold, Boncz, Kersten. *Optimizing Database Architecture for the New Bottleneck: Memory Access.* VLDB Journal, 2000. — [DOI](https://doi.org/10.1007/s007780000031)
-- **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
+- **[Foundational]** Frigo, Leiserson, Prokop, Ramachandran. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
 - **[Survey]** Williams, Waterman, Patterson. *Roofline: An Insightful Visual Performance Model for Multicore Architectures.* CACM, 2009. — [DOI](https://doi.org/10.1145/1498765.1498785)
 
 ## 10. Worked Example

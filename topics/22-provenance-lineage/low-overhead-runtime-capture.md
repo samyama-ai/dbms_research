@@ -4,11 +4,11 @@ title: "Low-Overhead Runtime Provenance Capture"
 topic: 22-provenance-lineage
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Low-Overhead Runtime Provenance Capture
@@ -36,10 +36,12 @@ No nontrivial *unconditional* lower bound forbids cheap row-level capture, but *
 ## 6. The Gap
 The theory says worst-case overhead is unbounded (join blow-up); systems show typical-case overhead is small (Smoke, Titian). The **open gap is empirical**: no engine demonstrates *always-on, cell-level* capture with **provably bounded tail latency** across mixed production workloads, and there is no accepted model predicting which queries will blow up. Closing it needs (a) a tail-latency-aware cost model, (b) adaptive fallback to approximate/sampled capture when blow-up is detected, with measured guarantees.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Pushing fine-grained capture into **vectorized/columnar and JIT-compiled** engines (DuckDB-, Velox-class), where per-tuple annotation cost can be amortized over batches *(frontier — verify)*.
 - **Approximate / sampled lineage** with coverage guarantees for high-fanout operators; sketch-backed where-provenance *(frontier — verify)*.
 - Hardware- and OS-level capture (eBPF, instrumentation) for predictable overhead; lineage as a first-class column managed by the storage engine.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jacques-Silva et al. (2025) on *Unified Lineage System: Tracking Data Provenance at Scale* ([DOI](https://doi.org/10.1145/3722212.3724458)); and Haroon et al. (2024) on *DeSQL: Interactive Debugging of SQL in Data-Intensive Scalable Computing* ([DOI](https://doi.org/10.1145/3643761)).
 
 ## 8. Future Work
 A tail-latency SLA for provenance capture and an admission-control mechanism that degrades to sampling under blow-up. Standard overhead benchmarks (row vs cell, OLTP vs OLAP vs streaming). Co-design of physical operators with capture so annotation flows for free. Cell-level capture through expression evaluation (UDF-aware).
@@ -49,8 +51,10 @@ A tail-latency SLA for provenance capture and an admission-control mechanism tha
 - **[SOTA]** Matteo Interlandi, et al. *Titian: Data Provenance Support in Spark.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850595)
 - **[Foundational]** Boris Glavic, Gustavo Alonso. *Perm: Processing Provenance and Data Through Query Rewriting.* ICDE, 2009. — [DOI](https://doi.org/10.1109/ICDE.2009.15)
 - **[Foundational]** Yingwei Cui, Jennifer Widom, Janet Wiener. *Tracing the Lineage of View Data in a Warehousing Environment.* ACM TODS, 2000. — [DOI](https://doi.org/10.1145/357775.357777)
-- **[Foundational]** Albert Atserias, Martin Grohe, Dániel Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 (AGM bound). — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) · [arXiv](https://arxiv.org/abs/1711.03860)
+- **[Foundational]** Albert Atserias, Martin Grohe, Dániel Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008 (AGM bound). — [DBLP](https://dblp.org/rec/conf/focs/AtseriasGM08.html) · [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
 - **[Survey]** Boris Glavic. *Data Provenance: Origins, Applications, Algorithms, and Models.* Foundations and Trends in Databases, 2021. — [DOI](https://doi.org/10.1561/1900000068)
+- **[SOTA]** Gabriela Jacques-Silva, Evangelia Kalyvianaki, et al.. *Unified Lineage System: Tracking Data Provenance at Scale.* 2025. — [DOI](https://doi.org/10.1145/3722212.3724458)
+- **[SOTA]** Sabaat Haroon, Chris Brown, Muhammad Ali Gulzar. *DeSQL: Interactive Debugging of SQL in Data-Intensive Scalable Computing.* 2024. — [DOI](https://doi.org/10.1145/3643761)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Buffer Management Under Strict Memory Pressure (Spilling)"
 topic: 07-storage-buffer
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Buffer Management Under Strict Memory Pressure (Spilling)
@@ -57,8 +57,8 @@ The discrete grant-allocation (which operators to fully fund vs spill) is **NP-h
 - **[Foundational]** Aggarwal, Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[Foundational]** Storm, Garcia-Arellano, Lightstone, et al. *Adaptive Self-Tuning Memory in DB2 (STMM).* VLDB, 2006. — [PDF](https://www.vldb.org/conf/2006/p1081-storm.pdf)
 - **[SOTA]** Neumann, Freitag. *Umbra: A Disk-Based System with In-Memory Performance.* CIDR, 2020. — [DBLP](https://dblp.org/rec/conf/cidr/NeumannF20.html)
-- **[SOTA]** Graefe. *Robust Query Processing.* (tutorial/survey line), 2011. — [Dagstuhl 10381](https://www.dagstuhl.de/10381)
-- **[Foundational]** Ibaraki, Katoh. *Resource Allocation Problems: Algorithmic Approaches.* MIT Press, 1988. — [MIT Press](https://mitpress.mit.edu/9780262090278/resource-allocation-problems/)
+- **[SOTA]** Graefe. *Robust Query Processing.* (tutorial/survey line), 2011. — [Dagstuhl 10381](https://www.dagstuhl.de/10381) — [DOI](https://doi.org/10.1109/icde.2011.5767961)
+- **[Foundational]** Ibaraki, Katoh. *Resource Allocation Problems: Algorithmic Approaches.* MIT Press, 1988. — [MIT Press](https://mitpress.mit.edu/9780262090278/resource-allocation-problems/) — [DOI](https://doi.org/10.1057/jors.1989.116)
 - **[Survey]** Sleator, Tarjan. *Amortized Efficiency of List Update and Paging Rules.* CACM, 1985. — [DOI](https://doi.org/10.1145/2786.2793)
 
 ## 10. Worked Example

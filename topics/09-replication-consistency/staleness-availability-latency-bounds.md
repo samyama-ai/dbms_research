@@ -4,11 +4,11 @@ title: "Lower bounds on staleness-availability-latency tradeoffs"
 topic: 09-replication-consistency
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower bounds on staleness-availability-latency tradeoffs
@@ -72,8 +72,8 @@ The corners and the three pairwise edges have tight results; the **interior thre
 - **[Foundational]** Attiya, H., Welch, J. L. *Sequential consistency versus linearizability.* ACM TOCS, 1994. — [DOI](https://doi.org/10.1145/176575.176576)
 - **[Foundational]** Lipton, R. J., Sandberg, J. S. *PRAM: a scalable shared memory.* Technical Report, Princeton, 1988. — [Princeton TR](https://www.cs.princeton.edu/research/techreps/708)
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services.* ACM SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
-- **[SOTA]** Bailis, P., Venkataraman, S., Hellerstein, J. M., Franklin, M. J., Stoica, I. *Probabilistically Bounded Staleness for practical partial quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
-- **[SOTA]** Bailis, P., Fekete, A., Franklin, M. J., Ghodsi, A., Hellerstein, J. M., Stoica, I. *Coordination avoidance in database systems.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1402.2237)
+- **[SOTA]** Bailis, P., Venkataraman, S., Hellerstein, J. M., Franklin, M. J., Stoica, I. *Probabilistically Bounded Staleness for practical partial quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
+- **[SOTA]** Bailis, P., Fekete, A., Franklin, M. J., Ghodsi, A., Hellerstein, J. M., Stoica, I. *Coordination avoidance in database systems.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1402.2237) — [DOI](https://doi.org/10.14778/2735508.2735509)
 - **[Foundational]** Abadi, D. *Consistency tradeoffs in modern distributed database system design (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)
 
 ## 10. Worked Example

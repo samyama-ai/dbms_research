@@ -4,11 +4,11 @@ title: "Hybrid OLTP/OLAP Snapshot Consistency"
 topic: 05-concurrency-control
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hybrid OLTP/OLAP Snapshot Consistency
@@ -47,9 +47,11 @@ There is no clean complexity-class lower bound; the obstruction is an empirical/
 
 The gap is genuinely **empirically open**: we lack a predictive cost model that, given a workload mix, *provably* dominates on the staleness–throughput–memory frontier, and we lack agreement on the right isolation target (SI vs. serializable vs. bounded-staleness reads) for analytics. No theory says where the Pareto frontier lies for a given hardware/storage hierarchy, so design remains benchmark-driven (e.g., CH-benCHmark / HTAPBench).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: disaggregated-memory and CXL-based HTAP where the columnar replica lives in a shared far-memory tier *(frontier — verify)*; learned/adaptive delta-merge scheduling; GPU-accelerated analytical snapshots over transactional MVCC. Groups: TUM (Neumann, Kemper), Purdue/exploratory data systems (Sadoghi), CMU (Pavlo, on self-driving HTAP knobs), and vendor research at SAP, Oracle, and PingCAP/TiDB. Bounded-freshness contracts as an explicit SLA knob are gaining traction.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *HTAP Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3389693)); and Song et al. (2024) on *A survey on hybrid transactional and analytical processing* ([DOI](https://doi.org/10.1007/s00778-024-00858-9)).
 
 ## 8. Future Work
 
@@ -66,6 +68,8 @@ Active directions: disaggregated-memory and CXL-based HTAP where the columnar re
 - **[SOTA]** Huang, D. et al. *TiDB: A Raft-based HTAP Database.* PVLDB, 2020. — [DOI](https://doi.org/10.14778/3415478.3415535)
 - **[Survey]** Özcan, F.; Tian, Y.; Tözün, P. *Hybrid Transactional/Analytical Processing: A Survey.* SIGMOD (tutorial/survey), 2017. — [DOI](https://doi.org/10.1145/3035918.3054784)
 - **[Foundational]** Abadi, D. *Consistency Tradeoffs in Modern Distributed Database System Design (PACELC).* IEEE Computer, 2012. — [DOI](https://doi.org/10.1109/MC.2012.33)
+- **[SOTA]** Chao Zhang, Guoliang Li, et al.. *HTAP Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3389693)
+- **[SOTA]** Haoze Song, Wenchao Zhou, et al.. *A survey on hybrid transactional and analytical processing.* 2024. — [DOI](https://doi.org/10.1007/s00778-024-00858-9)
 
 ## 10. Worked Example
 

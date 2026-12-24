@@ -4,11 +4,11 @@ title: "Worst-Case-Optimal Temporal Joins"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-Case-Optimal Temporal Joins
@@ -47,11 +47,13 @@ For temporal joins the predicate is $[a_s,a_e) \cap [b_s,b_e) \neq \emptyset \if
 ## 6. The Gap
 For **binary** overlap the gap is closed ($\Theta(n \log n + k)$). For **multiway temporal joins** there is a genuine gap: the only matching-bound algorithms come from the general inequality/FAQ machinery, whose bounds are not tight when specialized to overlap-plus-equality, and whose constants/log-factors are large. Closing the gap requires either an AGM-style bound parameterized by interval geometry (a "temporal fractional cover") with a matching algorithm, or a conditional lower bound proving the general inequality bound is best possible for overlap conjunctions.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - WCOJ-for-inequalities and FAQ refinements (Khamis, Ngo, Rudra, Suciu and collaborators); "comparison joins" and bounds beyond worst case (degree-aware, certificate complexity).
 - Practical multiway temporal joins in vectorized/columnar engines and on GPUs; range-join optimization in DuckDB and cloud warehouses.
 - Bozen-Bolzano group on overlap-interval-partition refinements and sequenced multiway joins.
 - *(frontier — verify)* Emerging attempts to define a temporal analogue of the AGM bound using interval-VC-dimension / shattering arguments to capture overlap output size.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hu (2025) on *Output-Optimal Algorithms for Join-Aggregate Queries* ([DOI](https://doi.org/10.1145/3725241)).
 
 ## 8. Future Work
 - A tight, overlap-specific worst-case output bound and matching multiway algorithm.
@@ -66,6 +68,7 @@ For **binary** overlap the gap is closed ($\Theta(n \log n + k)$). For **multiwa
 - **[SOTA]** Dignós, A., Böhlen, M., Gamper, J. *Overlap Interval Partition Join.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2612175)
 - **[SOTA]** Kaufmann, M. et al. *Timeline Index: A Unified Data Structure for Processing Queries on Temporal Data in SAP HANA.* SIGMOD, 2013. — [DOI](https://doi.org/10.1145/2463676.2465293)
 - **[Survey]** Ngo, H. Q. *Worst-Case Optimal Join Algorithms: Techniques, Results, and Open Problems.* PODS (tutorial), 2018. — [arXiv](https://arxiv.org/abs/1803.09930)
+- **[SOTA]** Xiao Hu. *Output-Optimal Algorithms for Join-Aggregate Queries.* 2025. — [DOI](https://doi.org/10.1145/3725241)
 
 ## 10. Worked Example
 

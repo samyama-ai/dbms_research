@@ -4,11 +4,11 @@ title: "Cost Bounds for Tunable Reads"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cost Bounds for Tunable Reads
@@ -55,8 +55,8 @@ Directions: **consistency-cost frontiers** quantifying coordination across the f
 - **[Foundational]** Gilbert, Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[SOTA]** Dutta, Guerraoui, Levy, Chakraborty. *How Fast Can a Distributed Atomic Read Be?* PODC, 2004. — [DOI](https://doi.org/10.1145/1011767.1011802)
 - **[Foundational]** Naor, Wool. *The Load, Capacity, and Availability of Quorum Systems.* SIAM J. Computing, 1998. — [DOI](https://doi.org/10.1137/S0097539795281232)
-- **[SOTA]** Bailis, Venkataraman, Franklin, Hellerstein, Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* PVLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
-- **[Survey]** Viotti, Vukolić. *Consistency in Non-Transactional Distributed Storage Systems.* ACM Computing Surveys, 2016. — [arXiv](https://arxiv.org/abs/1512.00168)
+- **[SOTA]** Bailis, Venkataraman, Franklin, Hellerstein, Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* PVLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
+- **[Survey]** Viotti, Vukolić. *Consistency in Non-Transactional Distributed Storage Systems.* ACM Computing Surveys, 2016. — [arXiv](https://arxiv.org/abs/1512.00168) — [DOI](https://doi.org/10.1145/2926965)
 
 ## 10. Worked Example
 

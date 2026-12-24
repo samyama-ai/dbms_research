@@ -4,11 +4,11 @@ title: "Quantifying observable anomalies under weak consistency"
 topic: 09-replication-consistency
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Quantifying observable anomalies under weak consistency
@@ -44,11 +44,13 @@ For *measurement*: anomaly *checking* of bounded-width / list-append histories i
 ## 6. The Gap
 This is **empirically open**, not theoretically closed. We can (a) *detect* anomalies post-hoc (Elle) and (b) *predict staleness probability* for quorum stores (PBS), but there is **no validated, general model** linking workload + deployment to the **user-observed** anomaly rate *and severity* across modern protocols (causal, TCC, leaderless, edge). Severity metrics are ad hoc; correlated failures and real skew are under-modeled; and there is no standard benchmark that reports observed-anomaly rates the way TPC reports throughput. Closing it requires standardized severity metrics, validated predictive models, and large-scale production measurement.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Online, low-overhead **consistency oracles/meters** running in production to sample observed anomalies *(frontier — verify)*.
 - Extending Elle/dbcop to causal+/TCC and to richer datatypes; ML-based anomaly-rate prediction from telemetry *(frontier — verify)*.
 - Application-aware **severity** models (dollar/UX cost of a stale read) and SLA formulations over anomaly rate.
 - Workload-driven what-if tools predicting anomaly rate under proposed consistency-level changes.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ghasemirad et al. (2025) on *VerIso: Verifiable Isolation Guarantees for Database Transactions* ([DOI](https://doi.org/10.14778/3718057.3718065)); and Wei et al. (2025) on *Boosting End-to-End Database Isolation Checking via Mini-Transactions* ([DOI](https://doi.org/10.1109/icde65448.2025.00298)).
 
 ## 8. Future Work
 - A unified, validated predictor of observed anomaly rate **and** severity for arbitrary protocols.
@@ -56,12 +58,14 @@ This is **empirically open**, not theoretically closed. We can (a) *detect* anom
 - Scalable exact/approximate checkers for causal and transactional weak models under correlated failures.
 
 ## 9. Key References
-- **[Foundational]** Bailis, Venkataraman, Franklin, Hellerstein, Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082)
+- **[Foundational]** Bailis, Venkataraman, Franklin, Hellerstein, Stoica. *Probabilistically Bounded Staleness for Practical Partial Quorums.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1204.6082) — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[Foundational]** Papadimitriou. *The Serializability of Concurrent Database Updates.* JACM, 1979. — [DOI](https://doi.org/10.1145/322154.322158)
 - **[Foundational]** Adya. *Weak Consistency: A Generalized Theory and Optimistic Implementations for Distributed Transactions.* PhD thesis, MIT, 1999. — [MIT PDF](http://pmg.csail.mit.edu/papers/adya-phd.pdf)
-- **[SOTA]** Kingsbury, Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2003.10554)
+- **[SOTA]** Kingsbury, Alvaro. *Elle: Inferring Isolation Anomalies from Experimental Observations.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2003.10554) — [DOI](https://doi.org/10.14778/3430915.3430918)
 - **[SOTA]** Golab, Li, Shah. *Analyzing Consistency Properties for Fun and Profit* (Δ/k-atomicity). PODC, 2011. — [DOI](https://doi.org/10.1145/1993806.1993834)
 - **[SOTA]** Biswas, Enea. *On the Complexity of Checking Transactional Consistency.* OOPSLA, 2019. — [DOI](https://doi.org/10.1145/3360591)
+- **[SOTA]** Shabnam Ghasemirad, Si Liu, et al.. *VerIso: Verifiable Isolation Guarantees for Database Transactions.* 2025. — [DOI](https://doi.org/10.14778/3718057.3718065)
+- **[SOTA]** Hengfeng Wei, Jiang Xiao, et al.. *Boosting End-to-End Database Isolation Checking via Mini-Transactions.* 2025. — [DOI](https://doi.org/10.1109/icde65448.2025.00298)
 
 ## 10. Worked Example
 

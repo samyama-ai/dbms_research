@@ -4,11 +4,11 @@ title: "Vectorized vs compiled execution unification"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Vectorized vs compiled execution unification
@@ -46,11 +46,13 @@ Both paradigms are bounded below by the **roofline / memory-bandwidth limit** fo
 ## 6. The Gap
 **Partially solved.** The operational gap is closed by adaptive execution and Voila-style unification: a modern engine can approach the minimum of the two strategies at runtime. What remains open is the **predictive cost model** — a portable, closed-form (or learned) function $T(Q, H, s)$ accurate enough to choose per pipeline *before* execution and to guide the optimizer, across CPUs, GPUs, and SIMD widths (AVX-512, SVE). Today's selection is heuristic (query duration, pipeline shape) or learned per-system, not a principled theory. Closing it means a microarchitecture-parameterized model whose crossover manifold matches measured behavior within tight error on unseen hardware — bridging the gap between "we can switch at runtime" and "we can predict the right choice in advance."
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Voila and successor "one-spec, many-engines" code generators extended to GPUs and SIMD ISAs (SVE, AVX-512) (Boncz/CWI, Neumann/TUM) *(frontier — verify)*.
 - Learned cost models that predict the vectorized/compiled crossover from query features and hardware counters, feeding the optimizer *(frontier — verify)*.
 - Velox and DuckDB pushing vectorized execution as a portable library while exploring selective JIT for hot pipelines *(frontier — verify)*.
 - Flying-start / adaptive compilation (Umbra's tiered compilation: interpret → fast baseline → optimized) refined for sub-millisecond queries *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Kuiper et al. (2024) on *Robust External Hash Aggregation in the Solid State Age* ([DOI](https://doi.org/10.1109/icde60146.2024.00288)).
 
 ## 8. Future Work
 - A portable, microarchitecture-parameterized predictive model validated across CPU generations and GPUs.
@@ -65,6 +67,8 @@ Both paradigms are bounded below by the **roofline / memory-bandwidth limit** fo
 - **[SOTA]** T. Gubner, P. Boncz. *Charting the Design Space of Query Execution Using VOILA.* VLDB, 2021. — [DOI](https://doi.org/10.14778/3447689.3447709)
 - **[SOTA]** A. Kohn, V. Leis, T. Neumann. *Adaptive Execution of Compiled Queries.* ICDE, 2018. — [DOI](https://doi.org/10.1109/ICDE.2018.00027)
 - **[Foundational]** V. Leis, P. Boncz, A. Kemper, T. Neumann. *Morsel-Driven Parallelism: A NUMA-Aware Query Evaluation Framework for the Many-Core Age.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610507)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Laurens Kuiper, Peter A. Boncz, Hannes Mühleisen. *Robust External Hash Aggregation in the Solid State Age.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00288)
 
 ## 10. Worked Example
 

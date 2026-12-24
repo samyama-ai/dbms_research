@@ -4,11 +4,11 @@ title: "Lower bounds for orthogonal range reporting"
 topic: 20-spatial-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower bounds for orthogonal range reporting
@@ -59,7 +59,7 @@ Larsen, Afshani, and collaborators continue pushing **static and dynamic cell-pr
 - **[SOTA]** M. Pătraşcu. *Lower Bounds for 2-Dimensional Range Counting.* STOC, 2007. — [DOI](https://doi.org/10.1145/1250790.1250797)
 - **[SOTA]** P. Afshani, L. Arge, K. G. Larsen. *Orthogonal Range Reporting in Three and Higher Dimensions.* FOCS, 2009. — [DOI](https://doi.org/10.1109/FOCS.2009.58)
 - **[SOTA]** K. G. Larsen. *The Cell Probe Complexity of Dynamic Range Counting.* STOC, 2012. — [arXiv](https://arxiv.org/abs/1105.5933)
-- **[Survey]** P. K. Agarwal, J. Erickson. *Geometric Range Searching and Its Relatives.* Advances in Discrete and Computational Geometry, 1999. — [author copy](https://jeffe.cs.illinois.edu/pubs/survey.html)
+- **[Survey]** P. K. Agarwal, J. Erickson. *Geometric Range Searching and Its Relatives.* Advances in Discrete and Computational Geometry, 1999. — [author copy](https://jeffe.cs.illinois.edu/pubs/survey.html) — [DOI](https://doi.org/10.1090/conm/223/03131)
 
 ## 10. Worked Example
 

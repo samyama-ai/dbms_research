@@ -4,11 +4,11 @@ title: "Bitemporal Conceptual Data Model Foundations"
 topic: 19-temporal-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 refs_unverified: 1
 ---
 
@@ -54,7 +54,7 @@ The gap is **definitional and sociotechnical, not a closed/open complexity gap**
 
 ## 9. Key References
 - **[Foundational]** Jensen, C. S., Snodgrass, R. T., Soo, M. D. *The Bitemporal Conceptual Data Model.* (BCDM) IEEE TKDE / chapter in *The TSQL2 Temporal Query Language*, 1994. — *Unifying Temporal Data Models via a Conceptual Model,* Information Systems 1994 [DOI](https://doi.org/10.1016/0306-4379(94)90013-2)
-- **[Foundational]** Snodgrass, R. T. (ed.). *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html)
+- **[Foundational]** Snodgrass, R. T. (ed.). *The TSQL2 Temporal Query Language.* Kluwer, 1995. — [DBLP](https://dblp.org/db/books/collections/snodgrass95.html) — [DOI](https://doi.org/10.1007/978-1-4615-2289-8)
 - **[SOTA]** Dignös, A., Böhlen, M., Gamper, J., Jensen, C. S. *Extending the Kernel of a Relational DBMS with Comprehensive Support for Sequenced Temporal Queries.* ACM TODS, 2016. — [DOI](https://doi.org/10.1145/2967608)
 - **[SOTA]** Kulkarni, K., Michels, J.-E. *Temporal Features in SQL:2011.* SIGMOD Record, 2012. — [DOI](https://doi.org/10.1145/2380776.2380786)
 - **[Foundational]** Abiteboul, S., Hull, R., Vianu, V. *Foundations of Databases.* Addison-Wesley, 1995. (relational-algebra closure and the chase) — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)

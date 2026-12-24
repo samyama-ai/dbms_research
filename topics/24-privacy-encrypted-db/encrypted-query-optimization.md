@@ -4,11 +4,11 @@ title: "Encrypted Query Optimization and Planning"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Encrypted Query Optimization and Planning
@@ -45,12 +45,14 @@ Join-order optimization is **NP-hard** (Ibaraki–Kameda) already in the plainte
 
 The gap is **genuinely open**. There is no Selinger-style optimizer that (a) costs *encrypted/oblivious* operators accurately, (b) consumes only **leakage-bounded statistics** with a formal budget, and (c) proves its plan choice is near-optimal *and* non-disclosive. Today's encrypted engines either run fixed oblivious plans (no real optimization) or optimize on plaintext-shaped statistics (leaky). Closing it needs: an encrypted-operator cost model, a DP/leakage accountant for statistics gathering integrated into costing, and a treatment of the optimizer's own decision as a bounded-leakage channel — plus approximation guarantees over noised inputs.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Cost models for **oblivious / TEE operators** with DP-noised intermediate cardinalities folded into plan enumeration *(frontier — verify)*.
 - DP selectivity/cardinality sketches (private Count-Min / HyperLogLog) feeding a leakage-budgeted optimizer *(frontier — verify)*.
 - Worst-case-optimal-join-based planning for encrypted stores to sidestep selectivity leakage entirely.
 - Groups: the secure-query-processing line (Bater/Rogers/Kantarcioglu — SMCQL/Shrinkwrap), MPC-query systems (Senate, Poddar/Popa), and TEE engines (Opaque/EnclaveDB).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption* ([DOI](https://doi.org/10.1145/3658644.3670384)).
 
 ## 8. Future Work
 
@@ -67,6 +69,7 @@ The gap is **genuinely open**. There is no Selinger-style optimizer that (a) cos
 - **[SOTA]** Bater, Elliott, Eggen, Goel, Kho, Rogers. *SMCQL: Secure Querying for Federated Databases.* VLDB, 2017. — [DOI](https://doi.org/10.14778/3055330.3055334)
 - **[SOTA]** Bater, He, Ehrich, Machanavajjhala, Rogers. *Shrinkwrap: Efficient SQL Query Processing in Differentially Private Data Federations.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3291264.3291274) · [arXiv](https://arxiv.org/abs/1810.01816)
 - **[SOTA]** Zheng, Dave, Beekman, Popa, Gonzalez, Stoica. *Opaque: An Oblivious and Encrypted Distributed Analytics Platform.* NSDI, 2017. — [DBLP](https://dblp.org/rec/conf/nsdi/ZhengDBPGS17.html)
+- **[SOTA]** Zhou Zhang, Song Bian, et al.. *ArcEDB: An Arbitrary-Precision Encrypted Database via (Amortized) Modular Homomorphic Encryption.* 2024. — [DOI](https://doi.org/10.1145/3658644.3670384)
 
 ## 10. Worked Example
 

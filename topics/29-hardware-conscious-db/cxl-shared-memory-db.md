@@ -4,11 +4,11 @@ title: "Coherence-free CXL-shared-memory databases"
 topic: 29-hardware-conscious-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-09
-last_substantive_update: 2026-09
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Coherence-free CXL-shared-memory databases
@@ -43,13 +43,15 @@ From the RDMA/disaggregated lineage, one-sided read-optimized B+-trees (Sherman)
 
 **Empirically-open.** Real multi-host shared CXL 3.0 hardware is scarce, so the design space is explored mostly in emulation/simulation; there is no consensus on the right programming model (manual flush/invalidate vs. message-passing overlay vs. limited hardware-assisted coherence) nor a validated cost model for cross-host visibility. The gap is between (a) mature RDMA-disaggregation results that *assume* message-passing visibility and (b) the CXL promise of *load/store* sharing whose true coherence-traffic and latency costs are not yet measured at scale. Whether coherence-free protocols can beat RDMA-style ones, and by how much, is an open empirical and modeling question; matching coherence-traffic lower bounds with optimal publish protocols is open theory.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Shared (not just tiered) CXL DB engines**: buffer pools and indexes mapped into a host-shared CXL region with software coherence; CXL 3.0 fabric + multi-headed devices enabling true sharing *(frontier — verify hardware availability)*.
 - **Hardware-assisted partial coherence / back-invalidation** semantics and how DB protocols should use them *(frontier — verify)*.
 - Porting **PMEM durability** and **RDMA disaggregation** results onto CXL's byte-addressable-shared model (overlaps with the PMEM logging problem).
 - Memory-pool **transaction managers** minimizing publish/invalidate traffic.
 - Groups: Microsoft Research (Pond), Meta (TPP), CMU-DB, UW Madison, ETH Zürich, MIT, Korea (KAIST/Samsung CXL ecosystem), Intel.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *Rcmp: Reconstructing RDMA-Based Memory Disaggregation via CXL* ([DOI](https://doi.org/10.1145/3634916)); and Almeida (2024) on *Approaches to Conflict-free Replicated Data Types* ([DOI](https://doi.org/10.1145/3695249)).
 
 ## 8. Future Work
 
@@ -62,11 +64,13 @@ From the RDMA/disaggregated lineage, one-sided read-optimized B+-trees (Sherman)
 
 - **[Foundational]** Herlihy, M. P., Wing, J. M. *Linearizability: A Correctness Condition for Concurrent Objects.* ACM TOPLAS, 1990. — [DOI](https://doi.org/10.1145/78969.78972)
 - **[Foundational]** Herlihy, M. *Wait-Free Synchronization.* ACM TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
-- **[SOTA]** Dragojević, A., Narayanan, D., Castro, M., Hodson, O. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/system/files/conference/nsdi14/nsdi14-paper-dragojevic.pdf)
-- **[SOTA]** Wang, Q. et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320)
-- **[SOTA]** Li, H. et al. *Pond: CXL-Based Memory Pooling Systems for Cloud Platforms.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2203.00241)
-- **[SOTA]** Maruf, H. A. et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered Memory.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2206.02878)
+- **[SOTA]** Dragojević, A., Narayanan, D., Castro, M., Hodson, O. *FaRM: Fast Remote Memory.* NSDI, 2014. — [USENIX](https://www.usenix.org/system/files/conference/nsdi14/nsdi14-paper-dragojevic.pdf) — [DOI](https://doi.org/10.5555/2616448.2616486)
+- **[SOTA]** Wang, Q. et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320) — [DOI](https://doi.org/10.1145/3514221.3517824)
+- **[SOTA]** Li, H. et al. *Pond: CXL-Based Memory Pooling Systems for Cloud Platforms.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2203.00241) — [DOI](https://doi.org/10.1145/3575693.3578835)
+- **[SOTA]** Maruf, H. A. et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered Memory.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2206.02878) — [DOI](https://doi.org/10.1145/3582016.3582063)
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (CAP).* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
+- **[SOTA]** Zhonghua Wang, Yixing Guo, et al.. *Rcmp: Reconstructing RDMA-Based Memory Disaggregation via CXL.* 2024. — [DOI](https://doi.org/10.1145/3634916)
+- **[SOTA]** Paulo Sérgio Almeida. *Approaches to Conflict-free Replicated Data Types.* 2024. — [DOI](https://doi.org/10.1145/3695249)
 
 ## 10. Worked Example
 

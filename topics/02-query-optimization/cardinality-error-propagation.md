@@ -4,11 +4,11 @@ title: "Cardinality estimation error propagation through plans"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Cardinality estimation error propagation through plans
@@ -85,13 +85,15 @@ join correlation, (b) predicts the *probability* of a plan-choice flip, and (c) 
 per-operator error budgets. Closing it needs propagation bounds parameterized by available statistics
 and a translation from cardinality-error distributions to plan-ranking-error probabilities.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Pessimistic/bound-based estimators (DuckDB, Umbra) trading tightness for guaranteed one-sided error.
   *(frontier — verify)*
 - Learned estimators with **calibrated uncertainty** whose error distributions can be propagated
   analytically (MIT, TUM, CMU). *(frontier — verify)*
 - Error-aware plan selection that integrates propagation bounds into robust optimization.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Khamis et al. (2024) on *Join Size Bounds using l p -Norms on Degree Sequences* ([DOI](https://doi.org/10.1145/3651597)).
 
 ## 8. Future Work
 
@@ -106,6 +108,8 @@ and a translation from cardinality-error distributions to plan-ranking-error pro
 - **[SOTA]** Leis, Gubichev, Mirchev, Boncz, Kemper, Neumann. *How Good Are Query Optimizers, Really?* VLDB, 2015. — [DOI](https://doi.org/10.14778/2850583.2850594)
 - **[SOTA]** Cai, Balazinska, Suciu. *Pessimistic Cardinality Estimation: Tighter Upper Bounds for Intermediate Join Cardinalities.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* FOCS, 2008. — [DOI](https://doi.org/10.1137/110859440)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Mahmoud Abo Khamis, Vasileios Nakos, et al.. *Join Size Bounds using l p -Norms on Degree Sequences.* 2024. — [DOI](https://doi.org/10.1145/3651597)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Online Working-Set Estimation for Auto-Sizing"
 topic: 07-storage-buffer
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Online Working-Set Estimation for Auto-Sizing
@@ -59,12 +59,14 @@ Variants:
 
 For the **stationary, single-MRC** problem the gap is essentially **closed**: sublinear estimators match information-theoretic lower bounds. What remains open and gives this a **partially-solved** status: (i) **adversarially-robust** working-set estimation with provable accuracy (current sketches assume oblivious or random streams); (ii) **non-LRU policies** — reuse distance characterizes LRU exactly but MRCs for ARC/LIRS/LFU lack equally tight one-pass estimators; (iii) **regret-bounded online resizing** that converts an estimated, drifting MRC into resize actions with bounded total cost — coupling estimation error to control error is not fully analyzed.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Disaggregated / CXL memory auto-sizing** using online MRCs to rent pooled memory by the second. *(frontier — verify)*
 - **Adversarially-robust sketches** for cache modeling, extending Ben-Eliezer–Jayaram–Woodruff–Yogev robustness to reuse distance. *(frontier — verify)*
 - **Learned MRC predictors** that extrapolate cliffs from short prefixes (CMU self-driving DB lineage, VMware Research). *(frontier — verify)*
 - Kernel/eBPF integration of AET-style estimators for OS page-cache auto-sizing.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sultan et al. (2024) on *TTLs Matter: Efficient Cache Sizing with TTL-Aware Miss Ratio Curves and Working Set Sizes* ([DOI](https://doi.org/10.1145/3627703.3650066)).
 
 ## 8. Future Work
 
@@ -77,10 +79,11 @@ For the **stationary, single-MRC** problem the gap is essentially **closed**: su
 
 - **[Foundational]** Denning. *The Working Set Model for Program Behavior.* CACM, 1968. — [DOI](https://doi.org/10.1145/363095.363141)
 - **[Foundational]** Mattson, Gecsei, Slutz, Traiger. *Evaluation Techniques for Storage Hierarchies.* IBM Systems Journal, 1970. — [DOI](https://doi.org/10.1147/sj.92.0078)
-- **[SOTA]** Waldspurger, Park, Garthwaite, Ahmad. *Efficient MRC Construction with SHARDS.* FAST, 2015. — [USENIX](https://www.usenix.org/conference/fast15/technical-sessions/presentation/waldspurger)
-- **[SOTA]** Wires, Ingram, Drudi, Harvey, Warfield. *Characterizing Storage Workloads with Counter Stacks.* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/wires)
+- **[SOTA]** Waldspurger, Park, Garthwaite, Ahmad. *Efficient MRC Construction with SHARDS.* FAST, 2015. — [USENIX](https://www.usenix.org/conference/fast15/technical-sessions/presentation/waldspurger) — [DOI](https://doi.org/10.5555/2750482.2750490)
+- **[SOTA]** Wires, Ingram, Drudi, Harvey, Warfield. *Characterizing Storage Workloads with Counter Stacks.* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/wires) — [DOI](https://doi.org/10.5555/2685048.2685075)
 - **[Foundational]** Kane, Nelson, Woodruff. *An Optimal Algorithm for the Distinct Elements Problem.* PODS, 2010. — [DOI](https://doi.org/10.1145/1807085.1807094)
 - **[SOTA]** Hu, Wang, Zhou, Luo, et al. *Fast Miss Ratio Curve Modeling for Storage Cache.* ACM Trans. Storage, 2018. — [DOI](https://doi.org/10.1145/3185751)
+- **[SOTA]** Sari Sultan, Kia Shakiba, et al.. *TTLs Matter: Efficient Cache Sizing with TTL-Aware Miss Ratio Curves and Working Set Sizes.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650066)
 
 ## 10. Worked Example
 

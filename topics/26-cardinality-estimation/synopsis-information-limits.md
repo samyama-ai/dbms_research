@@ -4,11 +4,11 @@ title: "Information-Theoretic Limits of CE Synopses"
 topic: 26-cardinality-estimation
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Information-Theoretic Limits of CE Synopses
@@ -66,9 +66,9 @@ Per-class optimal synopses are known: **KLL** for quantiles ($O(\frac1\varepsilo
 ## 9. Key References
 - **[Foundational]** P. Indyk, D. Woodruff. *Tight Lower Bounds for the Distinct Elements Problem.* FOCS, 2003. — [DOI](https://doi.org/10.1109/SFCS.2003.1238202)
 - **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952) · [DOI](https://doi.org/10.1145/3180143)
-- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346)
+- **[SOTA]** Z. Karnin, K. Lang, E. Liberty. *Optimal Quantile Approximation in Streams (KLL).* FOCS, 2016. — [arXiv](https://arxiv.org/abs/1603.05346) — [DOI](https://doi.org/10.1109/focs.2016.17)
 - **[SOTA]** D. Kane, J. Nelson, D. Woodruff. *An Optimal Algorithm for the Distinct Elements Problem.* PODS, 2010. — [DOI](https://doi.org/10.1145/1807085.1807094)
-- **[Foundational]** M. Pătraşcu. *Lower Bounds for Data Structures (cell-probe).* PhD thesis / STOC-FOCS line, 2008–2011. — [arXiv: Unifying the Landscape of Cell-Probe Lower Bounds](https://arxiv.org/abs/1010.3783)
+- **[Foundational]** M. Pătraşcu. *Lower Bounds for Data Structures (cell-probe).* PhD thesis / STOC-FOCS line, 2008–2011. — [arXiv: Unifying the Landscape of Cell-Probe Lower Bounds](https://arxiv.org/abs/1010.3783) — [DOI](https://doi.org/10.1137/09075336x)
 - **[Survey]** G. Cormode, M. Garofalakis, P. Haas, C. Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2011. — [DOI](https://doi.org/10.1561/1900000004)
 
 ## 10. Worked Example

@@ -4,11 +4,11 @@ title: "A semantics-complete algebra for windowing"
 topic: 18-streaming-queries
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # A semantics-complete algebra for windowing
@@ -50,9 +50,11 @@ Full **equivalence is expected to be undecidable**: even non-streaming conjuncti
 
 The gap is **definitional and foundational**, not numeric: we have (a) a sound operational model (Dataflow) and (b) a sound but incomplete algebra (CQL), but **no proved-complete, compositional algebra** with a decidable equational theory over a useful fragment. Closing it requires (i) identifying a primitive set provably generating all window assignments, (ii) a confluent terminating rewrite system, and (iii) a decidability boundary separating tractable fragments from undecidable (UDF-merge) ones.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Lines of work: **stream slicing & general window aggregation sharing** (Traub, Grulich, Markl at TU Berlin); **TVR-based Streaming SQL semantics** (Hyde/Calcite community, Flink SQL team); and **differential/incremental foundations** via **DBSP** (Budiu et al., VLDB 2023) which gives a circuit algebra where windows are stream operators with formally verified incrementalization — arguably the closest current candidate for a semantics-complete substrate *(frontier — verify)*. Type-theoretic / category-theoretic treatments of temporal streams (FRP, "temporal type theory") are being connected to windowing *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Bonifati et al. (2024) on *An Overview of Continuous Querying in (Modern) Data Systems* ([DOI](https://doi.org/10.1145/3626246.3654679)).
 
 ## 8. Future Work
 
@@ -66,8 +68,9 @@ Lines of work: **stream slicing & general window aggregation sharing** (Traub, G
 - **[Foundational]** Arvind Arasu, Shivnath Babu, Jennifer Widom. *The CQL Continuous Query Language: Semantic Foundations and Query Execution.* VLDB Journal, 2006. — [DOI](https://doi.org/10.1007/s00778-004-0147-z)
 - **[Foundational/SOTA]** Tyler Akidau et al. *The Dataflow Model.* PVLDB, 2015. — [DOI](https://doi.org/10.14778/2824032.2824076)
 - **[SOTA]** Edmon Begoli, Tyler Akidau, Fabian Hueske, Julian Hyde, et al. *One SQL to Rule Them All.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3314040)
-- **[SOTA]** Jonas Traub et al. *Efficient Window Aggregation with General Stream Slicing.* EDBT, 2019. — [DBLP](https://dblp.org/rec/conf/edbt/TraubGCBKRM19.html)
+- **[SOTA]** Jonas Traub et al. *Efficient Window Aggregation with General Stream Slicing.* EDBT, 2019. — [DBLP](https://dblp.org/rec/conf/edbt/TraubGCBKRM19.html) — [DOI](https://doi.org/10.5441/002/edbt.2019.10)
 - **[SOTA]** Mihai Budiu et al. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* PVLDB, 2023. — [DOI](https://doi.org/10.14778/3587136.3587137)
+- **[SOTA]** Angela Bonifati, Riccardo Tommasini. *An Overview of Continuous Querying in (Modern) Data Systems.* 2024. — [DOI](https://doi.org/10.1145/3626246.3654679)
 
 ## 10. Worked Example
 

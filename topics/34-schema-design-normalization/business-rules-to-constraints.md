@@ -4,11 +4,11 @@ title: "Embedding Business Rules as Schema Constraints"
 topic: 34-schema-design-normalization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Embedding Business Rules as Schema Constraints
@@ -43,8 +43,10 @@ For decidable constraint classes (FDs, CFDs, denial constraints, weakly-acyclic 
 ## 6. The Gap
 The *logical* machinery (chase, implication, minimal cover) is mature for the decidable fragments; the *open* problem is the **faithful, automatic translation** from informal rules plus **guaranteed minimality/consistency** of the result. Concretely: (1) no method guarantees the formalized constraint means what the author intended (semantic gap); (2) no system jointly translates *and* minimizes/de-conflicts a whole rule corpus with soundness proofs; (3) optimal **placement** (declarative constraint vs. trigger vs. app-layer) under enforcement cost is unaddressed. Closing it likely requires LLM-based parsing paired with chase-based formal verification and human-in-the-loop counterexample confirmation — a verification-not-trust pipeline.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: **NL-to-SQL / NL-to-constraint** semantic parsing now extended from queries to *integrity constraints*, with formal verification of candidates via the chase (groups around text-to-SQL benchmarks, and DB-theory groups on CFD/DC reasoning — Fan at Edinburgh; Naumann at HPI). Constraint **discovery + LLM explanation** to bridge data-driven and prose-driven rules is an emerging hybrid. A credible 2025–2026 frontier is **LLM agents that draft CHECK/assertion/DC constraints from policy documents and self-verify against the schema and sample data**, with humans confirming counterexamples *(frontier — verify)*. Strong correctness guarantees remain absent.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mecca et al. (2024) on *BUNNI: Learning Repair Actions in Rule-driven Data Cleaning* ([DOI](https://doi.org/10.1145/3665930)).
 
 ## 8. Future Work
 - A verified NL→constraint pipeline: semantic parsing with chase-based soundness certification and counterexample-driven repair.
@@ -58,7 +60,8 @@ Active directions: **NL-to-SQL / NL-to-constraint** semantic parsing now extende
 - **[Foundational]** C. Beeri, M. Y. Vardi. *A Proof Procedure for Data Dependencies.* JACM, 1984. — [DOI](https://doi.org/10.1145/1634.1636)
 - **[Foundational]** Object Management Group. *Semantics of Business Vocabulary and Business Rules (SBVR).* OMG Specification, 2008. — [OMG](https://www.omg.org/spec/SBVR/)
 - **[SOTA]** X. Chu, I. F. Ilyas, P. Papotti. *Discovering Denial Constraints.* PVLDB, 2013. — [DOI](https://doi.org/10.14778/2536258.2536262)
-- **[Survey]** W. Fan, F. Geerts. *Foundations of Data Quality Management.* Morgan & Claypool, 2012. — [DBLP search](https://dblp.org/search?q=Foundations+of+Data+Quality+Management+Fan+Geerts)
+- **[Survey]** W. Fan, F. Geerts. *Foundations of Data Quality Management.* Morgan & Claypool, 2012. — [DBLP search](https://dblp.org/search?q=Foundations+of+Data+Quality+Management+Fan+Geerts) — [DOI](https://doi.org/10.2200/s00439ed1v01y201207dtm030)
+- **[SOTA]** Giansalvatore Mecca, Paolo Papotti, et al.. *BUNNI: Learning Repair Actions in Rule-driven Data Cleaning.* 2024. — [DOI](https://doi.org/10.1145/3665930)
 
 ## 10. Worked Example
 

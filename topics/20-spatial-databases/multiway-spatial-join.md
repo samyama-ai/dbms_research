@@ -4,11 +4,11 @@ title: "Multi-way spatial join optimization"
 topic: 20-spatial-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multi-way spatial join optimization
@@ -44,10 +44,12 @@ Costing requires spatial **selectivity** $\sigma(R_i,R_j)\approx \frac{1}{|U|}\s
 ## 6. The Gap
 This is **genuinely open**. There is no **geometric AGM bound** that tightly characterizes worst-case multi-way spatial-join output as a function of the join graph and input sizes, and consequently no **worst-case-optimal spatial join algorithm** matching such a bound. Practically, optimizers lack reliable spatial selectivity estimates for $\ge 3$ relations, so ordering decisions are heuristic and intermediate blowup is uncontrolled. Closing the gap requires (i) a spatial analogue of fractional edge cover / AGM, and (ii) an algorithm provably tracking it — both absent.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Extending **worst-case-optimal join** theory to inequality/intersection predicates and to spatial hypergraphs *(frontier — verify)*.
 - Learned spatial cardinality/selectivity estimators feeding cost-based multi-way ordering in Sedona-class engines.
 - Distributed multi-way spatial joins minimizing communication (MPC-model rounds). Groups/people: Hung Ngo / Atri Rudra / Dan Suciu (WCOJ & FAQ), Nikos Mamoulis & Dimitris Papadias (spatial joins), Ahmed Eldawy and the Sedona community (systems).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kara et al. (2025) on *Conjunctive Queries with Free Access Patterns under Updates* ([DOI](https://doi.org/10.46298/lmcs-21(2:23)2025)).
 
 ## 8. Future Work
 A proven geometric AGM bound and matching algorithm; robust multi-way spatial selectivity estimation; communication-optimal distributed multi-way joins; adaptive/runtime re-optimization when intermediate sizes deviate from estimates.
@@ -56,9 +58,10 @@ A proven geometric AGM bound and matching algorithm; robust multi-way spatial se
 - **[Foundational]** Brinkhoff, Kriegel, Seeger. *Efficient Processing of Spatial Joins Using R-trees.* SIGMOD, 1993. — [DOI](https://doi.org/10.1145/170035.170075)
 - **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins (AGM bound).* SIAM J. Computing, 2013. — [DOI](https://doi.org/10.1137/110859440)
 - **[SOTA]** Mamoulis, Papadias. *Multiway Spatial Joins.* ACM TODS, 2001. — [DOI](https://doi.org/10.1145/503099.503101)
-- **[SOTA]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2014. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** Ngo, Ré, Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2014. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[SOTA]** Patel, DeWitt. *Partition Based Spatial-Merge Join.* SIGMOD, 1996. — [DOI](https://doi.org/10.1145/235968.233338)
 - **[SOTA]** Khamis, Ngo, Rudra. *FAQ: Questions Asked Frequently.* PODS, 2016. — [arXiv](https://arxiv.org/abs/1504.04044)
+- **[SOTA]** Ahmet Kara, Miloš Nikolić, et al.. *Conjunctive Queries with Free Access Patterns under Updates.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:23)2025)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Verified Reference Implementation of SQL Semantics"
 topic: 33-benchmarking-testing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Verified Reference Implementation of SQL Semantics
@@ -49,12 +49,14 @@ Equivalence of full SQL is **undecidable**: SQL subsumes relational calculus / f
 
 Partially solved. Executable verified evaluators exist for substantial SQL fragments (DataCert/SQLCert), and automated equivalence is strong for bag-UCQ + simple aggregation (Cosette/U-semiring). The gap: (1) no single formalization covers *all* corners simultaneously — three-valued NULL logic, full aggregation, correlated subqueries, ordering/`LIMIT`, and window functions — with a *fast* extracted oracle; (2) equivalence is undecidable in general, so the checker is necessarily incomplete and the open question is *how large a decidable, automatable fragment* can be carved out; (3) matching a *real dialect's* idiosyncrasies (PostgreSQL vs. standard) is unformalized. Closing the gap is incremental coverage + faster certified execution, not a single theorem.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Extending U-semiring/Cosette equivalence to window functions, richer aggregation, and outer joins; integer-arithmetic/SMT encodings (SQLSolver lineage) *(frontier — verify)*.
 - Porting/redeveloping SQL formalizations in **Lean 4** and Rocq with performance-oriented extraction for use as test oracles *(frontier — verify)*.
 - Coupling verified semantics with SQLancer-style differential testing — using the proof-assistant evaluator as the differential oracle.
 - Verified query optimizers: proving rewrite rules sound against the formal semantics (Cheung/Suciu and Benzaken/Contejean lineages).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hu et al. (2024) on *Qr-Hint: Actionable Hints Towards Correcting Wrong SQL Queries* ([DOI](https://doi.org/10.1145/3654995)).
 
 ## 8. Future Work
 
@@ -65,12 +67,13 @@ Partially solved. Executable verified evaluators exist for substantial SQL fragm
 
 ## 9. Key References
 
-- **[SOTA]** S. Chu, K. Weitz, A. Cheung, D. Suciu. *HoTTSQL: Proving Query Rewrites with Univalent SQL Semantics.* PLDI, 2017. — [arXiv](https://arxiv.org/abs/1607.04822)
+- **[SOTA]** S. Chu, K. Weitz, A. Cheung, D. Suciu. *HoTTSQL: Proving Query Rewrites with Univalent SQL Semantics.* PLDI, 2017. — [arXiv](https://arxiv.org/abs/1607.04822) — [DOI](https://doi.org/10.1145/3140587.3062348)
 - **[SOTA]** S. Chu, B. Murphy, J. Roesch, A. Cheung, D. Suciu. *Axiomatic Foundations and Algorithms for Deciding Semantic Equivalences of SQL Queries (U-semiring).* VLDB, 2018. — [DOI](https://doi.org/10.14778/3236187.3236200)
 - **[SOTA]** V. Benzaken, É. Contejean, S. Dumbrava. *A Coq Formalization of the Relational Data Model.* ESOP, 2014. — [DOI](https://doi.org/10.1007/978-3-642-54833-8_11)
 - **[Foundational]** A. K. Chandra, P. M. Merlin. *Optimal Implementation of Conjunctive Queries in Relational Databases.* STOC, 1977. — [DOI](https://doi.org/10.1145/800105.803397)
 - **[Foundational]** S. Chaudhuri, M. Y. Vardi. *Optimization of Real Conjunctive Queries.* PODS, 1993. — [DOI](https://doi.org/10.1145/153850.153856)
 - **[Survey]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
+- **[SOTA]** Yihao Hu, Amir Gilad, et al.. *Qr-Hint: Actionable Hints Towards Correcting Wrong SQL Queries.* 2024. — [DOI](https://doi.org/10.1145/3654995)
 
 ## 10. Worked Example
 

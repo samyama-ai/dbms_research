@@ -4,11 +4,11 @@ title: "Learned/RL join-order optimizers vs. classical"
 topic: 02-query-optimization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Learned/RL join-order optimizers vs. classical
@@ -52,12 +52,14 @@ Variants: full plan generation (Neo/Balsa-style) vs. **steering** an existing op
 ## 6. The Gap
 Genuinely open and **empirical**: learned optimizers *sometimes* beat classical search — chiefly by implicitly learning a better cost model from execution feedback and by amortizing search — but **inconsistently**, with regressions under workload shift, cold start, and rare/tail queries; and **without guarantees**. Classical DP keeps an unbeatable cost-model-relative optimality but is hostage to its cost model. The unresolved question is whether a *hybrid* can keep DP's guarantee while gaining learned robustness, and under what assumptions a learned policy admits a provable regret bound. Reproducibility audits (2023–2025) report mixed, setup-sensitive results — hence empirically-open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Hybrid/steering** approaches (Bao, Lero) dominate practical interest: keep classical search, learn to nudge it — better risk profile. *(frontier — verify)*
 - **Safe/guaranteed RL** with fallback to classical plans when the policy is uncertain, giving bounded worst-case regret. *(frontier — verify)*
 - **Foundation-model / LLM-assisted** plan reasoning and cross-database transfer of learned policies. *(frontier — verify)*
 - Rigorous, standardized **benchmarks and audits** (JOB-extended, CEB, "ready?" studies) to settle the comparative question.
 - Groups: Kraska/Marcus (MIT), Stoica/Yang (Berkeley, Balsa), Neumann/Moerkotte (TUM, classical), Alibaba/Microsoft learned-optimizer teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Tan et al. (2025) on *Can Large Language Models Be Query Optimizer for Relational Databases?* ([DOI](https://doi.org/10.1145/3769771)); and Miličević et al. (2024) on *A systematic review of deep learning applications in database query execution* ([DOI](https://doi.org/10.1186/s40537-024-01025-1)).
 
 ## 8. Future Work
 - Provable regret bounds for learned plan search relative to the cost-model optimum.
@@ -66,10 +68,12 @@ Genuinely open and **empirical**: learned optimizers *sometimes* beat classical 
 
 ## 9. Key References
 - **[Foundational]** Moerkotte, Neumann. *Analysis of Two Existing and One New Dynamic Programming Algorithm for the Generation of Optimal Bushy Join Trees (DPccp).* VLDB, 2006. — [DBLP](https://dblp.org/rec/conf/vldb/MoerkotteN06.html)
-- **[SOTA]** Marcus, Negi, Mao, et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711)
-- **[SOTA]** Yang, Chiang, Luan, et al. *Balsa: Learning a Query Optimizer Without Expert Demonstrations.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2201.01441)
+- **[SOTA]** Marcus, Negi, Mao, et al. *Neo: A Learned Query Optimizer.* VLDB, 2019. — [arXiv](https://arxiv.org/abs/1904.03711) — [DOI](https://doi.org/10.14778/3342263.3342644)
+- **[SOTA]** Yang, Chiang, Luan, et al. *Balsa: Learning a Query Optimizer Without Expert Demonstrations.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2201.01441) — [DOI](https://doi.org/10.1145/3514221.3517885)
 - **[SOTA]** Marcus, Negi, Mao, et al. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
 - **[Survey]** C. Lehmann, P. Behr, et al. *Is Your Learned Query Optimizer Behaving As You Expect? A Machine Learning Perspective.* PVLDB, 2024. — [DOI](https://doi.org/10.14778/3654621.3654625)
+- **[SOTA]** Jie Tan, Kangfei Zhao, et al.. *Can Large Language Models Be Query Optimizer for Relational Databases?.* 2025. — [DOI](https://doi.org/10.1145/3769771)
+- **[SOTA]** Bogdan Miličević, Zoran B. Babovic. *A systematic review of deep learning applications in database query execution.* 2024. — [DOI](https://doi.org/10.1186/s40537-024-01025-1)
 
 ## 10. Worked Example
 

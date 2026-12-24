@@ -4,11 +4,11 @@ title: "Termination and Magic-Sets for Existential Rules"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Termination and Magic-Sets for Existential Rules
@@ -71,7 +71,7 @@ The decidability frontier of termination is essentially mapped, but it is *stric
 - **[Foundational]** Fagin, Kolaitis, Miller, Popa. *Data Exchange: Semantics and Query Answering.* TCS, 2005 (chase, weak acyclicity, universal models). — [DOI](https://doi.org/10.1016/j.tcs.2004.10.033)
 - **[Foundational]** Bancilhon, Maier, Sagiv, Ullman. *Magic Sets and Other Strange Ways to Implement Logic Programs.* PODS, 1986. — [ACM](https://doi.org/10.1145/6012.15399)
 - **[Foundational]** Calì, Gottlob, Lukasiewicz. *A General Datalog-Based Framework for Tractable Query Answering over Ontologies (Datalog$^\pm$).* JWS/PODS, 2009/2012. — [DOI](https://doi.org/10.1016/j.websem.2012.03.001)
-- **[SOTA]** Cuenca Grau, Horrocks, Krötzsch, et al. *Acyclicity Notions for Existential Rules and Their Application to Query Answering in Ontologies.* JAIR, 2013. — [arXiv](https://arxiv.org/abs/1406.4110)
+- **[SOTA]** Cuenca Grau, Horrocks, Krötzsch, et al. *Acyclicity Notions for Existential Rules and Their Application to Query Answering in Ontologies.* JAIR, 2013. — [arXiv](https://arxiv.org/abs/1406.4110) — [DOI](https://doi.org/10.1613/jair.3949)
 - **[SOTA]** Bellomarini, Sallinger, Gottlob. *The Vadalog System: Datalog-based Reasoning for Knowledge Graphs.* PVLDB, 2018. — [arXiv](https://arxiv.org/abs/1807.08709)
 - **[Survey]** Gogacz, Marcinkowski. *All-Instances Termination of Chase is Undecidable.* ICALP, 2014. — [DOI](https://doi.org/10.1007/978-3-662-43951-7_25)
 

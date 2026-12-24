@@ -4,11 +4,11 @@ title: "Tree indexes on disaggregated storage"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tree indexes on disaggregated storage
@@ -48,12 +48,14 @@ Lower bounds here are **round-complexity / communication** in flavor: any ordere
 ## 6. The Gap
 The gap is between **strong empirical systems** (Aurora/Socrates/Sherman show order-of-magnitude wins) and the **absence of a cost model with matching upper/lower bounds** for the paginated, high-latency, metered setting. It is open what the optimal dependent-round-trip vs. local-cache vs. bandwidth tradeoff is, and whether caching can provably reduce ordered lookups to $O(1)$ dependent round-trips with sublinear local memory. Closing it needs a formal disaggregated access-method model and tight round/communication lower bounds within it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned and cache-aware disaggregated indexes** that prefetch internal nodes to collapse the dependent chain, with provable round-trip bounds *(frontier — verify)*.
 - **CXL / far-memory** access methods exploiting cache-line-granular (not page-granular) remote access, changing the $P$ parameter *(frontier — verify)*.
 - **Multi-writer disaggregated B-trees** with scalable concurrency control and consistency under stateless compute.
 - **Compaction on disaggregated storage** (ties to compaction-scheduling) where bandwidth is metered.
 - Groups: Xingda Wei / Haibo Chen (SJTU, Sherman/FUSEE), Tianzheng Wang (SFU), CMU (Pavlo), MIT (Kraska), Microsoft/Amazon cloud-DB teams.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dong et al. (2024) on *Cloud-Native Databases: A Survey* ([DOI](https://doi.org/10.1109/tkde.2024.3397508)); and Pang et al. (2024) on *Understanding the Performance Implications of the Design Principles in Storage-Disaggregated Databases* ([DOI](https://doi.org/10.1145/3654983)).
 
 ## 8. Future Work
 - A disaggregated cost model with proven round/bandwidth-optimal ordered indexes.
@@ -63,10 +65,12 @@ The gap is between **strong empirical systems** (Aurora/Socrates/Sherman show or
 ## 9. Key References
 - **[Foundational]** A. Verbitski, et al. *Amazon Aurora: Design Considerations for High Throughput Cloud-Native Relational Databases.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056101)
 - **[SOTA]** P. Antonopoulos, et al. *Socrates: The New SQL Server in the Cloud.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3314047)
-- **[SOTA]** Q. Wang, et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320)
-- **[SOTA]** H. Huang, S. Ghandeharizadeh. *Nova-LSM: A Distributed, Component-based LSM-tree Key-value Store.* SIGMOD, 2021. — [arXiv](https://arxiv.org/abs/2104.01305)
+- **[SOTA]** Q. Wang, et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320) — [DOI](https://doi.org/10.1145/3514221.3517824)
+- **[SOTA]** H. Huang, S. Ghandeharizadeh. *Nova-LSM: A Distributed, Component-based LSM-tree Key-value Store.* SIGMOD, 2021. — [arXiv](https://arxiv.org/abs/2104.01305) — [DOI](https://doi.org/10.1145/3448016.3457297)
 - **[Foundational]** A. Aggarwal, J. Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
 - **[Foundational]** S. Gilbert, N. Lynch. *Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services (CAP).* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
+- **[SOTA]** Haowen Dong, Chao Zhang, et al.. *Cloud-Native Databases: A Survey.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3397508)
+- **[SOTA]** Xudong Pang, Jianguo Wang. *Understanding the Performance Implications of the Design Principles in Storage-Disaggregated Databases.* 2024. — [DOI](https://doi.org/10.1145/3654983)
 
 ## 10. Worked Example
 

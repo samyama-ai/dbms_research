@@ -4,11 +4,11 @@ title: "Plan Featurization Expressiveness"
 topic: 27-learned-db-components
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Plan Featurization Expressiveness
@@ -72,11 +72,11 @@ Open and largely **uncharted for the DB setting**. The graph-ML community has a 
 ## 9. Key References
 
 - **[Foundational]** Xu, Hu, Leskovec, Jegelka. *How Powerful Are Graph Neural Networks? (GIN).* ICLR, 2019. — [arXiv](https://arxiv.org/abs/1810.00826)
-- **[Foundational]** Morris, Ritzert, Fey, Hamilton, Lenssen, Rattan, Grohe. *Weisfeiler and Leman Go Neural: Higher-Order Graph Neural Networks.* AAAI, 2019. — [arXiv](https://arxiv.org/abs/1810.02244)
-- **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html)
+- **[Foundational]** Morris, Ritzert, Fey, Hamilton, Lenssen, Rattan, Grohe. *Weisfeiler and Leman Go Neural: Higher-Order Graph Neural Networks.* AAAI, 2019. — [arXiv](https://arxiv.org/abs/1810.02244) — [DOI](https://doi.org/10.1609/aaai.v33i01.33014602)
+- **[Foundational]** Selinger, Astrahan, Chamberlin, Lorie, Price. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DBLP](https://dblp.org/rec/conf/sigmod/SelingerACLP79.html) — [DOI](https://doi.org/10.1145/582095.582099)
 - **[SOTA]** Marcus, Negi, Mao, Tatbul, Alizadeh, Kraska. *Bao: Making Learned Query Optimization Practical.* SIGMOD, 2021. — [DOI](https://doi.org/10.1145/3448016.3452838)
-- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [arXiv](https://arxiv.org/abs/1711.03860)
-- **[SOTA]** Hilprecht, Binnig. *Zero-Shot Cost Models for Out-of-the-Box Learned Cost Prediction.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.00561)
+- **[Foundational]** Atserias, Grohe, Marx. *Size Bounds and Query Plans for Relational Joins.* FOCS, 2008. — [arXiv](https://arxiv.org/abs/1711.03860) — [DOI](https://doi.org/10.1137/110859440)
+- **[SOTA]** Hilprecht, Binnig. *Zero-Shot Cost Models for Out-of-the-Box Learned Cost Prediction.* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2201.00561) — [DOI](https://doi.org/10.14778/3551793.3551799)
 
 ## 10. Worked Example
 

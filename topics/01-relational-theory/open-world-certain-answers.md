@@ -4,11 +4,11 @@ title: "Open-World Certain Answers Complexity"
 topic: 01-relational-theory
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Open-World Certain Answers Complexity
@@ -78,7 +78,7 @@ The no-constraint and DL-Lite corners are **closed and tight**. The genuinely op
 
 - **[Foundational]** Imieliński, T., Lipski, W. *Incomplete Information in Relational Databases.* JACM, 1984. — [DOI](https://doi.org/10.1145/1634.1886)
 - **[Foundational]** Abiteboul, S., Hull, R., Vianu, V. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/db/books/dbtext/abiteboul95.html)
-- **[Foundational]** Abiteboul, S., Kanellakis, P., Grahne, G. *On the Representation and Querying of Sets of Possible Worlds.* Theoretical Computer Science, 1991. — [DBLP search](https://dblp.org/search?q=On%20the%20Representation%20and%20Querying%20of%20Sets%20of%20Possible%20Worlds)
+- **[Foundational]** Abiteboul, S., Kanellakis, P., Grahne, G. *On the Representation and Querying of Sets of Possible Worlds.* Theoretical Computer Science, 1991. — [DBLP search](https://dblp.org/search?q=On%20the%20Representation%20and%20Querying%20of%20Sets%20of%20Possible%20Worlds) — [DOI](https://doi.org/10.1016/0304-3975(51)90007-2)
 - **[SOTA]** Calì, A., Gottlob, G., Pieris, A. *Towards More Expressive Ontology Languages (Datalog±).* Artificial Intelligence, 2012. — [DOI](https://doi.org/10.1016/j.artint.2012.08.002)
 - **[SOTA]** Libkin, L. *SQL's Three-Valued Logic and Certain Answers.* ACM TODS, 2016. — [DOI](https://doi.org/10.1145/2877206)
 - **[Survey]** Bienvenu, M., Ortiz, M. *Ontology-Mediated Query Answering with Data-Tractable Description Logics.* Reasoning Web, 2015. — [DOI](https://doi.org/10.1007/978-3-319-21768-0_9)

@@ -4,11 +4,11 @@ title: "Adaptive Compaction Policy Switching"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive Compaction Policy Switching
@@ -56,9 +56,11 @@ Deterministic ski-rental gives a matching $2$-competitive lower bound for the sy
 
 The timing sub-problem is essentially closed (tight ski-rental bounds). The **joint** problem — *when* to switch **and** *how* to plan the layout transition under a bounded background budget while honoring read-latency SLOs and suppressing thrashing — is genuinely open: there is no algorithm with a competitive ratio matching a lower bound for the full three-amplification objective with switching cost. The status is *empirically-open* — incremental/lazy switching works well in practice but lacks worst-case guarantees, and no impossibility theorem rules them out. Closing the gap needs either a constant-competitive joint scheduler with a matching lower bound, or a hardness proof in the MTS/online model.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: RL/learned policies that detect drift and re-tune online (Idreos group, Harvard DASlab), extending Endure-style robust tuning toward *online* re-selection rather than one-shot robust points *(frontier — verify)*; **hysteresis / change-point detection** on workload signals (read/write ratio, range-vs-point mix) to gate switches and prevent oscillation; **partial / sub-range switching** that applies different policies to different key ranges based on per-range access skew *(frontier — verify)*; and disaggregated/cloud-native LSM where compaction (and thus reorganization) is offloaded to elastic remote compute, changing the switch-cost calculus (RocksDB-Cloud, Neon-style storage separation) *(frontier — verify)*. Benchmarking continues via Endure/K-V-bench-style harnesses with explicitly drifting traces.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)); and Liu et al. (2024) on *Structural Designs Meet Optimality: Exploring Optimized LSM-tree Structures in a Colossal Configuration Space* ([DOI](https://doi.org/10.1145/3654978)).
 
 ## 8. Future Work
 
@@ -72,10 +74,12 @@ Active directions: RL/learned policies that detect drift and re-tune online (Idr
 
 - **[Foundational]** Patrick O'Neil, Edward Cheng, Dieter Gawlick, Elizabeth O'Neil. *The Log-Structured Merge-Tree (LSM-Tree).* Acta Informatica, 1996. — [DOI](https://doi.org/10.1007/s002360050048)
 - **[SOTA]** Niv Dayan, Stratos Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores via Adaptive Removal of Superfluous Merging.* SIGMOD 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
-- **[SOTA]** Andy Huynh, Harshal Chaudhari, Evimaria Terzi, Manos Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees under Workload Uncertainty.* VLDB 2022. — [arXiv](https://arxiv.org/abs/2110.13801)
+- **[SOTA]** Andy Huynh, Harshal Chaudhari, Evimaria Terzi, Manos Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees under Workload Uncertainty.* VLDB 2022. — [arXiv](https://arxiv.org/abs/2110.13801) — [DOI](https://doi.org/10.14778/3529337.3529345)
 - **[Foundational]** Manos Athanassoulis, Michael S. Kester, Lukas M. Maas, Radu Stoica, Stratos Idreos, Anastasia Ailamaki, Mark Callaghan. *Designing Access Methods: The RUM Conjecture.* EDBT 2016. — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[Foundational]** Anna R. Karlin, Mark S. Manasse, Lyle A. McGeoch, Susan Owicki. *Competitive Randomized Algorithms for Nonuniform Problems (ski-rental / MTS).* Algorithmica, 1994. — [DOI](https://doi.org/10.1007/BF01189993)
 - **[Foundational]** Alok Aggarwal, Jeffrey Scott Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
+- **[SOTA]** Junfeng Liu, Fan Wang, et al.. *Structural Designs Meet Optimality: Exploring Optimized LSM-tree Structures in a Colossal Configuration Space.* 2024. — [DOI](https://doi.org/10.1145/3654978)
 
 ## 10. Worked Example
 

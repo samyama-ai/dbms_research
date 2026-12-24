@@ -4,11 +4,11 @@ title: "Tiered-Storage Compaction Placement"
 topic: 11-nosql-kv
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Tiered-Storage Compaction Placement
@@ -57,12 +57,14 @@ No provably optimal polynomial algorithm; the exact IP is NP-hard. Practical upp
 
 Status is **empirically-open**: systems demonstrate large real-world cost savings, but there is **no theory** giving (a) the optimal or provably near-optimal tiering as a function of the LSM access profile and cloud cost vector, nor (b) tight online competitive bounds for the *joint* migrate-and-compact problem under drift. The gap is between effective heuristics (Mutant, Nova-LSM) and any approximation guarantee or matching lower bound. Closing it needs a clean cost model + an LP-rounding or primal-dual approximation, plus competitive analysis of compaction-aware migration.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Disaggregated/serverless LSM compaction offloaded to elastic compute, billed separately from storage (Rockset/RocksDB-Cloud lineage; CMU, MIT DSAIL) *(frontier — verify)*.
 - Learned/ML cost models predicting per-SSTable access to drive placement *(frontier — verify)*.
 - SLO-aware autoscaling of the SSD cache tier in front of object storage; "compute-storage disaggregation" panels at VLDB/SIGMOD 2025.
 - Integration with write-stall theory (shared compaction-bandwidth budget across tiers).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *CaaS-LSM: Compaction-as-a-Service for LSM-based Key-Value Stores in Storage Disaggregated Infrastructure* ([DOI](https://doi.org/10.1145/3654927)).
 
 ## 8. Future Work
 
@@ -73,12 +75,13 @@ Status is **empirically-open**: systems demonstrate large real-world cost saving
 
 ## 9. Key References
 
-- **[Foundational]** Athanassoulis, M., et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
+- **[Foundational]** Athanassoulis, M., et al. *Designing Access Methods: The RUM Conjecture.* EDBT, 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[SOTA]** Yoon, H., et al. *Mutant: Balancing Storage Cost and Latency in LSM-Tree Data Stores.* SoCC, 2018. — [DOI](https://doi.org/10.1145/3267809.3267846)
-- **[SOTA]** Huang, H., Ghandeharizadeh, S. *Nova-LSM: A Distributed, Component-based LSM-Tree KV Store.* SIGMOD, 2021. — [arXiv](https://arxiv.org/abs/2104.01305)
+- **[SOTA]** Huang, H., Ghandeharizadeh, S. *Nova-LSM: A Distributed, Component-based LSM-Tree KV Store.* SIGMOD, 2021. — [arXiv](https://arxiv.org/abs/2104.01305) — [DOI](https://doi.org/10.1145/3448016.3457297)
 - **[SOTA]** Lu, L., et al. *WiscKey: Separating Keys from Values in SSD-Conscious Storage.* FAST, 2016. — [USENIX](https://www.usenix.org/conference/fast16/technical-sessions/presentation/lu)
-- **[SOTA]** Dayan, N., Athanassoulis, M., Idreos, S. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://researchr.org/publication/DayanAI17)
-- **[Foundational]** Fiat, A., et al. *Competitive Paging Algorithms.* Journal of Algorithms, 1991. — [PDF](https://www.cs.cmu.edu/~sleator/papers/competitive-paging.pdf)
+- **[SOTA]** Dayan, N., Athanassoulis, M., Idreos, S. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD, 2017. — [DBLP](https://researchr.org/publication/DayanAI17) — [DOI](https://doi.org/10.1145/3035918.3064054)
+- **[Foundational]** Fiat, A., et al. *Competitive Paging Algorithms.* Journal of Algorithms, 1991. — [PDF](https://www.cs.cmu.edu/~sleator/papers/competitive-paging.pdf) — [DOI](https://doi.org/10.1016/0196-6774(91)90041-v)
+- **[SOTA]** Qiaolin Yu, Chang Guo, et al.. *CaaS-LSM: Compaction-as-a-Service for LSM-based Key-Value Stores in Storage Disaggregated Infrastructure.* 2024. — [DOI](https://doi.org/10.1145/3654927)
 
 ## 10. Worked Example
 

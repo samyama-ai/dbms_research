@@ -4,11 +4,11 @@ title: "Reverse Data Management Tractability"
 topic: 22-provenance-lineage
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Reverse Data Management Tractability
@@ -54,9 +54,11 @@ RDM is **NP-hard** as soon as the objective encodes deletion propagation on a no
 
 The gap is the **absence of a general dichotomy**. For individual objectives (deletion, resilience, responsibility) the PTIME/intractable boundary is sharp; but no theorem classifies *arbitrary* objectives + update operations. The open question: is there a single structural criterion (a generalization of safety/head-domination/submodularity) that decides RDM tractability uniformly? It is genuinely **open** — even the right meta-parameters are debated. Closing it likely requires unifying probabilistic-database safety, provenance-circuit structure, and submodular/TU optimization into one classification.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: extending **resilience/responsibility dichotomies to richer objectives and self-joins** (Gatterbauer, Meliou, Makhija), and **knowledge-compilation** approaches that make RDM tractable when the provenance circuit is bounded-width. *(frontier — verify)* 2024–2025 work explores **Shannon-flow / information-theoretic lower bounds** for resilience-style RDM and **ILP/SMT-certified** how-to solvers, plus RDM objectives for **fairness, ML-data-debugging, and what-if over feature pipelines**. A unified "RDM dichotomy" remains a stated grand challenge.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Amarilli et al. (2024) on *Tractable Circuits in Database Theory* ([DOI](https://doi.org/10.1145/3685980.3685982)); and Makhija et al. (2025) on *Is Integer Linear Programming All You Need for Deletion Propagation? A Unified and Practical Approach for Generalized Deletion Propagation* ([DOI](https://doi.org/10.14778/3742728.3742756)).
 
 ## 8. Future Work
 
@@ -68,10 +70,12 @@ Active: extending **resilience/responsibility dichotomies to richer objectives a
 ## 9. Key References
 
 - **[Foundational]** Meliou, Gatterbauer, Suciu. *Reverse Data Management.* PVLDB (Vision), 2011. — [DOI](https://doi.org/10.14778/3402755.3402803)
-- **[SOTA]** Meliou, Suciu. *Tiresias: The Database Oracle for How-To Queries.* SIGMOD, 2012. — [DBLP](https://dblp.org/rec/conf/sigmod/MeliouS12.html)
+- **[SOTA]** Meliou, Suciu. *Tiresias: The Database Oracle for How-To Queries.* SIGMOD, 2012. — [DBLP](https://dblp.org/rec/conf/sigmod/MeliouS12.html) — [DOI](https://doi.org/10.1145/2213836.2213875)
 - **[SOTA]** Kimelfeld, Vondrák, Williams. *Maximizing Conjunctive Views in Deletion Propagation.* PODS, 2011 (TODS, 2012). — [DOI](https://doi.org/10.1145/1989284.1989308)
-- **[SOTA]** Freire, Gatterbauer, Immerman, Meliou. *The Complexity of Resilience and Responsibility for Self-Join-Free Conjunctive Queries.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1507.00674)
+- **[SOTA]** Freire, Gatterbauer, Immerman, Meliou. *The Complexity of Resilience and Responsibility for Self-Join-Free Conjunctive Queries.* VLDB, 2015. — [arXiv](https://arxiv.org/abs/1507.00674) — [DOI](https://doi.org/10.14778/2850583.2850592)
 - **[Foundational]** Dalvi, Suciu. *The Dichotomy of Probabilistic Inference for Unions of Conjunctive Queries.* Journal of the ACM, 2012. — [DOI](https://doi.org/10.1145/2395116.2395119)
+- **[SOTA]** Antoine Amarilli, Florent Capelli. *Tractable Circuits in Database Theory.* 2024. — [DOI](https://doi.org/10.1145/3685980.3685982)
+- **[SOTA]** Neha Makhija, Wolfgang Gatterbauer. *Is Integer Linear Programming All You Need for Deletion Propagation? A Unified and Practical Approach for Generalized Deletion Propagation.* 2025. — [DOI](https://doi.org/10.14778/3742728.3742756)
 
 ## 10. Worked Example
 

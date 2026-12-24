@@ -4,11 +4,11 @@ title: "Distinct-Count Sketches Beyond HLL"
 topic: 17-approximate-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distinct-Count Sketches Beyond HLL
@@ -48,8 +48,10 @@ $\Omega(\tfrac1{\varepsilon^2}+\log n)$ bits for $F_0$ to relative error $\varep
 ## 6. The Gap
 Plain distinct counting is theoretically *closed* ($\Theta(\tfrac1{\varepsilon^2})$), and CPC/UltraLogLog have nearly closed the *practical* constant-factor gap to the entropy bound. The genuinely open part is the **joint frontier**: a single sketch that is simultaneously (a) within small constant of the entropy bound, (b) fast to update, (c) mergeable, and (d) supports unbiased filtered/intersection cardinality. No construction dominates on all four; this is the "empirically open" core.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Otmar Ertl's UltraLogLog and ExaLogLog push HLL's bits-per-accuracy down with maximum-likelihood estimators. *(frontier — verify)* Learned/neural cardinality estimators and GPU-resident sketches are explored for predicate-conditioned counts. DataSketches continues to refine CPC and Tuple sketches for filtered distinct counts. Open questions on adversarially robust cardinality (robust against adaptive inputs) are active (Ben-Eliezer, Woodruff et al.).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Wang et al. (2024) on *Half-Xor: A Fully-Dynamic Sketch for Estimating the Number of Distinct Values in Big Tables* ([DOI](https://doi.org/10.1109/tkde.2024.3359710)).
 
 ## 8. Future Work
 - A practical sketch matching the $\tfrac1{\varepsilon^2}$ bound with full set-operation support.
@@ -57,11 +59,12 @@ Otmar Ertl's UltraLogLog and ExaLogLog push HLL's bits-per-accuracy down with ma
 - Adversarially-robust and differentially-private distinct-count sketches at the optimal frontier.
 
 ## 9. Key References
-- **[Foundational]** Flajolet, P., Fusy, É., Gandouet, O., Meunier, F. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AOFA 2007. — [HAL](https://hal.science/hal-00406166v2)
+- **[Foundational]** Flajolet, P., Fusy, É., Gandouet, O., Meunier, F. *HyperLogLog: The Analysis of a Near-Optimal Cardinality Estimation Algorithm.* AOFA 2007. — [HAL](https://hal.science/hal-00406166v2) — [DOI](https://doi.org/10.46298/dmtcs.3545)
 - **[Foundational]** Kane, D., Nelson, J., Woodruff, D. *An Optimal Algorithm for the Distinct Elements Problem.* PODS 2010. — [ACM](https://dl.acm.org/doi/10.1145/1807085.1807094)
 - **[SOTA]** Heule, S., Nunkesser, M., Hall, A. *HyperLogLog in Practice (HLL++).* EDBT 2013. — [ACM](https://dl.acm.org/doi/10.1145/2452376.2452456)
-- **[SOTA]** Ertl, O. *UltraLogLog: A Practical and More Space-Efficient Alternative to HyperLogLog.* 2023 (arXiv:2308.16862). — [arXiv](https://arxiv.org/abs/2308.16862)
-- **[SOTA]** Błasiok, J. *Optimal Streaming and Tracking Distinct Elements with High Probability.* SODA 2018. — [arXiv](https://arxiv.org/abs/1804.01642)
+- **[SOTA]** Ertl, O. *UltraLogLog: A Practical and More Space-Efficient Alternative to HyperLogLog.* 2023 (arXiv:2308.16862). — [arXiv](https://arxiv.org/abs/2308.16862) — [DOI](https://doi.org/10.14778/3654621.3654632)
+- **[SOTA]** Błasiok, J. *Optimal Streaming and Tracking Distinct Elements with High Probability.* SODA 2018. — [arXiv](https://arxiv.org/abs/1804.01642) — [DOI](https://doi.org/10.1145/3309193)
+- **[SOTA]** Pinghui Wang, Dongdong Xie, et al.. *Half-Xor: A Fully-Dynamic Sketch for Estimating the Number of Distinct Values in Big Tables.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3359710)
 
 ## 10. Worked Example
 

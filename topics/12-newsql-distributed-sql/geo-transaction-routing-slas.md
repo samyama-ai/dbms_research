@@ -4,11 +4,11 @@ title: "Geo-distributed transaction routing under SLAs"
 topic: 12-newsql-distributed-sql
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Geo-distributed transaction routing under SLAs
@@ -120,10 +120,10 @@ uncertainty are an emerging academic thread.
 
 ## 9. Key References
 
-- **[Foundational]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[Foundational]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[SOTA]** Annamalai et al. *Sharding the Shards: Managing Datastore Locality at Scale with Akkio.* OSDI, 2018. — [USENIX](https://www.usenix.org/conference/osdi18/presentation/annamalai)
-- **[SOTA]** Agarwal, Dunagan, Jain, Saroiu, Wolman, Bhogan. *Volley: Automated Data Placement for Geo-Distributed Cloud Services.* NSDI, 2010. — [USENIX](https://www.usenix.org/conference/nsdi10-0/volley-automated-data-placement-geo-distributed-cloud-services)
-- **[Foundational]** Li. *A 1.488 Approximation Algorithm for the Uncapacitated Facility Location Problem.* Information and Computation, 2013. — [PDF](https://cse.buffalo.edu/~shil/papers/UFL-IC2013.pdf)
+- **[SOTA]** Agarwal, Dunagan, Jain, Saroiu, Wolman, Bhogan. *Volley: Automated Data Placement for Geo-Distributed Cloud Services.* NSDI, 2010. — [USENIX](https://www.usenix.org/conference/nsdi10-0/volley-automated-data-placement-geo-distributed-cloud-services) — [DOI](https://doi.org/10.5555/1855711.1855713)
+- **[Foundational]** Li. *A 1.488 Approximation Algorithm for the Uncapacitated Facility Location Problem.* Information and Computation, 2013. — [PDF](https://cse.buffalo.edu/~shil/papers/UFL-IC2013.pdf) — [DOI](https://doi.org/10.1016/j.ic.2012.01.007)
 - **[Systems]** Ardekani, Terry. *A Self-Configurable Geo-Replicated Cloud Storage System (Tuba).* OSDI, 2014. — [USENIX](https://www.usenix.org/conference/osdi14/technical-sessions/presentation/ardekani)
 
 ## 10. Worked Example

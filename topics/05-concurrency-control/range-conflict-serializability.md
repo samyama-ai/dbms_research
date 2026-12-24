@@ -4,11 +4,11 @@ title: "Range-Conflict Serializability Theory"
 topic: 05-concurrency-control
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Range-Conflict Serializability Theory
@@ -52,10 +52,12 @@ The core difficulty: a predicate read conflicts with a write iff the write chang
 ## 6. The Gap
 Two gaps: (1) **theory gap** — a tight characterization of recognition/scheduling complexity as a function of the predicate fragment (conjunctive ranges vs. disjunctive vs. arithmetic vs. with joins) is incomplete; we know endpoints (P for simple ranges, NP-hard/undecidable for rich predicates) but lack a sharp dichotomy. (2) **theory-vs-systems gap** — exact predicate locking is semantically right but intractable; deployed index-range/SSI methods are tractable but **conservatively over-conflict** (false aborts) or are tied to a specific index. Closing it means a *dichotomy theorem* over predicate fragments plus protocols whose imprecision is provably bounded. Genuinely open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Tighter range-conflict tracking in MVCC/SSI engines (PostgreSQL, CockroachDB, Umbra) reducing false positives on range anti-dependencies. *(frontier — verify)*
 - Fine-grained complexity classification of predicate-conflict testing for SQL-relevant fragments (conjunctive queries, range + equality), connecting to CSP/SAT dichotomy results. *(frontier — verify)*
 - Groups: Fekete/Röhm (Sydney) on SSI and range conflicts; Neumann/Kemper (TUM, Umbra) on precise predicate locking; Adya-lineage isolation theory.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Clark et al. (2024) on *Validating Database System Isolation Level Implementations with Version Certificate Recovery* ([DOI](https://doi.org/10.1145/3627703.3650080)); and Shioi et al. (2024) on *Read-safe snapshots: An abort/wait-free serializable read method for read-only transactions on mixed OLTP/OLAP workloads* ([DOI](https://doi.org/10.1016/j.is.2024.102385)).
 
 ## 8. Future Work
 - A serializability-recognition **dichotomy theorem** parameterized by predicate language.
@@ -65,10 +67,12 @@ Two gaps: (1) **theory gap** — a tight characterization of recognition/schedul
 ## 9. Key References
 - **[Foundational]** K. P. Eswaran, J. N. Gray, R. A. Lorie, I. L. Traiger. *The Notions of Consistency and Predicate Locks in a Database System.* CACM, 1976. — [DOI](https://doi.org/10.1145/360363.360369)
 - **[Foundational]** C. H. Papadimitriou. *The Serializability of Concurrent Database Updates.* JACM, 1979. — [DOI](https://doi.org/10.1145/322154.322158)
-- **[Foundational]** A. Adya, B. Liskov, P. O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/AdyaLO00.html)
+- **[Foundational]** A. Adya, B. Liskov, P. O'Neil. *Generalized Isolation Level Definitions.* ICDE, 2000. — [DBLP](https://dblp.uni-trier.de/rec/conf/icde/AdyaLO00.html) — [DOI](https://doi.org/10.1109/icde.2000.839388)
 - **[SOTA]** M. J. Cahill, U. Röhm, A. D. Fekete. *Serializable Isolation for Snapshot Databases.* SIGMOD, 2008. — [ACM](https://dl.acm.org/doi/10.1145/1376616.1376690)
-- **[SOTA]** D. R. K. Ports, K. Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1208.4179)
+- **[SOTA]** D. R. K. Ports, K. Grittner. *Serializable Snapshot Isolation in PostgreSQL.* VLDB, 2012. — [arXiv](https://arxiv.org/abs/1208.4179) — [DOI](https://doi.org/10.14778/2367502.2367523)
 - **[Survey]** P. A. Bernstein, V. Hadzilacos, N. Goodman. *Concurrency Control and Recovery in Database Systems.* Addison-Wesley, 1987. — [DBLP](https://dblp.org/rec/books/aw/BernsteinHG87.html)
+- **[SOTA]** Jack Clark, Alastair F. Donaldson, et al.. *Validating Database System Isolation Level Implementations with Version Certificate Recovery.* 2024. — [DOI](https://doi.org/10.1145/3627703.3650080)
+- **[SOTA]** Takamitsu Shioi, Takashi Kambayashi, et al.. *Read-safe snapshots: An abort/wait-free serializable read method for read-only transactions on mixed OLTP/OLAP workloads.* 2024. — [DOI](https://doi.org/10.1016/j.is.2024.102385)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Minimizing coordination for serializability"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Minimizing coordination for serializability
@@ -103,7 +103,7 @@ achievable ratio? (3) coordination-free fragments that still guarantee **seriali
 (not just invariant preservation under weak consistency) are narrower and less well
 mapped.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: automated I-confluence/CALM analysis embedded in compilers for
 distributed applications; SMT-backed invariant-confluence checkers for SQL constraint sets
@@ -111,6 +111,8 @@ distributed applications; SMT-backed invariant-confluence checkers for SQL const
 the coordination-free regime. Groups associated with Hellerstein, Alvaro, Gotsman, Enea,
 and Jagannathan remain active; recent work explores **mixed-consistency type systems** that
 statically certify the coordination level per operation *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Faria et al. (2025) on *CRDV: Conflict-free Replicated Data Views* ([DOI](https://doi.org/10.1145/3709675)); and Ma et al. (2024) on *Noctua: Towards Automated and Practical Fine-grained Consistency Analysis* ([DOI](https://doi.org/10.1145/3627703.3629570)).
 
 ## 8. Future Work
 
@@ -123,10 +125,12 @@ statically certify the coordination level per operation *(frontier — verify)*.
 ## 9. Key References
 
 - **[Foundational]** Bailis, Fekete, Franklin, Ghodsi, Hellerstein, Stoica. *Coordination Avoidance in Database Systems.* VLDB, 2015. — [DOI](https://doi.org/10.14778/2735508.2735509)
-- **[Foundational]** Ameloot, Neven, Van den Bussche. *Relational Transducers for Declarative Networking (CALM).* PODS, 2011 / J. ACM. — [arXiv](https://arxiv.org/abs/1012.2858)
+- **[Foundational]** Ameloot, Neven, Van den Bussche. *Relational Transducers for Declarative Networking (CALM).* PODS, 2011 / J. ACM. — [arXiv](https://arxiv.org/abs/1012.2858) — [DOI](https://doi.org/10.1145/1989284.1989321)
 - **[SOTA]** Li, Porto, Clement, Gehrke, Preguiça, Rodrigues. *Making Geo-Replicated Systems Fast as Possible, Consistent when Necessary (RedBlue).* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/li)
 - **[SOTA]** Sivaramakrishnan, Kaki, Jagannathan. *Declarative Programming over Eventually Consistent Data Stores (Quelea).* PLDI, 2015. — [DOI](https://doi.org/10.1145/2737924.2737981)
 - **[Survey]** Hellerstein, Alvaro. *Keeping CALM: When Distributed Consistency is Easy.* CACM, 2020. — [DOI](https://doi.org/10.1145/3369736)
+- **[SOTA]** Nuno Faria, José Pereira. *CRDV: Conflict-free Replicated Data Views.* 2025. — [DOI](https://doi.org/10.1145/3709675)
+- **[SOTA]** Kai Ma, Cheng Li, et al.. *Noctua: Towards Automated and Practical Fine-grained Consistency Analysis.* 2024. — [DOI](https://doi.org/10.1145/3627703.3629570)
 
 ## 10. Worked Example
 

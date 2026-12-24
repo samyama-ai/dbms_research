@@ -4,11 +4,11 @@ title: "Schema Matching Quality Lower Bounds"
 topic: 15-data-integration
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Schema Matching Quality Lower Bounds
@@ -55,11 +55,11 @@ A canonical generative model for schemas+instances; matching Fano/Le Cam lower b
 ## 9. Key References
 
 - **[Foundational]** Cover, Thomas. *Elements of Information Theory* (Fano's inequality). Wiley, 2006. — [DOI](https://doi.org/10.1002/047174882X)
-- **[Foundational]** Cullina, Kiyavash. *Improved Achievability and Converse Bounds for Erdős–Rényi Graph Matching.* SIGMETRICS 2016 (note: published 2016, not 2017). — [arXiv](https://arxiv.org/abs/1602.01042)
+- **[Foundational]** Cullina, Kiyavash. *Improved Achievability and Converse Bounds for Erdős–Rényi Graph Matching.* SIGMETRICS 2016 (note: published 2016, not 2017). — [arXiv](https://arxiv.org/abs/1602.01042) — [DOI](https://doi.org/10.1145/2964791.2901460)
 - **[SOTA]** Ding, Ma, Wu, Xu. *Efficient Random Graph Matching via Degree Profiles / Information-Theoretic Thresholds.* Probability Theory and Related Fields, 2021. — [DOI](https://doi.org/10.1007/s00440-020-00997-4)
 - **[Survey]** Bernstein, Madhavan, Rahm. *Generic Schema Matching, Ten Years Later.* VLDB 2011. — [DOI](https://doi.org/10.14778/3402707.3402710)
 - **[Survey]** Rahm, Bernstein. *A Survey of Approaches to Automatic Schema Matching.* VLDB Journal, 2001. — [DOI](https://doi.org/10.1007/s007780100057)
-- **[SOTA]** Koutras et al. *Valentine: Evaluating Matching Techniques for Dataset Discovery.* ICDE 2021. — [DBLP](https://dblp.org/rec/conf/icde/KoutrasSIPBFLBK21.html)
+- **[SOTA]** Koutras et al. *Valentine: Evaluating Matching Techniques for Dataset Discovery.* ICDE 2021. — [DBLP](https://dblp.org/rec/conf/icde/KoutrasSIPBFLBK21.html) — [DOI](https://doi.org/10.1109/icde51399.2021.00047)
 
 ## 10. Worked Example
 

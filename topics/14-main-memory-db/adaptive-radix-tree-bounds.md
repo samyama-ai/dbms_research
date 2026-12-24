@@ -4,11 +4,11 @@ title: "Adaptive Radix Tree Worst-Case Bounds"
 topic: 14-main-memory-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Adaptive Radix Tree Worst-Case Bounds
@@ -43,8 +43,10 @@ Information-theoretically, storing $n$ keys of $k$ bits needs $\Omega(n k)$ bits
 ## 6. The Gap
 What is *partially open*: precise worst-case **byte** constants for ART under adversarial key sets including the path-compression header overhead and concurrency metadata; tight bounds for **mixed update** workloads where adaptive nodes grow/shrink; and worst-case guarantees for ART (vs HOT, which provides them by construction). The asymptotic picture is closed; the constants and the adaptive-resizing amortized cost are not fully characterized.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) worst-case-optimal trie hybrids (HOT-style guaranteed span) with ART-style cache efficiency; (ii) persistent-memory and concurrent ART correctness/space bounds *(frontier — verify)*; (iii) succinct/compressed trie representations approaching the $\Omega(nk)$-bit limit while preserving cache behavior. Groups: TUM (Leis/Neumann/Kemper), Innsbruck (HOT — Binna/Sattler), UT Austin (RECIPE — Witchel/Kim).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Shi et al. (2024) on *Spruce: a Fast yet Space-saving Structure for Dynamic Graph Storage* ([DOI](https://doi.org/10.1145/3639282)); and Zhang et al. (2024) on *Hyper: A High-Performance and Memory-Efficient Learned Index via Hybrid Construction* ([DOI](https://doi.org/10.1145/3654948)).
 
 ## 8. Future Work
 - Closed-form adversarial byte/key bound including headers and concurrency words.
@@ -53,11 +55,13 @@ Directions: (i) worst-case-optimal trie hybrids (HOT-style guaranteed span) with
 
 ## 9. Key References
 - **[Foundational]** Fredkin, E. *Trie Memory.* CACM, 1960. — [DOI](https://doi.org/10.1145/367390.367400)
-- **[Foundational]** Knuth, D. *The Art of Computer Programming, Vol. 3: Sorting and Searching.* 1973. — [DBLP search](https://dblp.org/search?q=The+Art+of+Computer+Programming+Volume+3+Sorting+and+Searching)
+- **[Foundational]** Knuth, D. *The Art of Computer Programming, Vol. 3: Sorting and Searching.* 1973. — [DBLP search](https://dblp.org/search?q=The+Art+of+Computer+Programming+Volume+3+Sorting+and+Searching) — [DOI](https://doi.org/10.2307/2005383)
 - **[SOTA]** Leis, V., Kemper, A., Neumann, T. *The Adaptive Radix Tree: ARTful Indexing for Main-Memory Databases.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544812)
 - **[SOTA]** Binna, R., Zangerle, E., Pichl, M., Specht, G., Leis, V. *HOT: A Height Optimized Trie Index for Main-Memory Database Systems.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196896)
-- **[SOTA]** Pătraşcu, M., Thorup, M. *Time-Space Trade-offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
+- **[SOTA]** Pătraşcu, M., Thorup, M. *Time-Space Trade-offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
 - **[Survey]** Leis, V., Scheibner, F., Kemper, A., Neumann, T. *The ART of Practical Synchronization (ROWEX/OLC).* DaMoN, 2016. — [DBLP](https://dblp.org/rec/conf/damon/LeisSK016.html)
+- **[SOTA]** Jifan Shi, Biao Wang, Yun Xu. *Spruce: a Fast yet Space-saving Structure for Dynamic Graph Storage.* 2024. — [DOI](https://doi.org/10.1145/3639282)
+- **[SOTA]** Shunkang Zhang, Ji Qi, et al.. *Hyper: A High-Performance and Memory-Efficient Learned Index via Hybrid Construction.* 2024. — [DOI](https://doi.org/10.1145/3654948)
 
 ## 10. Worked Example
 

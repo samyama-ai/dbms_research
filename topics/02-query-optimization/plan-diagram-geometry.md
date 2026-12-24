@@ -4,11 +4,11 @@ title: "Plan diagram smoothness and selectivity geometry"
 topic: 02-query-optimization
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Plan diagram smoothness and selectivity geometry
@@ -52,11 +52,13 @@ The optimality region of $p$ is $R_p = \{\mathbf s : c_p(\mathbf s) \le c_{p'}(\
 ## 6. The Gap
 The gap is genuinely open and partly *empirical*: we lack a predictive theory linking cost-model structure to plan-diagram geometry (region count, boundary smoothness, speckle). We can *reduce* and *robustly exploit* diagrams with guarantees (Plan Bouquet), but we cannot, from first principles, predict or upper-bound a diagram's complexity for a given optimizer, nor design cost models guaranteed to yield smooth diagrams. Closing it needs either arrangement/Davenport–Schinzel-style bounds specialized to DB cost algebra, or smoothness-by-construction cost models.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Robust query processing** integrating Plan Bouquet ideas with learned cardinality estimators and bounded-regret guarantees. *(frontier — verify)*
 - Studying plan-diagram geometry of **learned optimizers** — do learned plan-selection policies yield smoother or wilder diagrams than cost-based ones? *(frontier — verify)*
 - Smoothness via **regularized / monotone cost models** that provably avoid speckle and discontinuities.
 - Groups: Haritsa (IISc, Picasso/Plan Bouquet lineage); robust-query-processing community; computational-geometry crossover (lower envelopes, arrangements).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Justen et al. (2024) on *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance* ([DOI](https://doi.org/10.14778/3648160.3648175)); and Xiu et al. (2024) on *PARQO: Penalty-Aware Robust Plan Selection in Query Optimization* ([DOI](https://doi.org/10.14778/3704965.3704971)).
 
 ## 8. Future Work
 - Provable region-complexity bounds for multiplicative-selectivity cost families.
@@ -69,6 +71,8 @@ The gap is genuinely open and partly *empirical*: we lack a predictive theory li
 - **[SOTA]** Dutt, Haritsa. *Plan Bouquets: Query Processing without Selectivity Estimation.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2588566)
 - **[Foundational]** Sharir, Agarwal. *Davenport–Schinzel Sequences and Their Geometric Applications.* Cambridge Univ. Press, 1995. — [Cambridge](https://www.cambridge.org/9780521470254)
 - **[Survey]** Haritsa. *Robust Query Processing: Mission Possible* (tutorials/keynotes), VLDB/ICDE, 2010s. — [DOI](https://doi.org/10.14778/3415478.3415561)
+- **[SOTA]** David Justen, Daniel Ritter, et al.. *POLAR: Adaptive and Non-invasive Join Order Selection via Plans of Least Resistance.* 2024. — [DOI](https://doi.org/10.14778/3648160.3648175)
+- **[SOTA]** Haibo Xiu, Pankaj Kumar Agarwal, Jun Yang. *PARQO: Penalty-Aware Robust Plan Selection in Query Optimization.* 2024. — [DOI](https://doi.org/10.14778/3704965.3704971)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Commutativity-Based Concurrency Exploitation"
 topic: 05-concurrency-control
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Commutativity-Based Concurrency Exploitation
@@ -67,7 +67,7 @@ Directions: (i) **automatic commutativity/conflict-freedom synthesis** for appli
 
 ## 9. Key References
 
-- **[Foundational]** W. E. Weihl. *Commutativity-Based Concurrency Control for Abstract Data Types.* IEEE Transactions on Computers, 1988. — [IEEE](https://ieeexplore.ieee.org/document/9728)
+- **[Foundational]** W. E. Weihl. *Commutativity-Based Concurrency Control for Abstract Data Types.* IEEE Transactions on Computers, 1988. — [IEEE](https://ieeexplore.ieee.org/document/9728) — [DOI](https://doi.org/10.1109/12.9728)
 - **[Foundational]** H. F. Korth. *Locking Primitives in a Database System.* Journal of the ACM, 1983. — [DOI](https://doi.org/10.1145/322358.322363)
 - **[Foundational]** P. E. O'Neil. *The Escrow Transactional Method.* ACM TODS, 1986. — [DOI](https://doi.org/10.1145/7239.7265)
 - **[SOTA]** A. T. Clements, M. F. Kaashoek, N. Zeldovich, R. T. Morris, E. Kohler. *The Scalable Commutativity Rule: Designing Scalable Software for Multicore Processors.* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522712)

@@ -4,11 +4,11 @@ title: "Optimal join ordering complexity for general query graphs"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal join ordering complexity for general query graphs
@@ -78,13 +78,15 @@ hash-join cost, or bounded-treewidth graphs. Closing the gap means either a poly
 parameterized by treewidth/cost-class, or a fine-grained (SETH/$3$SUM) lower bound matching the
 $2^{O(n)}$ DP.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Parameterized complexity by query-graph treewidth and by "join-graph" sparsity (Marx-style
   structural results applied to ordering). *(frontier — verify)*
 - Learned and reinforcement-learning enumerators (Bao, Balsa, LEON) that sidestep worst-case
   hardness empirically; Neumann/Moerkotte (TUM) continue exact-enumeration refinements.
 - Connections to worst-case-optimal joins and the AGM/polymatroid bound for cost lower-bounding.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)).
 
 ## 8. Future Work
 
@@ -100,6 +102,8 @@ $2^{O(n)}$ DP.
 - **[SOTA]** Moerkotte, Neumann. *Analysis of Two Existing and One New Dynamic Programming Algorithm for the Generation of Optimal Bushy Join Trees without Cross Products (DPccp).* VLDB, 2006. — [DBLP](https://dblp.org/rec/conf/vldb/MoerkotteN06.html)
 - **[SOTA]** Moerkotte, Neumann. *Dynamic Programming Strikes Back (DPhyp).* SIGMOD, 2008. — [DOI](https://doi.org/10.1145/1376616.1376672)
 - **[Survey]** Moerkotte. *Building Query Compilers.* (lecture notes / draft book), ongoing. — [PDF](https://pi3.informatik.uni-mannheim.de/~moer/querycompiler.pdf)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
 
 ## 10. Worked Example
 

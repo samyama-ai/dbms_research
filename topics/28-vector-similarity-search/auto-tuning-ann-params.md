@@ -4,11 +4,11 @@ title: "Right-sizing index parameters automatically"
 topic: 28-vector-similarity-search
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Right-sizing index parameters automatically
@@ -49,8 +49,10 @@ No problem-specific provable bound. Transferable guarantees: Bayesian optimizati
 ## 6. The Gap
 Open in theory, maturing in practice. Empirically, monotonicity and analytic cost models make tuning tractable and vendors ship advisors; but there is no proven sample complexity for *jointly* setting build-time knobs ($M,\mathit{efConstruction}$, bits) under expensive rebuilds, no regret guarantee robust to query drift, and no agreed benchmark for *auto-tuning quality* (vs. an oracle). Closing it needs (i) exploiting recall monotonicity to prove sample-efficient joint tuning, and (ii) drift-robust recall certification.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: learned recall/cost predictors that avoid full rebuilds by extrapolating from cheap proxies *(frontier — verify)*; per-query adaptive $\mathit{efSearch}/n_{\text{probe}}$ via query-difficulty models *(frontier — verify)*; constrained Bayesian optimization specialized to monotone recall–cost surfaces; and "recall-target" first-class APIs in vector DBs. Methodological roots in ML-based DB knob tuning (Pavlo/CMU OtterTune lineage) and learned query optimization. Contributors: vector-DB vendors, the ann-benchmarks community, and DB+ML systems labs.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Douze et al. (2025) on *The Faiss Library* ([DOI](https://doi.org/10.1109/tbdata.2025.3618474)); and Gao et al. (2024) on *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search* ([DOI](https://doi.org/10.1145/3654970)).
 
 ## 8. Future Work
 - Sample-complexity / regret bounds for joint build+query tuning under expensive rebuilds.
@@ -65,6 +67,8 @@ Active directions: learned recall/cost predictors that avoid full rebuilds by ex
 - **[Foundational]** B. Shahriari, K. Swersky, Z. Wang, R. P. Adams, N. de Freitas. *Taking the Human Out of the Loop: A Review of Bayesian Optimization.* Proceedings of the IEEE, 2016. — [DOI](https://doi.org/10.1109/JPROC.2015.2494218)
 - **[SOTA]** M. Aumüller, E. Bernhardsson, A. Faithfull. *ANN-Benchmarks: A Benchmarking Tool for Approximate Nearest Neighbor Algorithms.* Information Systems, 2020. — [arXiv](https://arxiv.org/abs/1807.05614) — [DOI](https://doi.org/10.1016/j.is.2019.02.006)
 - **[SOTA]** S. J. Subramanya, et al. *DiskANN: Fast Accurate Billion-point Nearest Neighbor Search on a Single Node.* NeurIPS, 2019. — [NeurIPS](https://proceedings.neurips.cc/paper/2019/hash/09853c7fb1d3f8ee67a61b6bf4a7f8e6-Abstract.html) — [DBLP](https://dblp.org/rec/conf/nips/SubramanyaDSKK19.html)
+- **[SOTA]** Matthijs Douze, Alexandr Guzhva, et al.. *The Faiss Library.* 2025. — [DOI](https://doi.org/10.1109/tbdata.2025.3618474)
+- **[SOTA]** Jianyang Gao, Cheng Long. *RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search.* 2024. — [DOI](https://doi.org/10.1145/3654970)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Determinism vs. throughput tradeoff"
 topic: 12-newsql-distributed-sql
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Determinism vs. throughput tradeoff
@@ -48,9 +48,11 @@ There is no tight, general lower bound proving an unavoidable determinism throug
 
 The gap is **genuinely open**: we lack a theory predicting, from workload statistics (contention, dependency structure, read/write-set predictability), whether determinism costs or saves throughput, and by how much. Upper bounds are largely empirical; matching lower bounds (an unconditional separation or an equivalence theorem) are missing. Closing it requires (1) a formal model relating reordering freedom to achievable makespan, and (2) lower bounds — possibly fine-grained or communication-complexity-based — showing when pre-ordering provably forfeits parallelism.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active: deterministic MVCC with finer intra-batch parallelism (Caracal lineage); hybrid systems that switch between deterministic and opportunistic execution per partition based on observed contention; and SLOG-style designs that keep determinism's replication benefits while restoring multi-region locality. Abadi's group (UMD), and systems groups at CMU and MIT continue this line *(frontier — verify)*. There is interest in formal complexity-theoretic separations between deterministic and non-deterministic transaction scheduling *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Cheng et al. (2024) on *Towards Optimal Transaction Scheduling* ([DOI](https://doi.org/10.14778/3681954.3681956)); and Hay et al. (2024) on *Batch-Schedule-Execute: On Optimizing Concurrent Deterministic Scheduling for Blockchains* ([DOI](https://doi.org/10.1109/srds64841.2024.00025)).
 
 ## 8. Future Work
 
@@ -67,6 +69,8 @@ Active: deterministic MVCC with finer intra-batch parallelism (Caracal lineage);
 - **[SOTA]** Ren, Li, Abadi. *SLOG: Serializable, Low-latency, Geo-replicated Transactions.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3342263.3342647)
 - **[SOTA]** Faleiro, Abadi. *Rethinking serializable multiversion concurrency control (Bohm).* VLDB, 2015. — [DOI](https://doi.org/10.14778/2809974.2809981)
 - **[Survey]** Abadi, Faleiro. *An Overview of Deterministic Database Systems.* Communications of the ACM, 2018. — [DOI](https://doi.org/10.1145/3181853)
+- **[SOTA]** Audrey Cheng, Aaron Kabcenell, et al.. *Towards Optimal Transaction Scheduling.* 2024. — [DOI](https://doi.org/10.14778/3681954.3681956)
+- **[SOTA]** Yaron Hay, Roy Friedman. *Batch-Schedule-Execute: On Optimizing Concurrent Deterministic Scheduling for Blockchains.* 2024. — [DOI](https://doi.org/10.1109/srds64841.2024.00025)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Optimal LSM Compaction Scheduling"
 topic: 11-nosql-kv
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal LSM Compaction Scheduling
@@ -53,9 +53,11 @@ The **RUM conjecture** (Athanassoulis et al., EDBT 2016) posits an inherent trad
 
 The static design space is essentially closed (tight Pareto characterizations). The **online dynamic** problem is genuinely open: there is no tight competitive analysis matching a lower bound for adversarial or even stochastic time-varying workloads, and the three-way trade-off lacks a clean impossibility theorem (the RUM conjecture remains a conjecture, not a proof). Closing the gap requires either a constant-competitive online scheduler with a matching lower bound, or a proof that no such constant exists.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: RL/learned compaction policies that adapt to workload drift (Idreos group, Harvard DASlab); robust tuning under uncertainty (*Endure* lineage); disaggregated/cloud-native LSM where compaction cost is offloaded to remote compute (e.g., RocksDB-Cloud, Neon-style separation) *(frontier — verify)*; and key-value separation (WiscKey, BlobDB) which changes the amplification calculus. There is growing interest in *workload-aware partial compaction* that picks sub-key-ranges rather than whole runs. Benchmarking via the *Endure/K-V-bench* harnesses continues.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yu et al. (2024) on *CAMAL: Optimizing LSM-trees via Active Learning* ([DOI](https://doi.org/10.1145/3677138)); and Liu et al. (2024) on *Structural Designs Meet Optimality: Exploring Optimized LSM-tree Structures in a Colossal Configuration Space* ([DOI](https://doi.org/10.1145/3654978)).
 
 ## 8. Future Work
 
@@ -70,8 +72,10 @@ Active directions: RL/learned compaction policies that adapt to workload drift (
 - **[SOTA]** Niv Dayan, Manos Athanassoulis, Stratos Idreos. *Monkey: Optimal Navigable Key-Value Store.* SIGMOD 2017. — [DOI](https://doi.org/10.1145/3035918.3064054)
 - **[SOTA]** Niv Dayan, Stratos Idreos. *Dostoevsky: Better Space-Time Trade-Offs for LSM-Tree Based Key-Value Stores via Adaptive Removal of Superfluous Merging.* SIGMOD 2018. — [DOI](https://doi.org/10.1145/3183713.3196927)
 - **[SOTA]** Andy Huynh, Harshal Chaudhari, Evimaria Terzi, Manos Athanassoulis. *Endure: A Robust Tuning Paradigm for LSM Trees under Workload Uncertainty.* VLDB 2022. — [DOI](https://doi.org/10.14778/3529337.3529345)
-- **[Foundational]** Manos Athanassoulis et al. *Designing Access Methods: The RUM Conjecture.* EDBT 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html)
+- **[Foundational]** Manos Athanassoulis et al. *Designing Access Methods: The RUM Conjecture.* EDBT 2016. — [DBLP](https://dblp.org/rec/conf/edbt/AthanassoulisKM16.html) — [DOI](https://doi.org/10.5441/002/edbt.2016.42)
 - **[Foundational]** Alok Aggarwal, Jeffrey Scott Vitter. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
+- **[SOTA]** Weiping Yu, Siqiang Luo, et al.. *CAMAL: Optimizing LSM-trees via Active Learning.* 2024. — [DOI](https://doi.org/10.1145/3677138)
+- **[SOTA]** Junfeng Liu, Fan Wang, et al.. *Structural Designs Meet Optimality: Exploring Optimized LSM-tree Structures in a Colossal Configuration Space.* 2024. — [DOI](https://doi.org/10.1145/3654978)
 
 ## 10. Worked Example
 

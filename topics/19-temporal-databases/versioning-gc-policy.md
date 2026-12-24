@@ -4,11 +4,11 @@ title: "Versioning Garbage Collection Policy"
 topic: 19-temporal-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Versioning Garbage Collection Policy
@@ -100,7 +100,7 @@ focus, with proposals for **per-tuple visibility deltas** and **decoupled retent
 
 ## 9. Key References
 - **[Foundational]** D. Lomet et al. *Transaction Time Support Inside a Database Engine* (Immortal DB
-  project). ICDE, 2006. — [DBLP](https://dblp.org/rec/conf/icde/LometBMS06.html)
+  project). ICDE, 2006. — [DBLP](https://dblp.org/rec/conf/icde/LometBMS06.html) — [DOI](https://doi.org/10.1109/icde.2006.162)
 - **[SOTA]** J. Böttcher, V. Leis, T. Neumann, A. Kemper. *Scalable Garbage Collection for
   In-Memory MVCC Systems.* PVLDB, 2019. — [DOI](https://doi.org/10.14778/3364324.3364328)
 - **[Foundational]** P. Bernstein, V. Hadzilacos, N. Goodman. *Concurrency Control and Recovery in Database

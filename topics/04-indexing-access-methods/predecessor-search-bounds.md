@@ -4,11 +4,11 @@ title: "Predecessor search optimality gaps"
 topic: 04-indexing-access-methods
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Predecessor search optimality gaps
@@ -61,10 +61,10 @@ Static predecessor is, for practical purposes, **closed** (matching $\Theta$ bou
 - Reconciling **learned-index** average-case optimality with cell-probe worst case.
 
 ## 9. Key References
-- **[Foundational]** P. van Emde Boas. *Preserving Order in a Forest in Less Than Logarithmic Time.* FOCS, 1975. — [DBLP](https://dblp.org/db/conf/focs/focs75.html)
+- **[Foundational]** P. van Emde Boas. *Preserving Order in a Forest in Less Than Logarithmic Time.* FOCS, 1975. — [DBLP](https://dblp.org/db/conf/focs/focs75.html) — [DOI](https://doi.org/10.1109/sfcs.1975.26)
 - **[Foundational]** M. Fredman, D. Willard. *Surpassing the Information-Theoretic Bound with Fusion Trees.* JCSS, 1993. — [DOI](https://doi.org/10.1016/0022-0000(93)90040-4)
-- **[SOTA]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043)
-- **[SOTA]** M. Pătraşcu, E. Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Computing, 2006. — [arXiv](https://arxiv.org/abs/cs/0502041)
+- **[SOTA]** M. Pătraşcu, M. Thorup. *Time-Space Trade-Offs for Predecessor Search.* STOC, 2006. — [arXiv](https://arxiv.org/abs/cs/0603043) — [DOI](https://doi.org/10.1145/1132516.1132551)
+- **[SOTA]** M. Pătraşcu, E. Demaine. *Logarithmic Lower Bounds in the Cell-Probe Model.* SIAM J. Computing, 2006. — [arXiv](https://arxiv.org/abs/cs/0502041) — [DOI](https://doi.org/10.1137/s0097539705447256)
 - **[Foundational]** A. Yao. *Should Tables Be Sorted?* JACM, 1981. — [DOI](https://doi.org/10.1145/322261.322274)
 - **[Survey]** K. G. Larsen. *Cell-Probe Lower Bounds for Data Structures* (survey / thesis material), 2013. — [PDF](https://cs.au.dk/~larsen/papers/dissertation.pdf)
 

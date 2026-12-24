@@ -4,11 +4,11 @@ title: "Optimizing recursive and fixpoint queries"
 topic: 02-query-optimization
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimizing recursive and fixpoint queries
@@ -61,9 +61,11 @@ Optimization machinery:
 
 The gap is **fundamental and open**. Two distinct chasms: (1) **Decidability** — for the full `WITH RECURSIVE`/Datalog-with-arithmetic language, termination and boundedness are undecidable, so no general cost-based optimizer can both guarantee termination and minimize cost; optimization must restrict to decidable fragments (linear, bounded, stratified). (2) **Cost modeling** — even for positive Datalog where PTIME bounds exist, the optimizer cannot predict per-iteration cardinalities (the fixpoint grows in data-dependent ways), so cost-based join ordering across iterations lacks accurate estimates; there is no accepted cost model for fixpoint computations. Production RDBMSs simply do not optimize recursion well, and there is no tight theory of *optimal* recursive plans. Closing the gap requires both (a) identifying maximal decidable, cost-modelable fragments and (b) accurate fixpoint cardinality estimation.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: (i) **semiring/Datalog$^\circ$ convergence theory** — characterizing termination and cost of non-Boolean recursion (Abo Khamis, Ngo, Pichler, Suciu; ongoing 2024–2026) *(frontier — verify)*; (ii) **worst-case-optimal joins inside recursion** and **factorized fixpoints** (Olteanu, TU Dortmund/Zürich; relationalAI) *(frontier — verify)*; (iii) **incremental/differential recursive evaluation** (DBSP, Differential Dataflow, Materialize) with provable incremental complexity; (iv) **cost-based recursion in RDBMSs** — research on reordering joins across iterations and estimating fixpoint cardinalities (TUM, CWI/DuckDB experiments) *(frontier — verify)*; (v) **learned cardinality for recursion / graph queries**. Industrial pull from graph databases and RelationalAI's Datalog-based engine. Key groups: RelationalAI, TUM, Oxford/Zürich (Olteanu), Soufflé team (Sydney/Oracle Labs).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2024) on *Evaluating Datalog over Semirings: A Grounding-based Approach* ([DOI](https://doi.org/10.1145/3651591)).
 
 ## 8. Future Work
 
@@ -78,10 +80,11 @@ Active directions: (i) **semiring/Datalog$^\circ$ convergence theory** — chara
 - **[Foundational]** F. Bancilhon, D. Maier, Y. Sagiv, J. D. Ullman. *Magic Sets and Other Strange Ways to Implement Logic Programs.* PODS, 1986. — [DOI](https://doi.org/10.1145/6012.15399)
 - **[Foundational]** S. Abiteboul, R. Hull, V. Vianu. *Foundations of Databases.* Addison-Wesley, 1995. — [DBLP](https://dblp.org/rec/books/aw/AbiteboulHV95.html)
 - **[Foundational]** H. Gaifman, H. Mairson, Y. Sagiv, M. Y. Vardi. *Undecidable Optimization Problems for Database Logic Programs.* JACM, 1993. — [DOI](https://doi.org/10.1145/174130.174142)
-- **[SOTA]** H. Q. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2014. — [arXiv](https://arxiv.org/abs/1310.3314)
+- **[SOTA]** H. Q. Ngo, C. Ré, A. Rudra. *Skew Strikes Back: New Developments in the Theory of Join Algorithms.* SIGMOD Record, 2014. — [arXiv](https://arxiv.org/abs/1310.3314) — [DOI](https://doi.org/10.1145/2590989.2590991)
 - **[SOTA]** B. Scholz, H. Jordan, P. Subotić, et al. *On Fast Large-Scale Program Analysis in Datalog (Soufflé).* CC, 2016. — [DOI](https://doi.org/10.1145/2892208.2892226)
-- **[SOTA]** M. Abo Khamis, H. Q. Ngo, R. Pichler, D. Suciu, Y. R. Wang. *Convergence of Datalog over (Pre-)Semirings.* PODS, 2022. — [arXiv](https://arxiv.org/abs/2105.14435)
+- **[SOTA]** M. Abo Khamis, H. Q. Ngo, R. Pichler, D. Suciu, Y. R. Wang. *Convergence of Datalog over (Pre-)Semirings.* PODS, 2022. — [arXiv](https://arxiv.org/abs/2105.14435) — [DOI](https://doi.org/10.1145/3604437.3604454)
 - **[Foundational]** N. Immerman. *Relational Queries Computable in Polynomial Time.* Information and Control, 1986. — [DOI](https://doi.org/10.1016/S0019-9958(86)80029-8)
+- **[SOTA]** Hangdong Zhao, Shaleen Deep, et al.. *Evaluating Datalog over Semirings: A Grounding-based Approach.* 2024. — [DOI](https://doi.org/10.1145/3651591)
 
 ## 10. Worked Example
 

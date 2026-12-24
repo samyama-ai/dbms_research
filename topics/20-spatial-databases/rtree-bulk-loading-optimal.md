@@ -4,11 +4,11 @@ title: "Optimal R-tree bulk-loading objective"
 topic: 20-spatial-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal R-tree bulk-loading objective
@@ -42,8 +42,10 @@ The general workload-optimal packing is **NP-hard** (via minimum rectangle-parti
 ## 6. The Gap
 The gap is between **provably optimal** workload-aware packing and the **heuristic/greedy or geometric-proxy** loaders used in practice. For uniform queries on uniform data, the gap is essentially closed (STR is near-optimal). For *skewed data and arbitrary workloads*, no polynomial algorithm with an approximation guarantee on the true probe-cost objective is known — that is the open core.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: **learned spatial indexes** (Kraska, Kipf, Nathan, Ding lineage) that fit the partition to the empirical workload and report large average-case gains; **theoretical analysis of when learned partitions beat STR** with provable competitive ratios *(frontier — verify)*; and **submodular / LP-relaxation formulations** of the expected-probe objective seeking constant-factor approximations. Spatiotemporal extensions optimize for moving-window and trajectory workloads.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Ming-xin et al. (2024) on *A Survey of Multi-Dimensional Indexes: Past and Future Trends* ([DOI](https://doi.org/10.1109/tkde.2024.3364183)).
 
 ## 8. Future Work
 - A polynomial $(1+\epsilon)$- or constant-factor approximation to expected node accesses under arbitrary $\mathcal{Q}$, or a matching hardness-of-approximation result.
@@ -56,6 +58,8 @@ Active threads: **learned spatial indexes** (Kraska, Kipf, Nathan, Ding lineage)
 - **[Foundational]** Y. García, M. López, S. Leutenegger. *A Greedy Algorithm for Bulk Loading R-trees (TGS).* ACM GIS, 1998. — [DBLP search](https://dblp.org/search?q=A+Greedy+Algorithm+for+Bulk+Loading+R-trees)
 - **[SOTA]** V. Nathan, J. Ding, M. Alizadeh, T. Kraska. *Learning Multi-Dimensional Indexes (Flood).* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3380579), [arXiv](https://arxiv.org/abs/1912.01668)
 - **[SOTA]** J. Qi, G. Liu, C. S. Jensen, et al. *Effectively Learning Spatial Indices (RSMI / LISA-lineage).* PVLDB, 2020. — [DOI](https://doi.org/10.14778/3407790.3407829)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Li Ming-xin, Hancheng Wang, et al.. *A Survey of Multi-Dimensional Indexes: Past and Future Trends.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3364183)
 
 ## 10. Worked Example
 

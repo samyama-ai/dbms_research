@@ -4,11 +4,11 @@ title: "Worst-case-optimal enumeration with delay guarantees"
 topic: 03-query-processing
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Worst-case-optimal enumeration with delay guarantees
@@ -42,9 +42,11 @@ The dichotomy's hardness side is **conditional/fine-grained**. For self-join-fre
 
 The static, self-join-free picture is **essentially closed**: the free-connex dichotomy is tight (up to the BMM/triangle hypotheses). The genuinely **open** parts: (1) **self-joins** break the dichotomy's assumptions — full characterization with self-joins is open; (2) **fine-grained delay/preprocessing trade-offs** for non-free-connex and cyclic queries (the exact Pareto frontier between preprocessing exponent and delay) are not fully tight; (3) **dynamic + ranked** simultaneously, and enumeration under aggregation/comparisons (FAQ-style), lack tight bounds; (4) bringing constant-delay enumeration to **practical engines** with real constants. So: partially solved — sharp for the core case, open at the edges and in practice.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Directions: (1) **ranked / any-$k$ enumeration** with tighter delay and dynamic updates (Gatterbauer, Yannakakis, Riedewald groups); (2) **dynamic constant-delay** beyond $q$-hierarchical, and trade-offs between amortized update time and delay (Schweikardt, Berkholz, Keppeler); (3) **enumeration for unions of CQs, queries with negation, and aggregation** (Kröll–Pichler–Skritek; Carmeli–Kröll on UCQ enumeration); (4) **direct-access** structures (return the $i$-th answer in sorted order in polylog time) generalizing enumeration (Carmeli et al., Bringmann–Carmeli–Mengel); (5) factorized/worst-case-optimal **systems** integration. *(frontier — verify)* 2025–2026 work reportedly tightens direct-access and dynamic ranked-enumeration trade-offs and explores enumeration under degree/FD constraints (PANDA-aware preprocessing). Groups: Schweikardt (HU Berlin), Carmeli/Kimelfeld (Technion), Olteanu (Zurich), Gatterbauer (Northeastern), Yannakakis.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deep et al. (2025) on *Ranked Enumeration of Conjunctive Query Results* ([DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)); and Tziavelis et al. (2025) on *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries* ([DOI](https://doi.org/10.1145/3734517)).
 
 ## 8. Future Work
 
@@ -62,6 +64,8 @@ Directions: (1) **ranked / any-$k$ enumeration** with tighter delay and dynamic 
 - **[SOTA]** Tziavelis, Ajwani, Gatterbauer, Riedewald, Yang. *Optimal Algorithms for Ranked Enumeration of Answers to Full Conjunctive Queries (any-$k$).* VLDB 2020. — [DOI](https://doi.org/10.14778/3397230.3397250)
 - **[SOTA]** Carmeli, Zeevi, Berkholz, Kimelfeld, Schweikardt. *Answering (Unions of) Conjunctive Queries using Random Access and Random-Order Enumeration.* PODS 2020 / ACM TODS 2022 (direct access). — [DOI](https://doi.org/10.1145/3375395.3387662)
 - **[Survey]** Schweikardt, Segoufin, Vigny. *Enumeration for FO Queries over Nowhere Dense Graphs / enumeration surveys.* PODS, 2018. — [DOI](https://doi.org/10.1145/3196959.3196971)
+- **[SOTA]** Shaleen Deep, Paraschos Koutris. *Ranked Enumeration of Conjunctive Query Results.* 2025. — [DOI](https://doi.org/10.46298/lmcs-21(2:14)2025)
+- **[SOTA]** Nikolaos Tziavelis, Wolfgang Gatterbauer, Mirek Riedewald. *Any-k Algorithms for Enumerating Ranked Answers to Conjunctive Queries.* 2025. — [DOI](https://doi.org/10.1145/3734517)
 
 ## 10. Worked Example
 

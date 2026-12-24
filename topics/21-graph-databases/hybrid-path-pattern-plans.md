@@ -4,11 +4,11 @@ title: "Multiway join plans mixing paths and patterns"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multiway join plans mixing paths and patterns
@@ -56,11 +56,13 @@ It is open because no optimizer is known to be simultaneously *worst-case-optima
 ## 6. The Gap
 Each paradigm is *individually* near-optimal (WCOJ for cyclic patterns, Yannakakis for acyclic, product graphs for paths), but the **interleaving** is open on two fronts: (1) **theory** — no algorithm/optimizer is known to be worst-case-optimal over the *combined* path+pattern plan space, since path outputs escape the AGM/$\mathsf{subw}$ framework; (2) **practice** — cardinality estimation for cyclic patterns and variable-length paths is so error-prone (G-CARE) that cost-based choices are unreliable. The gap is genuinely open: closing it needs a *unified cost model* and either a provably optimal hybrid algorithm or matching lower bounds showing none exists.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Embedding WCOJ + factorization into mainstream cost-based optimizers (Umbra, DuckDB-PGQ, Kùzu) *(frontier — verify)*.
 - Learned and sampling-based cardinality estimators for graph patterns; robust/pessimistic estimation with guarantees *(frontier — verify)*.
 - Optimizing GQL/SQL-PGQ bounded-path patterns jointly with subgraph patterns.
 - Groups: Waterloo (Salihoglu, Kùzu), TUM (Neumann/Freitag, Umbra), Oxford (Olteanu, factorized DBs), Washington/RelationalAI (Ré, Ngo, WCOJ + PANDA), SNU (Park, G-CARE).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhao et al. (2025) on *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics* ([DOI](https://doi.org/10.1145/3725283)); and Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)).
 
 ## 8. Future Work
 - A unified cost/size model spanning AGM, submodular width, factorization, and path outputs.
@@ -76,6 +78,8 @@ Each paradigm is *individually* near-optimal (WCOJ for cyclic patterns, Yannakak
 - **[SOTA]** Aberger, C. R., Lamb, A., Tu, S., Nötzli, A., Olukotun, K., Ré, C. *EmptyHeaded: A Relational Engine for Graph Processing.* SIGMOD 2017 / ACM TODS. — [DOI](https://doi.org/10.1145/3129246)
 - **[SOTA]** Freitag, M., Bandle, M., Schmidt, T., Kemper, A., Neumann, T. *Adopting Worst-Case Optimal Joins in Relational Database Systems.* VLDB 2020. — [DOI](https://doi.org/10.14778/3407790.3407797)
 - **[Survey/Benchmark]** Park, Y., Ko, S., Bhowmick, S. S., Kim, K., Hong, K., Han, W.-S. *G-CARE: A Framework for Performance Benchmarking of Cardinality Estimation Techniques for Subgraph Matching.* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3389702)
+- **[SOTA]** Junyi Zhao, Kai Su, et al.. *Debunking the Myth of Join Ordering: Toward Robust SQL Analytics.* 2025. — [DOI](https://doi.org/10.1145/3725283)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
 
 ## 10. Worked Example
 

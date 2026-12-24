@@ -4,11 +4,11 @@ title: "Top-k with expensive or ML predicates"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Top-k with expensive or ML predicates
@@ -41,9 +41,11 @@ Optimal **predicate placement with correlations / joins** is NP-hard (reduction 
 
 This is **genuinely open**. The classic theory (rank ordering, TA) does not cover the regime where (1) the score *is* the expensive object, (2) cheap proxies have *learned, data-dependent* error rather than worst-case bounds, and (3) **batched GPU/LLM inference** makes per-tuple cost non-additive and order-dependent. We lack: a cost model unifying proxy error, batch economics, and dollar/latency budgets; an instance-optimality notion for expensive-scorer top-$k$; and provable end-to-end guarantees for cascades of learned proxies. Systems (NoScope, SUPG, Lotus, Palimpzest) deliver empirical wins but with guarantees that are either heuristic or rely on calibration assumptions that adversarial inputs can violate. Closing it requires a theory of **optimal oracle-probing under learned bounds with batch-aware cost**.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Hot directions: **semantic query operators over LLMs** with cost-based optimization and proxy cascades — Lotus / semantic operators and Palimpzest emphasize optimizing accuracy–cost–latency tradeoffs for LLM top-$k$/filter/join *(frontier — verify)*; **model cascades and learned proxies with statistical guarantees** (Stanford DAWN lineage: Kang, Zaharia, Bailis); **approximate selection/aggregation with confidence** (SUPG, TASTI); **ANN-as-proxy + exact re-rank** in vector DBs. Batch-aware and budget-aware planning, and conformal-prediction-style guarantees for proxy calibration, are emerging. People/groups: Zaharia, Guestrin, Bailis (Stanford/DBOS), Madden, Cafarella (MIT, Palimpzest), Kandula/Chaudhuri (Microsoft, probabilistic predicates), Kang (Illinois).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Patel et al. (2025) on *Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS* ([DOI](https://doi.org/10.14778/3749646.3749685)); and Zeighami et al. (2025) on *Cut Costs, Not Accuracy: LLM-Powered Data Processing with Guarantees* ([DOI](https://doi.org/10.1145/3769776)).
 
 ## 8. Future Work
 
@@ -56,11 +58,13 @@ Hot directions: **semantic query operators over LLMs** with cost-based optimizat
 ## 9. Key References
 
 - **[Foundational]** Hellerstein, Stonebraker. *Predicate Migration: Optimizing Queries with Expensive Predicates.* SIGMOD, 1993. — [DOI](https://doi.org/10.1145/170036.170078)
-- **[Foundational]** Fagin, Lotem, Naor. *Optimal Aggregation Algorithms for Middleware.* PODS 2001 / JCSS, 2003. — [arXiv](https://arxiv.org/abs/cs/0204046)
+- **[Foundational]** Fagin, Lotem, Naor. *Optimal Aggregation Algorithms for Middleware.* PODS 2001 / JCSS, 2003. — [arXiv](https://arxiv.org/abs/cs/0204046) — [DOI](https://doi.org/10.1016/s0022-0000(03)00026-6)
 - **[SOTA]** Lu, Chowdhery, Kandula, Chaudhuri. *Accelerating Machine Learning Inference with Probabilistic Predicates.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3183751)
 - **[SOTA]** Kang, Emmons, Abuzaid, Bailis, Zaharia. *NoScope: Optimizing Neural Network Queries over Video at Scale.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1703.02529)
-- **[SOTA]** Kang, Guibas, Bailis, Hashimoto, Zaharia. *Approximate Selection with Guarantees using Proxies (SUPG).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2004.00827)
+- **[SOTA]** Kang, Guibas, Bailis, Hashimoto, Zaharia. *Approximate Selection with Guarantees using Proxies (SUPG).* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2004.00827) — [DOI](https://doi.org/10.14778/3407790.3407804)
 - **[SOTA]** Liu, Russo, Cafarella, Madden et al. *Palimpzest: Optimizing AI-Powered Analytics with Declarative Query Processing.* CIDR, 2025 *(frontier — verify)*. — [arXiv](https://arxiv.org/abs/2405.14696)
+- **[SOTA]** Liana Patel, Siddharth Jha, et al.. *Semantic Operators and Their Optimization: Enabling LLM-Based Data Processing with Accuracy Guarantees in LOTUS.* 2025. — [DOI](https://doi.org/10.14778/3749646.3749685)
+- **[SOTA]** Sepanta Zeighami, Shreya Shankar, Aditya Parameswaran. *Cut Costs, Not Accuracy: LLM-Powered Data Processing with Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3769776)
 
 ## 10. Worked Example
 

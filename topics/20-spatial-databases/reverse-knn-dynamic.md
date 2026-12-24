@@ -4,11 +4,11 @@ title: "Reverse kNN with dynamic updates"
 topic: 20-spatial-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Reverse kNN with dynamic updates
@@ -49,8 +49,10 @@ The binding limits are **dimension-driven and cell-probe**: exact nearest-neighb
 ## 6. The Gap
 **Low-dimensional, static or lightly-dynamic** RkNN is solved — tight output-sensitive query bounds and update-friendly pruning. The gap is on two axes simultaneously: **high dimension** (where exact answers are exponential-size and exact queries provably near-linear) and **high update rate** (where maintaining $\mathrm{kNNdist}$ / influence zones is expensive). No structure gives exact, sublinear, dynamic RkNN in high $d$ — and cell-probe bounds suggest none can with near-linear space. The honest open question is the best achievable space/query/update trade-off and how much approximation buys.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: graph-index (HNSW-style) approximate RkNN with empirical recall but no exactness guarantee *(frontier — verify)*; continuous/streaming RkNN with incrementally maintained influence zones; RkNN over road networks and trajectories; and learned pruning predictors that cut verification cost. Aggregate / count-only RkNN (for facility-location and influence analysis) is studied via coresets. Groups: Tao, Papadias, Cheema, Lin, Zhang, Yiu (RkNN algorithms); Andoni–Indyk lineage (high-dimensional NN lower/upper bounds). Provable dynamic high-$d$ trade-offs remain an open frontier *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Song et al. (2024) on *Efficient Reverse k Approximate Nearest Neighbor Search Over High-Dimensional Vectors* ([DOI](https://doi.org/10.1109/icde60146.2024.00325)); and Bai et al. (2026) on *RT-RkNN: Reverse k Nearest Neighbor Queries as a Graphics Ray Casting Problem* ([DOI](https://doi.org/10.14778/3819518.3819527)).
 
 ## 8. Future Work
 - Tight space/query/update trade-offs for exact dynamic RkNN parameterized by $d$.
@@ -65,6 +67,8 @@ Active directions: graph-index (HNSW-style) approximate RkNN with empirical reca
 - **[SOTA]** Cheema, Lin, W. Zhang, Y. Zhang. *Influence Zone: Efficiently Processing Reverse k Nearest Neighbors Queries.* ICDE, 2011. — [DOI](https://doi.org/10.1109/ICDE.2011.5767904)
 - **[Foundational]** Andoni, Indyk, Patrascu. *On the Optimality of the Dimensionality Reduction Method / Lower Bounds for Nearest Neighbor.* FOCS, 2006. — [DOI](https://doi.org/10.1109/FOCS.2006.56)
 - **[Survey]** Yang, Cheema, Lin, Zhang. *Reverse k Nearest Neighbors Queries and Spatial Reverse Top-k Queries.* VLDB Journal, 2017. — [DOI](https://doi.org/10.1007/s00778-016-0445-2)
+- **[SOTA]** Yitong Song, Kai Wang, et al.. *Efficient Reverse k Approximate Nearest Neighbor Search Over High-Dimensional Vectors.* 2024. — [DOI](https://doi.org/10.1109/icde60146.2024.00325)
+- **[SOTA]** Zhengyang Bai, Peng Chen, Mohamed Wahib. *RT-RkNN: Reverse k Nearest Neighbor Queries as a Graphics Ray Casting Problem.* 2026. — [DOI](https://doi.org/10.14778/3819518.3819527)
 
 ## 10. Worked Example
 

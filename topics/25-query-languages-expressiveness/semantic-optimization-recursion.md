@@ -4,11 +4,11 @@ title: "Semantic Query Optimization with Recursion"
 topic: 25-query-languages-expressiveness
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Semantic Query Optimization with Recursion
@@ -54,11 +54,13 @@ For SQO over **non-recursive** CQ/UCQ under weakly-acyclic TGDs+EGDs, chase term
 
 The gap is **qualitative, not just quantitative**: in the unrestricted case there is a hard undecidability barrier, so no algorithm can be both sound and complete. The genuinely open problem is to carve out the *largest practically useful fragment* of recursive queries + constraint classes for which provable, automatic SQO (especially recursion-pruning and acyclicity detection) is decidable and tractable — and to give sound-but-incomplete rewrite systems with cost-model guarantees outside it. This is open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - Constraint-aware reasoning at scale in the **Vadalog/Warded Datalog$^\pm$** line (Gottlob, Sallinger, Bellomarini) — extending termination and rewriting guarantees to richer ontological constraints. *(frontier — verify)* recent work on cost-based selection among provably-equivalent chase-rewrites.
 - **Provenance-guided pruning** of recursive programs and incremental/differential Datalog SQO (groups around Soufflé and around DDlog/Differential Dataflow).
 - Decidable SQO for **recursive queries over knowledge graphs** under existential rules (*(frontier — verify)* — integration with PG-Keys / SQL/PGQ recursive path constraints).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ivliev et al. (2024) on *Nemo: Your Friendly and Versatile Rule Reasoning Toolkit* ([DOI](https://doi.org/10.24963/kr.2024/70)).
 
 ## 8. Future Work
 
@@ -74,6 +76,7 @@ The gap is **qualitative, not just quantitative**: in the unrestricted case ther
 - **[SOTA]** Calì, Gottlob, Kifer. *Taming the Infinite Chase: Query Answering under Expressive Relational Constraints.* JAIR, 2013. — [DOI](https://doi.org/10.1613/jair.3873)
 - **[SOTA]** Bellomarini, Gottlob, Sallinger. *The Vadalog System: Datalog-based Reasoning for Knowledge Graphs.* PVLDB, 2018. — [DOI](https://doi.org/10.14778/3213880.3213888)
 - **[Survey]** Deutsch, Nash, Remmel. *The Chase Revisited.* PODS, 2008. — [DOI](https://doi.org/10.1145/1376916.1376938)
+- **[SOTA]** Alex Ivliev, Lukas Gerlach, et al.. *Nemo: Your Friendly and Versatile Rule Reasoning Toolkit.* 2024. — [DOI](https://doi.org/10.24963/kr.2024/70)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Lower Bounds for Lock-Free Ordered Maps"
 topic: 14-main-memory-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower Bounds for Lock-Free Ordered Maps
@@ -44,8 +44,10 @@ Best constructions: KiWi achieves lock-free `put`/`get` with linearizable scans 
 ## 6. The Gap
 The general non-commutativity bound ($\Omega(1)$ fence) is far below the $O(\log N)$ + versioning-space cost of the best constructions. It is **open** whether range-scan consistency forces super-constant per-update overhead, or whether the vCAS-style $O(1)$ amortized overhead is provably optimal, and what the minimum *space* for snapshot metadata is. Closing it needs an ordered-map-specific lower bound that accounts for both the multi-key scan and the unbounded key space.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Directions: (i) tight space lower bounds for versioned snapshots *(frontier — verify)*; (ii) extending vCAS wait-free snapshot reads to multi-dimensional and interval scans; (iii) "history-bounded" lower bounds tying scan cost to concurrency degree. Groups: CMU (Blelloch, Ben-David), Technion (Petrank, Basin/Bortnikov), Tel Aviv (Attiya), Calgary/MPI (Woelfel).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Jayanti et al. (2024) on *MemSnap: A Fast Adaptive Snapshot Algorithm for RMWable Shared-Memory* ([DOI](https://doi.org/10.1145/3662158.3662820)); and Wang et al. (2024) on *CUBIT: Concurrent Updatable Bitmap Indexing* ([DOI](https://doi.org/10.14778/3705829.3705854)).
 
 ## 8. Future Work
 - A provably tight per-operation and per-byte lower bound for lock-free ordered maps with consistent scans.
@@ -57,8 +59,10 @@ Directions: (i) tight space lower bounds for versioned snapshots *(frontier — 
 - **[Foundational]** Herlihy, M. *Wait-Free Synchronization.* TOPLAS, 1991. — [DOI](https://doi.org/10.1145/114005.102808)
 - **[SOTA]** Attiya, H., Guerraoui, R., Hendler, D., Kuznetsov, P., Michael, M., Vechev, M. *Laws of Order: Expensive Synchronization in Concurrent Algorithms Cannot Be Eliminated.* POPL, 2011. — [DOI](https://doi.org/10.1145/1925844.1926442)
 - **[SOTA]** Basin, D., et al. *KiWi: A Key-Value Map for Scalable Real-Time Analytics.* PPoPP, 2017. — [DOI](https://doi.org/10.1145/3018743.3018761)
-- **[SOTA]** Wei, Y., Ben-David, N., Blelloch, G., et al. *Constant-Time Snapshots with Applications to Concurrent Data Structures.* PPoPP, 2021. — [arXiv](https://arxiv.org/abs/2007.02372)
+- **[SOTA]** Wei, Y., Ben-David, N., Blelloch, G., et al. *Constant-Time Snapshots with Applications to Concurrent Data Structures.* PPoPP, 2021. — [arXiv](https://arxiv.org/abs/2007.02372) — [DOI](https://doi.org/10.1145/3437801.3441602)
 - **[SOTA]** Levandoski, J., Lomet, D., Sengupta, S. *The Bw-Tree: A B-tree for New Hardware Platforms.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544834)
+- **[SOTA]** Prasad Jayanti, Siddhartha Visveswara Jayanti, Sucharita Jayanti. *MemSnap: A Fast Adaptive Snapshot Algorithm for RMWable Shared-Memory.* 2024. — [DOI](https://doi.org/10.1145/3662158.3662820)
+- **[SOTA]** Junchang Wang, Manos Athanassoulis. *CUBIT: Concurrent Updatable Bitmap Indexing.* 2024. — [DOI](https://doi.org/10.14778/3705829.3705854)
 
 ## 10. Worked Example
 

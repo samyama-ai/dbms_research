@@ -4,11 +4,11 @@ title: "Persistent-memory logging and recovery"
 topic: 29-hardware-conscious-db
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Persistent-memory logging and recovery
@@ -71,7 +71,7 @@ Active threads: (i) porting PMEM durability results to **CXL Type-3 / CXL.mem** 
 - **[Foundational]** Izraelevitz, J., Mendes, H., Scott, M. L. *Linearizability of Persistent Memory Objects under a Full-System-Crash Failure Model.* DISC, 2016. — [DOI](https://doi.org/10.1007/978-3-662-53426-7_23) — [DBLP](https://dblp.org/rec/conf/wdag/IzraelevitzMS16.html)
 - **[SOTA]** Arulraj, J., Perron, M., Pavlo, A. *Write-Behind Logging.* PVLDB, 2016. — [DOI](https://doi.org/10.14778/3025111.3025116) — [DBLP](https://dblp.org/rec/journals/pvldb/ArulrajPP16.html)
 - **[SOTA]** Lee, S. K. et al. *RECIPE: Converting Concurrent DRAM Indexes to Persistent-Memory Indexes.* SOSP, 2019. — [DOI](https://doi.org/10.1145/3341301.3359635) — [DBLP](https://dblp.org/rec/conf/sosp/LeeMKKC19.html)
-- **[SOTA]** Wen, H. et al. *Montage: A General System for Buffered Durably Linearizable Data Structures.* PPoPP, 2021. — [arXiv](https://arxiv.org/abs/2009.13701) — [DBLP](https://dblp.org/rec/conf/ppopp/WenCDJVS21.html)
+- **[SOTA]** Wen, H. et al. *Montage: A General System for Buffered Durably Linearizable Data Structures.* PPoPP, 2021. — [arXiv](https://arxiv.org/abs/2009.13701) — [DBLP](https://dblp.org/rec/conf/ppopp/WenCDJVS21.html) — [DOI](https://doi.org/10.4230/lipics.disc.2020.52)
 - **[Survey]** Pelley, S., Chen, P. M., Wenisch, T. F. *Memory Persistency.* ISCA, 2014. — [DOI](https://doi.org/10.1145/2678373.2665712) — [DBLP](https://dblp.org/rec/conf/isca/PelleyCW14.html)
 
 ## 10. Worked Example

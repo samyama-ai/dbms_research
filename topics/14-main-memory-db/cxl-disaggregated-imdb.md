@@ -4,11 +4,11 @@ title: "CXL-Disaggregated In-Memory Database"
 topic: 14-main-memory-db
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # CXL-Disaggregated In-Memory Database
@@ -41,8 +41,10 @@ Any index over $N$ keys with local capacity $M_0$ must, in the worst case, incur
 ## 6. The Gap
 There is **no settled cost model** for CXL's non-uniform byte-addressable hierarchy (people borrow the binary $(B,M)$ model or RDMA message models, both imperfect), and consequently no tight upper/lower-bound pair for index lookup or transaction commit *as a function of the tier-latency vector*. Empirically the hardware is new, variable across vendors, and 2.0/3.0 coherent-pooling features are partially deployed — so claims are measurement-driven and not yet theory-matched. Genuinely empirically-open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Threads: CXL-aware buffer managers and tiered B-trees with hardware-cache-conscious far layouts; offloading concurrency control / version validation to keep synchronization local; transactional use of CXL 3.0 **coherent shared memory pools** across hosts *(frontier — verify)*; learned hot/cold classification for placement. Groups: Microsoft Research (Pond/Azure), Meta (TPP), CMU-DB (Pavlo), TUM (Neumann/Leis), UCSD/UW systems, Korea (KAIST/SNU CXL groups).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Yang et al. (2025) on *Unlocking the Potential of CXL for Disaggregated Memory in Cloud-Native Databases* ([DOI](https://doi.org/10.1145/3722212.3724460)); and Wang et al. (2024) on *Rcmp: Reconstructing RDMA-Based Memory Disaggregation via CXL* ([DOI](https://doi.org/10.1145/3634916)).
 
 ## 8. Future Work
 - A non-uniform multi-tier byte-addressable cost model with matching index lower bounds.
@@ -51,11 +53,13 @@ Threads: CXL-aware buffer managers and tiered B-trees with hardware-cache-consci
 
 ## 9. Key References
 - **[Foundational]** Aggarwal, A., Vitter, J. S. *The Input/Output Complexity of Sorting and Related Problems.* CACM, 1988. — [DOI](https://doi.org/10.1145/48529.48535)
-- **[Foundational]** Frigo, M., Leiserson, C., Prokop, H., Ramachandran, S. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html)
-- **[SOTA]** Li, H., et al. *Pond: CXL-Based Memory Pooling Systems for Cloud Platforms.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2203.00241)
-- **[SOTA]** Maruf, H. A., et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered Memory.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2206.02878)
-- **[SOTA]** Wang, Q., et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320)
+- **[Foundational]** Frigo, M., Leiserson, C., Prokop, H., Ramachandran, S. *Cache-Oblivious Algorithms.* FOCS, 1999. — [DBLP](https://dblp.org/rec/conf/focs/FrigoLPR99.html) — [DOI](https://doi.org/10.1109/sffcs.1999.814600)
+- **[SOTA]** Li, H., et al. *Pond: CXL-Based Memory Pooling Systems for Cloud Platforms.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2203.00241) — [DOI](https://doi.org/10.1145/3575693.3578835)
+- **[SOTA]** Maruf, H. A., et al. *TPP: Transparent Page Placement for CXL-Enabled Tiered Memory.* ASPLOS, 2023. — [arXiv](https://arxiv.org/abs/2206.02878) — [DOI](https://doi.org/10.1145/3582016.3582063)
+- **[SOTA]** Wang, Q., et al. *Sherman: A Write-Optimized Distributed B+Tree Index on Disaggregated Memory.* SIGMOD, 2022. — [arXiv](https://arxiv.org/abs/2112.07320) — [DOI](https://doi.org/10.1145/3514221.3517824)
 - **[Survey]** Bansal, N., Buchbinder, N., Naor, J. *A Primal-Dual Randomized Algorithm for Weighted Paging.* JACM, 2012. — [DOI](https://dl.acm.org/doi/10.1145/2339123.2339126)
+- **[SOTA]** Xinjun Yang, Yingqiang Zhang, et al.. *Unlocking the Potential of CXL for Disaggregated Memory in Cloud-Native Databases.* 2025. — [DOI](https://doi.org/10.1145/3722212.3724460)
+- **[SOTA]** Zhonghua Wang, Yixing Guo, et al.. *Rcmp: Reconstructing RDMA-Based Memory Disaggregation via CXL.* 2024. — [DOI](https://doi.org/10.1145/3634916)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Multidimensional learned indexes"
 topic: 04-indexing-access-methods
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Multidimensional learned indexes
@@ -44,8 +44,10 @@ The relevant lower bounds are classical **cell-probe / pointer-machine** bounds 
 ## 6. The Gap
 Empirically excellent, theoretically ungrounded. The gap: combining (i) classical worst-case guarantees, (ii) learned-model average-case speedup, and (iii) efficient dynamic updates in $d\ge 2$. It is open whether all three are jointly achievable or whether a formal tradeoff forbids it. Closing it needs either a hybrid with a guaranteed fallback (model + classical backbone with proven bounds) or a lower bound showing learned multidim indexes cannot dominate.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active directions: **updatable** learned multidim indexes with bounded reorganization cost; **distribution-shift-robust** designs with worst-case fallbacks; learned indexes for high-dimensional **vector / ANN** search (overlapping with HNSW/IVF), and benchmarking frameworks (SOSD, and multidim analogues) for honest worst-case evaluation. Groups: Kraska / Tim Kraska's group (MIT, "SageDB" / instance-optimized DBs), Ferragina & Vinciguerra (Pisa, PGM), Stratos Idreos (Harvard). *(frontier — verify)* recent work claiming worst-case-bounded updatable multidim learned indexes and learned indexes that provably interleave with ANN structures.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Al-Mamun et al. (2025) on *A Survey of Learned Indexes for the Multi-dimensional Space* ([DOI](https://doi.org/10.1145/3768575)); and Liu et al. (2025) on *How good are multi-dimensional learned indexes? An experimental survey* ([DOI](https://doi.org/10.1007/s00778-024-00893-6)).
 
 ## 8. Future Work
 - A multidim learned index with proven worst-case query/update bounds and learned speedup.
@@ -53,11 +55,13 @@ Active directions: **updatable** learned multidim indexes with bounded reorganiz
 - Unification with ANN/vector indexing and with cost-based query optimization (instance-optimized DBs).
 
 ## 9. Key References
-- **[Foundational]** Tim Kraska, Alex Beutel, Ed H. Chi, Jeffrey Dean, Neoklis Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208)
+- **[Foundational]** Tim Kraska, Alex Beutel, Ed H. Chi, Jeffrey Dean, Neoklis Polyzotis. *The Case for Learned Index Structures.* SIGMOD, 2018. — [arXiv](https://arxiv.org/abs/1712.01208) — [DOI](https://doi.org/10.1145/3183713.3196909)
 - **[SOTA]** Paolo Ferragina, Giorgio Vinciguerra. *The PGM-index: A Fully-Dynamic Compressed Learned Index with Provable Worst-Case Bounds.* VLDB, 2020. — [DOI](https://doi.org/10.14778/3389133.3389135)
 - **[SOTA]** Vikram Nathan, Jialin Ding, Mohammad Alizadeh, Tim Kraska. *Learning Multi-Dimensional Indexes (Flood).* SIGMOD, 2020. — [DOI](https://doi.org/10.1145/3318464.3380579)
-- **[SOTA]** Jialin Ding, Vikram Nathan, Mohammad Alizadeh, Tim Kraska. *Tsunami: A Learned Multi-dimensional Index for Correlated Data and Skewed Workloads.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.13282)
+- **[SOTA]** Jialin Ding, Vikram Nathan, Mohammad Alizadeh, Tim Kraska. *Tsunami: A Learned Multi-dimensional Index for Correlated Data and Skewed Workloads.* VLDB, 2020. — [arXiv](https://arxiv.org/abs/2006.13282) — [DOI](https://doi.org/10.14778/3425879.3425880)
 - **[Foundational]** Bernard Chazelle. *Lower Bounds for Orthogonal Range Searching.* JACM, 1990. — [DOI](https://doi.org/10.1145/77600.77614)
+- **[SOTA]** Abdullah Al-Mamun, Hao Wu, et al.. *A Survey of Learned Indexes for the Multi-dimensional Space.* 2025. — [DOI](https://doi.org/10.1145/3768575)
+- **[SOTA]** Qiyu Liu, Maocheng Li, et al.. *How good are multi-dimensional learned indexes? An experimental survey.* 2025. — [DOI](https://doi.org/10.1007/s00778-024-00893-6)
 
 ## 10. Worked Example
 

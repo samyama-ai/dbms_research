@@ -4,11 +4,11 @@ title: "Privacy-Preserving Query Auditing"
 topic: 24-privacy-encrypted-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Privacy-Preserving Query Auditing
@@ -64,7 +64,7 @@ The gap is **open** on the utility frontier. We have a *correct* notion (simulat
 - **[Foundational]** Kleinberg, Papadimitriou, Raghavan. *Auditing Boolean Attributes.* PODS, 2000. — [DOI](https://doi.org/10.1016/S0022-0000(02)00036-3) — [DBLP](https://dblp.org/rec/conf/pods/KleinbergPR00.html)
 - **[Foundational]** Dinur, Nissim. *Revealing Information While Preserving Privacy.* PODS, 2003. — [DOI](https://doi.org/10.1145/773153.773173)
 - **[Foundational]** Kenthapadi, Mishra, Nissim. *Simulatable Auditing.* PODS, 2005. — [DOI](https://doi.org/10.1145/1065167.1065183)
-- **[SOTA]** Nabar, Marthi, Kenthapadi, Mishra, Motwani. *Towards Robustness in Query Auditing.* VLDB, 2006. — [DBLP search](https://dblp.org/search?q=Towards+Robustness+in+Query+Auditing)
+- **[SOTA]** Nabar, Marthi, Kenthapadi, Mishra, Motwani. *Towards Robustness in Query Auditing.* VLDB, 2006. — [DBLP search](https://dblp.org/search?q=Towards+Robustness+in+Query+Auditing) — [DOI](https://doi.org/10.5555/1182635.1164142)
 - **[SOTA]** Rogers, Roth, Ullman, Vadhan. *Privacy Odometers and Filters: Pay-as-you-Go Composition.* NeurIPS, 2016. — [arXiv](https://arxiv.org/abs/1605.08294)
 - **[Survey]** Adam, Wortmann. *Security-Control Methods for Statistical Databases: A Comparative Study.* ACM Computing Surveys, 1989. — [DOI](https://doi.org/10.1145/76894.76895)
 

@@ -4,11 +4,11 @@ title: "Dynamic quorum reconfiguration without stalls"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Dynamic quorum reconfiguration without stalls
@@ -48,9 +48,11 @@ FLP: deterministic agreement on a *total order* of configurations is impossible 
 
 The *safety* side is essentially solved: multiple protocols (RAMBO, Vertical/Matchmaker Paxos, DynaStore, Raft) reconfigure with proven linearizability. The open part is **fully stall-free, optimal-latency reconfiguration under adversarial conditions**: avoiding any availability dip during *concurrent* reconfigurations, partitions overlapping the handover, and rapid churn; and characterizing the *minimum* cross-config overhead. Whether one can reconfigure with **zero** added latency on every operation (not just the common case) and with optimal message complexity is not tightly settled — hence partially-solved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Matchmaker Paxos / reconfiguration-off-the-critical-path (Whittaker, Hellerstein, et al.) and verified reconfiguration in TLA+/Ivy for Raft and Paxos variants are active *(frontier — verify)*. Interest in **leaderless** (EPaxos-style) and Byzantine reconfiguration (BFT-SMaRt, dynamic DAG-BFT like Narwhal/Bullshark membership changes) is rising *(frontier — verify)*. Groups: UC Berkeley (Hellerstein), MIT/Technion (Keidar, Malkhi lineage), VMware Research, and the etcd/raft and consensus-verification communities.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Xiong et al. (2025) on *ReCraft: Self-Contained Split, Merge, and Membership Change of Raft Protocol* ([DOI](https://doi.org/10.1109/dsn64029.2025.00028)).
 
 ## 8. Future Work
 
@@ -65,6 +67,7 @@ Matchmaker Paxos / reconfiguration-off-the-critical-path (Whittaker, Hellerstein
 - **[SOTA]** M. K. Aguilera, I. Keidar, D. Malkhi, A. Shraer. *Dynamic Atomic Storage Without Consensus (DynaStore).* JACM, 2011. — [DOI](https://doi.org/10.1145/1944345.1944348)
 - **[SOTA]** D. Ongaro, J. Ousterhout. *In Search of an Understandable Consensus Algorithm (Raft).* USENIX ATC, 2014. — [USENIX](https://www.usenix.org/conference/atc14/technical-sessions/presentation/ongaro)
 - **[SOTA]** M. Whittaker, et al. *Matchmaker Paxos: A Reconfigurable Consensus Protocol.* JSys / arXiv:2007.09468, 2021. — [arXiv](https://arxiv.org/abs/2007.09468)
+- **[SOTA]** Kezhi Xiong, Soonwon Moon, et al.. *ReCraft: Self-Contained Split, Merge, and Membership Change of Raft Protocol.* 2025. — [DOI](https://doi.org/10.1109/dsn64029.2025.00028)
 
 ## 10. Worked Example
 

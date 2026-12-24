@@ -4,11 +4,11 @@ title: "Atomic commit without blocking under partitions"
 topic: 12-newsql-distributed-sql
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Atomic commit without blocking under partitions
@@ -64,7 +64,7 @@ The gap is conceptual rather than a numeric ratio: under crash faults with event
 - **[Foundational]** T. Chandra, S. Toueg. *Unreliable Failure Detectors for Reliable Distributed Systems.* JACM, 1996. — [DOI](https://doi.org/10.1145/226643.226647)
 - **[Foundational]** S. Gilbert, N. Lynch. *Brewer's Conjecture and the Feasibility of CAP Services.* SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 - **[SOTA]** A. Thomson et al. *Calvin: Fast Distributed Transactions for Partitioned Database Systems.* SIGMOD, 2012. — [DOI](https://doi.org/10.1145/2213836.2213838)
-- **[SOTA]** J. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett)
+- **[SOTA]** J. Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [USENIX](https://www.usenix.org/conference/osdi12/technical-sessions/presentation/corbett) — [DOI](https://doi.org/10.5555/2387880.2387905)
 
 ## 10. Worked Example
 

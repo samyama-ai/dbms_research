@@ -4,11 +4,11 @@ title: "Joint Physical Design Optimization"
 topic: 35-autonomous-db
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Joint Physical Design Optimization
@@ -56,10 +56,12 @@ A key theoretical object is the **price of decomposition**: the worst-case ratio
 ## 6. The Gap
 **Genuinely open.** We lack (a) any poly-time *joint* approximation beating serial composition for the realistic non-submodular case, and (b) tight bounds on the price of decomposition (only loose constants known). Lower bounds (DkS, Feige) bite under synergy; upper bounds need submodularity. Closing the gap means either a structural tameness result for cross-type interactions or a sharper hardness reduction specific to heterogeneous physical design.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned/RL co-tuners** selecting indexes+MVs+partitions in one policy; analysis of when joint policies provably dominate serial ones is nascent. *(frontier — verify)*
 - ILP/Lagrangian solvers with budget sharing and anytime guarantees; column-generation over candidate structures.
 - Microsoft GSL (DTA lineage), IBM (Design Advisor), HPI, CMU/MIT learned-systems labs; theory contributions from the submodular-optimization community (Vondrák, Chekuri, Feldman). *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Mozaffari et al. (2024) on *Self-tuning Database Systems: A Systematic Literature Review of Automatic Database Schema Design and Tuning* ([DOI](https://doi.org/10.1145/3665323)).
 
 ## 8. Future Work
 - Tight bounds on the price of decomposition across structure types.
@@ -71,9 +73,10 @@ A key theoretical object is the **price of decomposition**: the worst-case ratio
 - **[Foundational]** S. Agrawal, S. Chaudhuri, V. Narasayya. *Automated Selection of Materialized Views and Indexes for SQL Databases.* VLDB, 2000. — [PDF](https://www.vldb.org/conf/2000/P496.pdf)
 - **[Foundational]** D. Zilio, et al. *DB2 Design Advisor: Integrated Automatic Physical Database Design.* VLDB, 2004. — [DBLP](https://dblp.org/rec/conf/vldb/ZilioRLLSGF04.html)
 - **[Foundational]** G. Calinescu, C. Chekuri, M. Pál, J. Vondrák. *Maximizing a Monotone Submodular Function Subject to a Matroid Constraint.* SIAM J. Computing, 2011. — [DOI](https://doi.org/10.1137/080733991)
-- **[SOTA]** S. Papadomanolakis, A. Ailamaki. *An Integer Linear Programming Approach to Database Design.* ICDE Workshops, 2007. — [PDF](https://www.cs.cmu.edu/~ddash/papers/smdb07.pdf)
+- **[SOTA]** S. Papadomanolakis, A. Ailamaki. *An Integer Linear Programming Approach to Database Design.* ICDE Workshops, 2007. — [PDF](https://www.cs.cmu.edu/~ddash/papers/smdb07.pdf) — [DOI](https://doi.org/10.1109/icdew.2007.4401027)
 - **[SOTA]** S. Chaudhuri, V. Narasayya. *Anytime Algorithm of Database Tuning Advisor (DTA).* Microsoft, 2020. — [PDF](https://www.microsoft.com/en-us/research/wp-content/uploads/2020/06/Anytime-Algorithm-of-Database-Tuning-Advisor-for-Microsoft-SQL-Server.pdf)
 - **[Survey]** S. Chaudhuri, V. Narasayya. *Self-Tuning Database Systems: A Decade of Progress.* VLDB, 2007. — [DBLP](https://dblp.org/rec/conf/vldb/ChaudhuriN07.html)
+- **[SOTA]** Maryam Mozaffari, Anton Dignös, et al.. *Self-tuning Database Systems: A Systematic Literature Review of Automatic Database Schema Design and Tuning.* 2024. — [DOI](https://doi.org/10.1145/3665323)
 
 ## 10. Worked Example
 

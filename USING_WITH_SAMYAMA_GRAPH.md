@@ -31,7 +31,7 @@ cargo build --release
 
 Leave it running. Everything below talks to the HTTP API on `:8080`.
 
-> A prebuilt Docker image is on the way ([samyama-graph#6](https://git.samyama.ai/Samyama.ai/samyama-graph/issues/6)) so you'll be able to `docker run` instead of building from source.
+> Build once with `cargo build --release` (or track prebuilt container releases on [GitHub Issues](https://github.com/samyama-ai/samyama-graph/issues)).
 
 ## 2. Download the snapshot
 
@@ -210,8 +210,8 @@ RETURN node.title, score
 
 **This currently returns empty.** Snapshot import stores the embedding vectors but does
 not yet populate the HNSW index, so approximate-nearest-neighbour search finds nothing
-until that's fixed. Tracked upstream:
-[samyama-graph#5](https://git.samyama.ai/Samyama.ai/samyama-graph/issues/5). The graph
+until that's fixed. Tracked upstream on
+[GitHub (`samyama-ai/samyama-graph`)](https://github.com/samyama-ai/samyama-graph/issues). The graph
 traversals above are unaffected. Once the fix lands, semantic "researcher onboarding"
 (paste a paragraph of interests → most-similar problems → papers → people → future work)
 works end-to-end on the OSS engine.

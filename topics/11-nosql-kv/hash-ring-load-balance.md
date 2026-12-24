@@ -4,11 +4,11 @@ title: "Hash Ring Load Balance Theory"
 topic: 11-nosql-kv
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hash Ring Load Balance Theory
@@ -42,8 +42,10 @@ For i.i.d. uniform single-point placement, max load is $\Omega(\frac{n}{m}\log m
 ## 6. The Gap
 **Partially solved.** Each individual axis has matching bounds, but the **joint three-way optimum** — simultaneously minimizing virtual-node memory, balance error, *and* reconfiguration disruption, for **heterogeneous (weighted) servers** and **skewed/correlated key distributions** — is not fully characterized. Specifically: (1) the constant factors and exact tradeoff curve between probes/memory and balance for multi-probe/anchor schemes; (2) tight bounds under *weighted* servers where optimal vnode counts must scale with capacity; (3) balance guarantees under adversarial or heavy-tailed key popularity (hot keys), where uniform-key analysis breaks — load balance and *hot-key* handling are distinct and the unified theory is incomplete.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active: minimal-memory schemes (AnchorHash, DxHash, **MementoHash**) pushing toward $O(m)$ state with near-perfect balance and full removal support; weighted/heterogeneous consistent hashing with provable balance; learned/adaptive assignment (Slicer-style) with online guarantees. Groups: Google Research (Mirrokni, Thorup), networking-systems groups (Technion — Mendelson/Keslassy), and the load-balancing-for-LLM-serving community now reusing these results for KV-cache and request routing *(frontier — verify)*. Recent work couples consistent hashing with the *power-of-d-choices* for sub-logarithmic imbalance at low memory *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Dong et al. (2024) on *DxHash: A Memory-saving Consistent Hashing Algorithm* ([DOI](https://doi.org/10.1145/3631708)); and Xu et al. (2025) on *Tangram: Enabling Efficient and Balanced Dynamic Storage Extension on Sharding Blockchain Systems* ([DOI](https://doi.org/10.1109/tc.2025.3547622)).
 
 ## 8. Future Work
 - A unified theorem giving the Pareto surface of balance × memory × disruption for weighted servers.
@@ -56,7 +58,9 @@ Active: minimal-memory schemes (AnchorHash, DxHash, **MementoHash**) pushing tow
 - **[SOTA]** V. Mirrokni, M. Thorup, M. Zadimoghaddam. *Consistent Hashing with Bounded Loads.* SODA, 2018. — [arXiv](https://arxiv.org/abs/1608.01350)
 - **[SOTA]** B. Appleton, M. O'Reilly. *Multi-probe Consistent Hashing.* arXiv:1505.00062, 2015. — [arXiv](https://arxiv.org/abs/1505.00062)
 - **[SOTA]** J. Lamping, E. Veach. *A Fast, Minimal Memory, Consistent Hash Algorithm (Jump Hash).* arXiv:1406.2294, 2014. — [arXiv](https://arxiv.org/abs/1406.2294)
-- **[SOTA]** G. Mendelson, S. Vargaftik, K. Barabash, D. H. Lorenz, I. Keslassy, A. Orda. *AnchorHash: A Scalable Consistent Hash.* IEEE/ACM ToN, 2021. — [arXiv](https://arxiv.org/abs/1812.09674)
+- **[SOTA]** G. Mendelson, S. Vargaftik, K. Barabash, D. H. Lorenz, I. Keslassy, A. Orda. *AnchorHash: A Scalable Consistent Hash.* IEEE/ACM ToN, 2021. — [arXiv](https://arxiv.org/abs/1812.09674) — [DOI](https://doi.org/10.1109/tnet.2020.3039547)
+- **[SOTA]** Chao Dong, Fang Wang, Dan Feng. *DxHash: A Memory-saving Consistent Hashing Algorithm.* 2024. — [DOI](https://doi.org/10.1145/3631708)
+- **[SOTA]** Hao Xu, Jiaqi Zhang, et al.. *Tangram: Enabling Efficient and Balanced Dynamic Storage Extension on Sharding Blockchain Systems.* 2025. — [DOI](https://doi.org/10.1109/tc.2025.3547622)
 
 ## 10. Worked Example
 

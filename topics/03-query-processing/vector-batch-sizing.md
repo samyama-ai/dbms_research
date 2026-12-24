@@ -4,11 +4,11 @@ title: "Optimal vector batch and morsel sizing"
 topic: 03-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal vector batch and morsel sizing
@@ -97,7 +97,7 @@ lightweight online controller (using hardware counters) can provably track $v^\*
 a constant factor as pipeline width and skew vary — and whether $v$ and $m$ should be chosen
 jointly with NUMA placement and SIMD layout rather than independently.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Adaptive vector sizing** driven by runtime IPC and cache-miss counters; shrinking batches
   for wide pipelines and growing them for narrow SIMD-bound ones. Active in the CWI (Boncz)
@@ -107,6 +107,8 @@ jointly with NUMA placement and SIMD layout rather than independently.
   many-core results report sub-linear scaling fixes from adaptive morsel splitting.
 - **SIMD-width-aware sizing** for AVX-512 / SVE / wide GPU warps, where the residency cliff
   and the SIMD-saturation point interact differently. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Schulze et al. (2024) on *ClickHouse - Lightning Fast Analytics for Everyone* ([DOI](https://doi.org/10.14778/3685800.3685802)); and Lamb et al. (2024) on *Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine* ([DOI](https://doi.org/10.1145/3626246.3653368)).
 
 ## 8. Future Work
 
@@ -122,6 +124,8 @@ jointly with NUMA placement and SIMD layout rather than independently.
 - **[Foundational]** Blumofe, Leiserson. *Scheduling Multithreaded Computations by Work Stealing.* JACM 1999. — [DOI](https://doi.org/10.1145/324133.324234)
 - **[SOTA]** Raasveldt, Mühleisen. *DuckDB: An Embeddable Analytical Database.* SIGMOD 2019. — [DOI](https://doi.org/10.1145/3299869.3320212)
 - **[Survey]** Kersten, Leis, Kemper, Neumann, Pavlo, Boncz. *Everything You Always Wanted to Know About Compiled and Vectorized Queries.* VLDB 2018. — [DOI](https://doi.org/10.14778/3275366.3284966)
+- **[SOTA]** Robert Schulze, Tom Schreiber, et al.. *ClickHouse - Lightning Fast Analytics for Everyone.* 2024. — [DOI](https://doi.org/10.14778/3685800.3685802)
+- **[SOTA]** Andrew Lamb, Yijie Shen, et al.. *Apache Arrow DataFusion: A Fast, Embeddable, Modular Analytic Query Engine.* 2024. — [DOI](https://doi.org/10.1145/3626246.3653368)
 
 ## 10. Worked Example
 

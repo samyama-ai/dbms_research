@@ -4,11 +4,11 @@ title: "Correlated Predicates Across Subqueries"
 topic: 26-cardinality-estimation
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Correlated Predicates Across Subqueries
@@ -56,11 +56,13 @@ Once unnested, the semijoin/antijoin output is bounded by $\min(|R|, |R\bowtie S
 ## 6. The Gap
 **Open.** Even after decorrelation reduces the problem to join estimation, the underlying *correlated multi-relation join-size* estimation has no tight, compact-synopsis solution (see the synopsis-limits problem). Specific to subqueries, there is no principled estimator for the *per-outer-row varying* selectivity of correlated aggregate subqueries; systems rely on unnesting + independence heuristics and absorb large errors. Closing the gap means either a join-aware synopsis capturing key/filter correlation or a proof that compact synopses cannot.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Learned cardinality for full query graphs** including (anti/semi) joins, with emphasis on robustness and bounded over/under-estimation (Flow-Loss, robust MSCN successors) *(frontier — verify)*.
 - **Pessimistic / guaranteed-bound estimators** extended to semijoins, antijoins, and nested aggregation, prized because plan-robustness matters more than point accuracy.
 - **Decorrelation-aware optimization** (Neumann/Kemper lineage) integrating estimation directly into the unnesting rewrite.
 - **Factorized / FAQ-AI** approaches that compute aggregates over joins without materialization, yielding exact or tightly-bounded subquery cardinalities for restricted (acyclic, bounded-width) cases.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Ding et al. (2024) on *Extensible Query Optimizers in Practice* ([DOI](https://doi.org/10.1561/1900000077)).
 
 ## 8. Future Work
 - Synopses that capture cross-relation correlation between join keys and local filters.
@@ -74,7 +76,8 @@ Once unnested, the semijoin/antijoin output is bounded by $\min(|R|, |R\bowtie S
 - **[SOTA]** T. Neumann, A. Kemper. *Unnesting Arbitrary Queries.* BTW, 2015. — [DBLP](https://dblp.org/rec/conf/btw/0001K15.html)
 - **[SOTA]** A. Kipf, T. Kipf, B. Radke, V. Leis, P. Boncz, A. Kemper. *Learned Cardinalities: Estimating Correlated Joins with Deep Learning (MSCN).* CIDR, 2019. — [arXiv](https://arxiv.org/abs/1809.00677)
 - **[SOTA]** W. Cai, M. Balazinska, D. Suciu. *Pessimistic Cardinality Estimation.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3319894)
-- **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952)
+- **[Foundational]** H. Q. Ngo, E. Porat, C. Ré, A. Rudra. *Worst-case Optimal Join Algorithms.* PODS, 2012 / JACM, 2018. — [arXiv](https://arxiv.org/abs/1203.1952) — [DOI](https://doi.org/10.1145/2213556.2213565)
+- **[SOTA]** Bailu Ding, Vivek R. Narasayya, Surajit Chaudhuri. *Extensible Query Optimizers in Practice.* 2024. — [DOI](https://doi.org/10.1561/1900000077)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Interactive Latency-Accuracy Scheduling"
 topic: 17-approximate-query-processing
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Interactive Latency-Accuracy Scheduling
@@ -38,8 +38,10 @@ The coupled problem inherits online-scheduling impossibilities. Min–max comple
 ## 6. The Gap
 The gap is between strong *offline/asymptotic* optimality (water-filling, vanishing bandit regret) and the absence of any *finite-horizon, hard-deadline, min–max* guarantee that also models shared scans and correlated query convergence. It is genuinely open whether a single online policy can be simultaneously (near-)optimal for min–max error, respect a sub-second deadline, and exploit scan-sharing. Closing it needs a competitive-ratio result for this coupled model — currently only heuristics with empirical wins exist, hence *empirically-open*.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 Active threads: learned cost/convergence predictors to warm-start $c_i$; reinforcement-learning schedulers for progressive workloads; "approximate materialized view" caches shared across dashboard queries; integrating VerdictDB-style error propagation with per-widget SLAs. *(frontier — verify)* Several 2025 interactive-analytics prototypes claim sub-second multi-query scheduling with learned convergence models, but report empirical latency/error rather than competitive guarantees.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhu et al. (2025) on *PilotDB: Database-Agnostic Online Approximate Query Processing with A Priori Error Guarantees* ([DOI](https://doi.org/10.1145/3725335)); and Chang et al. (2024) on *Biathlon: Harnessing Model Resilience for Accelerating ML Inference Pipelines* ([DOI](https://doi.org/10.14778/3675034.3675052)).
 
 ## 8. Future Work
 - A competitive-ratio theory for deadline-bounded, min–max progressive scheduling with scan-sharing.
@@ -50,8 +52,10 @@ Active threads: learned cost/convergence predictors to warm-start $c_i$; reinfor
 - **[Foundational]** Hellerstein, J., Haas, P., Wang, H. *Online Aggregation.* SIGMOD, 1997. — [DOI](https://doi.org/10.1145/253262.253291)
 - **[SOTA]** Zeng, K., Agarwal, S., Dave, A., Armbrust, M., Stoica, I. *G-OLA: Generalized Online Aggregation for Interactive Analysis.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2735381)
 - **[SOTA]** Park, Y., Mozafari, B., Sorenson, J., Wang, J. *VerdictDB: Universalizing Approximate Query Processing.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196905)
-- **[SOTA]** Ding, B., Huang, S., Chaudhuri, S., Chakrabarti, K., Wang, C. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD, 2016. — [DBLP](https://dblp.org/rec/conf/sigmod/DingHCC016.html)
+- **[SOTA]** Ding, B., Huang, S., Chaudhuri, S., Chakrabarti, K., Wang, C. *Sample + Seek: Approximating Aggregates with Distribution Precision Guarantee.* SIGMOD, 2016. — [DBLP](https://dblp.org/rec/conf/sigmod/DingHCC016.html) — [DOI](https://doi.org/10.1145/2882903.2915249)
 - **[Survey]** Chaudhuri, S., Ding, B., Kandula, S. *Approximate Query Processing: No Silver Bullet.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056097)
+- **[SOTA]** Yuxuan Zhu, Tengjun Jin, et al.. *PilotDB: Database-Agnostic Online Approximate Query Processing with A Priori Error Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725335)
+- **[SOTA]** Chaokun Chang, Eric Lo, Chunxiao Ye. *Biathlon: Harnessing Model Resilience for Accelerating ML Inference Pipelines.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675052)
 
 ## 10. Worked Example
 

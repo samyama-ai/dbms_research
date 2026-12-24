@@ -4,11 +4,11 @@ title: "Recursive and fixpoint query execution"
 topic: 03-query-processing
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Recursive and fixpoint query execution
@@ -113,7 +113,7 @@ incremental maintenance into one provably-optimal recursive engine is unsolved. 
 needs both a tighter complexity theory of fixpoints and engines unifying WCOJ + semi-naive +
 factorization.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Suciu / Willsey (UW)** — *free join*, egglog, and equality-saturation-as-Datalog,
   bringing WCOJ-optimal execution into recursive/e-graph settings *(frontier — verify)*.
@@ -124,6 +124,8 @@ factorization.
 - **Semiring/aggregate recursion** (pre-/post-fixpoint with monotone aggregation, e.g.
   *Datalog$^\circ$* of Abo Khamis–Ngo–Pichler–Suciu) generalizing shortest-path-style
   recursion *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Sun et al. (2025) on *Optimizing Datalog for the GPU* ([DOI](https://doi.org/10.1145/3669940.3707274)); and Zhao et al. (2024) on *Evaluating Datalog over Semirings: A Grounding-based Approach* ([DOI](https://doi.org/10.1145/3651591)).
 
 ## 8. Future Work
 
@@ -141,6 +143,8 @@ factorization.
 - **[SOTA]** Y. R. Wang, M. Willsey, D. Suciu. *Free Join: Unifying Worst-Case Optimal and Traditional Joins.* SIGMOD, 2023. — [arXiv](https://arxiv.org/abs/2301.10841) — [DOI](https://doi.org/10.1145/3589295)
 - **[SOTA]** M. Budiu, T. Chajed, F. McSherry, et al. *DBSP: Automatic Incremental View Maintenance for Rich Query Languages.* PVLDB, 2023. — [DOI](https://doi.org/10.14778/3587136.3587137)
 - **[SOTA]** M. Abo Khamis, H. Q. Ngo, R. Pichler, D. Suciu, et al. *Convergence of Datalog over (Pre-)Semirings (Datalog°).* PODS, 2022. — [arXiv](https://arxiv.org/abs/2105.14435) — [DOI](https://doi.org/10.1145/3517804.3524140)
+- **[SOTA]** Yihao Sun, Ahmedur Rahman Shovon, et al.. *Optimizing Datalog for the GPU.* 2025. — [DOI](https://doi.org/10.1145/3669940.3707274)
+- **[SOTA]** Hangdong Zhao, Shaleen Deep, et al.. *Evaluating Datalog over Semirings: A Grounding-based Approach.* 2024. — [DOI](https://doi.org/10.1145/3651591)
 
 ## 10. Worked Example
 

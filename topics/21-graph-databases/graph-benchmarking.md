@@ -4,11 +4,11 @@ title: "Benchmarking and workload generation for graphs"
 topic: 21-graph-databases
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Benchmarking and workload generation for graphs
@@ -55,7 +55,7 @@ LDBC continues evolving (FinBench, SNB BI refresh, and work toward a **GQL/SQL-P
 - Generators validated to reproduce engine performance *rankings* seen on real data.
 
 ## 9. Key References
-- **[SOTA]** Bagan, Bonifati, Ciucanu, Fletcher, Lemay, Advokaat. *gMark: Schema-Driven Generation of Graphs and Queries.* IEEE TKDE, 2017. — [arXiv](https://arxiv.org/abs/1511.08386)
+- **[SOTA]** Bagan, Bonifati, Ciucanu, Fletcher, Lemay, Advokaat. *gMark: Schema-Driven Generation of Graphs and Queries.* IEEE TKDE, 2017. — [arXiv](https://arxiv.org/abs/1511.08386) — [DOI](https://doi.org/10.1109/tkde.2016.2633993)
 - **[SOTA]** Aluç, Hartig, Özsu, Daudjee. *Diversified Stress Testing of RDF Data Management Systems (WatDiv).* ISWC, 2014. — [DOI](https://doi.org/10.1007/978-3-319-11964-9_13)
 - **[SOTA]** Iosup, Hegeman, Ngai et al. *LDBC Graphalytics: A Benchmark for Large-Scale Graph Analysis.* VLDB, 2016. — [DOI](https://doi.org/10.14778/3007263.3007270)
 - **[SOTA]** Erling, Averbuch, Larriba-Pey, Chafi, Gubichev, Prat, Pham, Boncz. *The LDBC Social Network Benchmark: Interactive Workload.* SIGMOD, 2015. — [ACM](https://doi.org/10.1145/2723372.2742786)

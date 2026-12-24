@@ -4,11 +4,11 @@ title: "Top-down vs. bottom-up search space coverage"
 topic: 02-query-optimization
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Top-down vs. bottom-up search space coverage
@@ -46,12 +46,14 @@ For the bushy model, $\\#\text{ccp}(G)$ is the unconditional lower bound on enum
 
 The **reachable-set equivalence is essentially settled** for join enumeration: optimal top-down and bottom-up enumerators provably generate the same csg-cmp-pairs and the same optimum, so this slice is *closed*. What remains genuinely open: (1) a tight characterization of **pruning power** — for which workload/cost classes does branch-and-bound give an asymptotic, not just constant-factor, win, and can one prove input families where top-down is super-polynomially faster than bottom-up or vice versa? (2) coverage under **rich rule sets** beyond joins (subquery unnesting, aggregate pushdown, set operations), where the two paradigms' reachable sets are *not* obviously equal because rule applicability is order-sensitive (this connects to *transformation-rule-completeness* and *cascades-rule-scheduling*). (3) A single framework that unifies physical-property propagation (interesting orders) across both. Closing (1)–(3) needs a model that scores pruning and rule-driven reachability jointly.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Unified enumerator frameworks** that instantiate as either paradigm and let pruning be analyzed independently (Moerkotte/Fender lineage, TUM). *(frontier — verify)*
 - **Cascades formalization** efforts giving Orca/Calcite-style optimizers operational semantics so reachability and confluence can be proven (Calcite community; academic Cascades models). *(frontier — verify)*
 - Comparative studies isolating planning quality from cardinality error to fairly score search strategies (links to *optimizer-benchmarking*).
 - Top-down enumeration for **non-inner / outer joins and hypergraphs** with conflict-detection rules (Moerkotte–Neumann conflict detectors).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Russo et al. (2026) on *Abacus: A Cost-Based Optimizer for Semantic Operator Systems* ([DOI](https://doi.org/10.14778/3796195.3796215)); and Wang et al. (2025) on *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees* ([DOI](https://doi.org/10.1145/3725423)).
 
 ## 8. Future Work
 
@@ -68,6 +70,8 @@ The **reachable-set equivalence is essentially settled** for join enumeration: o
 - **[SOTA]** Fender, Moerkotte. *Counter Strike: Generic Top-Down Join Enumeration for Hypergraphs.* PVLDB, 2013. — [DOI](https://doi.org/10.14778/2556549.2556565)
 - **[SOTA]** Soliman et al. *Orca: A Modular Query Optimizer Architecture for Big Data.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2595637)
 - **[Foundational]** Selinger et al. *Access Path Selection in a Relational Database Management System.* SIGMOD, 1979. — [DOI](https://doi.org/10.1145/582095.582099)
+- **[SOTA]** Matthew Russo, Chunwei Liu, et al.. *Abacus: A Cost-Based Optimizer for Semantic Operator Systems.* 2026. — [DOI](https://doi.org/10.14778/3796195.3796215)
+- **[SOTA]** Qichen Wang, Bingnan Chen, et al.. *Yannakakis+: Practical Acyclic Query Evaluation with Theoretical Guarantees.* 2025. — [DOI](https://doi.org/10.1145/3725423)
 
 ## 10. Worked Example
 

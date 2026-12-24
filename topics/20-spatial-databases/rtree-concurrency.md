@@ -4,11 +4,11 @@ title: "Concurrent R-tree with optimal contention"
 topic: 20-spatial-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Concurrent R-tree with optimal contention
@@ -44,11 +44,13 @@ Contention is modeled via **conflict graphs** / interval scheduling; the ideal i
 ## 6. The Gap
 This is **partially solved**: correct, high-performance concurrent R-trees exist and are deployed (PostgreSQL GiST, R-link). What remains **open** is a **provably contention-optimal** design — synchronization scaling as $O(c)$ in the true conflict $c$ rather than degrading at the **root-MBR hotspot** under adversarial, spatially-overlapping update bursts. Whether the hotspot is fundamental (a DAP-impossibility consequence of the shared root bound) or avoidable via lazy/relaxed MBR maintenance is the crux. A lock-free, linearizable R-tree with a matching contention lower bound would close it.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - **Latch-free / delta-update spatial indexes** extending Bw-tree ideas to R-trees and learned spatial indexes (Microsoft Research / Lomet lineage; main-memory DB groups at TU Munich, CMU).
 - **Optimistic lock coupling (OLC)** and **ROWEX** applied to multidimensional indexes for many-core scalability *(frontier — verify lock-freedom vs. optimistic-latch claims in 2025 systems)*.
 - **Relaxed/lazy MBR maintenance** to defer root-ward propagation and dissolve the hotspot, trading slight query-quality loss for contention reduction.
 - **Hardware transactional memory (HTM)** R-tree updates for short conflict-free critical sections.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Deng et al. (2024) on *Accelerating Merkle Patricia Trie with GPU* ([DOI](https://doi.org/10.14778/3659437.3659443)).
 
 ## 8. Future Work
 - A lock-free linearizable R-tree with proven $O(c)$ contention, or a DAP-style impossibility pinning the root-MBR hotspot as fundamental.
@@ -63,6 +65,7 @@ This is **partially solved**: correct, high-performance concurrent R-trees exist
 - **[SOTA]** J. Levandoski, D. Lomet, S. Sengupta. *The Bw-Tree: A B-tree for new hardware platforms.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544834)
 - **[SOTA]** V. Leis, M. Haubenschild, T. Neumann. *Optimistic lock coupling: a scalable and efficient general-purpose synchronization method.* IEEE Data Eng. Bull., 2019. — [PDF](http://sites.computer.org/debull/A19mar/p73.pdf), [DBLP](https://dblp.org/rec/journals/debu/LeisH019.html)
 - **[Foundational]** A. Israeli, L. Rappoport. *Disjoint-access-parallel implementations of strong shared memory primitives.* PODC, 1994. — [DOI](https://doi.org/10.1145/197917.198079)
+- **[SOTA]** Yangshen Deng, Muxi Yan, Bo Tang. *Accelerating Merkle Patricia Trie with GPU.* 2024. — [DOI](https://doi.org/10.14778/3659437.3659443)
 
 ## 10. Worked Example
 

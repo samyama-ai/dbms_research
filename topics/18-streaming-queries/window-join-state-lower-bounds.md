@@ -4,11 +4,11 @@ title: "Lower bounds for window-join state"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Lower bounds for window-join state
@@ -68,7 +68,7 @@ For the *core* binary exact windowed equi-join the gap is essentially **closed**
 - **[SOTA]** Braverman, V., Ostrovsky, R. *Smooth Histograms for Sliding Windows.* FOCS, 2007. — [DOI](https://doi.org/10.1109/FOCS.2007.55)
 - **[Foundational]** Atserias, A., Grohe, M., Marx, D. *Size Bounds and Query Plans for Relational Joins.* SIAM J. Computing, 2013. — [DOI](https://doi.org/10.1137/110859440)
 - **[SOTA]** Dobra, A., Garofalakis, M., Gehrke, J., Rastogi, R. *Processing Complex Aggregate Queries over Data Streams (Sketch Sharing).* SIGMOD, 2002. — [DOI](https://doi.org/10.1145/564691.564699)
-- **[Survey]** Woodruff, D. *Sketching as a Tool for Numerical Linear Algebra.* Foundations and Trends in TCS, 2014. — [arXiv](https://arxiv.org/abs/1411.4357)
+- **[Survey]** Woodruff, D. *Sketching as a Tool for Numerical Linear Algebra.* Foundations and Trends in TCS, 2014. — [arXiv](https://arxiv.org/abs/1411.4357) — [DOI](https://doi.org/10.1561/0400000060)
 
 ## 10. Worked Example
 

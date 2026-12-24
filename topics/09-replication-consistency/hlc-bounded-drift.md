@@ -4,11 +4,11 @@ title: "Hybrid logical clocks with bounded drift guarantees"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Hybrid logical clocks with bounded drift guarantees
@@ -54,7 +54,7 @@ Active: Demirbas/Kulkarni (Buffalo) on HLC theory and its use in distributed tra
 - **[Foundational]** Lamport. *Time, Clocks, and the Ordering of Events in a Distributed System.* CACM, 1978. — [DOI](https://doi.org/10.1145/359545.359563)
 - **[Foundational]** Charron-Bost. *Concerning the Size of Logical Clocks in Distributed Systems.* Information Processing Letters, 1991. — [DOI](https://doi.org/10.1016/0020-0190(91)90055-M)
 - **[Foundational]** Kulkarni, Demirbas, Madappa, Avva, Leone. *Logical Physical Clocks (HLC).* OPODIS, 2014. — [DBLP](https://dblp.org/rec/conf/opodis/KulkarniDMAL14.html)
-- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html)
+- **[SOTA]** Corbett et al. *Spanner: Google's Globally-Distributed Database.* OSDI, 2012. — [DBLP](https://dblp.org/rec/conf/osdi/CorbettDEFFFGGHHHKKLLMMNQRRSSTWW12.html) — [DOI](https://doi.org/10.5555/2387880.2387905)
 - **[Foundational]** Mattern. *Virtual Time and Global States of Distributed Systems.* 1989. — [DBLP search](https://dblp.org/search?q=Mattern+Virtual+Time+and+Global+States+of+Distributed+Systems)
 - **[SOTA]** Almeida, Baquero, Fonte. *Interval Tree Clocks.* OPODIS, 2008. — [DOI](https://doi.org/10.1007/978-3-540-92221-6_18)
 

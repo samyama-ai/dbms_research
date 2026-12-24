@@ -4,11 +4,11 @@ title: "Holistic Multi-Constraint Repair"
 topic: 16-data-cleaning-quality
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Holistic Multi-Constraint Repair
@@ -58,12 +58,14 @@ Key formalizations:
 
 It is **partially solved**: holistic *frameworks* exist and dominate sequential repair empirically, and the bounded-arity approximation is essentially tight against the vertex-cover barrier. What remains open: (i) **provable accuracy** (not just cost) guarantees for joint repair across constraint types; (ii) a characterization of *when* heterogeneous constraints provably interact vs. decompose; (iii) scalable **exact** holistic optimization beyond moderate scale; (iv) principled integration of **soft/statistical** constraints with hard ones in the same guarantee. The cost-vs-truth gap (minimum cost need not equal maximum accuracy) is the central unresolved issue.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Learned + holistic** pipelines where constraint signals and ML/LLM priors are jointly optimized (Ilyas, Rekatsinas, Papotti, Abedjan groups). *(frontier — verify)*
 - **Constraint discovery feeding holistic repair** end-to-end (discover DCs/CFDs, then jointly repair). *(frontier — verify)*
 - **Scalable exact solvers** via decomposition and modern MaxSAT/ILP. *(frontier — verify)*
 - **Foundation-model-assisted** conflict resolution for value choice within the holistic objective. *(frontier — verify)*
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hofer et al. (2024) on *Construction of Knowledge Graphs: Current State and Challenges* ([DOI](https://doi.org/10.3390/info15080509)); and Ni et al. (2024) on *Automatic Data Repair: Are We Ready to Deploy?* ([DOI](https://doi.org/10.14778/3675034.3675051)).
 
 ## 8. Future Work
 
@@ -77,9 +79,11 @@ It is **partially solved**: holistic *frameworks* exist and dominate sequential 
 - **[Foundational]** Chu, Ilyas, Papotti. *Holistic Data Cleaning: Putting Violations into Context.* ICDE, 2013. — [DOI](https://doi.org/10.1109/ICDE.2013.6544847)
 - **[Foundational]** Fan, Geerts. *Foundations of Data Quality Management.* Morgan & Claypool, 2012. — [DOI](https://doi.org/10.2200/S00439ED1V01Y201207DTM030)
 - **[SOTA]** Geerts, Mecca, Papotti, Santoro. *The LLUNATIC Data-Cleaning Framework.* VLDB, 2013. — [DOI](https://doi.org/10.14778/2536360.2536363)
-- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820)
+- **[SOTA]** Rekatsinas, Chu, Ilyas, Ré. *HoloClean: Holistic Data Repairs with Probabilistic Inference.* VLDB, 2017. — [arXiv](https://arxiv.org/abs/1702.00820) — [DOI](https://doi.org/10.14778/3137628.3137631)
 - **[SOTA]** Khayyat et al. *BigDansing: A System for Big Data Cleansing.* SIGMOD, 2015. — [DOI](https://doi.org/10.1145/2723372.2747646)
 - **[Survey]** Ilyas, Chu. *Data Cleaning.* ACM Books, 2019. — [DOI](https://doi.org/10.1145/3310205)
+- **[SOTA]** Marvin Hofer, Daniel Obraczka, et al.. *Construction of Knowledge Graphs: Current State and Challenges.* 2024. — [DOI](https://doi.org/10.3390/info15080509)
+- **[SOTA]** Wei Ni, Xiaoye Miao, et al.. *Automatic Data Repair: Are We Ready to Deploy?.* 2024. — [DOI](https://doi.org/10.14778/3675034.3675051)
 
 ## 10. Worked Example
 

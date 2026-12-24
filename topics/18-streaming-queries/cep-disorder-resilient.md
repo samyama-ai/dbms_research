@@ -4,11 +4,11 @@ title: "Disorder-resilient event-pattern (CEP) matching"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Disorder-resilient event-pattern (CEP) matching
@@ -50,11 +50,13 @@ With a known disorder bound $K$ (or watermark with allowed lateness $L$), buffer
 ## 6. The Gap
 For **bounded** disorder the problem is largely solved (watermarks + allowed lateness + retraction give eventual correctness with $O(K)$ overhead). Genuinely **open/partial**: (a) tight, provably-optimal latency–state–error trade-offs under *stochastic* (not worst-case-bounded) disorder; (b) minimizing retraction volume while meeting a latency SLA; (c) exact enumeration-with-constant-delay for the *full* CEP language (Kleene + skip-till-any-match + predicates) under disorder, not just restricted fragments; (d) adaptive watermark/buffer policies with formal guarantees. The gap between systems' heuristics (K-slack, fixed lateness) and theory's enumeration results remains open.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Formal CEP (CEL/CET) with enumeration under out-of-order and bag semantics (Riveros, Vansummeren, Bucchi, Grez) *(frontier — verify)*.
 - Learned/adaptive watermarks and disorder estimation to size buffers dynamically *(frontier — verify)*.
 - Cost-based / speculative CEP minimizing retractions; integration with IVM/retraction frameworks.
 - Distributed and scalable CEP (FlinkCEP, parallel NFA sharing) under skew and late events.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Kyrama et al. (2025) on *Complex event processing: Current status and considerations for edge deployment* ([DOI](https://doi.org/10.1016/j.future.2025.108247)); and Casadei et al. (2025) on *Programming IoT systems: A focused conceptual framework and survey of approaches* ([DOI](https://doi.org/10.1016/j.iot.2025.101548)).
 
 ## 8. Future Work
 - Optimal trade-off theory for stochastic disorder (expected latency vs. state vs. revisions).
@@ -69,6 +71,8 @@ For **bounded** disorder the problem is largely solved (watermarks + allowed lat
 - **[SOTA]** Grez, A., Riveros, C., Ugarte, M., Vansummeren, S. *A Formal Framework for Complex Event Recognition (CEL/CET).* ACM TODS, 2021. — [DOI](https://doi.org/10.1145/3485463)
 - **[SOTA]** Mutschler, C., Philippsen, M. *Distributed Low-Latency Out-of-Order Event Processing (K-slack).* IPDPS, 2013. — [DOI](https://doi.org/10.1109/IPDPS.2013.29)
 - **[Survey]** Giatrakos, N., Alevizos, E., Artikis, A., Deligiannakis, A., Garofalakis, M. *Complex Event Recognition in the Big Data Era: A Survey.* VLDB Journal, 2020. — [DOI](https://doi.org/10.1007/s00778-019-00557-w)
+- **[SOTA]** Styliani Kyrama, Anastasios Gounaris. *Complex event processing: Current status and considerations for edge deployment.* 2025. — [DOI](https://doi.org/10.1016/j.future.2025.108247)
+- **[SOTA]** Roberto Casadei, Fabrizio Fornari, et al.. *Programming IoT systems: A focused conceptual framework and survey of approaches.* 2025. — [DOI](https://doi.org/10.1016/j.iot.2025.101548)
 
 ## 10. Worked Example
 

@@ -4,11 +4,11 @@ title: "Source Selection Under Cost and Coverage"
 topic: 15-data-integration
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Source Selection Under Cost and Coverage
@@ -55,9 +55,11 @@ For monotone submodular $g$ with a single knapsack constraint, the best polynomi
 
 For the **submodular** abstraction the gap is **closed** ($1-1/e$ upper = lower). The genuinely open part is the **realistic objective**: once accuracy, source copying, and truth-discovery feedback make $g$ non-submodular and non-monotone, no tight approximation is known, and even formulating a well-behaved surrogate that the $1-1/e$ machinery applies to is open. Closing it requires either a structural property (e.g., approximate submodularity / submodularity ratio bounds) of realistic quality functions, or a hardness result showing none exists.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active directions: **learning the quality function** (submodularity-ratio / weak-submodularity bounds à la Das–Kempe transferred to source selection); **online and bandit source selection** where pulling a source reveals its value at a cost (Rekatsinas-style marginalism meets combinatorial bandits). *(frontier — verify)* Recent SIGMOD/VLDB 2024–2025 work integrates **LLM-extracted sources** and web tables, where acquisition cost is extraction/verification cost, and studies coverage of long-tail entities. *(frontier — verify)* Groups: Srivastava/Dong (data integration lineage), Rekatsinas (HoloClean/learning-over-data).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Buchbinder et al. (2024) on *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions* ([DOI](https://doi.org/10.1145/3618260.3649630)).
 
 ## 8. Future Work
 
@@ -70,10 +72,11 @@ Active directions: **learning the quality function** (submodularity-ratio / weak
 
 - **[Foundational]** G. Nemhauser, L. Wolsey, M. Fisher. *An analysis of approximations for maximizing submodular set functions—I.* Math. Programming, 1978. — [DOI](https://doi.org/10.1007/BF01588971)
 - **[Foundational]** U. Feige. *A Threshold of ln n for Approximating Set Cover.* JACM, 1998. — [DOI](https://doi.org/10.1145/285055.285059)
-- **[SOTA]** X. L. Dong, B. Saha, D. Srivastava. *Less is More: Selecting Sources Wisely for Integration.* PVLDB, 2013. — [PDF](http://www.vldb.org/pvldb/vol6/p37-dong.pdf)
+- **[SOTA]** X. L. Dong, B. Saha, D. Srivastava. *Less is More: Selecting Sources Wisely for Integration.* PVLDB, 2013. — [PDF](http://www.vldb.org/pvldb/vol6/p37-dong.pdf) — [DOI](https://doi.org/10.14778/2535568.2448938)
 - **[SOTA]** T. Rekatsinas, X. L. Dong, D. Srivastava. *Characterizing and Selecting Fresh Data Sources.* SIGMOD, 2014. — [DOI](https://doi.org/10.1145/2588555.2610504)
 - **[SOTA]** M. Sviridenko. *A note on maximizing a submodular set function subject to a knapsack constraint.* Operations Research Letters, 2004. — [DOI](https://doi.org/10.1016/S0167-6377(03)00062-2)
 - **[Survey]** X. L. Dong, D. Srivastava. *Big Data Integration.* Morgan & Claypool (Synthesis Lectures), 2015. — [DOI](https://doi.org/10.2200/S00578ED1V01Y201404DTM040)
+- **[SOTA]** Niv Buchbinder, Moran Feldman. *Constrained Submodular Maximization via New Bounds for DR-Submodular Functions.* 2024. — [DOI](https://doi.org/10.1145/3618260.3649630)
 
 ## 10. Worked Example
 

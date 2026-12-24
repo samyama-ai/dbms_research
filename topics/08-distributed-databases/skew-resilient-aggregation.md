@@ -4,11 +4,11 @@ title: "Skew-Resilient Distributed Aggregation"
 topic: 08-distributed-databases
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Skew-Resilient Distributed Aggregation
@@ -63,12 +63,12 @@ Exact makespan minimization for assigning *indivisible* groups (holistic case, w
 
 ## 9. Key References
 
-- **[Foundational]** Jim Gray, Surajit Chaudhuri, Adam Bosworth, et al. *Data Cube: A Relational Aggregation Operator (distributive/algebraic/holistic taxonomy).* Data Mining and Knowledge Discovery, 1997. — [arXiv](https://arxiv.org/abs/cs/0701155)
+- **[Foundational]** Jim Gray, Surajit Chaudhuri, Adam Bosworth, et al. *Data Cube: A Relational Aggregation Operator (distributive/algebraic/holistic taxonomy).* Data Mining and Knowledge Discovery, 1997. — [arXiv](https://arxiv.org/abs/cs/0701155) — [DOI](https://doi.org/10.1023/a:1009726021843)
 - **[Foundational]** David DeWitt, Jim Gray. *Parallel Database Systems: The Future of High Performance Database Systems.* CACM, 1992. — [DOI](https://doi.org/10.1145/129888.129894)
 - **[Foundational]** Christopher B. Walton, Alfred G. Dale, Roy M. Jenevein. *A Taxonomy and Performance Model of Data Skew Effects in Parallel Joins.* VLDB, 1991. — [ACM](https://dl.acm.org/doi/10.5555/645917.672307)
 - **[SOTA]** Maryann Xue et al. (Databricks). *Adaptive Query Execution (skew handling) in Apache Spark 3.0.* Spark Summit, 2020. — [Databricks](https://www.databricks.com/blog/2020/05/29/adaptive-query-execution-speeding-up-spark-sql-at-runtime.html)
 - **[Foundational]** Dorit S. Hochbaum, David B. Shmoys. *A Polynomial Approximation Scheme for Scheduling on Uniform Processors ($P||C_{max}$ PTAS).* SIAM J. Computing, 1988. — [DOI](https://doi.org/10.1137/0217033)
-- **[Survey]** Graham Cormode, Minos Garofalakis, Peter J. Haas, Chris Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2012. — [ACM](https://dl.acm.org/doi/book/10.5555/2222651)
+- **[Survey]** Graham Cormode, Minos Garofalakis, Peter J. Haas, Chris Jermaine. *Synopses for Massive Data: Samples, Histograms, Wavelets, Sketches.* Foundations and Trends in Databases, 2012. — [ACM](https://dl.acm.org/doi/book/10.5555/2222651) — [DOI](https://doi.org/10.1561/1900000004)
 
 ## 10. Worked Example
 

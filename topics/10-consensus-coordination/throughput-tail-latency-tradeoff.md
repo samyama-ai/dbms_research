@@ -4,11 +4,11 @@ title: "Consensus Throughput vs Tail Latency"
 topic: 10-consensus-coordination
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Consensus Throughput vs Tail Latency
@@ -48,7 +48,7 @@ Active: **self-tuning** batch size and timeout via online learning/control theor
 - **[Foundational]** Lamport, L. *The Part-Time Parliament (Paxos).* ACM TOCS, 1998. — [ACM](https://dl.acm.org/doi/10.1145/279227.279229)
 - **[Foundational]** Kingman, J.F.C. *The Single Server Queue in Heavy Traffic.* Proc. Cambridge Phil. Soc., 1961. — [DOI](https://doi.org/10.1017/S0305004100036094)
 - **[SOTA]** Moraru, I., Andersen, D., Kaminsky, M. *There Is More Consensus in Egalitarian Parliaments (EPaxos).* SOSP, 2013. — [ACM](https://dl.acm.org/doi/10.1145/2517349.2517350)
-- **[SOTA]** Whittaker, M., et al. *Scaling Replicated State Machines with Compartmentalization.* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2012.15762)
+- **[SOTA]** Whittaker, M., et al. *Scaling Replicated State Machines with Compartmentalization.* VLDB, 2021. — [arXiv](https://arxiv.org/abs/2012.15762) — [DOI](https://doi.org/10.14778/3476249.3476273)
 - **[SOTA]** Danezis, G., Kokoris-Kogias, L., Sonnino, A., Spiegelman, A. *Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus.* EuroSys, 2022. — [arXiv](https://arxiv.org/abs/2105.11827)
 - **[Foundational]** Dean, J., Barroso, L.A. *The Tail at Scale.* CACM, 2013. — [ACM](https://dl.acm.org/doi/10.1145/2408776.2408794)
 

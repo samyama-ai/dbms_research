@@ -4,11 +4,11 @@ title: "Approximate-Duplicate Similarity Learning"
 topic: 16-data-cleaning-quality
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Approximate-Duplicate Similarity Learning
@@ -52,12 +52,14 @@ Correlation clustering (min disagreements) is **APX-hard** — NP-hard to approx
 
 Status is **empirically-open**: there is no closed gap because the central question is *statistical generalization*, not a single complexity bound. Systems achieve high F1 in-domain, but **cross-domain few-label transfer** has no theory matching practice — the $\mathcal H\Delta\mathcal H$ bound is loose and uncomputable, LLM transfer lacks sample-complexity guarantees, and benchmark F1 saturates while *robustness* (distribution shift, adversarial near-duplicates) degrades. Closing it requires either tighter, computable transfer bounds for transformer/LLM matchers or new representations provably invariant across domains.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - LLM-based matching with in-context examples, chain-of-thought, and self-verification; cost-aware cascades (cheap blocker → LLM only on hard pairs) *(frontier — verify)*.
 - Contrastive / self-supervised pretraining of record embeddings for label-free transfer (e.g., **Sudowoodo**-style, 2023).
 - Active learning and weak supervision to minimize human labels; **uncertainty-aware** sampling.
 - Groups: Doan/Tan/Li (UW–Madison, Megagon Labs, Georgia Tech), Naumann (HPI), Stonebraker/Tamr lineage (MIT), Christen (ANU) on PPRL-adjacent linkage. Benchmark realism and shift-robustness are active threads *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Hofer et al. (2024) on *Construction of Knowledge Graphs: Current State and Challenges* ([DOI](https://doi.org/10.3390/info15080509)); and Côté et al. (2024) on *Data cleaning and machine learning: a systematic literature review* ([DOI](https://doi.org/10.1007/s10515-024-00453-w)).
 
 ## 8. Future Work
 
@@ -73,8 +75,10 @@ Status is **empirically-open**: there is no closed gap because the central quest
 - **[Foundational]** Ben-David, Blitzer, Crammer, Kulesza, Pereira, Vaughan. *A Theory of Learning from Different Domains.* Machine Learning, 2010. — [DOI](https://doi.org/10.1007/s10994-009-5152-4)
 - **[SOTA]** Mudgal et al. *Deep Learning for Entity Matching.* SIGMOD, 2018. — [DOI](https://doi.org/10.1145/3183713.3196926)
 - **[SOTA]** Li, Li, Suhara, Doan, Tan. *Ditto: Deep Entity Matching with Pre-Trained Language Models.* VLDB, 2021. — [DOI](https://doi.org/10.14778/3421424.3421431)
-- **[SOTA]** Narayan, Chami, Orr, Ré. *Can Foundation Models Wrangle Your Data?* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2205.09911)
+- **[SOTA]** Narayan, Chami, Orr, Ré. *Can Foundation Models Wrangle Your Data?* VLDB, 2022. — [arXiv](https://arxiv.org/abs/2205.09911) — [DOI](https://doi.org/10.14778/3574245.3574258)
 - **[Survey]** Christophides, Efthymiou, Palpanas, Papadakis, Stefanidis. *An Overview of End-to-End Entity Resolution for Big Data.* ACM Computing Surveys, 2021. — [DOI](https://doi.org/10.1145/3418896)
+- **[SOTA]** Marvin Hofer, Daniel Obraczka, et al.. *Construction of Knowledge Graphs: Current State and Challenges.* 2024. — [DOI](https://doi.org/10.3390/info15080509)
+- **[SOTA]** Pierre-Olivier Côté, Amin Nikanjam, et al.. *Data cleaning and machine learning: a systematic literature review.* 2024. — [DOI](https://doi.org/10.1007/s10515-024-00453-w)
 
 ## 10. Worked Example
 

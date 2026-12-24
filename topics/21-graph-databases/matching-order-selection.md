@@ -4,11 +4,11 @@ title: "Optimal subgraph isomorphism matching order"
 topic: 21-graph-databases
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal subgraph isomorphism matching order
@@ -52,11 +52,13 @@ Choosing the *optimal* left-deep/join order that minimizes intermediate size is 
 
 The gap is **open and fundamental**: there is no polynomial-time algorithm with a proven approximation ratio on $\mathrm{cost}(\pi)$ for arbitrary $(Q,G)$, and the practical heuristics (DAF, VEQ) have *no* worst-case guarantee — adversarial graphs exist where they explore exponentially more partial embeddings than optimal. Closing it requires either (a) a poly-time constant-factor approximation to optimal intermediate size, or (b) a fine-grained lower bound proving none exists, paired with instance-optimal guarantees on restricted graph classes (bounded degeneracy, bounded expansion).
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - *Adaptive, candidate-size-driven* orders that re-decide per partial embedding (DAF lineage) remain the practical frontier; Waterloo, Hanyang/Seoul (Kim, Han), and HKUST groups active.
 - *(frontier — verify)* learned/RL-based order selection (cost predicted by a GNN) reported to beat hand-tuned heuristics on benchmark sets, but lacks guarantees.
 - *(frontier — verify)* attempts to unify WCOJ attribute ordering and exploration matching orders under one optimal-decomposition theory.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Zhang et al. (2024) on *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction* ([DOI](https://doi.org/10.1145/3639315)); and Ye et al. (2024) on *Efficient Exact Subgraph Matching via GNN-Based Path Dominance Embedding* ([DOI](https://doi.org/10.14778/3654621.3654630)).
 
 ## 8. Future Work
 
@@ -73,6 +75,8 @@ The gap is **open and fundamental**: there is no polynomial-time algorithm with 
 - **[SOTA]** Han, Kim, Gu, Park, Han. *Efficient Subgraph Matching: Harmonizing Dynamic Programming, Adaptive Matching Order, and Failing Set Together (DAF).* SIGMOD 2019. — [DOI](https://doi.org/10.1145/3299869.3319880)
 - **[SOTA]** Kim, Choi, Park, Han, et al. *Versatile Equivalences: Speeding up Subgraph Query Processing (VEQ).* SIGMOD 2021. — [DOI](https://doi.org/10.1145/3448016.3457265)
 - **[Survey]** Sun, Luo. *In-Memory Subgraph Matching: An In-depth Study.* SIGMOD 2020. — [DOI](https://doi.org/10.1145/3318464.3380581)
+- **[SOTA]** Zhijie Zhang, Yujie Lu, et al.. *A Comprehensive Survey and Experimental Study of Subgraph Matching: Trends, Unbiasedness, and Interaction.* 2024. — [DOI](https://doi.org/10.1145/3639315)
+- **[SOTA]** Yutong Ye, Xiang Lian, Mingsong Chen. *Efficient Exact Subgraph Matching via GNN-Based Path Dominance Embedding.* 2024. — [DOI](https://doi.org/10.14778/3654621.3654630)
 
 ## 10. Worked Example
 

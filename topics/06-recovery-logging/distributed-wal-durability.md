@@ -4,11 +4,11 @@ title: "Distributed WAL with single-copy durability"
 topic: 06-recovery-logging
 status: open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Distributed WAL with single-copy durability
@@ -62,7 +62,7 @@ Codes and consensus are each near-optimal in isolation, but **the joint optimum 
 - **[SOTA]** Verbitski, A. et al. *Amazon Aurora: Design Considerations for High-Throughput Cloud-Native Relational Databases.* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3056101)
 - **[SOTA]** Antonopoulos, P. et al. *Socrates: The New SQL Server in the Cloud.* SIGMOD, 2019. — [DOI](https://doi.org/10.1145/3299869.3314047)
 - **[Foundational]** Fischer, M., Lynch, N. & Paterson, M. *Impossibility of Distributed Consensus with One Faulty Process.* JACM, 1985. — [DOI](https://doi.org/10.1145/3149.214121)
-- **[Foundational]** Dimakis, A., Godfrey, P. B., Wu, Y., Wainwright, M. & Ramchandran, K. *Network Coding for Distributed Storage Systems.* IEEE Trans. Information Theory, 2010. — [arXiv](https://arxiv.org/abs/0803.0632)
+- **[Foundational]** Dimakis, A., Godfrey, P. B., Wu, Y., Wainwright, M. & Ramchandran, K. *Network Coding for Distributed Storage Systems.* IEEE Trans. Information Theory, 2010. — [arXiv](https://arxiv.org/abs/0803.0632) — [DOI](https://doi.org/10.1109/tit.2010.2054295)
 - **[SOTA]** Balakrishnan, M. et al. *Virtual Consensus in Delos.* OSDI, 2020. — [USENIX](https://www.usenix.org/conference/osdi20/presentation/balakrishnan)
 - **[Foundational]** Cidon, A. et al. *Copysets: Reducing the Frequency of Data Loss in Cloud Storage.* USENIX ATC, 2013. — [USENIX](https://www.usenix.org/conference/atc13/technical-sessions/presentation/cidon)
 

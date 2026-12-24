@@ -4,11 +4,11 @@ title: "Bitmap Index Compression Tradeoffs"
 topic: 13-column-stores-olap
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Bitmap Index Compression Tradeoffs
@@ -55,9 +55,9 @@ Active: SIMD/AVX-512 and GPU Roaring operations; bitmap indexes for high-cardina
 ## 9. Key References
 - **[SOTA]** Chambi, Lemire, Kaser, Godin. *Better Bitmap Performance with Roaring Bitmaps.* Software: Practice and Experience, 2016. — [DOI](https://doi.org/10.1002/spe.2325)
 - **[Foundational]** Wu, Otoo, Shoshani. *Optimizing Bitmap Indices with Efficient Compression.* ACM TODS, 2006 (WAH/FastBit). — [DOI](https://doi.org/10.1145/1132863.1132864)
-- **[SOTA]** Lemire, Kaser, Kurz, Deri, et al. *Roaring Bitmaps: Implementation of an Optimized Software Library.* Software: Practice and Experience, 2018. — [arXiv](https://arxiv.org/abs/1709.07821)
+- **[SOTA]** Lemire, Kaser, Kurz, Deri, et al. *Roaring Bitmaps: Implementation of an Optimized Software Library.* Software: Practice and Experience, 2018. — [arXiv](https://arxiv.org/abs/1709.07821) — [DOI](https://doi.org/10.1002/spe.2560)
 - **[Foundational]** Raman, Raman, Rao. *Succinct Indexable Dictionaries with Applications.* ACM TALG, 2007 (RRR). — [DOI](https://doi.org/10.1145/1290672.1290680)
-- **[Foundational]** Pătraşcu. *Succincter.* FOCS 2008. — [PDF](https://people.csail.mit.edu/mip/papers/succinct/succinct.pdf)
+- **[Foundational]** Pătraşcu. *Succincter.* FOCS 2008. — [PDF](https://people.csail.mit.edu/mip/papers/succinct/succinct.pdf) — [DOI](https://doi.org/10.1109/focs.2008.83)
 
 ## 10. Worked Example
 

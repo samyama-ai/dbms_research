@@ -4,11 +4,11 @@ title: "Energy/cost-aware PACELC operating points"
 topic: 09-replication-consistency
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Energy/cost-aware PACELC operating points
@@ -72,7 +72,7 @@ The gap is not an upper-vs-lower asymptotic gap but a **modeling and generalizat
 - **[SOTA]** Bailis, P., Venkataraman, S., Hellerstein, J. M., Franklin, M. J., Stoica, I. *Probabilistically Bounded Staleness for practical partial quorums.* VLDB, 2012. — [DOI](https://doi.org/10.14778/2212351.2212359)
 - **[SOTA]** Terry, D. B., Prabhakaran, V., Kotla, R., Balakrishnan, M., Aguilera, M. K., Abu-Libdeh, H. *Consistency-based service level agreements for cloud storage (Pileus/Tuba).* SOSP, 2013. — [DOI](https://doi.org/10.1145/2517349.2522731)
 - **[SOTA]** Van Aken, D., Pavlo, A., Gordon, G. J., Zhang, B. *Automatic database management system tuning through large-scale machine learning (OtterTune).* SIGMOD, 2017. — [DOI](https://doi.org/10.1145/3035918.3064029)
-- **[Foundational]** Srinivas, N., Krause, A., Kakade, S., Seeger, M. *Gaussian process optimization in the bandit setting: no regret and experimental design.* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995)
+- **[Foundational]** Srinivas, N., Krause, A., Kakade, S., Seeger, M. *Gaussian process optimization in the bandit setting: no regret and experimental design.* ICML, 2010. — [arXiv](https://arxiv.org/abs/0912.3995) — [DOI](https://doi.org/10.1109/tit.2011.2182033)
 - **[Foundational]** Gilbert, S., Lynch, N. *Brewer's conjecture and the feasibility of consistent, available, partition-tolerant web services.* ACM SIGACT News, 2002. — [DOI](https://doi.org/10.1145/564585.564601)
 
 ## 10. Worked Example

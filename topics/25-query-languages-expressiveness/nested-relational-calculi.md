@@ -4,11 +4,11 @@ title: "Nested-Relational and Higher-Order Query Calculi"
 topic: 25-query-languages-expressiveness
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Nested-Relational and Higher-Order Query Calculi
@@ -60,11 +60,13 @@ For **higher-order** query calculi (e.g. Cooper's *language-integrated query* wi
 
 The **set-based, non-recursive** picture is closed (tight conservativity + normalization). The open parts are: (1) a fully general conservativity/normalization theory for **bag + aggregation + grouping + recursion combined** (each is understood in isolation, not jointly); (2) characterizing **higher-order query calculi** whose normalization is *not* known to terminate (e.g. with general recursion or effects), where it is open whether higher-order power is always eliminable; and (3) conservativity for **semistructured/JSON** and **graph** data models with heterogeneous nesting. Closing these requires new normalization or game-based separation arguments.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 - **Language-integrated query** at scale: Links / DSH / **Cheney–Lindley–Wadler** normalization extended to grouping, aggregation, and provenance; *(frontier — verify)* effect-typed query calculi that normalize to SQL with window functions.
 - **JSON/semistructured expressiveness** (SQL/JSON, JSONiq) and nested-data conservativity for lakehouse/DataFrame engines. *(frontier — verify)*
 - **Higher-order Datalog** and nested fixpoint calculi (Charalambidis, Rondogiannis; the FLIX/Datafun line by Arntzenius–Krishnaswami) characterizing power of monotone higher-order recursion.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Herlihy et al. (2025) on *Language-Integrated Recursive Queries* ([DOI](https://doi.org/10.4230/lipics.ecoop.2026.12)).
 
 ## 8. Future Work
 
@@ -80,6 +82,7 @@ The **set-based, non-recursive** picture is closed (tight conservativity + norma
 - **[SOTA]** Cheney, Lindley, Wadler. *Query Shredding: Efficient Relational Evaluation of Queries over Nested Multisets.* SIGMOD/ICFP, 2014. — [arXiv](https://arxiv.org/abs/1404.7078) — [DOI](https://doi.org/10.1145/2588555.2612186)
 - **[SOTA]** Cooper. *The Script-Writer's Dream: How to Write Great SQL in Your Own Language (Links query normalization).* DBPL, 2009. — [DOI](https://doi.org/10.1007/978-3-642-03793-1_3)
 - **[Survey]** Abiteboul, Hull, Vianu. *Foundations of Databases.* Addison-Wesley, 1995 (complex-object models). — [book site](http://webdam.inria.fr/Alice/)
+- **[SOTA]** Anna Herlihy, Amir Shaikhha, et al.. *Language-Integrated Recursive Queries.* 2025. — [DOI](https://doi.org/10.4230/lipics.ecoop.2026.12)
 
 ## 10. Worked Example
 

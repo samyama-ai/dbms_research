@@ -4,11 +4,11 @@ title: "Constant-time recovery theory"
 topic: 06-recovery-logging
 status: empirically-open
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Constant-time recovery theory
@@ -64,7 +64,7 @@ Active: extending CTR to disaggregated / log-as-storage cloud architectures (Aur
 
 - **[SOTA]** Panagiotis Antonopoulos, Peter Byrne, Wayne Chen, Cristian Diaconu, et al. *Constant Time Recovery in Azure SQL Database.* VLDB, 2019. — [DOI](https://doi.org/10.14778/3352063.3352131)
 - **[SOTA]** Caetano Sauer, Goetz Graefe, Theo Härder. *Instant Restart for the Lock Manager / Single-Page Recovery* (Instant Recovery line). ICDE/EDBT, 2015–2018. — [DOI](https://doi.org/10.1007/s13222-015-0204-3)
-- **[Foundational]** Cristian Diaconu, Craig Freedman, Erik Ismert, Per-Åke Larson, et al. *Hekaton: SQL Server's Memory-Optimized OLTP Engine.* SIGMOD, 2013. — [DBLP](https://dblp.org/rec/conf/sigmod/DiaconuFILMSVZ13.html)
+- **[Foundational]** Cristian Diaconu, Craig Freedman, Erik Ismert, Per-Åke Larson, et al. *Hekaton: SQL Server's Memory-Optimized OLTP Engine.* SIGMOD, 2013. — [DBLP](https://dblp.org/rec/conf/sigmod/DiaconuFILMSVZ13.html) — [DOI](https://doi.org/10.1145/2463676.2463710)
 - **[Foundational]** C. Mohan et al. *ARIES.* ACM TODS, 1992. — [DOI](https://doi.org/10.1145/128765.128770)
 - **[Survey]** Goetz Graefe, Wey Guy, Caetano Sauer. *Instant Recovery with Write-Ahead Logging.* Morgan & Claypool Synthesis Lectures, 2016. — [DOI](https://doi.org/10.1007/978-3-031-01857-2)
 

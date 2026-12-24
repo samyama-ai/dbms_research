@@ -4,11 +4,11 @@ title: "Optimal sliding-window aggregation under arbitrary aggregates"
 topic: 18-streaming-queries
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Optimal sliding-window aggregation under arbitrary aggregates
@@ -51,9 +51,11 @@ In the **semigroup-operation (black-box) model**, every operation must touch the
 
 For **in-order FIFO** the gap is **closed**: DABA's $O(1)$ worst-case matches the trivial $\Omega(1)$. The genuinely open frontier is **out-of-order**: FiBA's distance-sensitive $O(\log d)$ has no matching $\Omega(\log d)$ lower bound, so it is open whether out-of-order SWAG admits $o(\log n)$ worst-case for far-from-boundary updates, or whether a cell-probe / semigroup lower bound forces logarithmic cost. The variable-size multi-window case sits against inverse-Ackermann bounds but the constants and the exact streaming (online) analogue are unresolved.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 
 Active work targets (i) GPU/SIMD-vectorized SWAG and parallel de-amortization, (ii) SWAG over *approximate* aggregates (sketch-valued semigroups) where the cost model mixes ops and error, and (iii) tightening out-of-order bounds. The IBM/CMU line (Tangwongsan, Hirzel, Schneider) remains central; streaming-systems groups (TU Berlin, TU Darmstadt, ETH Zürich) integrate these aggregators into Flink/Timely-style runtimes *(frontier — verify)*. Interest is rising in **retraction-aware** SWAG for incremental view maintenance over streams (DBSP-style differential dataflow).
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Li et al. (2024) on *Gecko: Efficient Sliding Window Aggregation With Granular-Based Bulk Eviction Over Big Data Streams* ([DOI](https://doi.org/10.1109/tkde.2024.3511334)); and Bou et al. (2024) on *O(1)-Time Complexity for Fixed Sliding-Window Aggregation Over Out-of-Order Data Streams* ([DOI](https://doi.org/10.1109/tkde.2024.3419566)).
 
 ## 8. Future Work
 
@@ -69,6 +71,8 @@ Active work targets (i) GPU/SIMD-vectorized SWAG and parallel de-amortization, (
 - **[SOTA]** Kanat Tangwongsan, Martin Hirzel, Scott Schneider. *Optimal and General Out-of-Order Sliding-Window Aggregation (FiBA).* PVLDB, 2019. — [DOI](https://doi.org/10.14778/3339490.3339499)
 - **[Foundational]** Noga Alon, Baruch Schieber. *Optimal Preprocessing for Answering On-Line Product Queries.* Tech. Report / TAU, 1987. — [arXiv](https://arxiv.org/abs/2406.06321)
 - **[Survey]** Martin Hirzel et al. *A Catalog of Stream Processing Optimizations.* ACM Computing Surveys, 2014. — [DOI](https://doi.org/10.1145/2528412)
+- **[SOTA]** Jianjun Li, Yuhui Deng, et al.. *Gecko: Efficient Sliding Window Aggregation With Granular-Based Bulk Eviction Over Big Data Streams.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3511334)
+- **[SOTA]** Savong Bou, Toshiyuki Amagasa, Kitagawa Hiroyuki. *O(1)-Time Complexity for Fixed Sliding-Window Aggregation Over Out-of-Order Data Streams.* 2024. — [DOI](https://doi.org/10.1109/tkde.2024.3419566)
 
 ## 10. Worked Example
 

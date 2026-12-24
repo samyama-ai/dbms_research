@@ -4,11 +4,11 @@ title: "Transactional causal consistency at scale"
 topic: 09-replication-consistency
 status: partially-solved
 first_added: 2026-06
-last_reviewed: 2026-06
-last_substantive_update: 2026-06
+last_reviewed: 2026-12
+last_substantive_update: 2026-12
 stale_since: ""
 provenance: synthesized
-refs_checked: 2026-09
+refs_checked: 2026-12
 ---
 
 # Transactional causal consistency at scale
@@ -41,11 +41,13 @@ TCC read-only transactions are achievable in **one round** of non-blocking reads
 ## 6. The Gap
 The *model placement* is closed. What remains open is the **metadata–staleness–throughput Pareto frontier**: Cure pays $O(D)$ vectors, Wren/Occult pay $O(1)$ but accept extra staleness or stale-read anomalies, and no result proves a *tight* lower bound on the staleness forced by a given metadata budget. Partial replication and read-write (not read-only) TCC at high contention remain the practically hard, under-characterized regimes.
 
-## 7. Current Research (as of June 2026)
+## 7. Current Research (as of December 2026)
 - Constant-metadata TCC with provable staleness bounds (descendants of Wren/Occult) and HLC refinements.
 - TCC under **partial replication** and edge/fog topologies (PaRiS line) *(frontier — verify)*.
 - Integrating TCC with strong transactions in **mixed-consistency** systems (per-operation consistency choice; RedBlue/Olisipo lineage).
 - Formal verification of TCC implementations (Gotsman, Kaki, Sivaramakrishnan groups) *(frontier — verify)*.
+
+- **OpenAlex co-citation frontier (2024–2026):** Recent work simultaneously citing multiple foundational references of this problem includes Liu et al. (2024) on *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels* ([DOI](https://doi.org/10.1145/3689742)).
 
 ## 8. Future Work
 - Tight metadata↔staleness lower bounds for TCC snapshots.
@@ -56,9 +58,10 @@ The *model placement* is closed. What remains open is the **metadata–staleness
 - **[Foundational]** Lloyd, Freedman, Kaminsky, Andersen. *Stronger Semantics for Low-Latency Geo-Replicated Storage* (Eiger). NSDI, 2013. — [USENIX](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/lloyd)
 - **[Foundational]** Cerone, Bernardi, Gotsman. *A Framework for Transactional Consistency Models with Atomic Visibility.* CONCUR, 2015. — [DOI](https://doi.org/10.4230/LIPIcs.CONCUR.2015.58)
 - **[SOTA]** Akkoorath, Tomsic, Bravo, Li, Crain, Bieniusa, Preguiça, Shapiro. *Cure: Strong Semantics Meets High Availability and Low Latency.* ICDCS, 2016. — [DOI](https://doi.org/10.1109/ICDCS.2016.98)
-- **[SOTA]** Spirovska, Didona, Zwaenepoel. *Wren: Nonblocking Reads in a Partitioned Transactional Causally Consistent Data Store.* DSN, 2018. — [IEEE Xplore](https://ieeexplore.ieee.org/document/8416466/)
+- **[SOTA]** Spirovska, Didona, Zwaenepoel. *Wren: Nonblocking Reads in a Partitioned Transactional Causally Consistent Data Store.* DSN, 2018. — [IEEE Xplore](https://ieeexplore.ieee.org/document/8416466/) — [DOI](https://doi.org/10.1109/dsn.2018.00014)
 - **[SOTA]** Mehdi, Littley, Crooks, Alvisi, Bronson, Lloyd. *I Can't Believe It's Not Causal! Scalable Causal Consistency with No Slowdown Cascades* (Occult). NSDI, 2017. — [USENIX](https://www.usenix.org/conference/nsdi17/technical-sessions/presentation/mehdi)
-- **[Foundational]** Bailis, Davidson, Fekete, Ghodsi, Hellerstein, Stoica. *Highly Available Transactions.* VLDB, 2014. — [arXiv](https://arxiv.org/abs/1302.0309)
+- **[Foundational]** Bailis, Davidson, Fekete, Ghodsi, Hellerstein, Stoica. *Highly Available Transactions.* VLDB, 2014. — [arXiv](https://arxiv.org/abs/1302.0309) — [DOI](https://doi.org/10.14778/2732232.2732237)
+- **[SOTA]** Si Liu, Long Gu, et al.. *Plume: Efficient and Complete Black-Box Checking of Weak Isolation Levels.* 2024. — [DOI](https://doi.org/10.1145/3689742)
 
 ## 10. Worked Example
 
